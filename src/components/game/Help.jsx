@@ -1,0 +1,58 @@
+import React from 'react';
+import { ArrowLeft } from 'lucide-react';
+
+const BLOCKS = [
+  {
+    title: 'Objetivo',
+    text: 'Desciende por 10 niveles. En cada uno debes alcanzar el valor de tamaño T para abrir la trampilla y atravesarla. La partida termina si chocas con un borde, un obstáculo o tu propio cuerpo.',
+  },
+  {
+    title: 'Longitud y valor',
+    text: 'V = L × w. La longitud necesaria es T / w. w se multiplica ×2 en cada nivel y las cartas de valor la potencian, así que cada nivel necesitas menos segmentos si mejoras tu valor.',
+  },
+  {
+    title: 'Controles',
+    text: 'Flechas o WASD para moverte. Puedes encolar hasta dos giros. Espacio activa la primera habilidad activa y E la segunda. Escape pausa. No puedes girar 180°.',
+  },
+  {
+    title: 'Manzanas',
+    text: 'La manzana roja da +1 segmento y 1 moneda. La dorada da monedas ×5 y la cristalina ofrece una carta al instante. Ambas desaparecen con el tiempo.',
+  },
+  {
+    title: 'Combos',
+    text: 'Come manzanas seguidas sin dejar pasar la ventana de combos: 5 seguidas ya dan ×2, y desde 35 el multiplicador es ×10. El combo no se pierde al elegir carta.',
+  },
+  {
+    title: 'Peligro ambiental',
+    text: 'Un frente avanza desde un borde del tablero con su propio reloj: en la Pradera es un derrumbe y en las Cuevas, lava. La fila que va a cubrirse se marca con un aviso. Tocar una casilla cubierta mata al instante y el peligro no se ralentiza con el Freno táctico. Reúne el valor necesario y cruza la trampilla antes de que te alcance; cuanto antes escapes, mayor bonificación por tiempo.',
+  },
+  {
+    title: 'Cartas',
+    text: 'Cada 4 manzanas eliges una de tres cartas. Se conservan toda la partida y suben de nivel hasta III. Solo puedes llevar dos cartas activas.',
+  },
+  {
+    title: 'Economía',
+    text: 'Las monedas se conservan al morir. Inviértelas en mejoras permanentes, en desbloquear cartas, amuletos y consumibles.',
+  },
+];
+
+export default function Help({ onBack }) {
+  return (
+    <div className="mx-auto w-full max-w-2xl px-4 py-6">
+      <button type="button" className="btn-ghost btn-sm" onClick={onBack}>
+        <ArrowLeft className="h-3.5 w-3.5" /> Volver
+      </button>
+      <h1 className="mt-4 font-[var(--font-display)] text-2xl font-semibold text-white/90">
+        Cómo jugar
+      </h1>
+      <div className="mt-4 space-y-2 pb-10">
+        {BLOCKS.map((b) => (
+          <div key={b.title} className="panel-flat">
+            <div className="text-[13px] font-semibold text-emerald-300/80">{b.title}</div>
+            <p className="mt-1 text-[12px] leading-relaxed text-white/45">{b.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
