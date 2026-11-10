@@ -1,64 +1,51 @@
-# I.P.T.CH
-Tareas de las escuela
-# Base44 Project
+# Snake: Evolution — versión independiente
 
-Use this repository to run and edit the app locally, then publish changes back through Base44.
+Esta es una copia funcional del juego original, preparada para ejecutarse fuera de la plataforma anterior y servir como **versión de referencia** para crear una segunda edición propia.
 
-Any change pushed to the repo will also be reflected in the Base44 Builder.
+## Qué se conservó
+- Juego y motor Snake.
+- Campamento, niveles y modo desafío.
+- Cartas, reliquias, amuletos y consumibles.
+- Árbol de mejoras y economía.
+- Obstáculos, peligros, mapas, habilidades y transiciones.
+- Interfaz, HUD, Canvas, estilos y animaciones existentes.
+- Guardado local del progreso mediante LocalStorage.
 
-## Prerequisites
+## Qué se retiró
+- SDK, plugin, configuración y archivos de la plataforma anterior.
+- Autenticación, MFA, OAuth y páginas de cuenta que dependían de la plataforma anterior.
+- Redirecciones y consultas al backend de la plataforma anterior.
+- Referencias de marca externas de la plataforma anterior.
 
-1. Clone the repository using the project's Git URL.
-2. Navigate to the project directory.
-3. Install dependencies: `npm install`.
-4. Install the Base44 CLI: `npm install -g base44@latest`.
-5. Install [Deno](https://docs.deno.com/runtime/getting_started/installation/) — the local Base44 backend runs on it.
+## Requisitos
+- Node.js 20.19+ o 22.12+ recomendado (por Vite 8).
+- npm.
 
-Run `base44 --help` (or see the [CLI reference](https://docs.base44.com/developers/references/cli/commands/introduction)) for the full command surface.
-
-## Run Locally
-
-Three commands, from the project root:
-
+## Ejecutar localmente
 ```bash
-base44 login   # one-time per machine
-base44 link    # one-time per clone
-base44 dev     # local backend + frontend together
+npm install
+npm run dev
+```
+Abre la dirección local que indique Vite.
+
+## Compilar
+```bash
+npm run build
+npm run preview
 ```
 
-Open the frontend URL that `base44 dev` prints (typically `http://localhost:5173`).
+## Publicar en Vercel
+1. Sube esta carpeta a un repositorio nuevo de GitHub.
+2. En Vercel, importa ese repositorio.
+3. Framework Preset: Vite.
+4. Build Command: `npm run build`.
+5. Output Directory: `dist`.
+6. Deploy.
 
-Notes:
+No hacen falta variables de entorno ni una base de datos para esta versión. El progreso se conserva en el navegador donde juegas, mediante LocalStorage. Si más adelante quieres sincronizar partidas entre dispositivos, puedes implementar un backend independiente en tu segunda versión.
 
-- **Every fresh clone needs `base44 link`.** It writes `base44/.app.jsonc` (the app-id pointer), which is deliberately gitignored. Your app id is in the Builder URL (`app.base44.com/apps/<id>/...`); `base44 link --help` shows the non-interactive flags.
-- **`base44 dev` runs the frontend for you** (via `site.serveCommand` in this repo's `base44/config.jsonc`) — never run `npm run dev` yourself: alone it serves a UI with no backend behind it (`[base44] Proxy not enabled`, every `/api` call fails), and alongside `base44 dev` the second Vite silently takes the next port and you end up looking at the wrong one.
-- **The app must be published at least once for the UI to load under `base44 dev`.** The frontend boots by fetching app settings from the hosted app; before the first publish that fails and every page redirects to login. The local API works regardless.
-- Entities, functions, and auth run locally — entity data is **in-memory only**, wiped when `base44 dev` restarts. Everything else (Core integrations, OAuth login) is forwarded to your deployed app. Full breakdown: [Local development overview](https://docs.base44.com/developers/backend/overview/local-dev/local-development-overview).
+## Crear tu segunda versión
+Recomendación: conserva este proyecto intacto como `IPTCH-original-independiente` y crea otro repositorio/copia, por ejemplo `IPTCH-reconstruccion`. Así puedes comparar el comportamiento del juego original con tu implementación propia.
 
-## Frontend Only, Hosted Backend
-
-To work on just the frontend against your app's live hosted backend:
-
-```bash
-base44 dev --remote
-```
-
-⚠️ In this mode writes go to your app's **production data** — plain `base44 dev` keeps everything local.
-
-## Publish Your Changes
-
-After pushing your changes to git, open the Base44 dashboard and publish the app:
-
-```bash
-base44 dashboard open
-```
-
-This repo syncs to Base44 through git, so publish from the dashboard rather than `base44 deploy` — a CLI deploy ships your local tree directly, bypassing the sync, and the deployed state silently diverges from the repo.
-
-## Docs & Support
-
-GitHub integration: [https://docs.base44.com/developers/app-code/local-development/github](https://docs.base44.com/developers/app-code/local-development/github)
-
-Local development: [https://docs.base44.com/developers/backend/overview/local-dev/local-development-overview](https://docs.base44.com/developers/backend/overview/local-dev/local-development-overview)
-
-Support: [https://app.base44.com/support](https://app.base44.com/support)
+## Nota sobre el inicio de sesión
+La autenticación la plataforma anterior se ha retirado por completo. Esta versión abre directamente el juego y utiliza guardado local. No simula cuentas ni afirma que exista autenticación online.
