@@ -1,77 +1,106 @@
-import React from 'react';
-import { Shield, Zap } from 'lucide-react';
-import { formatNumber, formatDecimal } from '@/game/format';
-import { ZONE_LABEL } from '@/game/config';
-import HazardBar from '@/components/game/HazardBar';
+// ============================================================================
+// HUD — barra arcade compacta: nivel, longitud, peligro y monedas.
+// ----------------------------------------------------------------------------
+// Recibe el `snapshot` plano del motor (nunca el objeto run) para que React
+// solo repinte cuando cambian los números importantes.
+//
+// Prioridad de lectura (de izquierda a derecha, como Vampire Survivors):
+//   1. Dónde estás   → nivel y bioma
+//   2. Cuánto falta  → medidor de longitud + portal
+//   3. Cuánto queda  → medidor de peligro
+//   4. Cuánto llevas → monedas
+// Los avisos secundarios (escudo, racha, impulso) van debajo, en fichas.
+// ============================================================================
 
-// Margen superior: barra V / T y peligro del derrumbe.
-export default function Hud({ snap }) {
+import { BIOMES } from "@/game/content";
+import { CONFIG } from "@/game/config";
+import { fmt } from "@/game/format";
+
+const EDGE_ARROW = { top: "↑", bottom: "↓", left: "←", right: "→" };
+const EDGE_TEXT = {
+  top: "desde arriba",
+  bottom: "desde abajo",
+  left: "desde la izquierda",
+  right: "desde la derecha",
+};
+
+export default function Hud({ snap, showHints = true }) {
   if (!snap) return null;
-  const pct = Math.min(100, (snap.value / snap.target) * 100);
-  const unlocked = snap.exitUnlocked;
+
+  const biome = BIOMES[snap.biome] || BIOMES.pradera;
+  const hazardPct = snap.hazard.interval > 0 ? snap.hazard.clock / snap.hazard.interval : 0;
+  const lengthPct = snap.target > 0 ? Math.min(1, snap.length / snap.target) : 0;
+  const near = hazardPct > 0.75;
 
   return (
-    <div className="space-y-1">
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex min-w-0 items-center gap-2">
-          <span className="chip chip-accent">NIVEL {snap.level}</span>
-          <span className="truncate text-[10px] uppercase tracking-[0.16em] text-[rgba(240,226,192,0.45)]">
-            {ZONE_LABEL[snap.zone]}
+    <div className="space-y-2">
+      <div className="hud-strip">
+        <div className="hud-cell min-w-[5.6rem]">
+          <span className="hud-key">Nivel</span>
+          <span className="hud-val hud-val-gold">
+            {snap.level}
+            <span className="text-[0.5rem] text-dim">/{CONFIG.levels}</span>
           </span>
+          <span className="font-body text-[0.68rem] leading-none text-dim">{biome.name}</span>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1.5">
-          {snap.invuln > 0 && (
-            <span className="chip chip-hot">
-              <Zap className="h-2.5 w-2.5" />
-              <span className="num">{snap.invuln}</span>
+        <div className="hud-cell min-w-[9rem] flex-1">
+          <div className="flex items-baseline justify-between gap-2">
+            <span className="hud-key">Longitud</span>
+            <span className="hud-val text-[0.55rem]">
+              {snap.length}/{snap.target}
             </span>
-          )}
-          {snap.shieldUses > 0 && (
-            <span className="chip">
-              <Shield className="h-2.5 w-2.5 text-[#a6c6dd]" />
-              <span className="num">{snap.shieldUses}</span>
+          </div>
+          <div className="meter">
+            <i style={{ width: `${lengthPct * 100}%` }} />
+            {snap.portalOpen ? (
+              <span className="meter-cap">
+                <span className="text-emerald-200">PORTAL ABIERTO →</span>
+                <span />
+              </span>
+            ) : null}
+          </div>
+        </div>
+
+        <div className="hud-cell min-w-[9rem] flex-1">
+          <div className="flex items-baseline justify-between gap-2">
+            <span className="hud-key">
+              {biome.hazardName} {EDGE_ARROW[snap.hazard.edge]}
             </span>
-          )}
+            <span className={`hud-val text-[0.55rem] ${near ? "text-[#e4572e]" : ""}`}>
+              {snap.hazard.freeze > 0 ? `congelado ${snap.hazard.freeze}` : `${Math.round(hazardPct * 100)}%`}
+            </span>
+          </div>
+          <div className={`meter danger ${near ? "animate-glow" : ""}`}>
+            <i style={{ width: `${Math.max(0, Math.min(1, hazardPct)) * 100}%` }} />
+          </div>
+        </div>
+
+        <div className="hud-cell items-end text-right">
+          <span className="hud-key">Monedas</span>
+          <span className="hud-val hud-val-gold">◈ {fmt(snap.coins)}</span>
+          <span className="font-body text-[0.68rem] leading-none text-dim">+{fmt(snap.levelCoins)} nivel</span>
         </div>
       </div>
 
-      <div className="flex items-center gap-2">
-        <span className="shrink-0 text-[9px] uppercase tracking-[0.16em] text-[rgba(240,226,192,0.45)]">
-          Valor
-        </span>
-        <div className="progress flex-1">
-          <div
-            className={`progress-fill ${unlocked ? 'progress-fill-done' : ''}`}
-            style={{ width: `${pct}%` }}
-          />
-        </div>
-        <span className={`num shrink-0 text-[11px] ${unlocked ? 'text-[#a8c686]' : 'text-[#f0e2c0]'}`}>
-          {formatNumber(snap.value)} / {formatNumber(snap.target)}
-        </span>
-      </div>
-
-      <div className="flex items-center justify-between gap-2 text-[9.5px]">
-        <span className="truncate text-[rgba(240,226,192,0.55)]">
-          {unlocked
-            ? 'Trampilla abierta · cruza la salida'
-            : `Faltan ${formatNumber(Math.max(0, snap.target - snap.value))} de valor · ${Math.max(
-                0,
-                snap.requiredL - snap.length,
-              )} segmentos`}
-        </span>
-        <span className="num shrink-0 text-[rgba(240,226,192,0.35)]">
-          L {snap.length} · w {formatDecimal(snap.w)} · n {snap.requiredL}
-        </span>
-      </div>
-
-      {snap.hazard ? (
-        <HazardBar snap={snap} />
-      ) : (
-        <div className="rounded-md border border-[rgba(217,169,58,0.4)] bg-[rgba(217,169,58,0.1)] px-2 py-1 text-[9px] uppercase tracking-[0.14em] text-[#e9c877]">
-          sala de descanso · sin derrumbe
+      {(snap.shield > 0 || snap.combo > 2 || snap.status.dash || snap.status.brake) && (
+        <div className="flex flex-wrap items-center gap-1.5">
+          {snap.shield > 0 ? (
+            <span className="chip border-cyan-400/60 text-cyan-300">⛨ {snap.shield} escudo</span>
+          ) : null}
+          {snap.combo > 2 ? (
+            <span className="chip border-orange-400/60 text-orange-300">✹ racha ×{snap.combo}</span>
+          ) : null}
+          {snap.status.dash ? <span className="chip text-cyan-200">➤ impulso</span> : null}
+          {snap.status.brake ? <span className="chip text-dim">❙ freno</span> : null}
         </div>
       )}
+
+      {showHints ? (
+        <p className="text-center font-body text-[0.72rem] text-dim/70">
+          El peligro avanza {EDGE_TEXT[snap.hazard.edge]} · llega a {snap.target} segmentos y cruza el portal
+        </p>
+      ) : null}
     </div>
   );
 }

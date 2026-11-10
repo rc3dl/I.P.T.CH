@@ -1,51 +1,40 @@
-# Snake: Evolution — versión independiente
+# Base44 App — TanStack Start
 
-Esta es una copia funcional del juego original, preparada para ejecutarse fuera de la plataforma anterior y servir como **versión de referencia** para crear una segunda edición propia.
+A full-stack Base44 app: [TanStack Start](https://tanstack.com/start) (React 19, plain JavaScript) with file-based routes, server functions and server routes, server-rendered and hosted by Base44.
 
-## Qué se conservó
-- Juego y motor Snake.
-- Campamento, niveles y modo desafío.
-- Cartas, reliquias, amuletos y consumibles.
-- Árbol de mejoras y economía.
-- Obstáculos, peligros, mapas, habilidades y transiciones.
-- Interfaz, HUD, Canvas, estilos y animaciones existentes.
-- Guardado local del progreso mediante LocalStorage.
+## What is in the starter
 
-## Qué se retiró
-- SDK, plugin, configuración y archivos de la plataforma anterior.
-- Autenticación, MFA, OAuth y páginas de cuenta que dependían de la plataforma anterior.
-- Redirecciones y consultas al backend de la plataforma anterior.
-- Referencias de marca externas de la plataforma anterior.
+| Route | File |
+| --- | --- |
+| `/` | `src/routes/index.jsx` — a server-rendered page whose loader calls a server function |
+| `GET /api/time` | `src/routes/api/time.js` — a server route: a raw HTTP endpoint next to the pages |
 
-## Requisitos
-- Node.js 20.19+ o 22.12+ recomendado (por Vite 8).
-- npm.
+## Run locally
 
-## Ejecutar localmente
 ```bash
-npm install
-npm run dev
-```
-Abre la dirección local que indique Vite.
-
-## Compilar
-```bash
-npm run build
-npm run preview
+npm ci
+base44 login   # one-time per machine
+base44 link    # one-time per clone
+base44 dev     # local backend + app together
 ```
 
-## Publicar en Vercel
-1. Sube esta carpeta a un repositorio nuevo de GitHub.
-2. En Vercel, importa ese repositorio.
-3. Framework Preset: Vite.
-4. Build Command: `npm run build`.
-5. Output Directory: `dist`.
-6. Deploy.
+## Build and publish
 
-No hacen falta variables de entorno ni una base de datos para esta versión. El progreso se conserva en el navegador donde juegas, mediante LocalStorage. Si más adelante quieres sincronizar partidas entre dispositivos, puedes implementar un backend independiente en tu segunda versión.
+```bash
+npm run build         # -> dist/client (assets) + dist/server (the Worker)
+base44 deploy         # or publish from the Base44 builder
+```
 
-## Crear tu segunda versión
-Recomendación: conserva este proyecto intacto como `IPTCH-original-independiente` y crea otro repositorio/copia, por ejemplo `IPTCH-reconstruccion`. Así puedes comparar el comportamiento del juego original con tu implementación propia.
+There is no `index.html`: the HTML document is rendered on the server from `src/routes/__root.jsx`. The build runs through the [Cloudflare Vite plugin](https://developers.cloudflare.com/workers/vite-plugin/), so dev and build both execute server code in `workerd`.
 
-## Nota sobre el inicio de sesión
-La autenticación la plataforma anterior se ha retirado por completo. Esta versión abre directamente el juego y utiliza guardado local. No simula cuentas ni afirma que exista autenticación online.
+## How the pieces fit
+
+- **Pages** are files in `src/routes/`. A route's `loader` runs on the server for a document request and in the browser for a client navigation; `Route.useLoaderData()` gives the component the resolved data.
+- **Server functions** (`src/lib/server-fns.js`) are RPCs created with `createServerFn`. `src/start.js` runs every one of them through `authMiddleware`, which sends the visitor's token along, so `context.getBase44()` returns a client acting as that visitor and entity access rules apply. `context.getBase44().asServiceRole` bypasses them, so use it only after authenticating the caller (`.middleware([requireUser])`) and checking they may access the records involved: server functions and server routes are public endpoints anyone can call with any input. See **Server Security** in `AGENTS.md`. Call it only in handlers that need Base44: it reads the platform headers, and a handler that never calls it works without them.
+- **Secrets** are read in server code with `import { secrets } from "base44:runtime"` → `secrets.get("NAME")`, inside a handler. Never `process.env`.
+- **Server routes** (`src/routes/api/*.js`) are raw HTTP endpoints for URLs something other than the app's own code requests (webhooks, downloads, feeds); the app's pages call server functions. `src/start.js` runs every request through `base44RequestMiddleware`, so their `server.handlers` receive the same `context.getBase44()` (`({ request, params, context }) => …`).
+- **Server-only code** lives in `*.server.js` files (TanStack refuses to bundle them for the browser).
+- **Auth** is resolved client-side after hydration (`useAuth()`); the server is anonymous on a document request, so give per-user pages `ssr: false`.
+- **Sign-in and gated pages** are not wired in the starter: `src/components/auth/` holds the pages (login, register, password reset, MCP consent) and a login gate for `src/routes/_authed/`, to add when the app needs them. See **Adding Authentication** in `AGENTS.md`.
+- **AI**: TanStack AI is installed and runs on the Base44 AI gateway, with no API key and usage billed to the app's AI credits. `gatewayModel(context.getBase44())` in `src/lib/ai.server.js` builds the adapter; `AGENTS.md` has a streaming chat example (a server route plus `useChat`).
+- **Caching**: the platform caches only what a route opts into via `headers()` (`Cache-Control: public, s-maxage=…`). Everything else is served fresh.

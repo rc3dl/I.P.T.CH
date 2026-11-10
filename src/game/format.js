@@ -1,37 +1,42 @@
-// Formato numérico reutilizable: 2,5K / 5M / 1B / 1T
+// ============================================================================
+// FORMAT — utilidades de número y texto.
+// ----------------------------------------------------------------------------
+// Un solo lugar para formatear, así los precios del campamento y los números
+// del HUD siempre se ven igual. Usamos locale "es" de forma explícita para que
+// el servidor y el navegador pinten lo mismo (evita errores de hidratación).
+// ============================================================================
 
-const UNITS = [
-  { suffix: 'T', div: 1e12 },
-  { suffix: 'B', div: 1e9 },
-  { suffix: 'M', div: 1e6 },
-  { suffix: 'K', div: 1e3 },
-];
-
-export function formatNumber(value) {
-  const n = Number(value);
-  if (!Number.isFinite(n)) return '0';
-  const abs = Math.abs(n);
-  if (abs < 1000) {
-    return String(Math.round(n * 10) / 10).replace(/\.0$/, '').replace('.', ',');
-  }
-  for (const { suffix, div } of UNITS) {
-    if (abs >= div) {
-      const v = n / div;
-      const rounded = v >= 100 ? v.toFixed(0) : v.toFixed(1).replace(/\.0$/, '').replace('.', ',');
-      return `${rounded}${suffix}`;
-    }
-  }
-  return String(Math.round(n));
+export function fmt(n) {
+  const v = Math.round(Number(n) || 0);
+  return v.toLocaleString("es-ES");
 }
 
-export function formatDecimal(value, digits = 2) {
-  const n = Number(value);
-  if (!Number.isFinite(n)) return '0';
-  const factor = Math.pow(10, digits);
-  const rounded = Math.round(n * factor) / factor;
-  return String(rounded).replace('.', ',');
+export function compact(n) {
+  const v = Number(n) || 0;
+  if (v >= 1_000_000) return `${(v / 1_000_000).toFixed(1)}M`;
+  if (v >= 10_000) return `${(v / 1000).toFixed(1)}k`;
+  return fmt(v);
 }
 
-export function formatTicks(ticks) {
-  return `${Math.max(0, Math.ceil(ticks))}`;
+export function mult(n) {
+  const v = Number(n) || 1;
+  return `×${v.toFixed(v % 1 === 0 ? 0 : 2)}`;
+}
+
+export function pct(n) {
+  return `${Math.round((Number(n) || 0) * 100)} %`;
+}
+
+export function clamp(v, min, max) {
+  return Math.max(min, Math.min(max, v));
+}
+
+export function shortDate(iso) {
+  if (!iso) return "—";
+  const [y, m, d] = iso.split("-");
+  return d && m ? `${d}/${m}/${String(y).slice(2)}` : iso;
+}
+
+export function roman(n) {
+  return ["I", "II", "III", "IV", "V"][Math.max(0, Math.min(4, (n || 1) - 1))];
 }

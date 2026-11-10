@@ -1,60 +1,45 @@
-import React from 'react';
+// ============================================================================
+// SKILL BAR — habilidades activas de las cartas (teclas 1..3).
+// ============================================================================
 
-const ROMAN = ['I', 'II', 'III'];
+import { cn } from "@/lib/utils";
 
-// Habilidades activas: icono, tecla y recarga. Una por línea (margen derecho).
-export default function SkillBar({ snap, onActivate }) {
-  if (!snap) return null;
-  const skills = snap.skills || [];
-
-  if (skills.length === 0) {
+export default function SkillBar({ abilities = [], onUse, disabled = false }) {
+  if (!abilities.length) {
     return (
-      <span className="text-[9.5px] leading-snug text-[rgba(240,226,192,0.4)]">
-        Sin habilidades activas · consigue cartas de Movilidad
-      </span>
+      <div className="panel-flat px-3 py-2 text-center font-body text-[0.76rem] text-dim/80">
+        Las cartas activas (freno, impulso, puntal…) aparecerán aquí.
+      </div>
     );
   }
 
   return (
-    <div className="flex flex-col gap-1">
-      {skills.map((s, i) => {
-        const cd = s.cooldown;
-        const ready = cd <= 0 && (s.uses === null || s.uses > 0);
-        const ratio = s.cooldownMax ? Math.min(1, cd / s.cooldownMax) : 0;
+    <div className="flex flex-wrap gap-2">
+      {abilities.map((a, i) => {
+        const noUses = a.usesLeft !== null && a.usesLeft <= 0;
+        const ready = a.cd <= 0 && !noUses && !disabled;
         return (
           <button
-            key={s.id}
-            type="button"
+            key={a.cardId}
+            onClick={() => onUse(i)}
             disabled={!ready}
-            onClick={() => onActivate(i)}
-            className={`skill ${ready ? 'skill-ready' : ''} ${s.active ? 'skill-active' : ''}`}
-            title={s.name}
-          >
-            <div className="flex items-center gap-1">
-              <span className="text-[12px] leading-none">{s.icon}</span>
-              <span className="flex-1 truncate text-[10px] font-bold text-[#f0e2c0]">{s.name}</span>
-              <span className="num text-[9px] text-[rgba(240,226,192,0.5)]">{ROMAN[s.level - 1]}</span>
-            </div>
-            <div className="mt-0.5 flex items-center justify-between text-[9px] text-[rgba(240,226,192,0.55)]">
-              <span className="key">{s.key === 'Espacio' ? 'esp' : s.key}</span>
-              <span className="num">
-                {s.uses !== null
-                  ? `${s.uses} usos`
-                  : cd > 0
-                    ? `${cd} t`
-                    : s.active
-                      ? 'activa'
-                      : 'lista'}
-              </span>
-            </div>
-            {s.cooldownMax > 0 && (
-              <div className="mt-0.5 h-[3px] overflow-hidden rounded-full bg-[rgba(240,226,192,0.12)]">
-                <div
-                  className="h-full rounded-full bg-[#a8c686]"
-                  style={{ width: `${(1 - ratio) * 100}%` }}
-                />
-              </div>
+            title={`${a.name} (tecla ${i + 1})`}
+            className={cn(
+              "group relative flex min-w-[104px] flex-1 items-center gap-2 border-2 px-2.5 py-2 text-left transition-all",
+              ready
+                ? "border-gold/70 bg-gold/10 hover:bg-gold/20"
+                : "border-[#332b5a] bg-[#12102a] opacity-60"
             )}
+          >
+            <span className={cn("text-base", ready ? "text-gold" : "text-dim")}>{a.icon}</span>
+            <span className="min-w-0">
+              <span className="block truncate font-body text-[0.78rem] leading-tight text-ink">{a.name}</span>
+              <span className="block font-heading text-[0.4rem] uppercase tracking-wider text-dim">
+                {noUses ? "agotada" : a.cd > 0 ? `recarga ${a.cd}` : "lista"}
+                {a.usesLeft !== null && !noUses ? ` · ${a.usesLeft}` : ""}
+              </span>
+            </span>
+            <span className="absolute right-1 top-1 font-heading text-[0.36rem] text-dim/60">{i + 1}</span>
           </button>
         );
       })}
