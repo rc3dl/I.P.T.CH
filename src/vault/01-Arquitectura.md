@@ -1,54 +1,41 @@
-# 01 · Arquitectura
+# 01 · Arquitectura local
 
-## Mapa de archivos
-
-```
+~~~
 src/
-  game/            ← el juego puro (sin React, sin DOM)
-    config.js      números y balance
-    content.js     cartas, reliquias, amuletos, consumibles, biomas
-    maps.js        laberintos escritos a mano
-    tree.js        árbol de mejoras permanente
-    save.js        perfil + localStorage
-    engine.js      reglas: tick, colisiones, peligro, cartas
-    renderer.js    dibujo del tablero en canvas (pixel art)
-    sfx.js         sonidos generados con Web Audio
-    format.js      números formateados en español
-  components/
-    game/          tablero, HUD, cartas, overlays, pantalla de partida
-    camp/          campamento, tienda, árbol, equipo
-    screens/       bitácora, códice, ayuda, cerebro
-  routes/          una ruta por pantalla (TanStack Router)
-  lib/game-store  estado compartido (perfil + partida en curso)
-  vault/           estas notas
-```
+  game/          motor, contenido, balance, guardado y backup JSON
+  components/    tablero, HUD, cartas, campamento y ajustes
+  routes/        navegación entre pantallas
+  lib/           estado React
+  vault/         notas del proyecto
+electron/
+  main.cjs       ventana y diálogos de archivos
+  preload.cjs    puente IPC limitado
+capacitor.config.json
+index.html
+~~~
 
-## Flujo de datos
+## Flujo
 
-```
-jugador pulsa JUGAR
-      │
-      ▼
-CampScreen  ──descarta consumibles──▶  GameProvider.beginRun(options)
-      │                                        │
-      │                                        ▼
-      │                                   /jugar (RunScreen)
-      │                                        │
-      │                        createRun(options) ──▶ run (objeto mutable)
-      │                                        │
-      │                         bucle rAF: tick() + draw()
-      │                                        │
-      └──── finishRun(resumen) ◀── fase 'dead' o 'won'
-                     │
-                     ▼
-             save.js applyRunResult → localStorage
-```
+~~~
+Vite compila el proyecto
+        |
+        v
+   dist estático
+     /      \
+    v        v
+ Electron  Capacitor
+ Windows   Android
+     \      /
+      v    v
+   Mismo juego React
+         |
+         v
+  Motor y guardado local
+~~~
 
 ## Regla de oro
-
-- `src/game/*` **nunca** importa React.
-- Los componentes **nunca** modifican el perfil directamente: usan `commit()`
-  del `GameProvider`, que guarda en disco.
-- `run` es mutable a propósito (rendimiento). React solo recibe `snapshotOf(run)`.
-
-Ver también: [[02-Motor]] · [[04-Estilo-pixel]].
+- src/game no importa React ni componentes.
+- Los componentes modifican el perfil mediante GameProvider.commit().
+- save.js conserva el formato del perfil.
+- backup.js valida y sanea la transferencia.
+- Las plataformas solo aportan funciones nativas.

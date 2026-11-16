@@ -1,0 +1,8 @@
+{
+  "appId": "com.rc3dl.serpienteevolucion",
+  "appName": "Snake Evolution",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": false
+  }
+}

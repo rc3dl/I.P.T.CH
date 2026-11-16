@@ -1,35 +1,29 @@
 # Historial de cambios
 
-Todas las entregas se registran aquí y en `src/config/version.js` (que es lo que
-muestra el propio juego). Nunca se borran entradas anteriores.
+Las entregas se registran aquí y en src/config/version.js. Las entradas previas
+se conservan.
+
+## v1.3.0 — 2026-11-16 · MINOR
+**Adaptación local para Windows y Android**
+- Sustitución de Base44/Cloudflare por aplicación estática con Vite.
+- Navegación hash para funcionar desde archivos locales y Capacitor.
+- Contenedor Electron para Windows, con instalador y paquete portable.
+- Configuración Capacitor para Android.
+- Exportación e importación de progreso y ajustes mediante copias JSON.
+- Eliminación de autenticación, servidor y dependencias remotas.
+- Conservación del motor, el contenido, el campamento y la interfaz.
 
 ## v1.2.0 — 2026-11-10 · MINOR
 **Rediseño visual arcade y ajustes**
-
-- HUD compacto: nivel, longitud, peligro y monedas en una sola barra.
-- Cartas rediseñadas: placa de icono, etiqueta de rareza y puntos de nivel.
-- Menú de pausa con ajustes rápidos y confirmaciones.
-- Nuevo menú de Ajustes: juego, controles (reasignables), audio, visual y datos.
-- Versión centralizada en `src/config/version.js` y visible en la portada.
-- Base de conocimiento en `docs/knowledge-base/` (Obsidian, con Mermaid).
-- Módulos afectados: `src/index.css`, `src/components/game/Hud.jsx`,
-  `src/components/game/CardOffer.jsx`, `src/components/game/PauseOverlay.jsx`,
-  `src/components/game/RunScreen.jsx`, `src/components/camp/*`,
-  `src/components/settings/*`, `src/routes/_game/ajustes.jsx`,
-  `src/game/settings.js`, `src/lib/settings-store.jsx`.
+- HUD compacto, medidores, cartas rediseñadas y menú de pausa.
+- Menú de ajustes para partida, controles, audio, visual y datos.
+- Versión centralizada y base de conocimiento.
 
 ## v1.1.0 — 2026-11-09 · MINOR
 **Contenido y estética pixel art**
-
-- Sprites de píxeles para serpiente, manzanas, muros y portal.
-- 40 cartas (incluidas malditas), 12 reliquias, 5 amuletos, 4 consumibles.
-- Árbol permanente de 12 nodos y cofres por nivel.
-- Partículas, sacudida de pantalla y sonidos generados sin archivos.
-- Notas de contexto al inicio de cada módulo.
+- Sprites, cartas, reliquias, amuletos, consumibles y árbol de mejoras.
+- Partículas, sacudida y sonido sintetizado.
 
 ## v1.0.0 — 2026-11-08 · MAJOR
 **Primera versión jugable**
-
-- Campaña de 10 niveles con peligro que avanza desde un borde.
-- Elección de carta cada 4 manzanas.
-- Perfil persistente en localStorage (monedas, récords, bitácora).
+- Campaña de 10 niveles, peligro progresivo, cartas y guardado local.

@@ -1,65 +1,22 @@
-# Guardado y perfil
+# Guardado y copias portables
 
-El progreso vive **solo en el navegador** (`localStorage`). No hay cuentas ni
-servidor: por eso Ajustes incluye borrado explícito con confirmación.
-
-## Claves
+El progreso y las preferencias se guardan localmente. No existe una cuenta ni un
+servicio remoto.
 
 | Clave | Contenido | Módulo |
 | --- | --- | --- |
-| `serpiente_evolucion_v2` | Perfil: monedas, árbol, reliquias, récords, bitácora | `game/save.js` |
-| `serpiente_evolucion_settings_v1` | Preferencias del jugador | `game/settings.js` |
+| serpiente_evolucion_v2 | Monedas, árbol, equipo, récords y bitácora | src/game/save.js |
+| serpiente_evolucion_settings_v1 | Controles y preferencias | src/game/settings.js |
 
-`SAVE_VERSION = 2`. Si cambia la forma del perfil, se sube la versión y se
-escribe una migración en `sanitize`.
+sanitize() reconstruye el perfil con ids y límites conocidos. sanitizeSettings()
+normaliza preferencias. Ambos saneadores se reutilizan al importar.
 
-## Por qué `sanitize`
+src/game/backup.js define el contenedor JSON: identificador y versión de formato,
+versión de guardado, fecha, perfil y preferencias. Ajustes → Datos permite
+exportar e importar. Windows usa diálogos de Electron; Android usa Filesystem y
+Share de Capacitor; navegador usa descarga y selector de archivos.
 
-Un guardado antiguo o manipulado **nunca debe romper el juego**. `sanitize(raw)`
-reconstruye el perfil campo a campo:
-
-- números → enteros ≥ 0 (`coins`, `runs`, `bestScore`…),
-- `tree` → solo nodos conocidos y ≤ su máximo,
-- `relics` → solo ids existentes,
-- `loadout` → ajustado a los slots permitidos,
-- `log` → máximo 12 entradas saneadas.
-
-Cualquier campo desconocido se conserva pero no se usa como verdad.
-
-## Escritura
-
-```mermaid
-flowchart LR
-  RUN[runSummary] --> APPLY[applyRunResult]
-  APPLY --> NEW[perfil nuevo]
-  NEW --> COMMIT[game-store.commit]
-  COMMIT --> SAVE[saveProfile]
-```
-
-- `applyRunResult(profile, result)` devuelve un **perfil nuevo** (nunca muta).
-- `game-store.commit` guarda y actualiza el estado de React.
-- `wipeProfile()` borra la clave; el siguiente arranque crea un perfil por
-  defecto (`defaultProfile`).
-
-## Qué entra en un resultado de partida
-
-```js
-{ level, coins, maxLevel, won, cards }
-```
-
-- `coins` = monedas de la partida (incluye bonus de nivel y victoria).
-- `cards` = ids vistos, para el Códice.
-
-## Recompensas por nivel
-
-`CONFIG.economy`:
-
-- `perLevel` × número de nivel al superar cada nivel,
-- `victory` por terminar la campaña,
-- `interest` aplicado por la carta Interés.
-
-## Riesgos conocidos
-
-- Modo privado o borrado de datos del sitio ⇒ progreso perdido (avisado en
-  Ajustes → Datos).
-- Cambiar de dispositivo no migra nada: no hay nube.
+La importación valida el formato y la compatibilidad antes de actualizar los
+stores React. Para cambiar de dispositivo: exporta JSON en el equipo de origen,
+transfiere el archivo y luego impórtalo en el equipo destino. El almacenamiento
+local no se sincroniza automáticamente.
