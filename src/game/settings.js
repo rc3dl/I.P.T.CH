@@ -96,9 +96,16 @@ export function sanitizeSettings(raw) {
   base.volume = Math.max(0, Math.min(1, vol));
 
   const keys = { ...DEFAULT_KEYS };
+  const reserved = new Set(["w", "a", "s", "d", "space", "e", "escape", "p", "1", "2", "3", "4"]);
+  const used = new Set();
   DIRECTIONS.forEach((dir) => {
-    const value = src.keys?.[dir];
-    if (typeof value === "string" && value.trim() && value.length <= 12) keys[dir] = value.toLowerCase();
+    const value = typeof src.keys?.[dir] === "string" ? src.keys[dir].trim().toLowerCase() : "";
+    // Rechaza teclas reservadas, vacías, demasiado largas y duplicadas.
+    // Si un guardado antiguo contiene una asignación inválida, conserva el
+    // control predeterminado de esa dirección en lugar de romper la entrada.
+    if (!value || value.length > 12 || reserved.has(value) || used.has(value)) return;
+    keys[dir] = value;
+    used.add(value);
   });
   base.keys = keys;
 
