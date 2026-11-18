@@ -318,8 +318,12 @@ function reachableCells(run) {
   while (cursor < queue.length) {
     const p = queue[cursor++];
     for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-      const x = p.x + dx;
-      const y = p.y + dy;
+      let x = p.x + dx;
+      let y = p.y + dy;
+      if (run.mod.wrap) {
+        x = (x + run.cols) % run.cols;
+        y = (y + run.rows) % run.rows;
+      }
       const k = cellKey(x, y);
       if (x < 0 || y < 0 || x >= run.cols || y >= run.rows || seen.has(k)) continue;
       if (run.wallSet.has(k) || snakeCells.has(k) || hazardCovered(run, x, y)) continue;
