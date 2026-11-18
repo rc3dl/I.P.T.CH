@@ -14,7 +14,7 @@
 
 import { BIOMES } from "./content";
 import { CONFIG } from "./config";
-import { hazardCovered, hazardDistance } from "./engine";
+import { hazardCovered, hazardDistance, portalPath } from "./engine";
 
 export const TILE = 16;
 export const BOARD_PX = 320;
@@ -328,6 +328,24 @@ function drawObstacleWarnings(ctx, run, pal, time) {
   ctx.globalAlpha = 1;
 }
 
+function drawGlowTrail(ctx, run, pal) {
+  if (!run.mod.glow) return;
+  const path = portalPath(run);
+  if (path.length < 2) return;
+  ctx.save();
+  ctx.fillStyle = pal.glow || pal.accent;
+  ctx.shadowColor = pal.glow || pal.accent;
+  ctx.shadowBlur = 7;
+  ctx.globalAlpha = 0.52;
+  path.slice(1).forEach((point, index) => {
+    // Puntos luminosos discretos: también funcionan cuando la ruta cruza un borde.
+    if (index % 2 === 1 && index !== path.length - 2) return;
+    ctx.beginPath();
+    ctx.arc(point.x * TILE + TILE / 2, point.y * TILE + TILE / 2, 2.2, 0, Math.PI * 2);
+    ctx.fill();
+  });
+  ctx.restore();
+}
 function drawPortal(ctx, run, pal, time) {
   const { x, y, open } = run.portal;
   const cx = x * TILE + TILE / 2;
@@ -499,6 +517,7 @@ export function draw(ctx, run, fx, time) {
   drawHazard(ctx, run, pal, time);
   drawWalls(ctx, run);
   drawObstacleWarnings(ctx, run, pal, time);
+  drawGlowTrail(ctx, run, pal);
   drawPortal(ctx, run, pal, time);
   drawApples(ctx, run, time);
   drawSnake(ctx, run, time);
