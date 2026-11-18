@@ -152,8 +152,8 @@ export const CARDS = {
     id: "radar", name: "Radar", type: "Movilidad", rarity: "comun", icon: "✜",
     levels: [
       { showExit: 1, desc: "El portal brilla en el tablero" },
-      { showExit: 1, dist: true, desc: "El portal brilla y muestra la distancia" },
-      { showExit: 1, dist: true, glow: true, desc: "Portal brillante, distancia y rastro de luz" },
+      { showExit: 1, dist: 1, desc: "El portal brilla y muestra la distancia" },
+      { showExit: 1, dist: 1, glow: 1, desc: "Portal brillante, distancia y rastro de luz" },
     ],
   },
 
@@ -458,6 +458,7 @@ export function modsOf(entries) {
       if (k === "growth" || k === "goldGrowth" || k === "interest" || k === "proximity" ||
           k === "exitBonus" || k === "shieldStart" || k === "freezeStart" || k === "perApple" ||
           k === "segBonus" || k === "target" || k === "offer" || k === "reroll" ||
+          k === "dist" || k === "glow" ||
           k === "appetite" || k === "magnet" || k === "wrap" || k === "showExit") {
         out[k] = (out[k] || 0) + v;
       } else {
