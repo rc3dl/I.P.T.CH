@@ -17,7 +17,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { useGame } from "@/lib/game-store";
 import {
   createRun, continueRun, takeCard, skipOffer, rerollOffer, turn, activateAbility,
-  tick, runTps, runSummary, portalPath,
+  tick, runTps, runSummary, portalPath, stepGrace,
 } from "@/game/engine";
 import { draw } from "@/game/renderer";
 import { sfx, setMuted, setVolume } from "@/game/sfx";
@@ -54,6 +54,7 @@ function snapshotOf(run) {
     combo: run.combo,
     portalOpen: run.portal.open,
     portalDistance,
+    graceMs: run.grace ? Math.ceil(run.grace.left) : 0,
     phase: run.phase,
     reason: run.reason,
     hazard: { ...run.hazard },
@@ -154,31 +155,45 @@ export default function RunScreen() {
       last = now;
 
       if (!pausedRef.current && run.phase === "play" && countdownRef.current <= 0) {
-        acc += dt;
-        let guard = 0;
-        while (acc >= 1000 / runTps(run) && guard < 5) {
-          acc -= 1000 / runTps(run);
-          tick(run);
-          guard += 1;
+        if (run.grace) {
+          // Durante la gracia el motor no avanza ticks: solo cuenta el tiempo
+          // disponible para que el jugador corrija el giro.
+          acc = 0;
+          stepGrace(run, dt);
+          setSnap(snapshotOf(run));
+          lastSnap = now;
+        } else {
+          acc += dt;
+          let guard = 0;
+          while (acc >= 1000 / runTps(run) && guard < 5 && !run.grace) {
+            acc -= 1000 / runTps(run);
+            tick(run);
+            guard += 1;
 
-          const notice = run.notices[run.notices.length - 1];
-          if (notice && notice.id !== lastNoticeRef.current) {
-            lastNoticeRef.current = notice.id;
-            const head = run.snake[0];
-            if (notice.kind === "coin") {
-              burst(head.x * 16 + 8, head.y * 16 + 6, "#ffc857", 7);
-              sfx.eat();
-            } else if (notice.kind === "shield") {
-              burst(head.x * 16 + 8, head.y * 16 + 8, "#5ad1e6", 14);
-              sfx.shield();
-            } else if (notice.kind === "push") {
-              sfx.ability();
-            } else if (notice.kind === "portal") {
-              sfx.level();
-              burst(run.portal.x * 16 + 8, run.portal.y * 16 + 8, "#c9a4ff", 18);
+            const notice = run.notices[run.notices.length - 1];
+            if (notice && notice.id !== lastNoticeRef.current) {
+              lastNoticeRef.current = notice.id;
+              const head = run.snake[0];
+              if (notice.kind === "coin") {
+                burst(head.x * 16 + 8, head.y * 16 + 6, "#ffc857", 7);
+                sfx.eat();
+              } else if (notice.kind === "shield") {
+                burst(head.x * 16 + 8, head.y * 16 + 8, "#5ad1e6", 14);
+                sfx.shield();
+              } else if (notice.kind === "push") {
+                sfx.ability();
+              } else if (notice.kind === "portal") {
+                sfx.level();
+                burst(run.portal.x * 16 + 8, run.portal.y * 16 + 8, "#c9a4ff", 18);
+              }
             }
+            if (run.phase !== "play" || run.grace) break;
           }
-          if (run.phase !== "play") break;
+          if (run.grace) {
+            acc = 0;
+            setSnap(snapshotOf(run));
+            lastSnap = now;
+          }
         }
       } else {
         acc = 0;
