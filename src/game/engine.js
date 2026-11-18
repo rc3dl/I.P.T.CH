@@ -874,8 +874,13 @@ export function takeCard(run, cardId) {
     run.cards.push({ id: cardId, level: 1 });
   }
 
+  const previousRerolls = run.mod.reroll || 0;
   rebuildAbilities(run);
   collectMods(run);
+  // Conserva los relanzamientos gastados y añade solo los que aporta
+  // la nueva carta o mejora (no vuelve a conceder los ya contabilizados).
+  const gainedRerolls = Math.max(0, (run.mod.reroll || 0) - previousRerolls);
+  run.rerolls += Math.floor(gainedRerolls);
   // Las cartas que alteran hazardSlow/hazardFast deben surtir efecto
   // durante el nivel actual, no esperar al siguiente.
   run.hazard.interval = hazardInterval(run);
