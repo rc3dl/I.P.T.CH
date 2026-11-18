@@ -25,7 +25,7 @@
 
 import { CONFIG, baseSpeed, biomeForLevel, targetFor, zoneForLevel } from "./config";
 import { buildLevel } from "./maps";
-import { CARDS, CARD_LIST, RELICS, cardData, cardMax, modsOf } from "./content";
+import { AMULETS, CARDS, CARD_LIST, RELICS, cardData, cardMax, modsOf } from "./content";
 // buildLevel aporta el mapa manual, los obstáculos temporales y la geometría segura.
 
 export const DIRS = {
@@ -82,9 +82,10 @@ function collectMods(run) {
 
   run.relics.forEach((id) => entries.push(RELICS[id]?.mods));
 
-  if (run.amulet === "caparazon") entries.push({ shieldStart: 1 });
-  if (run.amulet === "hierba" && run.level <= 3) entries.push({ speed: 0.85 });
-  if (run.amulet === "brasa") entries.push({ reroll: 2 });
+  const amulets = run.amulets || [run.amulet];
+  if (amulets.includes("caparazon")) entries.push({ shieldStart: 1 });
+  if (amulets.includes("hierba") && run.level <= 3) entries.push({ speed: 0.85 });
+  if (amulets.includes("brasa")) entries.push({ reroll: 2 });
 
   if (run.consumibles.includes("pocima") && run.level <= 3) entries.push({ weight: 1.5 });
   if (run.consumibles.includes("relanzar")) entries.push({ reroll: 1 });
@@ -511,6 +512,9 @@ function rebuildAbilities(run) {
 
 // ---------------------------------------------------------------- partida
 export function createRun(options = {}) {
+  const requestedAmulets = Array.isArray(options.amulets) ? options.amulets : [options.amulet];
+  const validAmulets = Array.from(new Set(requestedAmulets.filter((id) => typeof id === "string" && AMULETS[id])));
+  const equippedAmulets = validAmulets.length ? validAmulets : ["semilla"];
   const run = {
     rev: 0,
     level: 1,
@@ -548,7 +552,8 @@ export function createRun(options = {}) {
     abilities: [],
     status: { shield: 0, dash: 0, brake: 0, invuln: 0 },
     relics: options.relics || [],
-    amulet: options.amulet || "semilla",
+    amulet: equippedAmulets[0],
+    amulets: equippedAmulets,
     consumibles: (options.consumibles || []).filter(Boolean),
     challenge: !!options.challenge,
     firstOffer: true,
@@ -568,7 +573,7 @@ export function createRun(options = {}) {
   run.rerolls = run.mod.reroll || 0;
 
   // Amuleto Semilla: empiezas con una carta común al azar.
-  if (run.amulet === "semilla") {
+  if (run.amulets.includes("semilla")) {
     const pool = CARD_LIST.filter((c) => c.kind !== "curse" && c.rarity === "comun");
     const pick = pool[randInt(pool.length)];
     if (pick) run.cards.push({ id: pick.id, level: 1 });
@@ -807,7 +812,7 @@ export function turn(run, dirName) {
 export function buildOffer(run) {
   const owned = new Map(run.cards.map((c) => [c.id, c.level]));
   const size = Math.min(CONFIG.cards.offerSize + (run.mod.offer || 0) +
-    (run.firstOffer && run.amulet === "suerte" ? 1 : 0), 4);
+    (run.firstOffer && run.amulets.includes("suerte") ? 1 : 0), 4);
 
   let pool = CARD_LIST.filter((c) => c.kind !== "curse" && (owned.get(c.id) || 0) < cardMax(c.id));
   if (owned.size >= CONFIG.cards.maxActive) pool = pool.filter((c) => owned.has(c.id));
