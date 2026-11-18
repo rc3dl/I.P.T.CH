@@ -40,6 +40,7 @@ const randInt = (n) => Math.floor(Math.random() * n);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 let appleId = 0;
+const portalPathCache = new WeakMap();
 
 // ---------------------------------------------------------------- utilidades
 export function hazardCovered(run, x, y) {
@@ -104,11 +105,11 @@ function collectMods(run) {
     hazardSlow: 1, hazardFast: 1, speed: 1, grace: 1, combo: 1,
     appetite: 0, shieldStart: 0, freezeStart: 0, interest: 0, proximity: 0,
     exitBonus: 0, growth: 0, goldGrowth: 0, perApple: 0, segBonus: 0,
-    target: 0, offer: 0, reroll: 0, pushback: 0, magnet: 0, wrap: 0, showExit: 0,
+    target: 0, offer: 0, reroll: 0, pushback: 0, magnet: 0, wrap: 0, showExit: 0, dist: 0, glow: 0,
   };
   Object.entries(m).forEach(([k, v]) => {
     if (!(k in d)) return;
-    d[k] = k === "magnet" || k === "wrap" || k === "showExit" ? (v ? 1 : 0) : v;
+    d[k] = k === "magnet" || k === "wrap" || k === "showExit" || k === "dist" || k === "glow" ? (v ? 1 : 0) : v;
   });
   run.mod = d;
   return d;
@@ -256,6 +257,54 @@ function stepObstacles(run) {
   if (changed) refreshObstacleWalls(run);
 }
 
+/** Ruta más corta y segura conocida desde la cabeza hasta el portal. */
+export function portalPath(run) {
+  if (!run || !run.snake?.length || !run.portal) return [];
+  const cached = portalPathCache.get(run);
+  if (cached && cached.rev === run.rev) return cached.path;
+
+  const head = run.snake[0];
+  const startKey = cellKey(head.x, head.y);
+  const goalKey = cellKey(run.portal.x, run.portal.y);
+  const points = new Map([[startKey, { x: head.x, y: head.y }]]);
+  const previous = new Map([[startKey, null]]);
+  const body = new Set(run.snake.slice(1).map((p) => cellKey(p.x, p.y)));
+  if (run.snake.length) {
+    const tail = run.snake[run.snake.length - 1];
+    body.delete(cellKey(tail.x, tail.y));
+  }
+  const queue = [head];
+  let cursor = 0;
+  while (cursor < queue.length && !previous.has(goalKey)) {
+    const point = queue[cursor++];
+    for (const dir of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      let x = point.x + dir[0];
+      let y = point.y + dir[1];
+      if (run.mod?.wrap) {
+        x = (x + run.cols) % run.cols;
+        y = (y + run.rows) % run.rows;
+      }
+      if (x < 0 || y < 0 || x >= run.cols || y >= run.rows) continue;
+      const k = cellKey(x, y);
+      if (previous.has(k) || run.wallSet?.has(k) || body.has(k) || hazardCovered(run, x, y)) continue;
+      previous.set(k, cellKey(point.x, point.y));
+      points.set(k, { x, y });
+      queue.push({ x, y });
+    }
+  }
+
+  const path = [];
+  if (previous.has(goalKey)) {
+    let cursorKey = goalKey;
+    while (cursorKey !== null) {
+      path.push(points.get(cursorKey));
+      cursorKey = previous.get(cursorKey);
+    }
+    path.reverse();
+  }
+  portalPathCache.set(run, { rev: run.rev, path });
+  return path;
+}
 function reachableCells(run) {
   const head = run.snake[0];
   if (!head) return new Set();
