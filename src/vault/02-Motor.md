@@ -21,5 +21,7 @@ y caducan a 60 ticks; las cristalinas 3 % y caducan a 80. El combo dura 25 ticks
 con multiplicadores ×1/×2/×3/×5/×10. La selección de cartas pausa ese reloj.
 
 ## Mapas
-Diez mapas manuales, obstáculos móviles (7 y 9), temporales con aviso (8) y un
-barredor con brecha (10). El modo reto usa 16×16; la campaña normal usa 20×20.
+Las plantillas se varían con una semilla por partida: niveles 3–6 admiten
+rotaciones/reflejos y los niveles con obstáculos alteran posiciones o brechas.
+Inicio y salida se recalculan con búsqueda de rutas y existe un respaldo abierto
+si una futura plantilla no es válida. El reto usa 16×16 y la campaña 20×20.
