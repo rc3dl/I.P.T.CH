@@ -21,7 +21,7 @@ const STEPS = [
   {
     icon: "▮",
     title: "3 · Alcanza la longitud",
-    text: `La barra dorada marca cuántos segmentos necesitas (${CONFIG.targets[0]} en el nivel 1). Al llegar, el portal se abre: písalo para bajar.`,
+    text: `La barra dorada marca cuántos segmentos necesitas (${CONFIG.value.baseTarget} en el nivel 1). Al llegar, el portal se abre: písalo para bajar.`,
   },
   {
     icon: "✧",
