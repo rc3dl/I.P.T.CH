@@ -7,6 +7,7 @@ clear, dead y won. Las elecciones de cartas y los resultados detienen los ticks.
 - Cuadrícula de 20×20; reto opcional 16×16.
 - Dos giros anticipados, sin giro de 180 grados.
 - La colisión con la cola es válida si esa cola abandona la celda en el mismo tick.
+- Al chocar con un muro o borde, hay 70 ms de margen para corregir el giro; las mejoras de gracia multiplican esa ventana. El escudo, si absorbe el choque, busca una salida con mayor espacio libre.
 - La adaptación de velocidad comienza en 5,5 tps y alcanza 7 tps en Pradera o
   8 tps en Cuevas durante los primeros 15 segundos de la partida.
 - Espacio y E activan las dos habilidades activas; Escape/P pausa.
