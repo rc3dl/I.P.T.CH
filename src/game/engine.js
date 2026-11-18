@@ -575,6 +575,10 @@ function eatApple(run, apple) {
     const tail = run.snake[run.snake.length - 1];
     if (tail) run.snake.push({ ...tail });
   }
+  // Compacto/Gigante dependen de la longitud actual: recalcular sus
+  // condiciones después del crecimiento para la siguiente manzana.
+  collectMods(run);
+  run.hazard.interval = hazardInterval(run);
 
   const pushback = Math.max(0, Math.floor(run.mod.pushback || 0));
   if (pushback > 0 && run.totalApples % pushback === 0) {
@@ -860,6 +864,9 @@ export function activateAbility(run, index) {
     const keep = Math.max(3, Math.ceil(run.snake.length / 2));
     run.snake = run.snake.slice(0, keep);
     if (ab.usesLeft !== null) ab.usesLeft -= 1;
+    // Una muda puede activar Compacto o desactivar Gigante.
+    collectMods(run);
+    run.hazard.interval = hazardInterval(run);
     updateValueProgress(run);
     notice(run, "Muda de piel", "push");
   }
