@@ -218,9 +218,17 @@ function stepObstacles(run) {
 
   if (run.sweep) {
     const s = run.sweep;
+    const columnIsOccupied = (x, gapY = s.gapY) => {
+      for (let y = 0; y < run.rows; y += 1) {
+        const inGap = y >= gapY && y < gapY + s.gapLen;
+        if (!inGap && obstacleCellIsOccupied(run, x, y)) return true;
+      }
+      return false;
+    };
+
     if (s.x < 0) {
       s.rest += 1;
-      if (s.rest >= CONFIG.obstacles.sweepRest) {
+      if (s.rest >= CONFIG.obstacles.sweepRest && !columnIsOccupied(0)) {
         s.x = 0;
         s.rest = 0;
         changed = true;
@@ -235,17 +243,11 @@ function stepObstacles(run) {
           s.gapIndex = (s.gapIndex + 1) % s.gaps.length;
           s.gapY = s.gaps[s.gapIndex];
           changed = true;
-        } else {
-          let blocksSnake = false;
-          for (const p of run.snake) {
-            const inGap = p.y >= s.gapY && p.y < s.gapY + s.gapLen;
-            if (p.x === nextX && !inGap) { blocksSnake = true; break; }
-          }
-          // El barredor espera si la columna siguiente todavía está ocupada.
-          if (!blocksSnake) {
-            s.x = nextX;
-            changed = true;
-          }
+        } else if (!columnIsOccupied(nextX)) {
+          // El barredor espera ante serpiente, manzanas o portal: nunca los
+          // convierte en obstáculos ni deja objetos atrapados dentro del muro.
+          s.x = nextX;
+          changed = true;
         }
       }
     }
