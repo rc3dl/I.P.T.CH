@@ -67,7 +67,7 @@ function snapshotOf(run) {
 
 export default function RunScreen() {
   const navigate = useNavigate();
-  const { profile, options, finishRun } = useGame();
+  const { profile, options, finishRun, commit } = useGame();
   const { settings } = useSettings();
 
   const canvasRef = useRef(null);
@@ -282,13 +282,28 @@ export default function RunScreen() {
   }, []);
 
   const restart = useCallback(() => {
-    const opts = options || {
+    const baseOptions = options || {
       amulet: profile.loadout?.amulets?.[0] || profile.amulet,
       amulets: profile.loadout?.amulets || [profile.amulet || "semilla"],
       consumibles: [],
       challenge: !!profile.loadout?.challenge,
       relics: profile.loadout?.relics || [],
     };
+    // Un reintento es una nueva partida: vuelve a consumir solo los objetos
+    // que todavía existan en el inventario, sin reutilizar los ya gastados.
+    const retryConsumibles = (baseOptions.consumibles || []).filter(
+      (id) => id && (profile.consumibles[id] || 0) > 0
+    );
+    if (retryConsumibles.length) {
+      commit((prev) => {
+        const inventory = { ...prev.consumibles };
+        retryConsumibles.forEach((id) => {
+          inventory[id] = Math.max(0, (inventory[id] || 0) - 1);
+        });
+        return { ...prev, consumibles: inventory };
+      });
+    }
+    const opts = { ...baseOptions, consumibles: retryConsumibles };
     runRef.current = createRun(opts);
     fxRef.current = { particles: [], shake: 0 };
     finishedRef.current = false;
@@ -298,7 +313,7 @@ export default function RunScreen() {
     setPaused(false);
     setGain(0);
     setSnap(snapshotOf(runRef.current));
-  }, [options, profile]);
+  }, [options, profile, commit]);
 
   // --- teclado ------------------------------------------------------------
   useEffect(() => {
