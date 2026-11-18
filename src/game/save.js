@@ -22,7 +22,7 @@ export function defaultProfile() {
     coins: 0,
     tree: {},
     relicSlotsUsed: [],
-    loadout: { relics: [], consumibles: [null, null], challenge: false },
+    loadout: { amulets: ["semilla"], relics: [], consumibles: [null, null], challenge: false },
     relics: [],
     amulets: ["semilla"],
     amulet: "semilla",
@@ -87,7 +87,13 @@ export function sanitize(raw) {
   });
 
   const amulets = Array.from(new Set(["semilla", ...(Array.isArray(raw.amulets) ? raw.amulets : []).filter((a) => AMULET_IDS.includes(a))]));
-  const amulet = amulets.includes(raw.amulet) ? raw.amulet : amulets[0];
+  const legacyEquipped = amulets.includes(raw.amulet) ? [raw.amulet] : ["semilla"];
+  const equippedAmulets = Array.from(new Set(
+    (Array.isArray(raw.loadout?.amulets) && raw.loadout.amulets.length ? raw.loadout.amulets : legacyEquipped)
+      .filter((id) => AMULET_IDS.includes(id) && amulets.includes(id))
+  )).slice(0, amuletSlots({ tree }));
+  if (!equippedAmulets.length) equippedAmulets.push("semilla");
+  const amulet = equippedAmulets[0];
 
   const log = Array.isArray(raw.log)
     ? raw.log
@@ -108,7 +114,7 @@ export function sanitize(raw) {
     coins: num(raw.coins, 0),
     tree,
     relics: relicList,
-    loadout: { relics: equip, consumibles: loadConsum, challenge: !!raw.loadout?.challenge },
+    loadout: { amulets: equippedAmulets, relics: equip, consumibles: loadConsum, challenge: !!raw.loadout?.challenge },
     amulets,
     amulet,
     consumibles,
