@@ -25,9 +25,11 @@ espacio de maniobra. Los combos se miden en ticks y no avanzan mientras se
 elige una carta. La recompensa combina tipo, combo, mejoras, zona y desafío.
 
 ## Mapas y peligros
-Los mapas 1–10 son manuales. Los niveles 7 y 9 usan obstáculos móviles, el 8
-muros temporales con aviso, y el 10 un barredor con brecha. El reto usa mapas
-16×16; el juego normal usa 20×20. Los cinco biomas visuales se conservan.
+Las plantillas se varían de forma reproducible con una semilla por partida:
+los niveles 3–6 admiten rotaciones/reflejos y los niveles 7–10 varían la posición
+de obstáculos o brechas dentro de límites seguros. El motor vuelve a calcular
+inicio y salida alcanzable; si una plantilla futura falla, usa una arena abierta.
+El reto usa 16×16; la campaña normal usa 20×20. Se conservan los cinco biomas.
 
 ## Resultados
 El desglose separa monedas de manzanas, combos, niveles y victoria. El perfil
