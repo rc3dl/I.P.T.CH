@@ -1,101 +1,106 @@
 // ============================================================================
-// CONFIG — todos los números del juego en un solo lugar.
-// ----------------------------------------------------------------------------
-// NOTA DE CONTEXTO (cerebro/Obsidian):
-// Si quieres balancear el juego, este es el ÚNICO archivo que necesitas tocar.
-// El motor (engine.js) nunca escribe números a mano: los lee de aquí.
-//
-// Cómo se calcula una manzana:
-//   monedas = base(kind) × cercanía × combo × cartas × árbol × reliquias
-//   segmentos = growth(kind) + bonificaciones de cartas
-//
-// Cómo se calcula el nivel:
-//   objetivo de longitud = CONFIG.targets[nivel-1]
-//   al alcanzarlo se abre el portal de salida (Portal).
+// CONFIG — balance centralizado del juego. Los valores temporales se miden en ticks.
+// Se conservan la clave y versión de guardado para proteger los perfiles actuales.
 // ============================================================================
-
 export const SAVE_KEY = "serpiente_evolucion_v2";
 export const SAVE_VERSION = 2;
 
 export const CONFIG = {
   version: SAVE_VERSION,
-
-  // Tablero lógico. El renderizador escala este valor a píxeles reales.
   cols: 20,
   rows: 20,
+  challengeCols: 16,
+  challengeRows: 16,
   tile: 16,
-
   levels: 10,
 
-  // Longitud necesaria para abrir el portal en cada nivel.
-  targets: [5, 6, 8, 9, 11, 12, 14, 15, 17, 18],
+  // Una sola adaptación al comienzo. Después: Pradera 7 tps, Cuevas 8.
+  speed: { start: 5.5, rampMs: 15000, meadow: 7, cave: 8, min: 2, max: 18 },
 
-  // Velocidad en "ticks por segundo" (un tick = un paso de la serpiente).
-  speed: { base: 6.2, perLevel: 0.22, min: 3.2, max: 15 },
-
-  // Margen de gracia: si giras justo antes de chocar, el juego perdona el giro.
-  graceMs: 130,
+  value: {
+    baseTarget: 10,
+    targetMultiplier: 3,
+    permanentBase: 1,
+    permanentStep: 0.1,
+    maxLengthRatio: 0.25,
+    minLength: 5,
+    cap: 1e12,
+  },
+  graceMs: 70,
+  shield: { invulnTicks: 10, slowMultiplier: 0.5 },
 
   apples: {
-    goldChance: 0.09,
-    crystalChance: 0.045,
-    ttl: 95, // ticks antes de desaparecer
-    max: 4, // manzanas simultáneas
-    growth: { normal: 1, gold: 2, crystal: 1 },
-    coins: { normal: 1, gold: 5, crystal: 3 },
+    goldChance: 0.08,
+    crystalChance: 0.03,
+    goldTtl: 60,
+    crystalTtl: 80,
+    max: 4,
+    maxSpecials: 2,
+    growth: { normal: 1, gold: 1, crystal: 1 },
+    coins: { normal: 1, gold: 5, crystal: 1 },
+    minFreeNeighbours: 2,
+    hazardSafeDistance: 3,
   },
 
   combo: {
-    window: 26, // ticks máximos entre manzanas para mantener la racha
+    window: 25,
     tiers: [
-      { min: 9, mult: 3 },
-      { min: 6, mult: 2.2 },
-      { min: 3, mult: 1.6 },
-      { min: 0, mult: 1 },
+      { min: 35, mult: 10 },
+      { min: 20, mult: 5 },
+      { min: 10, mult: 3 },
+      { min: 5, mult: 2 },
+      { min: 1, mult: 1 },
     ],
   },
 
-  // El derrumbe/lava: una fila entera avanza cada `interval` ticks.
   hazard: {
-    delay: 72, // ticks de tranquilidad al empezar el nivel
-    interval: 26,
-    intervalPerLevel: 1.7,
-    minInterval: 13,
-    warn: 10, // ticks de aviso antes de que la fila se cubra
-    proximity: 0.35, // bonus de monedas por comer pegado al frente
-    pushback: 1, // filas que retrocede al usar ciertas cartas
+    delay: 80,
+    interval: 28,
+    intervalPerLevel: 2,
+    minInterval: 18,
+    caveIntervalMultiplier: 0.85,
+    warn: 12,
+    proximity: 0.35,
+    pushback: 1,
+  },
+
+  obstacles: {
+    moverInterval: 4,
+    tempHidden: 45,
+    tempWarn: 10,
+    tempSolid: 35,
+    sweepInterval: 4,
+    sweepRest: 25,
   },
 
   cards: {
-    every: 4, // una oferta cada 4 manzanas
+    every: 4,
     offerSize: 3,
-    maxActive: 3, // máximo de cartas diferentes activas por partida
+    maxActive: 2,
     maxLevel: 3,
     curseChance: 0.12,
   },
 
   economy: {
-    perLevel: 12, // monedas base al superar un nivel × número de nivel
-    victory: 700, // bonus por terminar la campaña
-    interest: 0.05, // % de las monedas de la partida por la carta Interés
+    perLevel: 10,
+    victory: 500,
+    zone: { meadow: 1, cave: 3 },
+    challengeMultiplier: 1.5,
+    interest: 0.05,
   },
 
   relics: { maxEquipped: 3 },
-
   chests: [
     { level: 3, coins: 80 },
     { level: 6, coins: 250 },
-    { level: 9, coins: 700 },
+    { level: 10, coins: 600 },
   ],
-
-  // Duración de los avisos flotantes (ms).
   notices: { duration: 2200 },
-
-  // Pausa de "3, 2, 1" al empezar cada nivel (ms por número, 0 = desactivada).
   countdown: 380,
 };
 
-// Rango de niveles de cada bioma. Los biomas cambian el color y el ritmo.
+// Se conservan los cinco biomas visuales originales. La velocidad y economía
+// se agrupan en las dos zonas descritas en el diseño.
 export const BIOME_PLAN = [
   { id: "pradera", levels: [1, 2] },
   { id: "cueva", levels: [3, 4] },
@@ -109,15 +114,21 @@ export function biomeForLevel(level) {
   return found ? found.id : "abismo";
 }
 
-/** Longitud objetivo del nivel (1-indexado). */
-export function targetFor(level, bonus = 0) {
-  const list = CONFIG.targets;
-  const base = list[Math.min(level - 1, list.length - 1)] ?? list[list.length - 1];
-  return base + bonus;
+export function zoneForLevel(level) {
+  return level <= 5 ? "meadow" : "cave";
 }
 
-/** Velocidad base de la serpiente en un nivel (ticks/segundo). */
+export function targetValueFor(level) {
+  const n = Math.max(1, Math.min(CONFIG.levels, Math.floor(Number(level) || 1)));
+  return Math.min(CONFIG.value.cap, CONFIG.value.baseTarget * CONFIG.value.targetMultiplier ** (n - 1));
+}
+
+// Compatibilidad para consumidores antiguos: el bonus se expresa en unidades
+// de objetivo, no en longitud física.
+export function targetFor(level, bonus = 0) {
+  return targetValueFor(level) + Math.max(0, Number(bonus) || 0);
+}
+
 export function baseSpeed(level) {
-  const v = CONFIG.speed.base + CONFIG.speed.perLevel * (level - 1);
-  return Math.max(CONFIG.speed.min, Math.min(CONFIG.speed.max, v));
+  return zoneForLevel(level) === "meadow" ? CONFIG.speed.meadow : CONFIG.speed.cave;
 }

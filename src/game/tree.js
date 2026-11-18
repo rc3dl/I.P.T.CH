@@ -20,6 +20,8 @@ export const TREE = [
   { id: "mochila", name: "Mochila", icon: "⊔", max: 1, base: 300, tone: "cyan", desc: () => "+1 ranura de consumible", mods: () => ({ consumSlot: 1 }) },
   { id: "vinculo", name: "Vínculo", icon: "✚", max: 1, base: 380, tone: "emerald", desc: () => "+1 ranura de amuleto", mods: () => ({ amuletSlot: 1 }) },
   { id: "santuario", name: "Santuario", icon: "◫", max: 1, base: 420, tone: "violet", desc: () => "+1 reliquia equipable", mods: () => ({ relicSlot: 1 }) },
+  { id: "valorBase", name: "Valor base", icon: "◆", max: 10, base: 50, costScale: 1.6, tone: "gold", desc: (l) => `+${(l * 10).toFixed(0)} % valor por segmento`, mods: (l) => ({ valueBase: 1 + l * 0.1 }) },
+  { id: "apetito", name: "Apetito", icon: "◈", max: 10, base: 40, costScale: 1.6, tone: "gold", desc: (l) => `+${(l * 10).toFixed(0)} % monedas por manzana`, mods: (l) => ({ appetite: l }) },
 ];
 
 export const NODE_BY_ID = Object.fromEntries(TREE.map((n) => [n.id, n]));
@@ -30,7 +32,7 @@ export function nodeLevel(profile, id) {
 
 /** Coste del siguiente nivel (sube de forma suave, sin explotar). */
 export function nodeCost(node, level) {
-  return Math.round(node.base * (1 + level * 0.75));
+  return node.costScale ? Math.round(node.base * node.costScale ** level) : Math.round(node.base * (1 + level * 0.75));
 }
 
 export function canBuy(profile, id) {
@@ -55,7 +57,8 @@ export function buyNode(profile, id) {
 /** Todos los modificadores permanentes, ya sumados/multiplicados. */
 export function treeMods(profile) {
   const out = {
-    coins: 1, speed: 1, grace: 1, combo: 1, shieldStart: 0, gold: 1,
+    coins: 1, speed: 1, grace: 1, combo: 1, shieldStart: 0, gold: 1, crystal: 1,
+    valueBase: 1, appetite: 0,
     interest: 0, offer: 0, chestCoins: 0, consumSlot: 0, amuletSlot: 0, relicSlot: 0,
   };
   TREE.forEach((node) => {
@@ -63,7 +66,7 @@ export function treeMods(profile) {
     if (lvl <= 0) return;
     const m = node.mods(lvl);
     Object.entries(m).forEach(([k, v]) => {
-      if (k === "coins" || k === "speed" || k === "grace" || k === "combo" || k === "gold") {
+      if (k === "coins" || k === "speed" || k === "grace" || k === "combo" || k === "gold" || k === "crystal" || k === "valueBase") {
         out[k] = (out[k] ?? 1) * v;
       } else {
         out[k] = (out[k] || 0) + v;

@@ -49,9 +49,9 @@ export const CARDS = {
   escamas: {
     id: "escamas", name: "Escamas valiosas", type: "Valor", rarity: "comun", icon: "◆",
     levels: [
-      { coins: 1.3, desc: "Monedas por manzana ×1,3" },
-      { coins: 1.6, desc: "Monedas por manzana ×1,6" },
-      { coins: 2, desc: "Monedas por manzana ×2" },
+      { coins: 1.3, weight: 1.5, desc: "Valor por segmento ×1,5 · monedas ×1,3" },
+      { coins: 1.6, weight: 2, desc: "Valor por segmento ×2 · monedas ×1,6" },
+      { coins: 2, weight: 3, desc: "Valor por segmento ×3 · monedas ×2" },
     ],
   },
   banquete: {
@@ -121,9 +121,9 @@ export const CARDS = {
     id: "freno", name: "Freno táctico", type: "Movilidad", rarity: "rara", icon: "❄",
     kind: "active", ability: "brake",
     levels: [
-      { dur: 16, cd: 70, desc: "Velocidad ×0,5 durante 16 ticks · recarga 70" },
-      { dur: 22, cd: 64, desc: "Velocidad ×0,5 durante 22 ticks · recarga 64" },
-      { dur: 28, cd: 58, desc: "Velocidad ×0,5 durante 28 ticks · recarga 58" },
+      { dur: 15, cd: 80, desc: "Velocidad ×0,5 durante 15 ticks · recarga 80" },
+      { dur: 20, cd: 80, desc: "Velocidad ×0,5 durante 20 ticks · recarga 80" },
+      { dur: 25, cd: 80, desc: "Velocidad ×0,5 durante 25 ticks · recarga 80" },
     ],
   },
   impulso: {
@@ -131,8 +131,8 @@ export const CARDS = {
     kind: "active", ability: "dash",
     levels: [
       { dur: 12, cd: 80, desc: "Velocidad ×1,5 y monedas ×2 durante 12 ticks" },
-      { dur: 14, cd: 70, desc: "Velocidad ×1,5 y monedas ×2 durante 14 ticks" },
-      { dur: 16, cd: 60, desc: "Velocidad ×1,5 y monedas ×2 durante 16 ticks" },
+      { dur: 12, cd: 70, desc: "Velocidad ×1,5 y monedas ×2 durante 12 ticks" },
+      { dur: 12, cd: 60, desc: "Velocidad ×1,5 y monedas ×2 durante 12 ticks" },
     ],
   },
   viento: {
@@ -408,7 +408,7 @@ export const AMULET_LIST = Object.values(AMULETS);
 // -------------------------------------------------------------- CONSUMIBLES
 export const CONSUMIBLES = {
   manzana: { id: "manzana", name: "Manzana de oro", icon: "◆", desc: "Garantiza una dorada al empezar", price: 120 },
-  pocima: { id: "pocima", name: "Pócima de valor", icon: "◈", desc: "Monedas ×1,5 en los niveles 1 a 3", price: 150 },
+  pocima: { id: "pocima", name: "Pócima de valor", icon: "◈", desc: "Valor por segmento ×1,5 en los niveles 1 a 3", price: 150 },
   relanzar: { id: "relanzar", name: "Relanzar", icon: "⬢", desc: "+1 relanzamiento en la partida", price: 100 },
   vela: { id: "vela", name: "Vela de tiempo", icon: "⌛", desc: "El peligro arranca 20 ticks más tarde", price: 140 },
 };
