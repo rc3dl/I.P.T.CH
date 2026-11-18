@@ -42,7 +42,7 @@ inventario). Efecto típico: congelar el peligro al inicio (`vela`).
 
 ## Árbol de mejoras (`tree.js`)
 
-12 nodos con niveles; cada uno aporta modificadores al perfil (`treeMods`).
+14 nodos con niveles; cada uno aporta modificadores al perfil (`treeMods`).
 Se compra con monedas permanente en `/arbol`.
 
 Ramas: economía (más monedas), supervivencia (escudos), movilidad (velocidad),
