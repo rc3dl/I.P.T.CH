@@ -91,10 +91,19 @@ export default function PauseOverlay({ run, onResume, onRetry, onMenu }) {
               <span className="keycap">ESPACIO</span>
               <span className="keycap">E</span>
             </span>
-            <span className="text-dim">habilidad / carta</span>
+            <span className="text-dim">habilidades activas</span>
           </div>
           <div className="flex items-center justify-between gap-3 font-body text-[0.82rem]">
-            <span className="keycap">ESC</span>
+            <span className="flex gap-1">
+              <span className="keycap">1–4</span>
+            </span>
+            <span className="text-dim">elegir carta en una oferta</span>
+          </div>
+          <div className="flex items-center justify-between gap-3 font-body text-[0.82rem]">
+            <span className="flex gap-1">
+              <span className="keycap">ESC</span>
+              <span className="keycap">P</span>
+            </span>
             <span className="text-dim">pausa</span>
           </div>
         </div>
