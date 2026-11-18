@@ -93,7 +93,7 @@ export default function CodexScreen() {
 
           <Panel className="p-4">
             <h2 className="title-pixel text-[0.58rem] text-ink">Amuletos</h2>
-            <p className="mt-1 font-body text-[0.8rem] text-dim">El modificador que eliges antes de bajar.</p>
+            <p className="mt-1 font-body text-[0.8rem] text-dim">Combina los amuletos que lleves equipados. El nodo Vínculo desbloquea una segunda ranura.</p>
             <div className="mt-3 space-y-1.5">
               {Object.values(AMULETS).map((a) => (
                 <div key={a.id} className="flex items-start gap-2 border-b border-[#241d44] pb-1.5">
