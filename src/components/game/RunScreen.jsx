@@ -90,7 +90,8 @@ export default function RunScreen() {
   // --- crear la partida una sola vez -------------------------------------
   if (!runRef.current) {
     const opts = options || {
-      amulet: profile.amulet,
+      amulet: profile.loadout?.amulets?.[0] || profile.amulet,
+      amulets: profile.loadout?.amulets || [profile.amulet || "semilla"],
       consumibles: [],
       challenge: !!profile.loadout?.challenge,
       relics: profile.loadout?.relics || [],
@@ -282,7 +283,8 @@ export default function RunScreen() {
 
   const restart = useCallback(() => {
     const opts = options || {
-      amulet: profile.amulet,
+      amulet: profile.loadout?.amulets?.[0] || profile.amulet,
+      amulets: profile.loadout?.amulets || [profile.amulet || "semilla"],
       consumibles: [],
       challenge: !!profile.loadout?.challenge,
       relics: profile.loadout?.relics || [],
