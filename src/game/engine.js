@@ -457,6 +457,7 @@ export function initLevel(run, level) {
   // detenido entre niveles/ofertas; no se borran por reiniciar el tablero.
   run.notices = [];
   run.phase = "play";
+  run.grace = null;
   run.reason = null;
   run.deathAt = null;
   run.levelSummary = null;
@@ -527,6 +528,7 @@ export function createRun(options = {}) {
     seed,
     level: 1,
     phase: "play",
+    grace: null,
     biome: "pradera",
     cols: CONFIG.cols,
     rows: CONFIG.rows,
@@ -598,6 +600,13 @@ function die(run, reason, at) {
     run.status.shield -= 1;
     run.status.invuln = CONFIG.shield.invulnTicks;
     if (reason === "hazard") run.hazard.rows = Math.max(0, run.hazard.rows - 2);
+    if (reason === "wall" || reason === "self") {
+      const escape = bestEscapeDirection(run);
+      if (escape) {
+        run.dir = escape;
+        run.queue = [];
+      }
+    }
     notice(run, "¡Escudo roto!", "shield");
     return run;
   }
@@ -610,6 +619,81 @@ function die(run, reason, at) {
 function bodyBlocks(run, x, y, willGrow) {
   const body = willGrow ? run.snake : run.snake.slice(0, Math.max(0, run.snake.length - 1));
   return body.some((s) => s.x === x && s.y === y);
+}
+
+function freeSpaceFrom(run, startX, startY, body) {
+  const startKey = cellKey(startX, startY);
+  const seen = new Set([startKey]);
+  const queue = [{ x: startX, y: startY }];
+  let cursor = 0;
+  while (cursor < queue.length) {
+    const point = queue[cursor++];
+    for (const dir of Object.values(DIRS)) {
+      let x = point.x + dir.x;
+      let y = point.y + dir.y;
+      if (run.mod.wrap) {
+        x = (x + run.cols) % run.cols;
+        y = (y + run.rows) % run.rows;
+      }
+      if (x < 0 || y < 0 || x >= run.cols || y >= run.rows) continue;
+      const k = cellKey(x, y);
+      if (seen.has(k) || run.wallSet.has(k) || body.has(k) || hazardCovered(run, x, y)) continue;
+      seen.add(k);
+      queue.push({ x, y });
+    }
+  }
+  return seen.size;
+}
+
+/** El escudo elige una salida con el mayor espacio accesible, sin invertir 180°. */
+function bestEscapeDirection(run) {
+  const head = run.snake[0];
+  const body = new Set(run.snake.slice(1).map((p) => cellKey(p.x, p.y)));
+  if (run.snake.length) {
+    const tail = run.snake[run.snake.length - 1];
+    body.delete(cellKey(tail.x, tail.y));
+  }
+  let best = null;
+  let bestSpace = -1;
+  for (const dir of Object.values(DIRS)) {
+    if (dir.x === -run.dir.x && dir.y === -run.dir.y) continue;
+    let x = head.x + dir.x;
+    let y = head.y + dir.y;
+    if (run.mod.wrap) {
+      x = (x + run.cols) % run.cols;
+      y = (y + run.rows) % run.rows;
+    }
+    if (x < 0 || y < 0 || x >= run.cols || y >= run.rows) continue;
+    const apple = run.apples.find((item) => item.x === x && item.y === y);
+    const blockedBody = apple ? new Set(run.snake.slice(1).map((p) => cellKey(p.x, p.y))) : body;
+    const k = cellKey(x, y);
+    if (run.wallSet.has(k) || blockedBody.has(k) || hazardCovered(run, x, y)) continue;
+    const space = freeSpaceFrom(run, x, y, blockedBody);
+    if (space > bestSpace) {
+      bestSpace = space;
+      best = dir;
+    }
+  }
+  return best;
+}
+
+function beginWallGrace(run, x, y) {
+  run.grace = { x, y, left: Math.max(0, CONFIG.graceMs * (run.mod.grace || 1)) };
+  run.queue = [];
+  notice(run, "¡Giro de rescate! Corrige la dirección", "warning");
+  return run;
+}
+
+/** Avanza el margen de reacción en tiempo real, sin mover la serpiente. */
+export function stepGrace(run, dt) {
+  if (!run || !run.grace || run.phase !== "play") return run;
+  run.grace.left -= Math.max(0, Number(dt) || 0);
+  if (run.grace.left <= 0) {
+    const collision = run.grace;
+    run.grace = null;
+    return die(run, "wall", { x: collision.x, y: collision.y });
+  }
+  return run;
 }
 
 function comboMult(combo) {
@@ -658,7 +742,7 @@ function eatApple(run, apple) {
   }
 }
 export function tick(run) {
-  if (!run || run.phase !== "play" || !run.snake.length) return run;
+  if (!run || run.phase !== "play" || !run.snake.length || run.grace) return run;
   run.rev += 1;
   run.ticks += 1;
   // La rampa se mide en tiempo real equivalente de ticks, solo avanza jugando.
@@ -714,10 +798,10 @@ export function tick(run) {
         apple = run.apples.find((a) => a.x === nx && a.y === ny);
         willGrow = !!apple;
       } else {
-        return die(run, "wall", { x: nx, y: ny });
+        return beginWallGrace(run, nx, ny);
       }
     } else {
-      return die(run, "wall", { x: nx, y: ny });
+      return beginWallGrace(run, nx, ny);
     }
   }
 
@@ -809,6 +893,26 @@ export function continueRun(run) {
 export function turn(run, dirName) {
   const d = typeof dirName === "string" ? DIRS[dirName] : dirName;
   if (!run || !d || run.phase !== "play") return run;
+  if (run.grace) {
+    if ((d.x === -run.dir.x && d.y === -run.dir.y) || (d.x === run.dir.x && d.y === run.dir.y)) return run;
+    const head = run.snake[0];
+    let x = head.x + d.x;
+    let y = head.y + d.y;
+    if (run.mod.wrap) {
+      x = (x + run.cols) % run.cols;
+      y = (y + run.rows) % run.rows;
+    }
+    const apple = run.apples.find((item) => item.x === x && item.y === y);
+    const outside = x < 0 || y < 0 || x >= run.cols || y >= run.rows;
+    if (outside || run.wallSet.has(cellKey(x, y)) || bodyBlocks(run, x, y, !!apple) || hazardCovered(run, x, y)) return run;
+    run.dir = d;
+    run.grace = null;
+    run.queue = [];
+    run.deathAt = null;
+    notice(run, "¡Giro a tiempo!", "shield");
+    run.rev += 1;
+    return run;
+  }
   const last = run.queue.length ? run.queue[run.queue.length - 1] : run.dir;
   if ((d.x === -last.x && d.y === -last.y) || (d.x === last.x && d.y === last.y)) return run;
   if (run.queue.length >= 2) return run;
