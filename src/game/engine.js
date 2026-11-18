@@ -493,6 +493,7 @@ export function createRun(options = {}) {
     amulet: options.amulet || "semilla",
     consumibles: (options.consumibles || []).filter(Boolean),
     challenge: !!options.challenge,
+    firstOffer: true,
     treeMods: options.mods || {},
     rerolls: 0,
     notices: [],
