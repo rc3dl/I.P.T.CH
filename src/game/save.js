@@ -67,9 +67,9 @@ export function sanitize(raw) {
   });
 
   const num = (v, fb) => (isNum(v) ? Math.floor(v) : fb);
-  const relicList = Array.isArray(raw.relics) ? raw.relics.filter((r) => RELIC_IDS.includes(r)) : [];
+  const relicList = Array.isArray(raw.relics) ? Array.from(new Set(raw.relics.filter((r) => RELIC_IDS.includes(r)))) : [];
   const equip = Array.isArray(raw.loadout?.relics)
-    ? raw.loadout.relics.filter((r) => relicList.includes(r)).slice(0, relicSlots({ tree }))
+    ? Array.from(new Set(raw.loadout.relics.filter((r) => relicList.includes(r)))).slice(0, relicSlots({ tree }))
     : [];
 
   const consumibles = {};
@@ -78,9 +78,12 @@ export function sanitize(raw) {
   });
 
   const slots = consumSlots({ tree });
+  const usedConsum = new Set();
   const loadConsum = Array.from({ length: slots }, (_, i) => {
     const id = raw.loadout?.consumibles?.[i];
-    return id && CONSUM_IDS.includes(id) ? id : null;
+    if (!id || !CONSUM_IDS.includes(id) || usedConsum.has(id)) return null;
+    usedConsum.add(id);
+    return id;
   });
 
   const amulets = Array.from(new Set(["semilla", ...(Array.isArray(raw.amulets) ? raw.amulets : []).filter((a) => AMULET_IDS.includes(a))]));
