@@ -95,17 +95,27 @@ export function sanitizeSettings(raw) {
   const vol = typeof src.volume === "number" && Number.isFinite(src.volume) ? src.volume : DEFAULT_SETTINGS.volume;
   base.volume = Math.max(0, Math.min(1, vol));
 
-  const keys = { ...DEFAULT_KEYS };
+  const keys = {};
   const reserved = new Set(["w", "a", "s", "d", "space", "e", "escape", "p", "1", "2", "3", "4"]);
   const used = new Set();
+  const accepted = new Map();
   DIRECTIONS.forEach((dir) => {
     const value = typeof src.keys?.[dir] === "string" ? src.keys[dir].trim().toLowerCase() : "";
-    // Rechaza teclas reservadas, vacías, demasiado largas y duplicadas.
-    // Si un guardado antiguo contiene una asignación inválida, conserva el
-    // control predeterminado de esa dirección en lugar de romper la entrada.
+    // Primero conserva solo asignaciones explícitas válidas y únicas.
     if (!value || value.length > 12 || reserved.has(value) || used.has(value)) return;
-    keys[dir] = value;
+    accepted.set(dir, value);
     used.add(value);
+  });
+  DIRECTIONS.forEach((dir) => {
+    if (accepted.has(dir)) {
+      keys[dir] = accepted.get(dir);
+      return;
+    }
+    // Si el valor predeterminado ya fue tomado por otra dirección, busca
+    // otro predeterminado libre para evitar duplicados tras la recuperación.
+    const fallback = [DEFAULT_KEYS[dir], ...Object.values(DEFAULT_KEYS)].find((value) => !used.has(value));
+    keys[dir] = fallback || DEFAULT_KEYS[dir];
+    used.add(keys[dir]);
   });
   base.keys = keys;
 
