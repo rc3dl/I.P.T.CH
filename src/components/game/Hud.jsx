@@ -86,7 +86,10 @@ export default function Hud({ snap, showHints = true }) {
       <div className="flex flex-wrap items-center justify-center gap-1.5 text-[0.68rem] font-body text-dim">
         <span className="chip">L {snap.length}</span>
         <span className="chip">w {fmt(snap.weight)}</span>
-        <span className="chip">faltan {Math.max(0, snap.requiredLength - snap.length)}</span>
+                <span className="chip">faltan {Math.max(0, snap.requiredLength - snap.length)}</span>
+        {snap.portalDistance !== null && snap.portalDistance !== undefined ? (
+          <span className="chip border-violet-400/40 text-violet-200">Portal · {snap.portalDistance} casillas</span>
+        ) : null}
       </div>
 
       {(snap.shield > 0 || snap.combo > 1 || snap.status.dash || snap.status.brake) && (
