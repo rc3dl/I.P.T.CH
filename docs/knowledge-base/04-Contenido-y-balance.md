@@ -31,8 +31,9 @@ Santuario). Aportan modificadores permanentes al `mod` de la partida.
 
 ## Amuletos
 
-Cambian el arranque: por ejemplo *suerte* añade una carta a la primera oferta.
-`AMULETS` define nombre, descripción y color.
+Cambian el arranque y se pueden combinar. Sin el nodo Vínculo se equipa uno;
+con Vínculo se habilitan dos ranuras. *Semilla* concede una carta inicial y
+*Suerte* amplía la primera oferta. `AMULETS` define nombre y descripción.
 
 ## Consumibles
 
