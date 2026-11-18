@@ -17,7 +17,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { useGame } from "@/lib/game-store";
 import {
   createRun, continueRun, takeCard, skipOffer, rerollOffer, turn, activateAbility,
-  tick, runTps, runSummary,
+  tick, runTps, runSummary, portalPath,
 } from "@/game/engine";
 import { draw } from "@/game/renderer";
 import { sfx, setMuted, setVolume } from "@/game/sfx";
@@ -35,6 +35,8 @@ import GameOverOverlay from "@/components/game/GameOverOverlay";
 import PauseOverlay from "@/components/game/PauseOverlay";
 
 function snapshotOf(run) {
+  const route = run.mod.dist ? portalPath(run) : null;
+  const portalDistance = route?.length ? route.length - 1 : null;
   return {
     rev: run.rev,
     level: run.level,
@@ -51,6 +53,7 @@ function snapshotOf(run) {
     shield: run.status.shield,
     combo: run.combo,
     portalOpen: run.portal.open,
+    portalDistance,
     phase: run.phase,
     reason: run.reason,
     hazard: { ...run.hazard },
