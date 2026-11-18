@@ -159,7 +159,7 @@ function buildObstacles(level, size, random) {
   }
 
   if (level === 9) {
-    const y = (size === 20 ? 14 : 6) + Math.floor(random() * 4);
+    const y = size === 20 ? 14 + Math.floor(random() * 4) : 7 + Math.floor(random() * 3);
     movers.push({ path: linePath(2, y, size - 3, y), interval: CONFIG.obstacles.moverInterval });
   }
 
