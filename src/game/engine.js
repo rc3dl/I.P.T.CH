@@ -612,8 +612,8 @@ export function tick(run) {
     ny = (ny + run.rows) % run.rows;
   }
 
-  const apple = run.apples.find((a) => a.x === nx && a.y === ny);
-  const willGrow = !!apple;
+  let apple = run.apples.find((a) => a.x === nx && a.y === ny);
+  let willGrow = !!apple;
   const outside = nx < 0 || ny < 0 || nx >= run.cols || ny >= run.rows;
 
   if (outside || run.wallSet.has(cellKey(nx, ny))) {
@@ -630,6 +630,10 @@ export function tick(run) {
         run.dir = alt;
         nx = ax;
         ny = ay;
+        // El giro alternativo cambia la casilla destino: recalcular la manzana
+        // evita ignorar una recogida o aplicar un crecimiento incorrecto.
+        apple = run.apples.find((a) => a.x === nx && a.y === ny);
+        willGrow = !!apple;
       } else {
         return die(run, "wall", { x: nx, y: ny });
       }
