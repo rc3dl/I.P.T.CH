@@ -648,11 +648,6 @@ function freeSpaceFrom(run, startX, startY, body) {
 /** El escudo elige una salida con el mayor espacio accesible, sin invertir 180°. */
 function bestEscapeDirection(run) {
   const head = run.snake[0];
-  const body = new Set(run.snake.slice(1).map((p) => cellKey(p.x, p.y)));
-  if (run.snake.length) {
-    const tail = run.snake[run.snake.length - 1];
-    body.delete(cellKey(tail.x, tail.y));
-  }
   let best = null;
   let bestSpace = -1;
   for (const dir of Object.values(DIRS)) {
@@ -665,7 +660,11 @@ function bestEscapeDirection(run) {
     }
     if (x < 0 || y < 0 || x >= run.cols || y >= run.rows) continue;
     const apple = run.apples.find((item) => item.x === x && item.y === y);
-    const blockedBody = apple ? new Set(run.snake.slice(1).map((p) => cellKey(p.x, p.y))) : body;
+    const blockedBody = new Set(run.snake.map((p) => cellKey(p.x, p.y)));
+    if (!apple && run.snake.length) {
+      const tail = run.snake[run.snake.length - 1];
+      blockedBody.delete(cellKey(tail.x, tail.y));
+    }
     const k = cellKey(x, y);
     if (run.wallSet.has(k) || blockedBody.has(k) || hazardCovered(run, x, y)) continue;
     const space = freeSpaceFrom(run, x, y, blockedBody);
