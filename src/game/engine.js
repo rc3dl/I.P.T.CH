@@ -421,7 +421,7 @@ export function initLevel(run, level) {
   run.level = level;
   run.biome = biomeForLevel(level);
   run.zone = zoneForLevel(level);
-  const map = buildLevel(level, run.challenge);
+  const map = buildLevel(level, run.challenge, run.seed);
   run.cols = map.cols;
   run.rows = map.rows;
   run.freeCells = map.freeCells;
@@ -512,11 +512,15 @@ function rebuildAbilities(run) {
 
 // ---------------------------------------------------------------- partida
 export function createRun(options = {}) {
+  const seed = Number.isFinite(options.seed)
+    ? options.seed >>> 0
+    : (Date.now() + Math.floor(Math.random() * 0x100000000)) >>> 0;
   const requestedAmulets = Array.isArray(options.amulets) ? options.amulets : [options.amulet];
   const validAmulets = Array.from(new Set(requestedAmulets.filter((id) => typeof id === "string" && AMULETS[id])));
   const equippedAmulets = validAmulets.length ? validAmulets : ["semilla"];
   const run = {
     rev: 0,
+    seed,
     level: 1,
     phase: "play",
     biome: "pradera",
