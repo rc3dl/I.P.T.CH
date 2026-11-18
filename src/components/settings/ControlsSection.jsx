@@ -14,10 +14,12 @@ import { useSettings } from "@/lib/settings-store";
 import SettingRow from "@/components/settings/SettingRow";
 
 const WASD = { up: "W", down: "S", left: "A", right: "D" };
+const RESERVED_KEYS = new Set(["w", "a", "s", "d", "space", "e", "escape", "p", "1", "2", "3", "4"]);
 
 export default function ControlsSection() {
   const { settings, update } = useSettings();
   const [capturing, setCapturing] = useState(null);
+  const [captureError, setCaptureError] = useState("");
 
   useEffect(() => {
     if (!capturing) return undefined;
@@ -28,8 +30,14 @@ export default function ControlsSection() {
       if (!key) return;
       if (key === "escape") {
         setCapturing(null);
+        setCaptureError("");
         return;
       }
+      if (RESERVED_KEYS.has(key)) {
+        setCaptureError("Esa tecla está reservada para movimiento, habilidades, cartas o pausa.");
+        return;
+      }
+      setCaptureError("");
       const keys = { ...settings.keys };
       DIRECTIONS.forEach((dir) => {
         if (dir !== capturing && keys[dir] === key) keys[dir] = DEFAULT_KEYS[dir];
@@ -45,6 +53,7 @@ export default function ControlsSection() {
 
   const resetKeys = () => {
     setCapturing(null);
+    setCaptureError("");
     update({ keys: { ...DEFAULT_KEYS } });
   };
 
@@ -62,7 +71,7 @@ export default function ControlsSection() {
             </span>
             <button
               type="button"
-              onClick={() => setCapturing(capturing === dir ? null : dir)}
+              onClick={() => { setCaptureError(""); setCapturing(capturing === dir ? null : dir); }}
               className="chip hover:border-gold hover:text-gold"
             >
               {capturing === dir ? "Cancelar" : "Cambiar"}
@@ -77,9 +86,10 @@ export default function ControlsSection() {
         </button>
         {capturing ? (
           <p className="mt-2 font-body text-[0.76rem] text-gold">
-            Pulsa la tecla que quieras usar (Esc para cancelar).
+            Pulsa una tecla libre (Esc para cancelar). WASD, Espacio, E, P y 1–4 están reservadas.
           </p>
         ) : null}
+        {captureError ? <p role="alert" className="mt-2 font-body text-[0.76rem] text-crimson">{captureError}</p> : null}
       </div>
     </div>
   );
