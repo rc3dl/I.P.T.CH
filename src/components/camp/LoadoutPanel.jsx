@@ -31,6 +31,7 @@ function Slot({ children, active, onClick, title, empty = "—" }) {
 
 export default function LoadoutPanel({ profile, onSelectAmulet, onToggleConsumible, onToggleRelic }) {
   const aSlots = amuletSlots(profile);
+  const equippedAmulets = profile.loadout.amulets?.length ? profile.loadout.amulets : [profile.amulet || "semilla"];
   const rSlots = relicSlots(profile);
   const consum = profile.loadout.consumibles || [];
   const equippedRelics = profile.loadout.relics || [];
@@ -50,12 +51,12 @@ export default function LoadoutPanel({ profile, onSelectAmulet, onToggleConsumib
       <div className="mb-4">
         <div className="mb-2 flex items-baseline justify-between">
           <span className="label-pixel">Amuleto</span>
-          <span className="font-body text-[0.7rem] text-dim">{aSlots} ranura{aSlots > 1 ? "s" : ""}</span>
+          <span className="font-body text-[0.7rem] text-dim">{equippedAmulets.length}/{aSlots} equipadas</span>
         </div>
         <div className="flex flex-wrap gap-2">
           {Object.values(AMULETS).map((a) => {
             const unlocked = profile.amulets.includes(a.id);
-            const active = profile.amulet === a.id;
+            const active = equippedAmulets.includes(a.id);
             return (
               <button
                 key={a.id}
