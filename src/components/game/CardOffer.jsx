@@ -95,7 +95,7 @@ export default function CardOffer({ offer, rerolls, skipBonus, onPick, onReroll,
           <h2 className="title-pixel mt-3 text-[0.9rem] text-gold sm:text-[1.05rem]">Elige una carta</h2>
           <p className="mt-2 font-body text-[0.82rem] text-dim">
             Las mejoras duran toda la partida. Pulsa <b className="text-ink">1</b>,{" "}
-            <b className="text-ink">2</b> o <b className="text-ink">3</b>, o haz clic en una carta.
+            <b className="text-ink">2</b>, <b className="text-ink">3</b> o <b className="text-ink">4</b>, o haz clic en una carta.
           </p>
         </div>
 
