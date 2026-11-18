@@ -31,9 +31,11 @@ const STEPS = [
 ];
 
 const CONTROLS = [
-  ["Flechas / WASD", "Girar la serpiente"],
-  ["1 · 2 · 3", "Usar habilidad (o elegir carta en una oferta)"],
-  ["Espacio / Esc", "Pausa"],
+  ["Flechas / WASD / asignadas", "Girar la serpiente"],
+  ["1 · 2 · 3 · 4", "Elegir carta durante una oferta"],
+  ["1 · 2", "Activar una de las dos habilidades durante la partida"],
+  ["Espacio / E", "Activar habilidades"],
+  ["Esc / P", "Pausar la partida"],
   ["Deslizar / cruceta", "Girar en móvil"],
 ];
 
