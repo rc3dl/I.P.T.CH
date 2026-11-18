@@ -219,7 +219,7 @@ export function buildLevel(level, challenge = false) {
 
   const edge = HAZARD_EDGE[safeLevel] || "bottom";
   const obstacles = buildObstacles(safeLevel, size);
-  const initialBlocked = new Set(staticBlocked);
+  let initialBlocked = new Set(staticBlocked);
   obstacles.movers.forEach((m) => {
     const p = m.path[m.index];
     if (p) initialBlocked.add(key(p.x, p.y));
@@ -237,7 +237,8 @@ export function buildLevel(level, challenge = false) {
     obstacles.movers = [];
     obstacles.temps = [];
     obstacles.sweep = null;
-    start = findStart(grid, new Set(), size);
+    initialBlocked = new Set();
+    start = findStart(grid, initialBlocked, size);
   }
 
   const distances = bfs(grid, initialBlocked, start, size);
@@ -255,7 +256,9 @@ export function buildLevel(level, challenge = false) {
     }
   }
 
-  const freeCells = size * size - walls.length;
+  // Cuenta también las casillas ocupadas por obstáculos dinámicos al iniciar.
+  // Así el límite de crecimiento no promete espacio que el tablero no tiene.
+  const freeCells = size * size - initialBlocked.size;
   return {
     cols: size, rows: size, grid, walls, staticWalls: walls.map((p) => ({ ...p })),
     start: { x: start.x, y: start.y }, dir: { x: start.dir.x, y: start.dir.y },
