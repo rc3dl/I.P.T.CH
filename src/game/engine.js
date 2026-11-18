@@ -620,8 +620,12 @@ export function tick(run) {
     // Un segundo giro en cola puede rescatar el movimiento previsto.
     const alt = run.queue[0];
     if (alt) {
-      const ax = head.x + alt.x;
-      const ay = head.y + alt.y;
+      let ax = head.x + alt.x;
+      let ay = head.y + alt.y;
+      if (run.mod.wrap) {
+        ax = (ax + run.cols) % run.cols;
+        ay = (ay + run.rows) % run.rows;
+      }
       const safe = ax >= 0 && ay >= 0 && ax < run.cols && ay < run.rows &&
         !run.wallSet.has(cellKey(ax, ay)) && !bodyBlocks(run, ax, ay, false) &&
         !hazardCovered(run, ax, ay);
@@ -805,6 +809,9 @@ export function takeCard(run, cardId) {
 
   rebuildAbilities(run);
   collectMods(run);
+  // Las cartas que alteran hazardSlow/hazardFast deben surtir efecto
+  // durante el nivel actual, no esperar al siguiente.
+  run.hazard.interval = hazardInterval(run);
   updateValueProgress(run);
   run.offer = [];
   run.firstOffer = false;
