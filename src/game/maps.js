@@ -1,7 +1,7 @@
 // ============================================================================
-// MAPS — diez mapas manuales para 20×20 y sus versiones para el reto 16×16.
-// Se mantienen en coordenadas de cuadrícula; el renderer actual los escala.
-// Los peligros móviles y temporales se describen aquí, no en la interfaz.
+// MAPS — plantillas manuales 20×20 y 16×16, variadas con una semilla por partida.
+// Las transformaciones conservan dimensiones y conectividad; el inicio y la
+// salida vuelven a calcularse sobre cada variante para mantener rutas seguras.
 // ============================================================================
 import { CONFIG } from "./config";
 
@@ -82,6 +82,34 @@ const HAZARD_EDGE = {
 const key = (x, y) => x + "," + y;
 const DIRS = [{ x: 1, y: 0 }, { x: 0, y: 1 }, { x: -1, y: 0 }, { x: 0, y: -1 }];
 
+function seededRandom(seed) {
+  let state = (Number(seed) >>> 0) || 0x6d2b79f5;
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let value = state;
+    value = Math.imul(value ^ (value >>> 15), value | 1);
+    value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
+    return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** Refleja y rota una plantilla sin alterar el número de casillas. */
+function transformRows(rows, size, random) {
+  const rotations = Math.floor(random() * 4);
+  const mirror = random() < 0.5;
+  const grid = Array.from({ length: size }, () => Array(size).fill("."));
+  rows.forEach((line, y) => {
+    line.split("").forEach((cell, x) => {
+      if (cell !== "#") return;
+      let tx = mirror ? size - 1 - x : x;
+      let ty = y;
+      for (let i = 0; i < rotations; i += 1) [tx, ty] = [size - 1 - ty, tx];
+      grid[ty][tx] = "#";
+    });
+  });
+  return grid.map((row) => row.join(""));
+}
+
 function linePath(x1, y1, x2, y2) {
   const path = [];
   let x = x1;
@@ -99,37 +127,54 @@ function rect(x, y, w, h) {
   return Array.from({ length: w * h }, (_, i) => ({ x: x + (i % w), y: y + Math.floor(i / w) }));
 }
 
-function buildObstacles(level, size) {
+function buildObstacles(level, size, random) {
   const movers = [];
   const temps = [];
   let sweep = null;
 
   if (level === 7) {
-    if (size === 20) {
-      movers.push({ path: linePath(2, 5, 17, 5), interval: CONFIG.obstacles.moverInterval });
-      movers.push({ path: linePath(17, 14, 2, 14), interval: CONFIG.obstacles.moverInterval });
-    } else {
-      movers.push({ path: linePath(2, 4, 13, 4), interval: CONFIG.obstacles.moverInterval });
-      movers.push({ path: linePath(13, 11, 2, 11), interval: CONFIG.obstacles.moverInterval });
-    }
+    const upperY = (size === 20 ? 4 : 3) + Math.floor(random() * 3);
+    const lowerY = size - 7 + Math.floor(random() * 3);
+    movers.push({ path: linePath(2, upperY, size - 3, upperY), interval: CONFIG.obstacles.moverInterval });
+    movers.push({ path: linePath(size - 3, lowerY, 2, lowerY), interval: CONFIG.obstacles.moverInterval });
   }
 
   if (level === 8) {
-    const groups = size === 20
-      ? [rect(4, 4, 3, 2), rect(13, 4, 3, 2), rect(8, 13, 3, 2)]
-      : [rect(3, 3, 3, 2), rect(10, 3, 3, 2), rect(6, 11, 3, 2)];
-    groups.forEach((cells, i) => temps.push({ cells, state: "hidden", timer: i * 18 }));
+    const layouts = size === 20
+      ? [
+          [[4, 4], [13, 4], [8, 13]],
+          [[2, 6], [14, 6], [8, 13]],
+          [[4, 12], [13, 12], [8, 4]],
+          [[2, 3], [15, 10], [8, 15]],
+        ]
+      : [
+          [[3, 3], [10, 3], [6, 11]],
+          [[2, 5], [11, 7], [6, 12]],
+          [[3, 10], [10, 10], [6, 3]],
+          [[2, 3], [11, 9], [6, 12]],
+        ];
+    const selected = layouts[Math.floor(random() * layouts.length)];
+    selected.map(([x, y]) => rect(x, y, 3, 2))
+      .forEach((cells, i) => temps.push({ cells, state: "hidden", timer: i * 18 }));
   }
 
   if (level === 9) {
-    movers.push(size === 20
-      ? { path: linePath(2, 16, 17, 16), interval: CONFIG.obstacles.moverInterval }
-      : { path: linePath(2, 8, 13, 8), interval: CONFIG.obstacles.moverInterval });
+    const y = (size === 20 ? 14 : 6) + Math.floor(random() * 4);
+    movers.push({ path: linePath(2, y, size - 3, y), interval: CONFIG.obstacles.moverInterval });
   }
 
   if (level === 10) {
-    const gaps = size === 20 ? [3, 10, 15] : [2, 7, 11];
-    sweep = { x: -1, timer: 0, rest: 0, gapLen: size === 20 ? 5 : 4, gaps, gapIndex: 0, gapY: gaps[0] };
+    const gapLen = size === 20 ? 5 : 4;
+    const candidates = Array.from({ length: size - gapLen }, (_, i) => i + 1);
+    for (let i = candidates.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(random() * (i + 1));
+      [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
+    }
+    const gaps = [];
+    candidates.forEach((y) => {
+      if (gaps.length < 3 && gaps.every((other) => Math.abs(other - y) >= gapLen)) gaps.push(y);
+    });
+    sweep = { x: -1, timer: 0, rest: 0, gapLen, gaps, gapIndex: 0, gapY: gaps[0] };
   }
 
   movers.forEach((m) => { m.index = 0; m.direction = 1; m.timer = 0; });
@@ -194,10 +239,14 @@ function originDistance(x, y, size, edge) {
   return x;
 }
 
-export function buildLevel(level, challenge = false) {
+export function buildLevel(level, challenge = false, seed = 0) {
   const safeLevel = Math.max(1, Math.min(CONFIG.levels, Math.floor(Number(level) || 1)));
   const size = challenge ? CONFIG.challengeCols : CONFIG.cols;
-  const source = challenge ? MAP16[safeLevel] : MAP20[safeLevel];
+  const random = seededRandom((Number(seed) || 0) + safeLevel * 0x9e3779b9 + (challenge ? 0x85ebca6b : 0));
+  const baseSource = challenge ? MAP16[safeLevel] : MAP20[safeLevel];
+  const source = baseSource && safeLevel >= 3 && safeLevel <= 6
+    ? transformRows(baseSource, size, random)
+    : baseSource;
   let grid;
   try {
     grid = buildGrid(source || openRows(size), size);
@@ -218,7 +267,7 @@ export function buildLevel(level, challenge = false) {
   }
 
   const edge = HAZARD_EDGE[safeLevel] || "bottom";
-  const obstacles = buildObstacles(safeLevel, size);
+  const obstacles = buildObstacles(safeLevel, size, random);
   let initialBlocked = new Set(staticBlocked);
   obstacles.movers.forEach((m) => {
     const p = m.path[m.index];
