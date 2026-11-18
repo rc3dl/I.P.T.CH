@@ -64,8 +64,8 @@ const WALLS_B16 = [
 ];
 const CORRIDORS16 = [
   "................",".####.####.####.","................","................",
-  ".##.####.####.##.","................","................",".####.####.####.",
-  "................","................",".##.####.####.##.","................",
+  ".##.####.###.##.","................","................",".####.####.####.",
+  "................","................",".##.####.###.##.","................",
   "................",".####.####.####.","................","................",
 ];
 const MAP16 = {
@@ -187,10 +187,11 @@ function bfs(grid, blocked, start, size) {
 }
 
 function originDistance(x, y, size, edge) {
-  if (edge === "bottom") return y;
-  if (edge === "top") return size - 1 - y;
-  if (edge === "right") return x;
-  return size - 1 - x;
+  // El portal se coloca en el lado opuesto al borde por el que entra el peligro.
+  if (edge === "bottom") return size - 1 - y;
+  if (edge === "top") return y;
+  if (edge === "right") return size - 1 - x;
+  return x;
 }
 
 export function buildLevel(level, challenge = false) {

@@ -144,12 +144,14 @@ function ditherPattern(ctx, a, b) {
 
 // ---------------------------------------------------------------- dibujo
 function drawBackground(ctx, pal, cols = 20, rows = 20) {
+  const width = cols * TILE;
+  const height = rows * TILE;
   ctx.fillStyle = pal.bg;
-  ctx.fillRect(0, 0, BOARD_PX, BOARD_PX);
+  ctx.fillRect(0, 0, width, height);
 
   ctx.fillStyle = ditherPattern(ctx, pal.bg, pal.bg2);
   ctx.globalAlpha = 0.85;
-  ctx.fillRect(0, 0, BOARD_PX, BOARD_PX);
+  ctx.fillRect(0, 0, width, height);
   ctx.globalAlpha = 1;
 
   ctx.strokeStyle = pal.grid;
@@ -216,65 +218,72 @@ function drawFloorDecor(ctx, pal, cols = 20, rows = 20) {
 }
 
 /** Oscurece los bordes: el tablero gana profundidad sin recargar. */
-function drawVignette(ctx) {
-  const grad = ctx.createRadialGradient(BOARD_PX / 2, BOARD_PX / 2, BOARD_PX * 0.25, BOARD_PX / 2, BOARD_PX / 2, BOARD_PX * 0.78);
+function drawVignette(ctx, cols = 20, rows = 20) {
+  const width = cols * TILE;
+  const height = rows * TILE;
+  const radius = Math.max(width, height);
+  const grad = ctx.createRadialGradient(width / 2, height / 2, radius * 0.25, width / 2, height / 2, radius * 0.78);
   grad.addColorStop(0, "rgba(0,0,0,0)");
   grad.addColorStop(1, "rgba(0,0,0,0.55)");
   ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, BOARD_PX, BOARD_PX);
+  ctx.fillRect(0, 0, width, height);
 }
 
 function drawHazard(ctx, run, pal, time) {
   const h = run.hazard;
+  const width = run.cols * TILE;
+  const height = run.rows * TILE;
+  const horizontal = h.edge === "top" || h.edge === "bottom";
+  const alongSize = horizontal ? width : height;
+  const depthSize = h.rows * TILE;
+
   if (!h || h.rows <= 0) {
-    // Aviso antes del primer avance.
-    if (h && h.clock > Math.max(2, h.interval - 6)) {
-      drawWarningBand(ctx, run, pal, time);
-    }
+    if (h && h.clock > Math.max(2, h.interval - 6)) drawWarningBand(ctx, run, pal, time);
     return;
   }
+
   const wobble = Math.sin(time / 220) * 1.5;
   ctx.fillStyle = pal.hazard;
   ctx.globalAlpha = 0.92;
-  if (h.edge === "top") ctx.fillRect(0, 0, BOARD_PX, h.rows * TILE + wobble);
-  if (h.edge === "bottom") ctx.fillRect(0, BOARD_PX - h.rows * TILE + wobble, BOARD_PX, h.rows * TILE);
-  if (h.edge === "left") ctx.fillRect(0, 0, h.rows * TILE + wobble, BOARD_PX);
-  if (h.edge === "right") ctx.fillRect(BOARD_PX - h.rows * TILE + wobble, 0, h.rows * TILE, BOARD_PX);
+  if (h.edge === "top") ctx.fillRect(0, 0, width, depthSize + wobble);
+  if (h.edge === "bottom") ctx.fillRect(0, height - depthSize + wobble, width, depthSize);
+  if (h.edge === "left") ctx.fillRect(0, 0, depthSize + wobble, height);
+  if (h.edge === "right") ctx.fillRect(width - depthSize + wobble, 0, depthSize, height);
   ctx.globalAlpha = 1;
 
-  // Textura de roca/magma
+  // Textura de roca/magma, calculada con las dimensiones del tablero activo.
   ctx.fillStyle = pal.hazardTop;
   ctx.globalAlpha = 0.14;
   for (let i = 0; i < h.rows * 6; i += 1) {
-    const s = ((i * 977) % 320);
-    const t = ((i * 613) % Math.max(1, h.rows * TILE));
-    if (h.edge === "top") ctx.fillRect(s, t, 6, 2);
-    if (h.edge === "bottom") ctx.fillRect(s, BOARD_PX - t, 6, 2);
-    if (h.edge === "left") ctx.fillRect(t, s, 2, 6);
-    if (h.edge === "right") ctx.fillRect(BOARD_PX - t, s, 2, 6);
+    const along = (i * 977) % Math.max(1, alongSize);
+    const depth = (i * 613) % Math.max(1, depthSize);
+    if (h.edge === "top") ctx.fillRect(along, depth, 6, 2);
+    if (h.edge === "bottom") ctx.fillRect(along, height - depth, 6, 2);
+    if (h.edge === "left") ctx.fillRect(depth, along, 2, 6);
+    if (h.edge === "right") ctx.fillRect(width - depth, along, 2, 6);
   }
   ctx.globalAlpha = 1;
 
-  // Chispas que recorren la superficie del peligro.
+  // Chispas sobre el frente del peligro.
   for (let i = 0; i < 14; i += 1) {
-    const along = (i * 977 + Math.floor(time / 12)) % 320;
-    const depth = (i * 613 + Math.floor(time / 20)) % Math.max(1, h.rows * TILE);
+    const along = (i * 977 + Math.floor(time / 12)) % Math.max(1, alongSize);
+    const depth = (i * 613 + Math.floor(time / 20)) % Math.max(1, depthSize);
     ctx.fillStyle = i % 3 === 0 ? "#fff2c2" : pal.hazardTop;
     ctx.globalAlpha = 0.5 + (i % 2) * 0.35;
     if (h.edge === "top") ctx.fillRect(along, depth, 2, 2);
-    if (h.edge === "bottom") ctx.fillRect(along, BOARD_PX - depth, 2, 2);
+    if (h.edge === "bottom") ctx.fillRect(along, height - depth, 2, 2);
     if (h.edge === "left") ctx.fillRect(depth, along, 2, 2);
-    if (h.edge === "right") ctx.fillRect(BOARD_PX - depth, along, 2, 2);
+    if (h.edge === "right") ctx.fillRect(width - depth, along, 2, 2);
   }
   ctx.globalAlpha = 1;
 
-  // Borde brillante del frente
+  // Borde brillante del frente.
   ctx.fillStyle = pal.hazardTop;
   ctx.globalAlpha = 0.9;
-  if (h.edge === "top") ctx.fillRect(0, h.rows * TILE - 3 + wobble, BOARD_PX, 3);
-  if (h.edge === "bottom") ctx.fillRect(0, BOARD_PX - h.rows * TILE + wobble, BOARD_PX, 3);
-  if (h.edge === "left") ctx.fillRect(h.rows * TILE - 3 + wobble, 0, 3, BOARD_PX);
-  if (h.edge === "right") ctx.fillRect(BOARD_PX - h.rows * TILE + wobble, 0, 3, BOARD_PX);
+  if (h.edge === "top") ctx.fillRect(0, depthSize - 3 + wobble, width, 3);
+  if (h.edge === "bottom") ctx.fillRect(0, height - depthSize + wobble, width, 3);
+  if (h.edge === "left") ctx.fillRect(depthSize - 3 + wobble, 0, 3, height);
+  if (h.edge === "right") ctx.fillRect(width - depthSize + wobble, 0, 3, height);
   ctx.globalAlpha = 1;
 
   drawWarningBand(ctx, run, pal, time);
@@ -284,14 +293,16 @@ function drawWarningBand(ctx, run, pal, time) {
   const h = run.hazard;
   const urgent = h.clock > Math.max(1, h.interval - 6);
   if (!urgent) return;
+  const width = run.cols * TILE;
+  const height = run.rows * TILE;
   const pulse = 0.18 + Math.abs(Math.sin(time / 130)) * 0.35;
   ctx.fillStyle = pal.hazardTop;
   ctx.globalAlpha = pulse;
   const next = h.rows;
-  if (h.edge === "top") ctx.fillRect(0, next * TILE, BOARD_PX, TILE);
-  if (h.edge === "bottom") ctx.fillRect(0, BOARD_PX - (next + 1) * TILE, BOARD_PX, TILE);
-  if (h.edge === "left") ctx.fillRect(next * TILE, 0, TILE, BOARD_PX);
-  if (h.edge === "right") ctx.fillRect(BOARD_PX - (next + 1) * TILE, 0, TILE, BOARD_PX);
+  if (h.edge === "top") ctx.fillRect(0, next * TILE, width, TILE);
+  if (h.edge === "bottom") ctx.fillRect(0, height - (next + 1) * TILE, width, TILE);
+  if (h.edge === "left") ctx.fillRect(next * TILE, 0, TILE, height);
+  if (h.edge === "right") ctx.fillRect(width - (next + 1) * TILE, 0, TILE, height);
   ctx.globalAlpha = 1;
 }
 
@@ -455,7 +466,7 @@ function drawSnake(ctx, run, time) {
   if (run.status.dash > 0) {
     ctx.globalAlpha = 0.18;
     ctx.fillStyle = "#5ad1e6";
-    ctx.fillRect(0, 0, BOARD_PX, BOARD_PX);
+    ctx.fillRect(0, 0, run.cols * TILE, run.rows * TILE);
     ctx.globalAlpha = 1;
   }
 }
@@ -490,7 +501,7 @@ export function draw(ctx, run, fx, time) {
   drawPortal(ctx, run, pal, time);
   drawApples(ctx, run, time);
   drawSnake(ctx, run, time);
-  drawVignette(ctx);
+  drawVignette(ctx, run.cols, run.rows);
   drawParticles(ctx, fx?.particles || []);
 
   // Muerte: marca la casilla del golpe

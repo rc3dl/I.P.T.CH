@@ -23,9 +23,9 @@
 // que cambian las cartas, las reliquias o el nivel (collectMods).
 // ============================================================================
 
-import { CONFIG, baseSpeed, biomeForLevel, targetFor, targetValueFor, zoneForLevel } from "./config";
+import { CONFIG, baseSpeed, biomeForLevel, targetFor, zoneForLevel } from "./config";
 import { buildLevel } from "./maps";
-import { BIOMES, CARDS, CARD_LIST, RELICS, cardData, cardMax, modsOf } from "./content";
+import { CARDS, CARD_LIST, RELICS, cardData, cardMax, modsOf } from "./content";
 // buildLevel aporta el mapa manual, los obstáculos temporales y la geometría segura.
 
 export const DIRS = {
