@@ -55,9 +55,11 @@ espacio (slots de reliquia y consumible), cartas (mejor oferta).
 2. **Las cartas no cambian reglas, cambian multiplicadores.** Excepción: las
    malditas, que sí pueden alterar el peligro.
 3. **El jugador nunca debe morir sin entender por qué.** De ahí el aviso previo
-   del peligro (`CONFIG.hazard.warn`) y el margen de gracia (`graceMs`).
-4. **La dificultad sube por dos vías**: velocidad (+0.22 por nivel) y peligro
-   más frecuente (−1.7 ticks por nivel, mínimo 13).
+   del peligro (`CONFIG.hazard.warn`) y el margen de gracia (`CONFIG.graceMs`),
+   ampliado por las mejoras que multiplican `grace`.
+4. **La dificultad escala por zonas**: la velocidad base es 7 tps en Pradera y
+   8 tps en Cuevas; el intervalo del peligro baja 2 ticks por nivel hasta un
+   mínimo de 18, con un factor adicional en la zona de Cuevas.
 
 ## Cómo probar un cambio de balance
 
