@@ -431,21 +431,30 @@ export function initLevel(run, level) {
   return run;
 }
 function rebuildAbilities(run) {
+  const previous = new Map((run.abilities || []).map((ability) => [ability.cardId, ability]));
   run.abilities = run.cards
     .map((c) => {
       const def = CARDS[c.id];
       if (!def || def.kind !== "active") return null;
       const data = cardData(c.id, c.level);
+      const old = previous.get(c.id);
+      const usesMax = data.uses ?? null;
+      const usesLeft = usesMax === null
+        ? null
+        : old && old.usesLeft !== null
+          ? Math.min(usesMax, old.usesLeft + Math.max(0, usesMax - (old.usesMax ?? usesMax)))
+          : usesMax;
+      const cdMax = data.cd || 0;
       return {
         cardId: c.id,
         name: def.name,
         icon: def.icon,
         ability: def.ability,
         dur: data.dur || 0,
-        cdMax: data.cd || 0,
-        cd: 0,
-        usesMax: data.uses ?? null,
-        usesLeft: data.uses ?? null,
+        cdMax,
+        cd: old ? Math.min(Math.max(0, old.cd || 0), cdMax) : 0,
+        usesMax,
+        usesLeft,
       };
     })
     .filter(Boolean);
