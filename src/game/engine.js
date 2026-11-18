@@ -484,6 +484,7 @@ export function createRun(options = {}) {
     combo: 0,
     comboTimer: 0,
     cards: [],
+    offer: [],
     abilities: [],
     status: { shield: 0, dash: 0, brake: 0, invuln: 0 },
     relics: options.relics || [],
