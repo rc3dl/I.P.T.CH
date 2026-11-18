@@ -22,11 +22,14 @@ transferir una partida, exporta una copia JSON en el origen e impórtala en dest
 - Windows 10/11 de 64 bits para generar la versión de escritorio.
 - Android Studio y SDK Android para compilar la app móvil.
 
-## Preparar el proyecto en otro equipo
-1. Descarga el repositorio o clona la rama main.
-2. Abre una terminal en la carpeta.
-3. Instala dependencias con npm install.
-4. Ejecuta npm run build para comprobar la compilación local.
+## Preparar y probar el proyecto en otro equipo
+1. Descarga el repositorio o clona la rama main y extrae el ZIP.
+2. Abre PowerShell o una terminal dentro de la carpeta del proyecto.
+3. Instala las dependencias con `npm install`.
+4. Para probar el juego en el navegador, ejecuta `npm run dev`.
+5. Abre en el navegador la dirección que muestra Vite (por defecto `http://127.0.0.1:5173`).
+
+**Importante:** no abras `index.html` con doble clic desde el Explorador. Es la entrada que Vite procesa; el proyecto necesita el servidor local para resolver React y los módulos. Para comprobar la versión compilada, ejecuta `npm run build` y luego `npm run preview`.
 
 ## Windows
 Modo desarrollo:
