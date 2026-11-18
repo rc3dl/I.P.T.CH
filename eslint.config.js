@@ -19,4 +19,12 @@ export default [
       "no-unused-vars": ["warn", { argsIgnorePattern: "^_", varsIgnorePattern: "^_" }],
     },
   },
+  {
+    files: ["electron/**/*.cjs"],
+    languageOptions: {
+      // Los procesos principales de Electron se ejecutan en Node, no en el navegador.
+      globals: globals.node,
+      parserOptions: { ecmaVersion: "latest", sourceType: "commonjs" },
+    },
+  },
 ];
