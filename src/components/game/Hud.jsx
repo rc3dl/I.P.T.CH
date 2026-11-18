@@ -29,7 +29,7 @@ export default function Hud({ snap, showHints = true }) {
 
   const biome = BIOMES[snap.biome] || BIOMES.pradera;
   const hazardPct = snap.hazard.interval > 0 ? snap.hazard.clock / snap.hazard.interval : 0;
-  const lengthPct = snap.target > 0 ? Math.min(1, snap.length / snap.target) : 0;
+  const valuePct = snap.target > 0 ? Math.min(1, snap.value / snap.target) : 0;
   const near = hazardPct > 0.75;
 
   return (
@@ -46,13 +46,13 @@ export default function Hud({ snap, showHints = true }) {
 
         <div className="hud-cell min-w-[9rem] flex-1">
           <div className="flex items-baseline justify-between gap-2">
-            <span className="hud-key">Longitud</span>
+            <span className="hud-key">Valor total</span>
             <span className="hud-val text-[0.55rem]">
-              {snap.length}/{snap.target}
+              {fmt(snap.value)} / {fmt(snap.target)}
             </span>
           </div>
           <div className="meter">
-            <i style={{ width: `${lengthPct * 100}%` }} />
+            <i style={{ width: `${valuePct * 100}%` }} />
             {snap.portalOpen ? (
               <span className="meter-cap">
                 <span className="text-emerald-200">PORTAL ABIERTO →</span>
@@ -83,13 +83,19 @@ export default function Hud({ snap, showHints = true }) {
         </div>
       </div>
 
-      {(snap.shield > 0 || snap.combo > 2 || snap.status.dash || snap.status.brake) && (
+      <div className="flex flex-wrap items-center justify-center gap-1.5 text-[0.68rem] font-body text-dim">
+        <span className="chip">L {snap.length}</span>
+        <span className="chip">w {fmt(snap.weight)}</span>
+        <span className="chip">faltan {Math.max(0, snap.requiredLength - snap.length)}</span>
+      </div>
+
+      {(snap.shield > 0 || snap.combo > 1 || snap.status.dash || snap.status.brake) && (
         <div className="flex flex-wrap items-center gap-1.5">
           {snap.shield > 0 ? (
             <span className="chip border-cyan-400/60 text-cyan-300">⛨ {snap.shield} escudo</span>
           ) : null}
-          {snap.combo > 2 ? (
-            <span className="chip border-orange-400/60 text-orange-300">✹ racha ×{snap.combo}</span>
+          {snap.combo > 0 ? (
+            <span className="chip border-orange-400/60 text-orange-300">✹ racha ×{snap.combo} · ×{snap.combo >= 35 ? 10 : snap.combo >= 20 ? 5 : snap.combo >= 10 ? 3 : snap.combo >= 5 ? 2 : 1}</span>
           ) : null}
           {snap.status.dash ? <span className="chip text-cyan-200">➤ impulso</span> : null}
           {snap.status.brake ? <span className="chip text-dim">❙ freno</span> : null}
@@ -98,7 +104,7 @@ export default function Hud({ snap, showHints = true }) {
 
       {showHints ? (
         <p className="text-center font-body text-[0.72rem] text-dim/70">
-          El peligro avanza {EDGE_TEXT[snap.hazard.edge]} · llega a {snap.target} segmentos y cruza el portal
+          El peligro avanza {EDGE_TEXT[snap.hazard.edge]} · alcanza V / T y conserva al menos 5 segmentos para abrir la trampilla
         </p>
       ) : null}
     </div>

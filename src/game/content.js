@@ -458,7 +458,7 @@ export function modsOf(entries) {
       if (k === "growth" || k === "goldGrowth" || k === "interest" || k === "proximity" ||
           k === "exitBonus" || k === "shieldStart" || k === "freezeStart" || k === "perApple" ||
           k === "segBonus" || k === "target" || k === "offer" || k === "reroll" ||
-          k === "magnet" || k === "wrap" || k === "showExit") {
+          k === "appetite" || k === "magnet" || k === "wrap" || k === "showExit") {
         out[k] = (out[k] || 0) + v;
       } else {
         // multiplicadores: se acumulan de forma multiplicativa

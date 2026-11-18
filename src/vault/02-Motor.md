@@ -1,63 +1,25 @@
 # 02 · Motor
 
-Archivo: `src/game/engine.js`. Reglas puras, sin dibujo y sin guardado.
+Archivo: src/game/engine.js. Reglas de cuadrícula, valor, economía y peligros.
 
-## El tick
+## Movimiento
+- Tablero normal 20×20; desafío 16×16.
+- Dos giros anticipados, sin inversión de 180 grados.
+- La cola libera su casilla dentro del mismo tick.
+- Velocidad inicial 5,5 tps; sube suavemente hasta 7 (Pradera) o 8 (Cuevas)
+  durante 15 segundos al comenzar la partida.
+- Espacio/E activan habilidades; Escape/P pausa.
 
-Un **tick** = un paso de la serpiente. La velocidad se mide en ticks por segundo:
+## Valor
+L = segmentos físicos. w = valor por segmento. V = L × w.
+T = 10 × 3^(nivel−1). La trampilla abre con V ≥ T y L ≥ 5, permanece abierta
+y limita T si el requisito supera el 25 % de casillas libres.
 
-```
-tps = baseSpeed(nivel) × mod.speed × (impulso ? 1,5 : 1) × (freno ? 0,5 : 1)
-```
+## Manzanas, combos y monedas
+Una manzana normal siempre está disponible; las doradas tienen 8 % de aparición
+y caducan a 60 ticks; las cristalinas 3 % y caducan a 80. El combo dura 25 ticks,
+con multiplicadores ×1/×2/×3/×5/×10. La selección de cartas pausa ese reloj.
 
-`RunScreen` acumula tiempo real y ejecuta `tick()` tantas veces como haga falta.
-Si el jugador pulsa dos flechas muy rápido, se guardan en `run.queue` (máximo 2).
-
-## Orden de un tick
-
-1. Bajar recargas de habilidades y contadores (impulso, freno, combo).
-2. Aplicar el giro pendiente (no se permite girar 180°).
-3. Calcular la casilla destino.
-4. Colisiones: borde, muro, cuerpo, peligro.
-5. Mover: quitar la cola salvo que haya manzana.
-6. Comer (monedas + segmentos) y generar otra manzana.
-7. Avanzar el reloj del peligro.
-8. Caducar manzanas viejas.
-9. Comprobar el portal.
-
-## Margen de gracia
-
-Si el destino choca pero hay un giro en cola que lo salva, se aplica ese giro.
-Es el equivalente a "coyote time" en plataformas: perdona el clic tardío.
-
-## El peligro (derrumbe / lava)
-
-- Elige un borde al azar al empezar el nivel.
-- Cada `hazard.interval` ticks cubre una fila entera.
-- `warn` = ticks de aviso: el renderizador pinta la siguiente fila pulsando.
-- Si la cabeza queda cubierta: fin de partida.
-- El escudo te salva una vez y empuja el frente 2 filas hacia atrás.
-
-## Monedas
-
-```
-monedas = base(kind) × cercanía × combo × mod.coins × (1 + perApple·manzanas) × (1 + segBonus·longitud)
-```
-
-- `base`: normal 1, dorada 5, cristalina 3.
-- `cercanía`: ×1,35 si la manzana cae a 4 casillas o menos del frente.
-- `combo`: ×1,6 / ×2,2 / ×3 según la racha.
-- Al superar el nivel se suma `12 × nivel + interés + botín de salida`.
-
-## Cartas
-
-- Una oferta cada 4 manzanas (`CONFIG.cards.every`).
-- Máximo 3 cartas activas distintas; cada carta llega a nivel III.
-- 12 % de probabilidad de que una carta sea **maldita** (mucho poder, un precio).
-- Las ofertas se pueden relanzar si tienes relanzamientos.
-
-## Fases
-
-`play` → `offer` → `play` → `clear` → nivel siguiente → … → `won` / `dead`.
-
-Ver también: [[03-Contenido]] · [[01-Arquitectura]].
+## Mapas
+Diez mapas manuales, obstáculos móviles (7 y 9), temporales con aviso (8) y un
+barredor con brecha (10). El modo reto usa 16×16; la campaña normal usa 20×20.

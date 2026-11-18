@@ -25,6 +25,7 @@ import { particlesScale } from "@/game/settings";
 import { useSettings } from "@/lib/settings-store";
 import { CARDS, RELICS } from "@/game/content";
 import { CONFIG } from "@/game/config";
+import { fmt } from "@/game/format";
 import Board from "@/components/game/Board";
 import Hud from "@/components/game/Hud";
 import SkillBar from "@/components/game/SkillBar";
@@ -41,7 +42,12 @@ function snapshotOf(run) {
     coins: run.coins,
     levelCoins: run.levelCoins,
     length: run.snake.length,
+    value: run.value,
+    weight: run.weight,
     target: run.target,
+    requiredLength: run.requiredLength,
+    cols: run.cols,
+    rows: run.rows,
     shield: run.status.shield,
     combo: run.combo,
     portalOpen: run.portal.open,
@@ -306,7 +312,12 @@ export default function RunScreen() {
         turn(run, dir);
         return;
       }
-      if (k === " " || k === "escape") {
+      if (k === " " || k === "e") {
+        e.preventDefault();
+        if (run.phase === "play" && !pausedRef.current) handleAbility(k === " " ? 0 : 1);
+        return;
+      }
+      if (k === "escape" || k === "p") {
         e.preventDefault();
         if (run.phase === "play") togglePause();
         return;
@@ -334,7 +345,7 @@ export default function RunScreen() {
           ← Campamento
         </button>
         <div className="flex items-center gap-2">
-          <span className="chip animate-blink text-dim/80">ESPACIO · pausa</span>
+          <span className="chip animate-blink text-dim/80">ESPACIO / E · habilidad</span>
           <button onClick={togglePause} className="chip hover:border-gold hover:text-gold" disabled={phase !== "play"}>
             ❙❙ Pausa
           </button>
@@ -411,7 +422,7 @@ export default function RunScreen() {
           ) : null}
 
           <p className="px-1 font-body text-[0.74rem] leading-snug text-dim/60">
-            Objetivo: llegar a {snap?.target || 5} segmentos y cruzar el portal. El peligro no espera.
+            Objetivo: alcanzar {snap?.requiredLength || 5} segmentos ({fmt(snap?.value || 0)} / {fmt(snap?.target || 0)} de valor) y cruzar la trampilla.
           </p>
         </aside>
       </div>

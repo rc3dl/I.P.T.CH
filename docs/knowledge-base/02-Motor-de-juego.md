@@ -1,90 +1,34 @@
 # Motor de juego
 
-`src/game/engine.js` — reglas puras, sin DOM. Cada función recibe `run` (objeto
-mutable) y devuelve el mismo `run` para encadenar.
+src/game/engine.js mantiene un objeto run mutable. Los estados son play, offer,
+clear, dead y won. Las elecciones de cartas y los resultados detienen los ticks.
 
-## Ciclo de vida de una partida
+## Movimiento
+- Cuadrícula de 20×20; reto opcional 16×16.
+- Dos giros anticipados, sin giro de 180 grados.
+- La colisión con la cola es válida si esa cola abandona la celda en el mismo tick.
+- La adaptación de velocidad comienza en 5,5 tps y alcanza 7 tps en Pradera o
+  8 tps en Cuevas durante los primeros 15 segundos de la partida.
+- Espacio y E activan las dos habilidades activas; Escape/P pausa.
 
-```mermaid
-stateDiagram-v2
-  [*] --> play: createRun()
-  play --> offer: 4 manzanas
-  offer --> play: takeCard / skipOffer
-  play --> clear: longitud objetivo + portal
-  clear --> play: continueRun() (siguiente nivel)
-  play --> dead: choque o peligro
-  clear --> won: nivel 10 superado
-  dead --> [*]
-  won --> [*]
-```
+## Valor y salida
+L es el número real de segmentos. w es el valor de cada segmento:
+w = valor permanente × 2^(nivel-1) × multiplicadores de carta/consumible.
+V = L × w. El objetivo T = 10 × 3^(nivel-1), ajustado si el tamaño de arena
+exigiría más del 25 % de las casillas libres. La trampilla se abre cuando V ≥ T
+y L ≥ 5 y permanece abierta hasta el final del nivel.
 
-Fases reales: `play`, `offer`, `clear`, `dead`, `won`.
+## Manzanas y economía
+Hay una manzana normal garantizada. Las especiales son doradas (8 %, 60 ticks)
+y cristalinas (3 %, 80 ticks). Se colocan en celdas libres, conectadas y con
+espacio de maniobra. Los combos se miden en ticks y no avanzan mientras se
+elige una carta. La recompensa combina tipo, combo, mejoras, zona y desafío.
 
-## El tick
+## Mapas y peligros
+Los mapas 1–10 son manuales. Los niveles 7 y 9 usan obstáculos móviles, el 8
+muros temporales con aviso, y el 10 un barredor con brecha. El reto usa mapas
+16×16; el juego normal usa 20×20. Los cinco biomas visuales se conservan.
 
-`tick(run)` hace, en este orden:
-
-1. Consume la cola de giros (`queue`), máximo 2 pendientes.
-2. Comprueba el peligro: si cubre la nueva cabeza → muerte.
-3. Detecta manzanas, aplica crecimiento y monedas.
-4. Actualiza racha (combo) y avanza el reloj del peligro.
-5. Recalcula velocidad (`runTps`).
-
-`runTps(run)` = `baseSpeed(level) × mod.speed`, con límites en `CONFIG.speed`.
-
-## Peligro
-
-El peligro es una **fila/columna que avanza** desde un borde.
-
-| Campo | Significado |
-| --- | --- |
-| `edge` | Borde por el que entra (`top`, `bottom`, `left`, `right`) |
-| `rows` | Filas ya cubiertas |
-| `clock` | Ticks desde el último avance |
-| `interval` | Ticks entre avances (`hazardInterval`) |
-| `freeze` | Ticks congelado por una carta |
-
-- `hazardCovered(run, x, y)` dice si una celda está tomada.
-- `hazardDistance(run, x, y)` devuelve la distancia al frente (bonus de monedas).
-- La carta/efecto *retroceso* resta filas (`rows`), nunca puede bajar de 0.
-
-## Economía de una manzana
-
-```
-monedas = CONFIG.apples.coins[kind]
-        × cercanía (1 + proximity si dist ≤ 4)
-        × combo (CONFIG.combo.tiers)
-        × cartas (mod.coins)
-        × árbol (mod.coins del perfil)
-        × reliquias
-```
-
-En código: `appleReward(run, apple)`. El redondeo ocurre al aplicar el resultado,
-no en cada manzana.
-
-## Cartas
-
-- `buildOffer(run)` genera 3 opciones (`CONFIG.cards.offerSize`).
-- Solo entran cartas no poseídas o mejorables (`cardMax` = 3 niveles).
-- Las **malditas** pueden sustituir la última opción (`curseChance`).
-- `takeCard`, `skipOffer`, `rerollOffer` mutan `run` y llaman a `buildOffer`.
-
-Las cartas activas se limitan a `CONFIG.cards.maxActive` (3).
-
-## Habilidades
-
-- `activateAbility(run, index)` aplica el efecto de la carta de tipo habilidad.
-- Cooldown y usos viven en `run.abilities[i]`.
-- Nunca se llama desde dentro de un render: la UI la invoca desde el manejador
-  de teclado o el botón (ver [[12-Adr-decisiones]], ADR-002).
-
-## Fin de partida
-
-`runSummary(run)` produce el objeto que consume el guardado:
-`{ level, coins, maxLevel, won, cards }`. Es la única frontera entre partida y
-perfil → [[05-Guardado-y-perfil]].
-
-## Probar sin jugar
-
-En desarrollo, `RunScreen` expone `window.__run` para inspeccionar el estado
-desde la consola. Solo existe con `import.meta.env.DEV`.
+## Resultados
+El desglose separa monedas de manzanas, combos, niveles y victoria. El perfil
+persiste con la clave y versión existentes; no se reinicia ni se cambia su formato.

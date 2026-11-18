@@ -62,6 +62,16 @@ export default function GameOverOverlay({ run, gain, onRetry, onMenu }) {
           </div>
         </div>
 
+        {run.breakdown ? (
+          <div className="mx-auto mt-4 max-w-sm space-y-1 rounded-none border-2 border-[#3d3468] bg-[#100d22] p-3 text-left font-body text-[0.78rem]">
+            <div className="label-pixel mb-2 text-[0.4rem]">Desglose de monedas</div>
+            <div className="flex justify-between gap-3"><span>Manzanas</span><b className="text-ink">◈ {fmt(run.breakdown.apples || 0)}</b></div>
+            <div className="flex justify-between gap-3"><span>Combos</span><b className="text-ink">◈ {fmt(run.breakdown.combo || 0)}</b></div>
+            <div className="flex justify-between gap-3"><span>Niveles</span><b className="text-ink">◈ {fmt(run.breakdown.levels || 0)}</b></div>
+            <div className="flex justify-between gap-3"><span>Victoria</span><b className="text-ink">◈ {fmt(run.breakdown.victory || 0)}</b></div>
+          </div>
+        ) : null}
+
         {run.cards.length > 0 ? (
           <div className="mx-auto mt-4 max-w-md">
             <div className="label-pixel mb-2 text-[0.4rem]">Cartas de la partida</div>

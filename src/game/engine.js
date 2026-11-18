@@ -23,9 +23,10 @@
 // que cambian las cartas, las reliquias o el nivel (collectMods).
 // ============================================================================
 
-import { CONFIG, baseSpeed, biomeForLevel, targetFor } from "./config";
+import { CONFIG, baseSpeed, biomeForLevel, targetFor, targetValueFor, zoneForLevel } from "./config";
+import { buildLevel } from "./maps";
 import { BIOMES, CARDS, CARD_LIST, RELICS, cardData, cardMax, modsOf } from "./content";
-import { buildMap } from "./maps";
+// buildLevel aporta el mapa manual, los obstáculos temporales y la geometría segura.
 
 export const DIRS = {
   up: { x: 0, y: -1 },
@@ -59,10 +60,14 @@ export function hazardDistance(run, x, y) {
 }
 
 export function runTps(run) {
-  let tps = baseSpeed(run.level) * (run.mod.speed || 1);
+  const ramp = clamp((run.startupElapsedMs || 0) / CONFIG.speed.rampMs, 0, 1);
+  const target = baseSpeed(run.level);
+  let tps = CONFIG.speed.start + (target - CONFIG.speed.start) * ramp;
+  tps *= run.mod.speed || 1;
   if (run.status.dash > 0) tps *= 1.5;
   if (run.status.brake > 0) tps *= 0.5;
-  return clamp(tps, 1.5, 22);
+  if (run.status.invuln > 0) tps *= CONFIG.shield.slowMultiplier;
+  return clamp(tps, CONFIG.speed.min, CONFIG.speed.max);
 }
 
 function notice(run, text, kind = "info") {
@@ -80,7 +85,7 @@ function collectMods(run) {
   if (run.amulet === "hierba" && run.level <= 3) entries.push({ speed: 0.85 });
   if (run.amulet === "brasa") entries.push({ reroll: 2 });
 
-  if (run.consumibles.includes("pocima") && run.level <= 3) entries.push({ coins: 1.5 });
+  if (run.consumibles.includes("pocima") && run.level <= 3) entries.push({ weight: 1.5 });
   if (run.consumibles.includes("relanzar")) entries.push({ reroll: 1 });
   if (run.consumibles.includes("vela")) entries.push({ hazardSlow: 1.15 });
 
@@ -93,14 +98,13 @@ function collectMods(run) {
     entries.push(data);
   });
 
-  if (run.challenge) entries.push({ coins: 1.4, hazardFast: 0.85 });
-
   const m = modsOf(entries);
   const d = {
-    coins: 1, gold: 1, crystal: 1, hazardSlow: 1, hazardFast: 1, speed: 1, grace: 1, combo: 1,
-    shieldStart: 0, freezeStart: 0, interest: 0, proximity: 0, exitBonus: 0, growth: 0,
-    goldGrowth: 0, perApple: 0, segBonus: 0, target: 0, offer: 0, reroll: 0,
-    pushback: 0, magnet: 0, wrap: 0, showExit: 0,
+    coins: 1, gold: 1, crystal: 1, weight: 1, valueBase: 1,
+    hazardSlow: 1, hazardFast: 1, speed: 1, grace: 1, combo: 1,
+    appetite: 0, shieldStart: 0, freezeStart: 0, interest: 0, proximity: 0,
+    exitBonus: 0, growth: 0, goldGrowth: 0, perApple: 0, segBonus: 0,
+    target: 0, offer: 0, reroll: 0, pushback: 0, magnet: 0, wrap: 0, showExit: 0,
   };
   Object.entries(m).forEach(([k, v]) => {
     if (!(k in d)) return;
@@ -113,100 +117,294 @@ function collectMods(run) {
 function hazardInterval(run) {
   const raw = CONFIG.hazard.interval - CONFIG.hazard.intervalPerLevel * (run.level - 1);
   const base = Math.max(CONFIG.hazard.minInterval, raw);
-  const biomeMult = BIOMES[run.biome]?.hazardSpeed || 1;
-  return Math.max(6, Math.round((base / biomeMult) * run.mod.hazardSlow * run.mod.hazardFast));
+  const zoneFactor = zoneForLevel(run.level) === "cave" ? CONFIG.hazard.caveIntervalMultiplier : 1;
+  return Math.max(6, Math.round(base * zoneFactor * run.mod.hazardSlow * run.mod.hazardFast));
 }
 
 // ------------------------------------------------------------------ generación
-function isFreeForApple(run, x, y) {
+function isFreeForApple(run, x, y, ignoreAppleId = null) {
   if (x < 0 || y < 0 || x >= run.cols || y >= run.rows) return false;
   if (run.wallSet.has(cellKey(x, y))) return false;
   if (run.snake.some((s) => s.x === x && s.y === y)) return false;
-  if (run.apples.some((a) => a.x === x && a.y === y)) return false;
+  if (run.apples.some((a) => a.id !== ignoreAppleId && a.x === x && a.y === y)) return false;
   if (run.portal.x === x && run.portal.y === y) return false;
-  if (hazardDistance(run, x, y) < 3) return false;
+  if (hazardDistance(run, x, y) < CONFIG.apples.hazardSafeDistance) return false;
   return true;
 }
 
-function randomFreeCell(run) {
-  for (let i = 0; i < 600; i += 1) {
-    const x = randInt(run.cols);
-    const y = randInt(run.rows);
-    if (run.wallSet.has(cellKey(x, y))) continue;
-    if (run.snake.some((s) => s.x === x && s.y === y)) continue;
-    if (run.portal.x === x && run.portal.y === y) continue;
-    if (hazardDistance(run, x, y) < 3) continue;
-    return { x, y };
-  }
-  return { x: 1, y: 1 };
-}
-
-function spawnApple(run, forceKind) {
-  if (run.apples.length >= CONFIG.apples.max) return;
-  let kind = forceKind || "normal";
-  if (!forceKind) {
-    const roll = Math.random();
-    const goldP = CONFIG.apples.goldChance * run.mod.gold;
-    const crystalP = CONFIG.apples.crystalChance * run.mod.crystal;
-    if (roll < crystalP) kind = "crystal";
-    else if (roll < crystalP + goldP) kind = "gold";
-  }
-  for (let i = 0; i < 300; i += 1) {
-    const x = randInt(run.cols);
-    const y = randInt(run.rows);
-    if (!isFreeForApple(run, x, y)) continue;
-    run.apples.push({ id: ++appleId, x, y, kind, ttl: CONFIG.apples.ttl });
-    return;
-  }
-}
-
-/** Busca un hueco de 3 casillas libres para que la serpiente nazca sin choques. */
-function findSpawn(run) {
-  const candidates = [];
-  for (let y = 1; y < run.rows - 1; y += 1) {
-    for (let x = 3; x < run.cols - 1; x += 1) {
-      const ok = [0, 1, 2].every((i) => !run.wallSet.has(cellKey(x - i, y)));
-      if (ok && hazardDistance(run, x, y) > 4) candidates.push({ x, y });
+function refreshObstacleWalls(run) {
+  const wallMap = new Map();
+  run.staticWalls.forEach((p) => wallMap.set(cellKey(p.x, p.y), p));
+  run.movers.forEach((m) => {
+    const p = m.path[m.index];
+    if (p) wallMap.set(cellKey(p.x, p.y), p);
+  });
+  run.temps.forEach((t) => {
+    if (t.state === "solid") t.cells.forEach((p) => wallMap.set(cellKey(p.x, p.y), p));
+  });
+  if (run.sweep && run.sweep.x >= 0) {
+    for (let y = 0; y < run.rows; y += 1) {
+      const inGap = y >= run.sweep.gapY && y < run.sweep.gapY + run.sweep.gapLen;
+      if (!inGap) wallMap.set(cellKey(run.sweep.x, y), { x: run.sweep.x, y });
     }
   }
-  if (!candidates.length) return { x: 10, y: 10 };
-  return candidates[randInt(candidates.length)];
+  run.wallSet = new Set(wallMap.keys());
+  run.walls = [...wallMap.values()];
+  run.warningCells = run.temps
+    .filter((t) => t.state === "warn")
+    .flatMap((t) => t.cells.map((p) => ({ ...p })));
+}
+
+function snakeOccupies(run, x, y) {
+  return run.snake.some((p) => p.x === x && p.y === y);
+}
+
+function obstacleCellIsOccupied(run, x, y) {
+  return snakeOccupies(run, x, y) ||
+    run.apples.some((a) => a.x === x && a.y === y) ||
+    (run.portal && run.portal.x === x && run.portal.y === y);
+}
+
+function stepObstacles(run) {
+  let changed = false;
+
+  run.movers.forEach((m) => {
+    if (m.path.length < 2) return;
+    m.timer += 1;
+    if (m.timer < m.interval) return;
+    m.timer = 0;
+    let next = m.index + m.direction;
+    if (next >= m.path.length) {
+      next = Math.max(0, m.path.length - 2);
+      m.direction = -1;
+    } else if (next < 0) {
+      next = Math.min(1, m.path.length - 1);
+      m.direction = 1;
+    }
+    const p = m.path[next];
+    if (!p || obstacleCellIsOccupied(run, p.x, p.y)) return;
+    m.index = next;
+    changed = true;
+  });
+
+  run.temps.forEach((t) => {
+    t.timer += 1;
+    if (t.state === "hidden" && t.timer >= CONFIG.obstacles.tempHidden) {
+      t.state = "warn";
+      t.timer = 0;
+      changed = true;
+      notice(run, "El muro temporal avisa antes de aparecer", "warning");
+      return;
+    }
+    if (t.state === "warn" && t.timer >= CONFIG.obstacles.tempWarn) {
+      const blocked = t.cells.some((p) => obstacleCellIsOccupied(run, p.x, p.y));
+      if (!blocked) {
+        t.state = "solid";
+        t.timer = 0;
+        changed = true;
+      } else {
+        // La cuenta se queda en el último tick de aviso; nunca aparece encima
+        // de la serpiente, el portal o una manzana.
+        t.timer = CONFIG.obstacles.tempWarn - 1;
+      }
+      return;
+    }
+    if (t.state === "solid" && t.timer >= CONFIG.obstacles.tempSolid) {
+      t.state = "hidden";
+      t.timer = 0;
+      changed = true;
+    }
+  });
+
+  if (run.sweep) {
+    const s = run.sweep;
+    if (s.x < 0) {
+      s.rest += 1;
+      if (s.rest >= CONFIG.obstacles.sweepRest) {
+        s.x = 0;
+        s.rest = 0;
+        changed = true;
+      }
+    } else {
+      s.timer += 1;
+      if (s.timer >= CONFIG.obstacles.sweepInterval) {
+        s.timer = 0;
+        const nextX = s.x + 1;
+        if (nextX >= run.cols) {
+          s.x = -1;
+          s.gapIndex = (s.gapIndex + 1) % s.gaps.length;
+          s.gapY = s.gaps[s.gapIndex];
+          changed = true;
+        } else {
+          let blocksSnake = false;
+          for (const p of run.snake) {
+            const inGap = p.y >= s.gapY && p.y < s.gapY + s.gapLen;
+            if (p.x === nextX && !inGap) { blocksSnake = true; break; }
+          }
+          // El barredor espera si la columna siguiente todavía está ocupada.
+          if (!blocksSnake) {
+            s.x = nextX;
+            changed = true;
+          }
+        }
+      }
+    }
+  }
+
+  if (changed) refreshObstacleWalls(run);
+}
+
+function reachableCells(run) {
+  const head = run.snake[0];
+  if (!head) return new Set();
+  const seen = new Set([cellKey(head.x, head.y)]);
+  const queue = [head];
+  let cursor = 0;
+  const snakeCells = new Set(run.snake.slice(1).map((p) => cellKey(p.x, p.y)));
+  // La cola se deja como paso potencial: sale de su celda en el siguiente tick.
+  if (run.snake.length) snakeCells.delete(cellKey(run.snake[run.snake.length - 1].x, run.snake[run.snake.length - 1].y));
+  while (cursor < queue.length) {
+    const p = queue[cursor++];
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const x = p.x + dx;
+      const y = p.y + dy;
+      const k = cellKey(x, y);
+      if (x < 0 || y < 0 || x >= run.cols || y >= run.rows || seen.has(k)) continue;
+      if (run.wallSet.has(k) || snakeCells.has(k) || hazardCovered(run, x, y)) continue;
+      seen.add(k);
+      queue.push({ x, y });
+    }
+  }
+  return seen;
+}
+
+function pickAppleCell(run) {
+  const reachable = reachableCells(run);
+  const candidates = [];
+  const fallback = [];
+  for (let y = 0; y < run.rows; y += 1) {
+    for (let x = 0; x < run.cols; x += 1) {
+      const k = cellKey(x, y);
+      if (!reachable.has(k) || !isFreeForApple(run, x, y)) continue;
+      let neighbours = 0;
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        if (isFreeForApple(run, x + dx, y + dy)) neighbours += 1;
+      }
+      if (neighbours >= CONFIG.apples.minFreeNeighbours) candidates.push({ x, y });
+      else fallback.push({ x, y });
+    }
+  }
+  const pool = candidates.length ? candidates : fallback;
+  return pool.length ? pool[randInt(pool.length)] : null;
+}
+
+function spawnApple(run, kind = "normal") {
+  if (run.apples.length >= CONFIG.apples.max) return null;
+  if (kind === "normal" && run.apples.some((a) => a.kind === "normal")) return null;
+  if (kind !== "normal") {
+    const specialCount = run.apples.filter((a) => a.kind !== "normal").length;
+    if (specialCount >= CONFIG.apples.maxSpecials) return null;
+  }
+  const cell = pickAppleCell(run);
+  if (!cell) return null;
+  const ttl = kind === "gold" ? CONFIG.apples.goldTtl : kind === "crystal" ? CONFIG.apples.crystalTtl : Infinity;
+  const apple = { id: ++appleId, x: cell.x, y: cell.y, kind, ttl };
+  run.apples.push(apple);
+  return apple;
+}
+
+function rollSpecialApple(run) {
+  const specials = run.apples.filter((a) => a.kind !== "normal").length;
+  if (specials >= CONFIG.apples.maxSpecials) return null;
+  const goldChance = clamp(CONFIG.apples.goldChance * (run.mod.gold || 1), 0, 1);
+  const crystalChance = clamp(CONFIG.apples.crystalChance * (run.mod.crystal || 1), 0, 1 - goldChance);
+  const roll = Math.random();
+  if (roll < goldChance) return spawnApple(run, "gold");
+  if (roll < goldChance + crystalChance) return spawnApple(run, "crystal");
+  return null;
+}
+
+function ensureNormalApple(run) {
+  if (!run.apples.some((a) => a.kind === "normal")) spawnApple(run, "normal");
+}
+
+function updateValueProgress(run) {
+  const weight = Math.min(CONFIG.value.cap, Math.max(0.01,
+    CONFIG.value.permanentBase *
+    (2 ** Math.max(0, run.level - 1)) *
+    (run.mod.valueBase || 1) *
+    (run.mod.weight || 1)
+  ));
+  const maxLength = Math.max(CONFIG.value.minLength, Math.floor(run.freeCells * CONFIG.value.maxLengthRatio));
+  const rawTarget = targetFor(run.level, Math.max(0, run.mod.target || 0) * weight);
+  const safeTarget = Math.min(rawTarget, weight * maxLength);
+  run.weight = weight;
+  run.target = safeTarget;
+  run.requiredLength = Math.max(CONFIG.value.minLength, Math.ceil(safeTarget / weight));
+  run.value = Math.min(CONFIG.value.cap, run.snake.length * weight);
+  if (!run.portal.open && run.snake.length >= CONFIG.value.minLength && run.value >= run.target - 1e-9) {
+    run.portal.open = true;
+    notice(run, "¡La trampilla se ha abierto!", "portal");
+  }
+}
+
+function appleCoinGain(run, apple) {
+  const base = Number(CONFIG.apples.coins[apple.kind]) || 1;
+  const distance = hazardDistance(run, apple.x, apple.y);
+  const proximity = distance <= 4 ? 1 + CONFIG.hazard.proximity + (run.mod.proximity || 0) : 1;
+  const appetite = 1 + Math.max(0, run.mod.appetite || 0) * 0.1;
+  const zone = CONFIG.economy.zone[zoneForLevel(run.level)] || 1;
+  const challenge = run.challenge ? CONFIG.economy.challengeMultiplier : 1;
+  const dash = run.status.dash > 0 ? 2 : 1;
+  const subtotal = base * proximity * (run.mod.coins || 1) * appetite * zone * challenge *
+    (1 + (run.mod.perApple || 0) * run.applesEaten) *
+    (1 + (run.mod.segBonus || 0) * run.snake.length) * dash;
+  const plain = Math.max(1, Math.round(subtotal));
+  const total = Math.max(plain, Math.round(subtotal * comboMult(run.combo)));
+  return { plain, total };
 }
 
 // -------------------------------------------------------------------- niveles
 export function initLevel(run, level) {
   run.level = level;
   run.biome = biomeForLevel(level);
-  run.walls = buildMap(level);
+  run.zone = zoneForLevel(level);
+  const map = buildLevel(level, run.challenge);
+  run.cols = map.cols;
+  run.rows = map.rows;
+  run.freeCells = map.freeCells;
+  run.staticWalls = map.staticWalls;
+  run.movers = map.movers;
+  run.temps = map.temps;
+  run.sweep = map.sweep;
+  run.walls = map.walls;
   run.wallSet = new Set(run.walls.map((w) => cellKey(w.x, w.y)));
   run.apples = [];
-  run.snake = [];
+  run.snake = [
+    { x: map.start.x, y: map.start.y },
+    { x: map.start.x - map.dir.x, y: map.start.y - map.dir.y },
+    { x: map.start.x - map.dir.x * 2, y: map.start.y - map.dir.y * 2 },
+  ];
   run.queue = [];
-  run.dir = DIRS.right;
-  run.portal = { x: 0, y: 0, open: false };
+  run.dir = map.dir;
+  run.portal = { x: map.exit.x, y: map.exit.y, open: false };
   run.hazard = {
-    edge: ["top", "bottom", "left", "right"][randInt(4)],
+    edge: map.edge,
     rows: 0,
     clock: 0,
-    interval: Math.max(6, CONFIG.hazard.interval - CONFIG.hazard.intervalPerLevel * (level - 1)),
+    interval: CONFIG.hazard.interval,
     freeze: 0,
   };
   run.levelCoins = 0;
   run.applesEaten = 0;
-  run.combo = 0;
-  run.comboTimer = 0;
+  // El combo y el contador total de manzanas persisten mientras el reloj está
+  // detenido entre niveles/ofertas; no se borran por reiniciar el tablero.
   run.notices = [];
   run.phase = "play";
   run.reason = null;
   run.deathAt = null;
   run.levelSummary = null;
 
-  const spawn = findSpawn(run);
-  run.snake = [
-    { x: spawn.x, y: spawn.y },
-    { x: spawn.x - 1, y: spawn.y },
-    { x: spawn.x - 2, y: spawn.y },
-  ];
   collectMods(run);
   run.status = {
     shield: run.challenge ? 0 : run.mod.shieldStart,
@@ -215,19 +413,13 @@ export function initLevel(run, level) {
     invuln: 0,
   };
 
-  // Portal lejos del jugador.
-  const far = randomFreeCell(run);
-  run.portal = { x: far.x, y: far.y, open: false };
-
+  refreshObstacleWalls(run);
   run.hazard.interval = hazardInterval(run);
   run.hazard.clock = 0;
   run.hazard.freeze = run.mod.freezeStart + (run.consumibles.includes("vela") ? 20 : 0);
 
-  run.target = targetFor(level, run.mod.target);
-  run.portal.open = run.snake.length >= run.target;
-
-  const startApples = run.level === 1 ? 2 : 3;
-  for (let i = 0; i < startApples; i += 1) spawnApple(run);
+  updateValueProgress(run);
+  spawnApple(run, "normal");
   if (run.level === 1 && run.consumibles.includes("manzana")) spawnApple(run, "gold");
 
   run.abilities.forEach((a) => {
@@ -236,7 +428,6 @@ export function initLevel(run, level) {
   });
   return run;
 }
-
 function rebuildAbilities(run) {
   run.abilities = run.cards
     .map((c) => {
@@ -268,7 +459,13 @@ export function createRun(options = {}) {
     cols: CONFIG.cols,
     rows: CONFIG.rows,
     walls: [],
+    staticWalls: [],
     wallSet: new Set(),
+    movers: [],
+    temps: [],
+    sweep: null,
+    warningCells: [],
+    freeCells: CONFIG.cols * CONFIG.rows,
     snake: [],
     dir: DIRS.right,
     queue: [],
@@ -279,6 +476,11 @@ export function createRun(options = {}) {
     levelCoins: 0,
     applesEaten: 0,
     totalApples: 0,
+    startupElapsedMs: 0,
+    weight: CONFIG.value.permanentBase,
+    value: 0,
+    requiredLength: CONFIG.value.minLength,
+    breakdown: { apples: 0, combo: 0, levels: 0, victory: 0 },
     combo: 0,
     comboTimer: 0,
     cards: [],
@@ -290,14 +492,12 @@ export function createRun(options = {}) {
     challenge: !!options.challenge,
     treeMods: options.mods || {},
     rerolls: 0,
-    offer: [],
     notices: [],
     reason: null,
     deathAt: null,
     ticks: 0,
-    target: 5,
-    mod: {},
-    firstOffer: true,
+    target: CONFIG.value.baseTarget,
+    mod: { weight: 1, valueBase: 1, appetite: 0 },
     levelSummary: null,
     won: false,
   };
@@ -321,7 +521,7 @@ function die(run, reason, at) {
   if (run.status.invuln > 0) return run;
   if (run.status.shield > 0) {
     run.status.shield -= 1;
-    run.status.invuln = 4;
+    run.status.invuln = CONFIG.shield.invulnTicks;
     if (reason === "hazard") run.hazard.rows = Math.max(0, run.hazard.rows - 2);
     notice(run, "¡Escudo roto!", "shield");
     return run;
@@ -343,64 +543,49 @@ function comboMult(combo) {
 }
 
 function eatApple(run, apple) {
-  const base = CONFIG.apples.coins[apple.kind] || 0;
-  const growth =
-    (CONFIG.apples.growth[apple.kind] || 0) +
-    (run.mod.growth || 0) +
-    (apple.kind === "gold" ? run.mod.goldGrowth || 0 : 0);
-
   run.combo += 1;
   run.comboTimer = Math.round(CONFIG.combo.window * (run.mod.combo || 1));
-
-  const dist = hazardDistance(run, apple.x, apple.y);
-  const near = dist <= 4 ? 1 + CONFIG.hazard.proximity + (run.mod.proximity || 0) : 1;
-  const dash = run.status.dash > 0 ? 2 : 1;
-  const raw =
-    base *
-    near *
-    comboMult(run.combo) *
-    (run.mod.coins || 1) *
-    (1 + (run.mod.perApple || 0) * run.applesEaten) *
-    (1 + (run.mod.segBonus || 0) * run.snake.length) *
-    dash;
-
-  const gain = Math.max(1, Math.round(raw));
-  run.coins += gain;
-  run.levelCoins += gain;
+  const { plain, total } = appleCoinGain(run, apple);
+  run.coins += total;
+  run.levelCoins += total;
+  run.breakdown.apples += plain;
+  run.breakdown.combo += total - plain;
   run.applesEaten += 1;
   run.totalApples += 1;
-  notice(run, `+${gain} ◈${run.combo > 2 ? `  racha ×${run.combo}` : ""}`, "coin");
+  notice(run, "+" + total + " ◈" + (run.combo > 1 ? " · racha ×" + comboMult(run.combo) : ""), "coin");
 
+  let growth = CONFIG.apples.growth[apple.kind] || 1;
+  growth += run.mod.growth || 0;
+  if (apple.kind === "gold") growth += run.mod.goldGrowth || 0;
+  growth = clamp(Math.floor(growth), 1, Math.max(1, run.freeCells - run.snake.length));
   for (let i = 0; i < growth; i += 1) {
     const tail = run.snake[run.snake.length - 1];
-    run.snake.push({ ...tail });
+    if (tail) run.snake.push({ ...tail });
   }
 
-  // Reciclaje: cada N manzanas el peligro retrocede una fila.
-  const pushback = run.mod.pushback;
-  if (pushback && run.applesEaten % pushback === 0) {
+  const pushback = Math.max(0, Math.floor(run.mod.pushback || 0));
+  if (pushback > 0 && run.totalApples % pushback === 0) {
     run.hazard.rows = Math.max(0, run.hazard.rows - 1);
     notice(run, "El peligro retrocede", "push");
   }
 
-  const wasOpen = run.portal.open;
-  run.portal.open = run.snake.length >= run.target;
-  if (run.portal.open && !wasOpen) notice(run, "¡Portal abierto!", "portal");
+  updateValueProgress(run);
 
-  if (run.applesEaten > 0 && run.applesEaten % CONFIG.cards.every === 0) {
+  // Las ofertas usan el contador de toda la partida, no se reinicia al descender.
+  const regularOffer = run.totalApples > 0 && run.totalApples % CONFIG.cards.every === 0;
+  if (apple.kind === "crystal" || regularOffer) {
     run.phase = "offer";
     run.offer = buildOffer(run);
   }
 }
-
 export function tick(run) {
-  if (run.phase !== "play") return run;
+  if (!run || run.phase !== "play" || !run.snake.length) return run;
   run.rev += 1;
   run.ticks += 1;
+  // La rampa se mide en tiempo real equivalente de ticks, solo avanza jugando.
+  run.startupElapsedMs = Math.min(CONFIG.speed.rampMs, run.startupElapsedMs + 1000 / runTps(run));
 
-  run.abilities.forEach((a) => {
-    if (a.cd > 0) a.cd -= 1;
-  });
+  run.abilities.forEach((a) => { if (a.cd > 0) a.cd -= 1; });
   if (run.status.dash > 0) run.status.dash -= 1;
   if (run.status.brake > 0) run.status.brake -= 1;
   if (run.status.invuln > 0) run.status.invuln -= 1;
@@ -409,17 +594,15 @@ export function tick(run) {
     if (run.comboTimer === 0) run.combo = 0;
   }
 
-  // 1. Aplicar el giro pendiente.
+  // Giros anticipados, máximo dos. Se ejecuta como máximo un giro por tick.
   if (run.queue.length) {
     const next = run.queue.shift();
     if (!(next.x === -run.dir.x && next.y === -run.dir.y)) run.dir = next;
   }
 
-  // 2. Calcular destino.
   const head = run.snake[0];
   let nx = head.x + run.dir.x;
   let ny = head.y + run.dir.y;
-
   if (run.mod.wrap) {
     nx = (nx + run.cols) % run.cols;
     ny = (ny + run.rows) % run.rows;
@@ -427,11 +610,10 @@ export function tick(run) {
 
   const apple = run.apples.find((a) => a.x === nx && a.y === ny);
   const willGrow = !!apple;
-
-  // 3. Colisiones.
   const outside = nx < 0 || ny < 0 || nx >= run.cols || ny >= run.rows;
+
   if (outside || run.wallSet.has(cellKey(nx, ny))) {
-    // Margen de gracia: si hay un giro en cola que salva la vida, se aplica.
+    // Un segundo giro en cola puede rescatar el movimiento previsto.
     const alt = run.queue[0];
     if (alt) {
       const ax = head.x + alt.x;
@@ -452,30 +634,37 @@ export function tick(run) {
     }
   }
 
+  // bodyBlocks excluye la cola si no hay crecimiento: entrar en esa casilla
+  // que la cola abandona durante este mismo tick es una maniobra legal.
   if (bodyBlocks(run, nx, ny, willGrow)) return die(run, "self", { x: nx, y: ny });
   if (hazardCovered(run, nx, ny)) return die(run, "hazard", { x: nx, y: ny });
 
-  // 4. Mover.
   run.snake.unshift({ x: nx, y: ny });
   if (apple) {
     run.apples = run.apples.filter((a) => a.id !== apple.id);
     eatApple(run, apple);
-    spawnApple(run);
+    if (apple.kind === "normal") {
+      spawnApple(run, "normal");
+      rollSpecialApple(run);
+    } else {
+      ensureNormalApple(run);
+    }
   } else {
     run.snake.pop();
   }
 
-  // 5. Imán: recoge manzanas adyacentes.
-  if (run.mod.magnet) {
+  // El imán existente recoge como máximo una manzana segura por tick.
+  if (run.phase === "play" && run.mod.magnet) {
     const near = run.apples.find((a) => Math.abs(a.x - nx) + Math.abs(a.y - ny) === 1);
     if (near) {
       run.apples = run.apples.filter((a) => a.id !== near.id);
       eatApple(run, near);
-      spawnApple(run);
+      ensureNormalApple(run);
     }
   }
 
-  // 6. Reloj del peligro.
+  stepObstacles(run);
+
   if (run.hazard.freeze > 0) {
     run.hazard.freeze -= 1;
   } else {
@@ -490,30 +679,25 @@ export function tick(run) {
     }
   }
 
-  // 7. Manzanas caducadas.
-  run.apples.forEach((a) => {
+  run.apples = run.apples.filter((a) => {
+    if (a.kind === "normal") return true;
     a.ttl -= 1;
+    return a.ttl > 0;
   });
-  const expired = run.apples.filter((a) => a.ttl <= 0);
-  if (expired.length) {
-    run.apples = run.apples.filter((a) => a.ttl > 0);
-    spawnApple(run);
-  }
+  ensureNormalApple(run);
 
-  // 8. Portal.
-  if (run.portal.open && nx === run.portal.x && ny === run.portal.y) {
-    clearLevel(run);
-  }
-
+  // El desbloqueo ya es persistente: updateValueProgress solo abre, nunca cierra.
+  updateValueProgress(run);
+  if (run.portal.open && nx === run.portal.x && ny === run.portal.y) clearLevel(run);
   return run;
 }
-
 export function clearLevel(run) {
   const base = CONFIG.economy.perLevel * run.level;
   const interest = Math.round(run.levelCoins * (run.mod.interest || 0));
   const exitBonus = Math.round(run.mod.exitBonus || 0);
   const total = base + interest + exitBonus;
   run.coins += total;
+  run.breakdown.levels += total;
   run.levelSummary = { levelCoins: run.levelCoins, base, interest, exitBonus, total };
   run.phase = "clear";
   run.rev += 1;
@@ -524,6 +708,7 @@ export function continueRun(run) {
   if (run.phase !== "clear") return run;
   if (run.level >= CONFIG.levels) {
     run.coins += CONFIG.economy.victory;
+    run.breakdown.victory += CONFIG.economy.victory;
     run.phase = "won";
     run.won = true;
     run.rev += 1;
@@ -547,46 +732,50 @@ export function turn(run, dirName) {
 // -------------------------------------------------------------------- cartas
 export function buildOffer(run) {
   const owned = new Map(run.cards.map((c) => [c.id, c.level]));
-  const size = CONFIG.cards.offerSize + (run.mod.offer || 0) +
-    (run.firstOffer && run.amulet === "suerte" ? 1 : 0);
+  const size = Math.min(CONFIG.cards.offerSize + (run.mod.offer || 0) +
+    (run.firstOffer && run.amulet === "suerte" ? 1 : 0), 4);
 
-  let pool = CARD_LIST.filter(
-    (c) => c.kind !== "curse" && (owned.get(c.id) || 0) < cardMax(c.id)
-  );
-  if (owned.size >= CONFIG.cards.maxActive) {
-    pool = pool.filter((c) => owned.has(c.id));
+  let pool = CARD_LIST.filter((c) => c.kind !== "curse" && (owned.get(c.id) || 0) < cardMax(c.id));
+  if (owned.size >= CONFIG.cards.maxActive) pool = pool.filter((c) => owned.has(c.id));
+
+  // Fisher–Yates: opciones sin duplicados dentro de una misma oferta.
+  const shuffled = [...pool];
+  for (let i = shuffled.length - 1; i > 0; i -= 1) {
+    const j = randInt(i + 1);
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
   }
-  const shuffled = pool.sort(() => Math.random() - 0.5).slice(0, size);
+  const out = shuffled.slice(0, size).map((def) => ({
+    id: def.id,
+    def,
+    level: (owned.get(def.id) || 0) + 1,
+    data: cardData(def.id, (owned.get(def.id) || 0) + 1),
+    upgrade: owned.has(def.id),
+  }));
 
-  const out = shuffled.map((def) => {
-    const nextLevel = (owned.get(def.id) || 0) + 1;
-    return {
-      id: def.id,
-      def,
-      level: nextLevel,
-      data: cardData(def.id, nextLevel),
-      upgrade: owned.has(def.id),
-    };
-  });
-
-  // Maldita: una carta con ventaja y coste (solo si quedan huecos activos).
   if (owned.size < CONFIG.cards.maxActive && Math.random() < CONFIG.cards.curseChance) {
     const curses = CARD_LIST.filter((c) => c.kind === "curse" && !owned.has(c.id));
-    if (curses.length) {
+    if (curses.length && out.length) {
       const curse = curses[randInt(curses.length)];
-      out[out.length - 1] = {
-        id: curse.id,
-        def: curse,
-        level: 1,
-        data: curse.levels[0],
-        upgrade: false,
-      };
+      out[out.length - 1] = { id: curse.id, def: curse, level: 1, data: curse.levels[0], upgrade: false };
     }
   }
 
+  const needsProgress = run.requiredLength > run.snake.length + 3 && (run.mod.weight || 1) <= 1.001;
+  if (needsProgress && !out.some((option) => option.id === "escamas" || option.id === "banquete")) {
+    const preferred = ["escamas", "banquete"]
+      .map((id) => CARD_LIST.find((c) => c.id === id))
+      .filter((def) => def && (owned.get(def.id) || 0) < cardMax(def.id) &&
+        (owned.has(def.id) || owned.size < CONFIG.cards.maxActive));
+    const choice = preferred.find((def) => !out.some((option) => option.id === def.id));
+    if (choice) {
+      const replacement = { id: choice.id, def: choice, level: (owned.get(choice.id) || 0) + 1,
+        data: cardData(choice.id, (owned.get(choice.id) || 0) + 1), upgrade: owned.has(choice.id) };
+      if (out.length < size) out.push(replacement);
+      else out[out.length - 1] = replacement;
+    }
+  }
   return out;
 }
-
 export function rerollOffer(run) {
   if (run.rerolls <= 0 || run.phase !== "offer") return run;
   run.rerolls -= 1;
@@ -596,15 +785,19 @@ export function rerollOffer(run) {
 }
 
 export function takeCard(run, cardId) {
-  if (run.phase !== "offer") return run;
+  if (run.phase !== "offer" || !run.offer.some((option) => option.id === cardId)) return run;
   const existing = run.cards.find((c) => c.id === cardId);
-  if (existing) existing.level = Math.min(cardMax(cardId), existing.level + 1);
-  else run.cards.push({ id: cardId, level: 1 });
+  if (existing) {
+    if (existing.level >= cardMax(cardId)) return run;
+    existing.level += 1;
+  } else {
+    if (run.cards.length >= CONFIG.cards.maxActive) return run;
+    run.cards.push({ id: cardId, level: 1 });
+  }
 
   rebuildAbilities(run);
   collectMods(run);
-  run.target = targetFor(run.level, run.mod.target);
-  run.portal.open = run.snake.length >= run.target;
+  updateValueProgress(run);
   run.offer = [];
   run.firstOffer = false;
   run.phase = "play";
@@ -639,10 +832,11 @@ export function activateAbility(run, index) {
     notice(run, "El peligro se detiene", "shield");
   }
   if (ab.ability === "trim") {
+    if (run.snake.length <= 3 || (ab.usesLeft !== null && ab.usesLeft <= 0)) return run;
     const keep = Math.max(3, Math.ceil(run.snake.length / 2));
     run.snake = run.snake.slice(0, keep);
-    ab.usesLeft -= 1;
-    run.portal.open = run.snake.length >= run.target;
+    if (ab.usesLeft !== null) ab.usesLeft -= 1;
+    updateValueProgress(run);
     notice(run, "Muda de piel", "push");
   }
   ab.cd = ab.cdMax;
@@ -659,6 +853,7 @@ export function runSummary(run, extra = {}) {
     won: run.phase === "won",
     apples: run.totalApples,
     cards: run.cards.map((c) => c.id),
+    breakdown: { ...run.breakdown },
     reason: run.reason,
     challenge: run.challenge,
     ...extra,

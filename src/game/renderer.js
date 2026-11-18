@@ -143,7 +143,7 @@ function ditherPattern(ctx, a, b) {
 }
 
 // ---------------------------------------------------------------- dibujo
-function drawBackground(ctx, pal) {
+function drawBackground(ctx, pal, cols = 20, rows = 20) {
   ctx.fillStyle = pal.bg;
   ctx.fillRect(0, 0, BOARD_PX, BOARD_PX);
 
@@ -156,16 +156,18 @@ function drawBackground(ctx, pal) {
   ctx.globalAlpha = 0.35;
   ctx.lineWidth = 1;
   ctx.beginPath();
-  for (let i = 1; i < 20; i += 1) {
+  for (let i = 1; i < cols; i += 1) {
     ctx.moveTo(i * TILE + 0.5, 0);
-    ctx.lineTo(i * TILE + 0.5, BOARD_PX);
+    ctx.lineTo(i * TILE + 0.5, rows * TILE);
+  }
+  for (let i = 1; i < rows; i += 1) {
     ctx.moveTo(0, i * TILE + 0.5);
-    ctx.lineTo(BOARD_PX, i * TILE + 0.5);
+    ctx.lineTo(cols * TILE, i * TILE + 0.5);
   }
   ctx.stroke();
   ctx.globalAlpha = 1;
 
-  drawFloorDecor(ctx, pal);
+  drawFloorDecor(ctx, pal, cols, rows);
 }
 
 /** Hash determinista: la decoración del suelo nunca "parpadea" entre frames. */
@@ -177,9 +179,9 @@ function cellHash(x, y) {
  * Briznas de hierba, piedras y grietas. Es lo que separa un tablero de un juego:
  * el suelo tiene vida propia aunque el jugador no la mire.
  */
-function drawFloorDecor(ctx, pal) {
-  for (let y = 0; y < 20; y += 1) {
-    for (let x = 0; x < 20; x += 1) {
+function drawFloorDecor(ctx, pal, cols = 20, rows = 20) {
+  for (let y = 0; y < rows; y += 1) {
+    for (let x = 0; x < cols; x += 1) {
       const h = cellHash(x, y);
       const pick = Math.abs(h) % 11;
       if (pick > 2) continue;
@@ -298,6 +300,20 @@ function drawWalls(ctx, run) {
   run.walls.forEach((w) => {
     ctx.drawImage(wall, w.x * TILE, w.y * TILE);
   });
+}
+
+function drawObstacleWarnings(ctx, run, pal, time) {
+  if (!run.warningCells?.length) return;
+  const pulse = 0.2 + Math.abs(Math.sin(time / 120)) * 0.35;
+  ctx.fillStyle = pal.accent;
+  ctx.strokeStyle = pal.glow || "#fff";
+  ctx.lineWidth = 1;
+  ctx.globalAlpha = pulse;
+  run.warningCells.forEach((p) => {
+    ctx.fillRect(p.x * TILE + 1, p.y * TILE + 1, TILE - 2, TILE - 2);
+    ctx.strokeRect(p.x * TILE + 1.5, p.y * TILE + 1.5, TILE - 3, TILE - 3);
+  });
+  ctx.globalAlpha = 1;
 }
 
 function drawPortal(ctx, run, pal, time) {
@@ -464,9 +480,13 @@ export function draw(ctx, run, fx, time) {
     ctx.translate(Math.round((Math.random() - 0.5) * s), Math.round((Math.random() - 0.5) * s));
   }
 
-  drawBackground(ctx, pal);
+  // El tablero lógico de desafío (16×16) ocupa el mismo Canvas sin cambiar
+  // el tamaño ni el estilo visual de la versión de escritorio.
+  ctx.scale(20 / run.cols, 20 / run.rows);
+  drawBackground(ctx, pal, run.cols, run.rows);
   drawHazard(ctx, run, pal, time);
   drawWalls(ctx, run);
+  drawObstacleWarnings(ctx, run, pal, time);
   drawPortal(ctx, run, pal, time);
   drawApples(ctx, run, time);
   drawSnake(ctx, run, time);
@@ -487,10 +507,10 @@ export function draw(ctx, run, fx, time) {
 }
 
 /** Convierte coordenadas de ratón/dedo en una celda del tablero. */
-export function pointerToCell(rect, clientX, clientY) {
-  const x = Math.floor(((clientX - rect.left) / rect.width) * 20);
-  const y = Math.floor(((clientY - rect.top) / rect.height) * 20);
-  return { x: Math.max(0, Math.min(19, x)), y: Math.max(0, Math.min(19, y)) };
+export function pointerToCell(rect, clientX, clientY, cols = 20, rows = 20) {
+  const x = Math.floor(((clientX - rect.left) / rect.width) * cols);
+  const y = Math.floor(((clientY - rect.top) / rect.height) * rows);
+  return { x: Math.max(0, Math.min(cols - 1, x)), y: Math.max(0, Math.min(rows - 1, y)) };
 }
 
 export { hazardCovered, hazardDistance };

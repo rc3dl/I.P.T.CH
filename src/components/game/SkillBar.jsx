@@ -1,5 +1,5 @@
 // ============================================================================
-// SKILL BAR — habilidades activas de las cartas (teclas 1..3).
+// SKILL BAR — dos habilidades activas: Espacio y E.
 // ============================================================================
 
 import { cn } from "@/lib/utils";
@@ -15,7 +15,7 @@ export default function SkillBar({ abilities = [], onUse, disabled = false }) {
 
   return (
     <div className="flex flex-wrap gap-2">
-      {abilities.map((a, i) => {
+      {abilities.slice(0, 2).map((a, i) => {
         const noUses = a.usesLeft !== null && a.usesLeft <= 0;
         const ready = a.cd <= 0 && !noUses && !disabled;
         return (
@@ -23,7 +23,7 @@ export default function SkillBar({ abilities = [], onUse, disabled = false }) {
             key={a.cardId}
             onClick={() => onUse(i)}
             disabled={!ready}
-            title={`${a.name} (tecla ${i + 1})`}
+            title={`${a.name} (tecla ${i === 0 ? "Espacio" : "E"})`}
             className={cn(
               "group relative flex min-w-[104px] flex-1 items-center gap-2 border-2 px-2.5 py-2 text-left transition-all",
               ready
@@ -39,7 +39,7 @@ export default function SkillBar({ abilities = [], onUse, disabled = false }) {
                 {a.usesLeft !== null && !noUses ? ` · ${a.usesLeft}` : ""}
               </span>
             </span>
-            <span className="absolute right-1 top-1 font-heading text-[0.36rem] text-dim/60">{i + 1}</span>
+            <span className="absolute right-1 top-1 font-heading text-[0.36rem] text-dim/60">{i === 0 ? "ESP" : "E"}</span>
           </button>
         );
       })}

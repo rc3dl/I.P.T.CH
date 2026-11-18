@@ -1,46 +1,23 @@
 # Arquitectura local
 
-El motor no conoce las plataformas. src/game contiene las reglas y los datos;
-React presenta la interfaz; Electron y Capacitor aportan el contenedor nativo y
+El motor no conoce las plataformas. src/game contiene reglas y datos; React
+presenta la interfaz; Electron y Capacitor solo aportan el contenedor nativo y
 las operaciones de archivo.
 
-~~~mermaid
-flowchart TB
-  subgraph Juego["Lógica común"]
-    CFG[config.js]
-    CNT[content.js]
-    ENG[engine.js]
-    SAVE[save.js]
-    BACKUP[backup.js]
-  end
-  subgraph UI["Interfaz React"]
-    ROUTES[routes]
-    CAMP[camp]
-    GAME[game UI]
-    SETTINGS[settings]
-    STORES[stores React]
-  end
-  subgraph Apps["Distribución local"]
-    VITE[Vite: dist estático]
-    ELECTRON[Electron: Windows]
-    CAP[Capacitor: Android]
-  end
-  CFG --> ENG
-  CNT --> ENG
-  ENG --> GAME
-  SAVE --> STORES
-  BACKUP --> SETTINGS
-  ROUTES --> CAMP
-  ROUTES --> GAME
-  ROUTES --> SETTINGS
-  VITE --> ELECTRON
-  VITE --> CAP
-~~~
+El cambio de movilidad y progresión conserva esta separación:
 
-Vite genera dist/. TanStack Router usa hash history para no necesitar un servidor.
-Electron abre dist/index.html y expone dos operaciones de archivos controladas
-por preload. Capacitor empaqueta el mismo dist/ y usa Filesystem + Share.
+- src/game/engine.js mantiene el objeto de partida mutable y procesa los ticks.
+- src/game/maps.js describe mapas manuales, obstáculos móviles, temporales y
+  barrido final.
+- src/game/config.js centraliza velocidades, tamaños, probabilidades, duraciones
+  y multiplicadores.
+- src/game/renderer.js conserva los sprites y el estilo; escala la cuadrícula de
+  desafío 16×16 al mismo Canvas de 320×320.
+- components/game conserva HUD, controles, cartas, habilidades, pausa y
+  resultados; solo recibe el nuevo snapshot de valor/longitud.
 
-El flujo es: compilar una vez → cargar el mismo juego en la plataforma → leer
-perfil y preferencias desde localStorage → ejecutar motor y renderer → permitir
-exportar una copia JSON. No existe backend ni sincronización automática.
+Vite genera dist/. TanStack Router usa hash history. Electron abre dist/index.html;
+Capacitor empaqueta la misma salida. El progreso permanece local y se exporta en
+JSON desde Ajustes → Datos.
+
+No se duplica el motor ni se mantiene una implementación distinta por plataforma.

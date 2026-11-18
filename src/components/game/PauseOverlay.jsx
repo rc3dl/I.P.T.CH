@@ -1,5 +1,5 @@
 // ============================================================================
-// PAUSA — se abre con Espacio/Esc. Congela el motor sin tocar el estado.
+// PAUSA — se abre con Escape/P. Espacio y E quedan reservadas para habilidades.
 // ----------------------------------------------------------------------------
 // Aquí no se decide nada del juego: solo se pausa, se ofrecen ajustes rápidos
 // (sin salir de la partida) y se confirman las acciones destructivas según lo
@@ -88,14 +88,13 @@ export default function PauseOverlay({ run, onResume, onRetry, onMenu }) {
           </div>
           <div className="flex items-center justify-between gap-3 font-body text-[0.82rem]">
             <span className="flex gap-1">
-              <span className="keycap">1</span>
-              <span className="keycap">2</span>
-              <span className="keycap">3</span>
+              <span className="keycap">ESPACIO</span>
+              <span className="keycap">E</span>
             </span>
             <span className="text-dim">habilidad / carta</span>
           </div>
           <div className="flex items-center justify-between gap-3 font-body text-[0.82rem]">
-            <span className="keycap">ESPACIO</span>
+            <span className="keycap">ESC</span>
             <span className="text-dim">pausa</span>
           </div>
         </div>

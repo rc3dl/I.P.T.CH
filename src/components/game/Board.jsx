@@ -19,15 +19,15 @@ export default function Board({ canvasRef, onTurn, children, className }) {
   const start = useRef(null);
 
   const handleDown = (e) => {
-    const p = e.touches?.[0] ?? e;
-    start.current = { x: p.clientX, y: p.clientY };
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    start.current = { x: e.clientX, y: e.clientY, pointerId: e.pointerId };
+    e.currentTarget.setPointerCapture?.(e.pointerId);
   };
 
   const handleUp = (e) => {
-    if (!start.current) return;
-    const p = e.changedTouches?.[0] ?? e;
-    const dx = p.clientX - start.current.x;
-    const dy = p.clientY - start.current.y;
+    if (!start.current || start.current.pointerId !== e.pointerId) return;
+    const dx = e.clientX - start.current.x;
+    const dy = e.clientY - start.current.y;
     start.current = null;
     if (Math.abs(dx) < 18 && Math.abs(dy) < 18) return;
     if (Math.abs(dx) > Math.abs(dy)) onTurn(dx > 0 ? "right" : "left");
@@ -46,8 +46,7 @@ export default function Board({ canvasRef, onTurn, children, className }) {
             style={{ imageRendering: "pixelated" }}
             onPointerDown={handleDown}
             onPointerUp={handleUp}
-            onTouchStart={handleDown}
-            onTouchEnd={handleUp}
+            onPointerCancel={() => { start.current = null; }}
             aria-label="Tablero del juego"
           />
           {children}
@@ -59,10 +58,7 @@ export default function Board({ canvasRef, onTurn, children, className }) {
           {DPAD.map((b) => (
             <button
               key={b.dir}
-              onPointerDown={(e) => {
-                e.preventDefault();
-                onTurn(b.dir);
-              }}
+              onClick={() => onTurn(b.dir)}
               className={cn(
                 "pbtn pbtn-ghost h-10 w-10 justify-center p-0 text-[0.6rem] active:translate-y-[2px]",
                 b.cls
