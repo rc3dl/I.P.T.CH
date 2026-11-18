@@ -12,7 +12,8 @@ import { AMULETS } from "@/game/content";
 import { GAME_VERSION } from "@/config/version";
 
 export default function HeroPanel({ profile, onPlay, onToggleChallenge }) {
-  const amulet = AMULETS[profile.amulet] || AMULETS.semilla;
+  const equippedAmulets = profile.loadout?.amulets?.length ? profile.loadout.amulets : [profile.amulet || "semilla"];
+  const amulets = equippedAmulets.map((id) => AMULETS[id]).filter(Boolean);
 
   return (
     <Panel gold studs className="relative overflow-hidden p-6 sm:p-8">
@@ -57,7 +58,7 @@ export default function HeroPanel({ profile, onPlay, onToggleChallenge }) {
         </div>
 
         <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 font-body text-[0.78rem] text-dim">
-          <span>Amuleto: <b className="text-ink">{amulet.name}</b></span>
+          <span>Amuletos: <b className="text-ink">{amulets.map((a) => a.name).join(" + ")}</b></span>
           <span className="text-[#3d3468]">|</span>
           <span>Récord: <b className="text-gold">{fmt(profile.bestScore)} ◈</b></span>
           {profile.loadout.challenge ? (
