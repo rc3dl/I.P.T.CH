@@ -11,7 +11,7 @@
 
 import { Link } from "@tanstack/react-router";
 import { useGame } from "@/lib/game-store";
-import { consumSlots, relicSlots } from "@/game/save";
+import { amuletSlots, consumSlots, relicSlots } from "@/game/save";
 import HeroPanel from "@/components/camp/HeroPanel";
 import LoadoutPanel from "@/components/camp/LoadoutPanel";
 import MenuGrid from "@/components/camp/MenuGrid";
@@ -23,7 +23,27 @@ export default function CampScreen() {
 
   const selectAmulet = (id) => {
     if (!profile.amulets.includes(id)) return;
-    commit((prev) => ({ ...prev, amulet: id }));
+    commit((prev) => {
+      const selected = prev.loadout.amulets?.length ? prev.loadout.amulets : [prev.amulet || "semilla"];
+      const slots = amuletSlots(prev);
+      let next;
+      if (selected.includes(id)) {
+        if (selected.length <= 1) return prev;
+        next = selected.filter((item) => item !== id);
+      } else if (slots === 1) {
+        // Sin la mejora Vínculo, elegir otro amuleto sustituye al actual.
+        next = [id];
+      } else if (selected.length < slots) {
+        next = [...selected, id];
+      } else {
+        return prev;
+      }
+      return {
+        ...prev,
+        amulet: next[0],
+        loadout: { ...prev.loadout, amulets: next },
+      };
+    });
   };
 
   const toggleConsumible = (id) => {
@@ -82,8 +102,10 @@ export default function CampScreen() {
       };
     });
 
+    const equippedAmulets = profile.loadout.amulets?.length ? profile.loadout.amulets : [profile.amulet || "semilla"];
     beginRun({
-      amulet: profile.amulet,
+      amulet: equippedAmulets[0],
+      amulets: equippedAmulets,
       consumibles: chosen,
       challenge: !!profile.loadout.challenge,
       relics: profile.loadout.relics || [],
