@@ -13,6 +13,7 @@
 // ============================================================================
 
 import { BIOMES } from "./content";
+import { CONFIG } from "./config";
 import { hazardCovered, hazardDistance } from "./engine";
 
 export const TILE = 16;
@@ -238,7 +239,7 @@ function drawHazard(ctx, run, pal, time) {
   const depthSize = h.rows * TILE;
 
   if (!h || h.rows <= 0) {
-    if (h && h.clock > Math.max(2, h.interval - 6)) drawWarningBand(ctx, run, pal, time);
+    if (h && h.clock > Math.max(2, h.interval - CONFIG.hazard.warn)) drawWarningBand(ctx, run, pal, time);
     return;
   }
 
@@ -291,7 +292,7 @@ function drawHazard(ctx, run, pal, time) {
 
 function drawWarningBand(ctx, run, pal, time) {
   const h = run.hazard;
-  const urgent = h.clock > Math.max(1, h.interval - 6);
+  const urgent = h.clock > Math.max(1, h.interval - CONFIG.hazard.warn);
   if (!urgent) return;
   const width = run.cols * TILE;
   const height = run.rows * TILE;
