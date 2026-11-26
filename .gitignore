@@ -1,19 +1,10 @@
 node_modules/
+dist/
 .env
 .env.*
 !.env.example
-*.log
-npm-debug.log*
-dist/
-release/
-.wrangler/
-.tanstack/
-android/.gradle/
-android/**/build/
-android/local.properties
-android/.idea/
-.vscode/*
-!.vscode/extensions.json
-.idea/
 .DS_Store
-*.sw?
+*.log
+
+# Android / Capacitor
+android/

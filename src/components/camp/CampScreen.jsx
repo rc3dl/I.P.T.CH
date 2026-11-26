@@ -1,150 +1,143 @@
-// ============================================================================
-// CAMP SCREEN — el campamento: la pantalla principal del juego.
-// ----------------------------------------------------------------------------
-// NOTA DE CONTEXTO:
-// Es el único lugar donde se "prepara" una partida. Recoge las elecciones del
-// jugador (amuleto, consumibles, reliquias, reto), descuenta los consumibles y
-// llama a beginRun() del store, que navega a /jugar.
-//
-// No contiene reglas del juego: solo preparación y presentación.
-// ============================================================================
+import React, { useEffect, useRef, useState } from 'react';
+import { Coins, ScrollText, HelpCircle, Trophy } from 'lucide-react';
+import { formatNumber } from '@/game/format';
+import CampStatus from './CampStatus';
+import CampShop from './CampShop';
+import EquipmentPanel from './EquipmentPanel';
+import ChestSlots from './ChestSlots';
+import SkillTreePanel from './SkillTreePanel';
+import { Emblem } from '@/components/ui/PixelUI';
 
-import { Link } from "@tanstack/react-router";
-import { useGame } from "@/lib/game-store";
-import { amuletSlots, consumSlots, relicSlots } from "@/game/save";
-import HeroPanel from "@/components/camp/HeroPanel";
-import LoadoutPanel from "@/components/camp/LoadoutPanel";
-import MenuGrid from "@/components/camp/MenuGrid";
-import RunLogTable from "@/components/camp/RunLogTable";
-import { GAME_VERSION } from "@/config/version";
+// Campamento: todo en una sola pantalla, sin pestañas.
+// Derecha (65 %): monedas, tienda y árbol. Izquierda (35 %): serpiente,
+// poder total, equipo, cofres y el botón JUGAR.
+export default function CampScreen({
+  save,
+  onPlay,
+  onLog,
+  onHelp,
+  onBuyNode,
+  onBuyAmulet,
+  onBuyConsumible,
+  onSelectAmulet,
+  onToggleConsumible,
+  onToggleRelic,
+  onToggleChallenge,
+  onClaimChest,
+}) {
+  const [tunnel, setTunnel] = useState(false);
+  const tunnelRef = useRef(false);
 
-export default function CampScreen() {
-  const { profile, commit, beginRun, mods } = useGame();
-
-  const selectAmulet = (id) => {
-    if (!profile.amulets.includes(id)) return;
-    commit((prev) => {
-      const selected = prev.loadout.amulets?.length ? prev.loadout.amulets : [prev.amulet || "semilla"];
-      const slots = amuletSlots(prev);
-      let next;
-      if (selected.includes(id)) {
-        if (selected.length <= 1) return prev;
-        next = selected.filter((item) => item !== id);
-      } else if (slots === 1) {
-        // Sin la mejora Vínculo, elegir otro amuleto sustituye al actual.
-        next = [id];
-      } else if (selected.length < slots) {
-        next = [...selected, id];
-      } else {
-        return prev;
-      }
-      return {
-        ...prev,
-        amulet: next[0],
-        loadout: { ...prev.loadout, amulets: next },
-      };
-    });
+  const startTunnel = () => {
+    if (tunnelRef.current) return;
+    tunnelRef.current = true;
+    setTunnel(true);
   };
 
-  const toggleConsumible = (id) => {
-    commit((prev) => {
-      const slots = [...(prev.loadout.consumibles || [])];
-      while (slots.length < consumSlots(prev)) slots.push(null);
-      const at = slots.indexOf(id);
-      if (at >= 0) {
-        slots[at] = null;
-      } else {
-        const free = slots.findIndex((s) => !s);
-        if (free < 0 || (prev.consumibles[id] || 0) <= 0) return prev;
-        slots[free] = id;
-      }
-      return { ...prev, loadout: { ...prev.loadout, consumibles: slots } };
-    });
+  const endTunnel = () => {
+    if (!tunnelRef.current) return;
+    tunnelRef.current = false;
+    setTunnel(false);
+    onPlay();
   };
 
-  const toggleRelic = (id) => {
-    commit((prev) => {
-      const equipped = prev.loadout.relics || [];
-      if (equipped.includes(id)) {
-        return { ...prev, loadout: { ...prev.loadout, relics: equipped.filter((r) => r !== id) } };
-      }
-      if (equipped.length >= relicSlots(prev)) return prev;
-      return { ...prev, loadout: { ...prev.loadout, relics: [...equipped, id] } };
-    });
-  };
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key !== 'Enter' || tunnelRef.current) return;
+      const tag = e.target && e.target.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      e.preventDefault();
+      startTunnel();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
-  const toggleChallenge = () => {
-    commit((prev) => ({
-      ...prev,
-      loadout: { ...prev.loadout, challenge: !prev.loadout.challenge },
-    }));
-  };
-
-  const play = () => {
-    const slots = consumSlots(profile);
-    const chosen = (profile.loadout.consumibles || [])
-      .filter((id) => id && (profile.consumibles[id] || 0) > 0)
-      .slice(0, slots);
-
-    // Los consumibles se gastan al empezar: se descuentan del inventario.
-    commit((prev) => {
-      const inventory = { ...prev.consumibles };
-      chosen.forEach((id) => {
-        inventory[id] = Math.max(0, (inventory[id] || 0) - 1);
-      });
-      return {
-        ...prev,
-        consumibles: inventory,
-        loadout: {
-          ...prev.loadout,
-          consumibles: Array.from({ length: slots }, (_, i) => chosen[i] || null),
-        },
-      };
-    });
-
-    const equippedAmulets = profile.loadout.amulets?.length ? profile.loadout.amulets : [profile.amulet || "semilla"];
-    beginRun({
-      amulet: equippedAmulets[0],
-      amulets: equippedAmulets,
-      consumibles: chosen,
-      challenge: !!profile.loadout.challenge,
-      relics: profile.loadout.relics || [],
-      mods,
-    });
-  };
+  // Cualquier tecla o clic salta la animación y entra al nivel.
+  useEffect(() => {
+    if (!tunnel) return undefined;
+    const skip = () => endTunnel();
+    window.addEventListener('keydown', skip);
+    window.addEventListener('pointerdown', skip);
+    return () => {
+      window.removeEventListener('keydown', skip);
+      window.removeEventListener('pointerdown', skip);
+    };
+  }, [tunnel]);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-16 pt-6">
-      <div className="grid gap-4 lg:grid-cols-[1.08fr_0.92fr]">
-        <HeroPanel profile={profile} onPlay={play} onToggleChallenge={toggleChallenge} />
-        <LoadoutPanel
-          profile={profile}
-          onSelectAmulet={selectAmulet}
-          onToggleConsumible={toggleConsumible}
-          onToggleRelic={toggleRelic}
-        />
+    <div className="camp">
+      <div className="camp-top">
+        <Emblem px={2} className="shrink-0" />
+        <div>
+          <div className="label-pixel text-[0.42rem]">campamento</div>
+          <h1 className="title-pixel mt-1.5 text-[0.8rem] text-gold">Snake: Evolution</h1>
+        </div>
+
+        <div className="ml-auto flex items-center gap-1.5">
+          <button type="button" className="btn-ghost btn-sm" onClick={onLog}>
+            <ScrollText className="h-3.5 w-3.5" /> Registro
+          </button>
+          <button type="button" className="btn-ghost btn-sm" onClick={onHelp}>
+            <HelpCircle className="h-3.5 w-3.5" /> Cómo jugar
+          </button>
+        </div>
       </div>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-[1.08fr_0.92fr]">
-        <MenuGrid profile={profile} />
-        <RunLogTable log={profile.log} />
-      </div>
+      <div className="camp-body">
+        <div className="camp-left">
+          <div className="camp-panel">
+            <CampStatus save={save} tunnel={tunnel} onTunnelDone={endTunnel} />
+          </div>
 
-      <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
-        <Link to="/codice" className="chip hover:border-gold hover:text-gold">
-          ✧ Códice de cartas
-        </Link>
-        <Link to="/ayuda" className="chip hover:border-gold hover:text-gold">
-          ? Cómo se juega
-        </Link>
-        <Link to="/cerebro" className="chip hover:border-gold hover:text-gold">
-          ▤ Notas del proyecto
-        </Link>
-      </div>
+          <div className="camp-panel camp-scroll flex-1">
+            <EquipmentPanel
+              save={save}
+              onSelectAmulet={onSelectAmulet}
+              onToggleConsumible={onToggleConsumible}
+              onToggleRelic={onToggleRelic}
+              onToggleChallenge={onToggleChallenge}
+            />
+          </div>
 
-      <p className="mt-6 text-center font-body text-[0.75rem] text-dim/60">
-        Progreso guardado en este navegador · {GAME_VERSION.name} v{GAME_VERSION.version}
-      </p>
+          <div className="camp-panel">
+            <ChestSlots save={save} onClaim={onClaimChest} />
+          </div>
+
+          <button type="button" className="camp-play" onClick={startTunnel}>
+            ▶ JUGAR
+          </button>
+        </div>
+
+        <div className="camp-right">
+          <div className="camp-panel flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Coins className="h-4 w-4 text-gold" />
+              <span className="text-shadow-hard font-heading text-[0.8rem] text-gold">
+                {formatNumber(save.coins)}
+              </span>
+              <span className="label-pixel text-[0.42rem]">monedas</span>
+            </div>
+            <div className="flex items-center gap-1.5 font-body text-[0.8rem] text-dim">
+              <Trophy className="h-3.5 w-3.5 text-gold" /> nivel máx. <span className="num text-ink">{save.maxLevel}</span>
+            </div>
+          </div>
+
+          <div className="camp-panel">
+            <CampShop save={save} onBuyAmulet={onBuyAmulet} onBuyConsumible={onBuyConsumible} />
+          </div>
+
+          <div className="camp-panel flex flex-1 flex-col min-h-0">
+            <div className="mb-1 flex items-center justify-between">
+              <span className="section-title">Árbol de habilidades</span>
+              <span className="font-body text-[0.7rem] text-dim/60">
+                Valor · Control · Movimiento · Supervivencia · Fortuna · Comercio
+              </span>
+            </div>
+            <SkillTreePanel save={save} onBuy={onBuyNode} />
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
