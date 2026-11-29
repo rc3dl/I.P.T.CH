@@ -12,7 +12,7 @@ const BLOCKS = [
   },
   {
     title: 'Controles',
-    text: 'Flechas o WASD para moverte. Puedes encolar hasta dos giros. Espacio activa la primera habilidad activa y E la segunda. Escape pausa. No puedes girar 180°.',
+    text: 'En teléfono, desliza el dedo sobre el tablero para cambiar de dirección. En ordenador usa las flechas o WASD. Puedes encolar hasta dos giros. Espacio activa la primera habilidad activa y E la segunda. Escape pausa. No puedes girar 180°.',
   },
   {
     title: 'Manzanas',
