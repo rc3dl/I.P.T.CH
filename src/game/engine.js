@@ -50,6 +50,7 @@ export default class SnakeEngine {
     this.time = 0;
     this.raf = 0;
     this.snapT = 0;
+    this.lastDrawAt = 0;
     this.alpha = 0;
     // Momento del último avance lógico: el dibujado interpola desde ahí.
     this.lastTickAt = 0;
@@ -227,10 +228,16 @@ export default class SnakeEngine {
   resize() {
     if (!this.canvas) return;
     const rect = this.canvas.getBoundingClientRect();
-    const cssSize = Math.max(240, Math.floor(rect.width || 400));
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    this.canvas.width = Math.floor(cssSize * dpr);
-    this.canvas.height = Math.floor(cssSize * dpr);
+    const cssSize = Math.max(160, Math.floor(rect.width || 400));
+    // En móviles, limitar la densidad evita multiplicar innecesariamente
+    // los píxeles que Canvas debe procesar en cada fotograma.
+    this.isMobile = window.matchMedia?.('(max-width: 760px)').matches || false;
+    const dpr = Math.min(window.devicePixelRatio || 1, this.isMobile ? 1.5 : 2);
+    const width = Math.floor(cssSize * dpr);
+    if (this.canvas.width !== width || this.canvas.height !== width) {
+      this.canvas.width = width;
+      this.canvas.height = width;
+    }
     this.view = { size: cssSize, dpr };
   }
 
@@ -249,7 +256,7 @@ export default class SnakeEngine {
     if (this.state === 'dying') {
       this.deathTimer -= dt;
       this.alpha = 1;
-      this.draw();
+      this.drawIfDue(t);
       if (this.deathTimer <= 0) this.finishNow();
       return;
     }
@@ -258,7 +265,7 @@ export default class SnakeEngine {
     if (this.state === 'playing' && this.levelState && this.levelState.grace) {
       this.alpha = 1;
       this.stepGrace(dt);
-      this.draw();
+      this.drawIfDue(t);
       return;
     }
 
@@ -293,7 +300,7 @@ export default class SnakeEngine {
       this.alpha = 1;
     }
 
-    this.draw();
+    this.drawIfDue(t);
 
     this.snapT += dt;
     if (this.snapT > 90) {
@@ -1511,6 +1518,16 @@ export default class SnakeEngine {
 
   applyRestItem(item) {
     return Rest.applyItem(this, item);
+  }
+
+  // En teléfonos se limita el render a 40 FPS. La simulación y sus ticks
+  // siguen usando el tiempo real; solo se omiten dibujos redundantes.
+  drawIfDue(timestamp) {
+    if (this.state === 'paused' || this.state === 'over') return;
+    const interval = this.isMobile ? 1000 / 40 : 0;
+    if (interval && timestamp - this.lastDrawAt < interval) return;
+    this.lastDrawAt = timestamp;
+    this.draw();
   }
 
   // ---------------------------------------------------------- render
