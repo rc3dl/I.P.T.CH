@@ -139,3 +139,14 @@ src/game/acciones.js
    conservan nombres en inglés.
 7. En móvil horizontal la serpiente se ve a escala 2 (la altura útil es
    pequeña); en vertical, a escala 2 en pantallas de ~390 px de ancho.
+
+
+## Adaptación móvil y rendimiento Android — 29/11/2026
+
+- Reorganicé la cabecera y la navegación del campamento para teléfonos: accesos en dos filas, botones con área táctil mayor y tipografía adaptable.
+- Ajusté las hojas de Tienda, Equipo, Cofres y Árbol para que respeten el alto disponible, tengan desplazamiento interno y no desborden el ancho de la pantalla.
+- Eliminé la cruceta direccional en pantalla. En Android, el jugador cambia de dirección deslizando sobre el tablero; las habilidades, pausa y abandono siguen siendo botones.
+- Actualicé la ayuda y la documentación para describir los controles nuevos.
+- Reduje el coste gráfico móvil: Canvas con DPR máximo de 1,5, render del tablero limitado a unos 40 FPS y partículas del campamento reducidas a 48 con actualización de 30 FPS.
+- La simulación y los ticks del motor conservan su reloj independiente; los cambios afectan al renderizado, no a las reglas de juego.
+- Verificación local: ESLint sobre `src`, análisis sintáctico de ambos CSS y 18 pruebas de animación/secuencia correctas. La compilación Vite y la prueba de acciones quedaron bloqueadas por dependencias ausentes en el entorno (`rolldown` nativo y `esbuild`); falta verificar en un emulador y teléfono físicos.
