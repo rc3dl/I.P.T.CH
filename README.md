@@ -126,6 +126,8 @@ Cuando cambies código web, vuelve a ejecutar `npm.cmd run android:sync` antes d
 | `npm run build` | Genera la aplicación web en `dist`. |
 | `npm run preview` | Sirve la compilación para revisión local. |
 | `npm run lint` | Ejecuta ESLint. |
+| `npm run probar` | Ejecuta las pruebas automáticas de `pruebas/` (animación, secuencia de JUGAR y reglas del campamento). |
+| `npm run sprites` | Regenera la serpiente guardián en pixel art (necesita Python 3 con Pillow y NumPy). |
 | `npm run android:init` | Añade la plataforma Android; solo una vez. |
 | `npm run android:sync` | Compila la web y sincroniza Capacitor con Android. |
 | `npm run android:open` | Abre el proyecto Android en Android Studio. |
@@ -140,23 +142,26 @@ El flujo instala dependencias, compila la web, añade/sincroniza Android, compil
 
 ```text
 I.P.T.CH-main/
-├── .github/workflows/       # Automatización de compilación Android
-├── public/                  # Recursos públicos
+├── .github/workflows/        # Automatización de compilación Android
+├── herramientas/             # Scripts auxiliares (generador de la serpiente)
+├── pruebas/                  # Pruebas automáticas (node --test)
+├── public/                   # Recursos públicos
 ├── src/
+│   ├── animacion/            # Controlador de animaciones y guion de JUGAR
+│   ├── assets/sprites/       # Spritesheet pixel art y su descripción (.json)
 │   ├── components/
-│   │   ├── camp/            # Campamento, tienda, equipo y árbol
-│   │   ├── game/            # Pantalla de partida, HUD, cartas y controles
-│   │   └── ui/              # Componentes visuales reutilizables
-│   ├── game/                # Motor y reglas del juego
-│   ├── hooks/               # Hooks de React
-│   ├── lib/                 # Utilidades
-│   ├── pages/               # Pantallas de nivel superior
-│   ├── App.jsx              # Rutas principales
-│   ├── main.jsx             # Punto de entrada React
-│   └── index.css            # Estilos globales y responsive
-├── capacitor.config.json    # Configuración Capacitor
-├── index.html               # Documento HTML inicial
-├── package.json             # Dependencias y scripts
+│   │   ├── camp/             # Campamento: escena, serpiente, navegación, hojas
+│   │   ├── game/             # Pantalla de partida, HUD, cartas y controles
+│   │   └── ui/               # Iconos pixel art
+│   ├── estilos/              # CSS del campamento
+│   ├── game/                 # Motor, reglas, progresión y guardado
+│   ├── pages/                # Pantalla principal (Home)
+│   ├── App.jsx               # Punto de entrada de la interfaz
+│   ├── main.jsx              # Monta React y carga los estilos
+│   └── index.css             # Estilos globales, partida y paneles
+├── capacitor.config.json     # Configuración Capacitor
+├── index.html                # Documento HTML inicial
+├── package.json              # Dependencias y scripts
 └── vite.config.js            # Configuración de Vite
 ```
 
@@ -164,19 +169,51 @@ I.P.T.CH-main/
 
 | Archivo | Responsabilidad |
 |---|---|
-| `src/main.jsx` | Monta React en el elemento raíz del HTML. |
-| `src/App.jsx` | Declara las rutas de la aplicación. |
-| `src/pages/Home.jsx` | Coordina la pantalla principal y el flujo entre campamento y partida. |
+| `src/main.jsx` | Monta React en el elemento raíz del HTML y carga los estilos. |
+| `src/App.jsx` | Muestra la pantalla principal (no hay rutas: el juego es una sola pantalla). |
+| `src/pages/Home.jsx` | Decide qué pantalla se ve (campamento, partida, resultados, registro, ayuda) y guarda el progreso. |
+| `src/game/acciones.js` | Reglas de progresión del campamento como funciones puras: comprar, equipar, abrir cofres, preparar partida y registrar resultado. |
 | `src/game/engine.js` | Motor de la partida: estado, movimiento y reglas. |
 | `src/game/renderer.js` | Dibuja el tablero y sus elementos en Canvas con la estética pixel art. |
 | `src/game/maps.js` | Datos y generación/estructura de mapas. |
 | `src/game/cards.js` | Datos y lógica de cartas. |
-| `src/game/save.js` | Persistencia local del progreso. |
+| `src/game/tree.js` | Árbol de habilidades: nodos, costes, efectos y poder total. |
+| `src/game/chests.js` | Ranuras de cofres y reparto de reliquias. |
+| `src/game/save.js` | Guardado y carga del progreso (con recuperación si el guardado está dañado). |
+| `src/animacion/controladorAnimacion.js` | Decide qué fotograma se muestra: clips, estados, transiciones y eventos. No depende de React. |
+| `src/animacion/secuenciaJugar.js` | Guion del botón JUGAR (amenaza → siseo → embestida → impacto → fundido). |
+| `src/components/camp/PantallaCampamento.jsx` | Pantalla del campamento: une escena, cabecera, navegación y secuencia. |
+| `src/components/camp/SerpienteGuardian.jsx` | Dibuja la serpiente en un canvas a partir del spritesheet. |
+| `src/components/camp/EscenarioCampamento.jsx` | Fondo, plataforma de piedra, braseros y partículas. |
+| `src/components/camp/HojaSeccion.jsx` | Hoja modal donde se abren árbol, tienda, equipo y cofres. |
 | `src/components/game/GameScreen.jsx` | Conecta el motor con Canvas, HUD, eventos táctiles y controles de partida. |
 | `src/components/game/MobileControls.jsx` | Cruceta táctil direccional. |
-| `src/components/camp/CampScreen.jsx` | Interfaz del campamento. |
-| `src/index.css` | Estilos pixel art y reglas de adaptación a diferentes pantallas. |
+| `src/estilos/campamento.css` | Estilos del campamento (cabecera `.pc-*`, fases, móvil vertical y horizontal). |
+| `src/index.css` | Estilos pixel art de la partida y de los paneles reutilizados. |
+| `herramientas/generar_serpiente.py` | Genera el spritesheet y su `.json`. |
 | `capacitor.config.json` | Identificador, nombre y carpeta web usada por Capacitor. |
+
+### Campamento y animación de la serpiente
+
+La serpiente guardián es un **spritesheet pixel art** (`src/assets/sprites/serpiente-guardian.png`, 37 fotogramas de 160 × 160 px, 24 colores, sin suavizado). Su descripción está en `serpiente-guardian.json`: tamaño de fotograma, columnas y los clips.
+
+| Clip | Fotogramas | Uso |
+|---|---|---|
+| `idle` | 6 | Respiración en reposo (bucle). |
+| `parpadeo` | 3 | Parpadeo ocasional. |
+| `cola` | 6 | Movimiento de cola ocasional. |
+| `amenaza` | 5 | Levanta la cabeza y los ojos brillan más. |
+| `siseo` | 6 | Abre la mandíbula y saca la lengua. |
+| `ataque` | 6 | Embestida hacia el espectador (el fotograma 3 es el impacto). |
+| `regreso` | 5 | Vuelve a la posición de reposo. |
+
+**Cómo se reproduce.** `ControladorAnimacion` mantiene un *estado* (por ejemplo `reposo`, `amenaza`, `embestida`) y avanza los fotogramas con el tiempo que recibe en `actualizar(dtMs)`. La tabla `ESTADOS` indica qué clip suena y qué ocurre al terminar (repetir, pasar a otro estado o quedarse en el último fotograma). `SerpienteGuardian.jsx` solo dibuja el fotograma actual con escala entera.
+
+**Qué pasa al pulsar JUGAR.** `SecuenciaJugar` encadena las fases con los eventos del controlador: la interfaz se aparta, la serpiente amenaza, sisea y embiste; en el impacto hay fogonazo, sacudida y partículas; después un fundido da paso a la partida. Dura unos 1,8 s. Solo se ejecuta una vez (una segunda pulsación no la reinicia) y cualquier tecla o clic durante la secuencia la acelera. Con «reducir movimiento» activado en el sistema, solo hay un fundido breve.
+
+**Cómo cambiar el dibujo.** Edita `herramientas/generar_serpiente.py` (poses, colores, tamaños) y ejecuta `npm run sprites`. Si cambias el número de fotogramas de un clip, el `.json` se actualiza solo.
+
+**Cómo añadir una sección al campamento.** Añade su entrada en `SECCIONES` (`PantallaCampamento.jsx`), un icono 14 × 14 en `src/components/ui/iconosPixel.js` y su contenido dentro de `HojaSeccion`.
 
 ## 10. Guardado y datos
 
@@ -190,7 +227,9 @@ Antes de considerar estable una compilación, comprueba:
 
 - [ ] `npm install` termina sin errores.
 - [ ] `npm run build` termina correctamente.
-- [ ] El campamento carga y permite navegar por sus secciones.
+- [ ] `npm run probar` termina sin fallos.
+- [ ] El campamento carga, la serpiente anima y las secciones (árbol, tienda, equipo, cofres, registro, ayuda) se abren y se cierran.
+- [ ] JUGAR ejecuta la secuencia completa y entra en la partida una sola vez.
 - [ ] Se puede iniciar una partida y el tablero se ve completo.
 - [ ] La cruceta cambia correctamente la dirección.
 - [ ] Los gestos de deslizamiento cambian correctamente la dirección.
@@ -216,7 +255,7 @@ Antes de considerar estable una compilación, comprueba:
 - Vite.
 - Canvas 2D para el tablero.
 - CSS y Tailwind CSS.
-- Lucide React para iconos.
+- Lucide React para iconos de interfaz (los iconos del campamento son pixel art propios).
 - Fontsource: Press Start 2P y Pixelify Sans.
 - Capacitor para empaquetado Android.
 

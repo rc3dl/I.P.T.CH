@@ -12,7 +12,6 @@ export default function ChestSlots({ save, onClaim }) {
 
   return (
     <div className="flex flex-col gap-1">
-      <div className="section-title">Cofres</div>
       <div className="chest-slots">
         {slots.map((slot, i) => {
           const open = claimed.includes(i);

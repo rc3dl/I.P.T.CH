@@ -1,8 +1,8 @@
 import React from 'react';
 import { AMULETS, CONSUMIBLES, RELICS } from '@/game/config';
-import { amuletSlots, slotCount } from '@/game/save';
+import { numeroRanurasAmuleto, numeroRanurasConsumibles } from '@/game/save';
 
-// Zona izquierda: amuletos equipados, consumibles, reliquias y el desafío.
+// Equipo: amuletos equipados, consumibles, reliquias y el desafío (hoja «Equipo»).
 export default function EquipmentPanel({
   save,
   onSelectAmulet,
@@ -10,9 +10,9 @@ export default function EquipmentPanel({
   onToggleRelic,
   onToggleChallenge,
 }) {
-  const count = slotCount(save);
+  const count = numeroRanurasConsumibles(save);
   const slots = Array.from({ length: count }, (_, i) => (save.loadout.consumibles || [])[i] || null);
-  const amuletCount = amuletSlots(save);
+  const amuletCount = numeroRanurasAmuleto(save);
   const amuletSlotsList = [save.amuletSelected, save.loadout.amulet2 || null].slice(0, amuletCount);
   const unlockedAmulets = Object.values(AMULETS).filter((a) => save.amuletsUnlocked.includes(a.id));
   const ownedConsumibles = Object.values(CONSUMIBLES).filter((c) => (save.consumibles[c.id] || 0) > 0);
@@ -21,8 +21,6 @@ export default function EquipmentPanel({
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="section-title">Equipo</div>
-
       <div>
         <div className="label-pixel mb-1.5 text-[0.42rem]">
           Amuleto{amuletCount > 1 ? 's' : ''}
