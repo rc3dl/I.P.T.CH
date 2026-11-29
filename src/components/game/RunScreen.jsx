@@ -191,8 +191,13 @@ export default function RunScreen() {
       });
       if (fx.shake > 0) fx.shake = Math.max(0, fx.shake - dt * 0.03);
 
-      const ctx = canvasRef.current?.getContext("2d");
-      if (ctx) draw(ctx, run, fx, now);
+      // El motor conserva su reloj independiente; limitamos solo el dibujo
+      // para reducir carga de CPU/GPU en teléfonos modestos.
+      if (now - lastDraw >= DRAW_INTERVAL) {
+        lastDraw = now;
+        const ctx = canvasRef.current?.getContext("2d");
+        if (ctx) draw(ctx, run, fx, now);
+      }
 
       if (now - lastSnap > 80) {
         lastSnap = now;
