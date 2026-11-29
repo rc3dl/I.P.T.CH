@@ -1,11 +1,26 @@
 {
   "compilerOptions": {
     "baseUrl": ".",
-    "paths": { "@/*": ["./src/*"] },
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ]
+    },
     "jsx": "react-jsx",
     "module": "esnext",
     "moduleResolution": "bundler",
-    "target": "esnext"
+    "lib": [
+      "esnext",
+      "dom"
+    ],
+    "target": "esnext",
+    "checkJs": false,
+    "skipLibCheck": true,
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true
   },
-  "exclude": ["node_modules", "dist", ".wrangler", ".tanstack"]
+  "include": [
+    "src"
+  ]
 }

@@ -1,11 +1,12 @@
-import React from "react";
-import { createRoot } from "react-dom/client";
-import { RouterProvider } from "@tanstack/react-router";
-import { router } from "@/router";
-import "@fontsource/press-start-2p";
-import "@fontsource/pixelify-sans";
-import "@/index.css";
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import App from '@/App.jsx'
+import '@fontsource/press-start-2p'
+import '@fontsource/pixelify-sans'
+import '@fontsource/pixelify-sans/700.css'
+import '@/index.css'
+import '@/estilos/campamento.css'
 
-const root = document.getElementById("root");
-if (!root) throw new Error("No se encontró el contenedor principal de Snake Evolution.");
-createRoot(root).render(<React.StrictMode><RouterProvider router={router} /></React.StrictMode>);
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <App />
+)

@@ -1,102 +1,257 @@
-// ============================================================================
-// MAPS — diez mapas manuales para 20×20 y sus versiones para el reto 16×16.
-// Se mantienen en coordenadas de cuadrícula; el renderer actual los escala.
-// Los peligros móviles y temporales se describen aquí, no en la interfaz.
-// ============================================================================
-import { CONFIG } from "./config";
+// Mapas diseñados manualmente (una letra por casilla).
+// '.' = libre   '#' = muro fijo
+// Los obstáculos móviles, temporales y el muro barredor se definen por nivel.
 
-const openRows = (size) => Array.from({ length: size }, () => ".".repeat(size));
+import { CONFIG } from './config';
+
+const openRows = (n) => Array.from({ length: n }, () => '.'.repeat(n));
 
 const MAP20 = {
   1: openRows(20),
   2: openRows(20),
   3: [
-    "....................","....................","....................","....................","....................",
-    "......######........","....................","....................","....................","....................",
-    "....................","....................","....................","........######......","....................",
-    "....................","....................","....................","....................","....................",
+    '....................',
+    '....................',
+    '....................',
+    '....................',
+    '....................',
+    '......######........',
+    '....................',
+    '....................',
+    '....................',
+    '....................',
+    '....................',
+    '....................',
+    '....................',
+    '........######......',
+    '....................',
+    '....................',
+    '....................',
+    '....................',
+    '....................',
+    '....................',
   ],
   4: [
-    "....................","....................","....................","....##....##....##..","....................",
-    "....................","....................","..##....####....##..","....................","....................",
-    "....................","....................","....##....##....##..","....................","....................",
-    "....................","..##....####....##..","....................","....................","....................",
+    '....................',
+    '....................',
+    '....................',
+    '....##....##....##..',
+    '....................',
+    '....................',
+    '....................',
+    '..##....####....##..',
+    '....................',
+    '....................',
+    '....................',
+    '....................',
+    '....##....##....##..',
+    '....................',
+    '....................',
+    '....................',
+    '..##....####....##..',
+    '....................',
+    '....................',
+    '....................',
   ],
   5: [
-    "....................","....................","...##....##....##...","....................","....................",
-    ".##....##....##.....","....................","....................","....................","...####....####.....",
-    "....................","....................","....................",".##....##....##.....","....................",
-    "....................","....................","...##....##....##...","....................","....................",
+    '....................',
+    '....................',
+    '...##....##....##...',
+    '....................',
+    '....................',
+    '.##....##....##.....',
+    '....................',
+    '....................',
+    '....................',
+    '...####....####.....',
+    '....................',
+    '....................',
+    '....................',
+    '.##....##....##.....',
+    '....................',
+    '....................',
+    '....................',
+    '...##....##....##...',
+    '....................',
+    '....................',
   ],
   6: [
-    "....................",".####.####.####.###.","....................","....................",".####.####.####.###.",
-    "....................","....................",".####.####.####.###.","....................","....................",
-    ".####.####.####.###.","....................","....................",".####.####.####.###.","....................",
-    "....................",".####.####.####.###.","....................","....................","....................",
+    '....................',
+    '.####.####.####.###.',
+    '....................',
+    '....................',
+    '.####.####.####.###.',
+    '....................',
+    '....................',
+    '.####.####.####.###.',
+    '....................',
+    '....................',
+    '.####.####.####.###.',
+    '....................',
+    '....................',
+    '.####.####.####.###.',
+    '....................',
+    '....................',
+    '.####.####.####.###.',
+    '....................',
+    '....................',
+    '....................',
   ],
   7: openRows(20),
   8: openRows(20),
   9: [
-    "....................","....................","...##....##....##...","....................","....................",
-    "....................","....................","....................","......####..........","....................",
-    "....................","....................","....##....##....##..","....................","....................",
-    "....................","....................","....................","....................","....................",
+    '....................',
+    '....................',
+    '...##....##....##...',
+    '....................',
+    '....................',
+    '....................',
+    '....................',
+    '....................',
+    '......####..........',
+    '....................',
+    '....................',
+    '....................',
+    '....##....##....##..',
+    '....................',
+    '....................',
+    '....................',
+    '....................',
+    '....................',
+    '....................',
+    '....................',
   ],
   10: [
-    "....................","....................","..##....##....##....","..##....##....##....","....................",
-    "....................","....................","....................","....................","....................",
-    "....................","....................","....................","....................","..##....##....##....",
-    "..##....##....##....","....................","....................","....................","....................",
+    '....................',
+    '....................',
+    '..##....##....##....',
+    '..##....##....##....',
+    '....................',
+    '....................',
+    '....................',
+    '....................',
+    '....................',
+    '....................',
+    '....................',
+    '....................',
+    '....................',
+    '....................',
+    '..##....##....##....',
+    '..##....##....##....',
+    '....................',
+    '....................',
+    '....................',
+    '....................',
   ],
 };
 
 const WALLS_A16 = [
-  "................","................","...##.....###...","................",
-  "................","................","....###..###....","................",
-  "................","................","...###..###.....","................",
-  "................","................","...##.....###...","................",
+  '................',
+  '................',
+  '...##.....###...',
+  '................',
+  '................',
+  '................',
+  '....###..###....',
+  '................',
+  '................',
+  '................',
+  '...###..###.....',
+  '................',
+  '................',
+  '................',
+  '...##.....###...',
+  '................',
 ];
+
 const WALLS_B16 = [
-  "................","..##....##......","................","................",
-  "....##....##....","................","................","..##....##......",
-  "................","................","....##....##....","................",
-  "................","..##....##......","................","................",
+  '................',
+  '..##....##......',
+  '................',
+  '................',
+  '....##....##....',
+  '................',
+  '................',
+  '..##....##......',
+  '................',
+  '................',
+  '....##....##....',
+  '................',
+  '................',
+  '..##....##......',
+  '................',
+  '................',
 ];
+
 const CORRIDORS16 = [
-  "................",".####.####.####.","................","................",
-  ".##.####.###.##.","................","................",".####.####.####.",
-  "................","................",".##.####.###.##.","................",
-  "................",".####.####.####.","................","................",
+  '................',
+  '.####.####.####.',
+  '................',
+  '................',
+  '.##.####.####.##',
+  '................',
+  '................',
+  '.####.####.####.',
+  '................',
+  '................',
+  '.##.####.####.##',
+  '................',
+  '................',
+  '.####.####.####.',
+  '................',
+  '................',
 ];
+
 const MAP16 = {
-  1: openRows(16), 2: openRows(16), 3: WALLS_A16, 4: WALLS_B16, 5: WALLS_B16,
-  6: CORRIDORS16, 7: openRows(16), 8: openRows(16), 9: WALLS_A16, 10: WALLS_A16,
+  1: openRows(16),
+  2: openRows(16),
+  3: WALLS_A16,
+  4: WALLS_B16,
+  5: WALLS_B16,
+  6: CORRIDORS16,
+  7: openRows(16),
+  8: openRows(16),
+  9: WALLS_A16,
+  10: WALLS_A16,
 };
 
-// El lado indica el borde que ocupa primero el peligro.
-const HAZARD_EDGE = {
-  1: "bottom", 2: "bottom", 3: "bottom", 4: "right", 5: "bottom",
-  6: "left", 7: "bottom", 8: "top", 9: "right", 10: "bottom",
+// Borde desde el que entra el peligro de cada nivel ('up' = empieza abajo y sube).
+const HAZARD_DIR = {
+  1: 'up',
+  2: 'up',
+  3: 'up',
+  4: 'left',
+  5: 'up',
+  6: 'right',
+  7: 'up',
+  8: 'down',
+  9: 'left',
+  10: 'up',
 };
 
-const key = (x, y) => x + "," + y;
-const DIRS = [{ x: 1, y: 0 }, { x: 0, y: 1 }, { x: -1, y: 0 }, { x: 0, y: -1 }];
+const cellKey = (x, y) => `${x},${y}`;
 
 function linePath(x1, y1, x2, y2) {
   const path = [];
+  const dx = Math.sign(x2 - x1);
+  const dy = Math.sign(y2 - y1);
   let x = x1;
   let y = y1;
   path.push({ x, y });
   while (x !== x2 || y !== y2) {
-    if (x !== x2) x += Math.sign(x2 - x);
-    else y += Math.sign(y2 - y);
+    x += dx;
+    y += dy;
     path.push({ x, y });
   }
   return path;
 }
 
 function rect(x, y, w, h) {
-  return Array.from({ length: w * h }, (_, i) => ({ x: x + (i % w), y: y + Math.floor(i / w) }));
+  const cells = [];
+  for (let j = 0; j < h; j += 1) {
+    for (let i = 0; i < w; i += 1) cells.push({ x: x + i, y: y + j });
+  }
+  return cells;
 }
 
 function buildObstacles(level, size) {
@@ -118,152 +273,204 @@ function buildObstacles(level, size) {
     const groups = size === 20
       ? [rect(4, 4, 3, 2), rect(13, 4, 3, 2), rect(8, 13, 3, 2)]
       : [rect(3, 3, 3, 2), rect(10, 3, 3, 2), rect(6, 11, 3, 2)];
-    groups.forEach((cells, i) => temps.push({ cells, state: "hidden", timer: i * 18 }));
+    groups.forEach((cells, i) => {
+      temps.push({
+        cells,
+        state: 'hidden',
+        timer: i * 18,
+        phaseOffset: i * 18,
+      });
+    });
   }
 
   if (level === 9) {
-    movers.push(size === 20
-      ? { path: linePath(2, 16, 17, 16), interval: CONFIG.obstacles.moverInterval }
-      : { path: linePath(2, 8, 13, 8), interval: CONFIG.obstacles.moverInterval });
+    if (size === 20) {
+      movers.push({ path: linePath(2, 16, 17, 16), interval: CONFIG.obstacles.moverInterval });
+    } else {
+      movers.push({ path: linePath(2, 8, 13, 8), interval: CONFIG.obstacles.moverInterval });
+    }
   }
 
   if (level === 10) {
+    const gapLen = size === 20 ? 5 : 4;
     const gaps = size === 20 ? [3, 10, 15] : [2, 7, 11];
-    sweep = { x: -1, timer: 0, rest: 0, gapLen: size === 20 ? 5 : 4, gaps, gapIndex: 0, gapY: gaps[0] };
+    sweep = {
+      x: -1,
+      timer: 0,
+      rest: 0,
+      gapLen,
+      gaps,
+      gi: 0,
+      gapY: gaps[0],
+    };
   }
 
-  movers.forEach((m) => { m.index = 0; m.direction = 1; m.timer = 0; });
+  movers.forEach((m) => {
+    m.idx = 0;
+    m.dir = 1;
+    m.timer = 0;
+  });
+
   return { movers, temps, sweep };
 }
 
-function inBounds(x, y, size) {
-  return x >= 0 && y >= 0 && x < size && y < size;
-}
-
-function buildGrid(rows, size) {
-  if (!Array.isArray(rows) || rows.length !== size || rows.some((r) => typeof r !== "string" || r.length !== size)) {
-    throw new Error("El mapa no cumple las dimensiones " + size + "×" + size + ".");
-  }
-  return rows.map((line) => Uint8Array.from(line, (ch) => ch === "#" ? 1 : 0));
+function isFreeCell(grid, blocked, x, y, size) {
+  if (x < 0 || y < 0 || x >= size || y >= size) return false;
+  if (grid[y][x]) return false;
+  if (blocked.has(cellKey(x, y))) return false;
+  return true;
 }
 
 function findStart(grid, blocked, size) {
   const mid = Math.floor(size / 2);
-  const candidates = [];
-  for (let y = 1; y < size - 1; y += 1) {
-    for (let x = 2; x < size - 2; x += 1) {
-      const distance = Math.abs(x - mid) + Math.abs(y - mid);
-      for (const dir of DIRS) {
-        const body = Array.from({ length: 3 }, (_, i) => ({ x: x - dir.x * i, y: y - dir.y * i }));
-        if (body.every((p) => inBounds(p.x, p.y, size) && !blocked.has(key(p.x, p.y)))) {
-          candidates.push({ x, y, dir, distance });
-        }
+  let best = null;
+  let bestDist = Infinity;
+  for (let y = 0; y < size; y += 1) {
+    for (let x = 0; x < size; x += 1) {
+      if (!isFreeCell(grid, blocked, x, y, size)) continue;
+      let neighbours = 0;
+      if (isFreeCell(grid, blocked, x + 1, y, size)) neighbours += 1;
+      if (isFreeCell(grid, blocked, x - 1, y, size)) neighbours += 1;
+      if (isFreeCell(grid, blocked, x, y + 1, size)) neighbours += 1;
+      if (isFreeCell(grid, blocked, x, y - 1, size)) neighbours += 1;
+      if (neighbours < 2) continue;
+      const dist = Math.abs(x - mid) + Math.abs(y - mid);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = { x, y };
       }
     }
   }
-  candidates.sort((a, b) => a.distance - b.distance);
-  const selected = candidates[0];
-  if (!selected) throw new Error("El mapa no tiene una posición inicial segura para la serpiente.");
-  return selected;
+  return best || { x: mid, y: mid };
 }
 
-function bfs(grid, blocked, start, size) {
-  const distances = new Map([[key(start.x, start.y), 0]]);
-  const queue = [start];
-  let cursor = 0;
-  while (cursor < queue.length) {
-    const p = queue[cursor++];
-    const distance = distances.get(key(p.x, p.y));
-    for (const dir of DIRS) {
-      const x = p.x + dir.x;
-      const y = p.y + dir.y;
-      const k = key(x, y);
-      if (!inBounds(x, y, size) || blocked.has(k) || distances.has(k) || grid[y][x]) continue;
-      distances.set(k, distance + 1);
-      queue.push({ x, y });
+function bfsFrom(grid, blocked, size, start) {
+  const dist = new Map([[cellKey(start.x, start.y), 0]]);
+  const queue = [{ x: start.x, y: start.y, d: 0 }];
+  let maxD = 0;
+  let farthest = { x: start.x, y: start.y };
+  while (queue.length) {
+    const cur = queue.shift();
+    if (cur.d > maxD) {
+      maxD = cur.d;
+      farthest = { x: cur.x, y: cur.y };
+    }
+    const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    for (const [dx, dy] of dirs) {
+      const nx = cur.x + dx;
+      const ny = cur.y + dy;
+      const k = cellKey(nx, ny);
+      if (dist.has(k)) continue;
+      if (!isFreeCell(grid, blocked, nx, ny, size)) continue;
+      dist.set(k, cur.d + 1);
+      queue.push({ x: nx, y: ny, d: cur.d + 1 });
     }
   }
-  return distances;
+  return { dist, maxD, farthest };
 }
 
-function originDistance(x, y, size, edge) {
-  // El portal se coloca en el lado opuesto al borde por el que entra el peligro.
-  if (edge === "bottom") return size - 1 - y;
-  if (edge === "top") return y;
-  if (edge === "right") return size - 1 - x;
+// Distancia desde el borde de origen del peligro (mayor = más lejos del frente).
+function originDistance(x, y, size, dir) {
+  if (dir === 'up') return size - 1 - y;
+  if (dir === 'down') return y;
+  if (dir === 'left') return size - 1 - x;
   return x;
 }
 
-export function buildLevel(level, challenge = false) {
-  const safeLevel = Math.max(1, Math.min(CONFIG.levels, Math.floor(Number(level) || 1)));
-  const size = challenge ? CONFIG.challengeCols : CONFIG.cols;
-  const source = challenge ? MAP16[safeLevel] : MAP20[safeLevel];
-  let grid;
-  try {
-    grid = buildGrid(source || openRows(size), size);
-  } catch (error) {
-    // No cargar un mapa inválido a medias: el respaldo es una arena abierta.
-    grid = buildGrid(openRows(size), size);
-  }
-
-  const walls = [];
-  const staticBlocked = new Set();
-  for (let y = 0; y < size; y += 1) {
-    for (let x = 0; x < size; x += 1) {
-      if (grid[y][x]) {
-        walls.push({ x, y });
-        staticBlocked.add(key(x, y));
-      }
-    }
-  }
-
-  const edge = HAZARD_EDGE[safeLevel] || "bottom";
-  const obstacles = buildObstacles(safeLevel, size);
-  const initialBlocked = new Set(staticBlocked);
-  obstacles.movers.forEach((m) => {
-    const p = m.path[m.index];
-    if (p) initialBlocked.add(key(p.x, p.y));
-  });
-  obstacles.temps.forEach((t) => t.cells.forEach((p) => initialBlocked.add(key(p.x, p.y))));
-
-  let start;
-  try {
-    start = findStart(grid, initialBlocked, size);
-  } catch {
-    // Si una actualización futura vuelve inválido el trazado, fallback seguro.
-    grid = buildGrid(openRows(size), size);
-    walls.length = 0;
-    staticBlocked.clear();
-    obstacles.movers = [];
-    obstacles.temps = [];
-    obstacles.sweep = null;
-    start = findStart(grid, new Set(), size);
-  }
-
-  const distances = bfs(grid, initialBlocked, start, size);
-  let exit = { x: start.x, y: start.y };
+// La salida se coloca lejos del inicio y en el lado opuesto al frente, para
+// que el jugador deba cruzar el tablero mientras el peligro avanza.
+function pickExit(dist, maxD, size, dir, farthest) {
+  const threshold = maxD * 0.6;
+  let best = null;
   let bestScore = -Infinity;
-  const entries = [...distances.entries()];
-  const maxDistance = entries.reduce((max, [, d]) => Math.max(max, d), 0);
-  for (const [cell, distance] of entries) {
-    if (distance < maxDistance * 0.6) continue;
-    const [x, y] = cell.split(",").map(Number);
-    const score = originDistance(x, y, size, edge) * 100 + distance;
-    if (score > bestScore && (x !== start.x || y !== start.y)) {
+  dist.forEach((d, key) => {
+    if (d < threshold) return;
+    const [x, y] = key.split(',').map(Number);
+    const score = originDistance(x, y, size, dir) * 100 + d;
+    if (score > bestScore) {
       bestScore = score;
-      exit = { x, y };
+      best = { x, y };
     }
-  }
-
-  const freeCells = size * size - walls.length;
-  return {
-    cols: size, rows: size, grid, walls, staticWalls: walls.map((p) => ({ ...p })),
-    start: { x: start.x, y: start.y }, dir: { x: start.dir.x, y: start.dir.y },
-    exit, edge, freeCells, ...obstacles,
-  };
+  });
+  return best || { x: farthest.x, y: farthest.y };
 }
 
-// Compatibilidad con consumidores que aún necesiten solo el listado de muros.
-export function buildMap(level) {
-  return buildLevel(level, false).walls;
+function pickDir(grid, blocked, start, size) {
+  const candidates = [
+    { x: 1, y: 0 },
+    { x: 0, y: 1 },
+    { x: 0, y: -1 },
+    { x: -1, y: 0 },
+  ];
+  const length = CONFIG.snake.startLength;
+  for (const dir of candidates) {
+    let ok = true;
+    for (let i = 0; i < length; i += 1) {
+      if (!isFreeCell(grid, blocked, start.x - dir.x * i, start.y - dir.y * i, size)) {
+        ok = false;
+        break;
+      }
+    }
+    if (ok) return dir;
+  }
+  return candidates[0];
+}
+
+export function buildLevel(level, arena) {
+  const size = arena ? CONFIG.board.arenaCols : CONFIG.board.cols;
+  const rows = (arena ? MAP16[level] : MAP20[level]) || openRows(size);
+
+  const grid = [];
+  for (let y = 0; y < size; y += 1) {
+    const line = rows[y] || '';
+    const row = new Uint8Array(size);
+    for (let x = 0; x < size; x += 1) {
+      row[x] = line[x] === '#' ? 1 : 0;
+    }
+    grid.push(row);
+  }
+
+  const { movers, temps, sweep } = buildObstacles(level, size);
+
+  const blocked = new Set();
+  for (let y = 0; y < size; y += 1) {
+    for (let x = 0; x < size; x += 1) {
+      if (grid[y][x]) blocked.add(cellKey(x, y));
+    }
+  }
+  temps.forEach((t) => t.cells.forEach((c) => blocked.add(cellKey(c.x, c.y))));
+
+  let freeCount = 0;
+  for (let y = 0; y < size; y += 1) {
+    for (let x = 0; x < size; x += 1) {
+      if (!grid[y][x]) freeCount += 1;
+    }
+  }
+
+  const hazardDir = HAZARD_DIR[level] || 'up';
+  const start = findStart(grid, blocked, size);
+  const { dist, maxD, farthest } = bfsFrom(grid, blocked, size, start);
+  const exit = pickExit(dist, maxD, size, hazardDir, farthest);
+  const dir = pickDir(grid, blocked, start, size);
+
+  const snake = [];
+  for (let i = 0; i < CONFIG.snake.startLength; i += 1) {
+    snake.push({ x: start.x - dir.x * i, y: start.y - dir.y * i });
+  }
+
+  return {
+    size,
+    cols: size,
+    rows: size,
+    grid,
+    start,
+    exit,
+    dir,
+    snake,
+    movers,
+    temps,
+    sweep,
+    freeCells: freeCount,
+    hazardDir,
+  };
 }

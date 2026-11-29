@@ -2,7 +2,9 @@
   "appId": "com.snakeevolution.game",
   "appName": "Snake Evolution",
   "webDir": "dist",
-  "android": {
-    "allowMixedContent": false
+  "bundledWebRuntime": false,
+  "backgroundColor": "#07050f",
+  "server": {
+    "androidScheme": "https"
   }
 }

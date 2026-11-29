@@ -1,45 +1,60 @@
-// ============================================================================
-// SKILL BAR — dos habilidades activas: Espacio y E.
-// ============================================================================
+import React from 'react';
 
-import { cn } from "@/lib/utils";
+const ROMAN = ['I', 'II', 'III'];
 
-export default function SkillBar({ abilities = [], onUse, disabled = false }) {
-  if (!abilities.length) {
+// Habilidades activas: icono, tecla y recarga. Una por línea (margen derecho).
+export default function SkillBar({ snap, onActivate }) {
+  if (!snap) return null;
+  const skills = snap.skills || [];
+
+  if (skills.length === 0) {
     return (
-      <div className="panel-flat px-3 py-2 text-center font-body text-[0.76rem] text-dim/80">
-        Las cartas activas (freno, impulso, puntal…) aparecerán aquí.
-      </div>
+      <span className="font-body text-[0.72rem] leading-snug text-dim/80">
+        Sin habilidades activas · consigue cartas de Movilidad
+      </span>
     );
   }
 
   return (
-    <div className="flex flex-wrap gap-2">
-      {abilities.slice(0, 2).map((a, i) => {
-        const noUses = a.usesLeft !== null && a.usesLeft <= 0;
-        const ready = a.cd <= 0 && !noUses && !disabled;
+    <div className="flex flex-col gap-1">
+      {skills.map((s, i) => {
+        const cd = s.cooldown;
+        const ready = cd <= 0 && (s.uses === null || s.uses > 0);
+        const ratio = s.cooldownMax ? Math.min(1, cd / s.cooldownMax) : 0;
         return (
           <button
-            key={a.cardId}
-            onClick={() => onUse(i)}
+            key={s.id}
+            type="button"
             disabled={!ready}
-            title={`${a.name} (tecla ${i === 0 ? "Espacio" : "E"})`}
-            className={cn(
-              "group relative flex min-w-[104px] flex-1 items-center gap-2 border-2 px-2.5 py-2 text-left transition-all",
-              ready
-                ? "border-gold/70 bg-gold/10 hover:bg-gold/20"
-                : "border-[#332b5a] bg-[#12102a] opacity-60"
-            )}
+            onClick={() => onActivate(i)}
+            className={`skill ${ready ? 'skill-ready' : ''} ${s.active ? 'skill-active' : ''}`}
+            title={s.name}
           >
-            <span className={cn("text-base", ready ? "text-gold" : "text-dim")}>{a.icon}</span>
-            <span className="min-w-0">
-              <span className="block truncate font-body text-[0.78rem] leading-tight text-ink">{a.name}</span>
-              <span className="block font-heading text-[0.4rem] uppercase tracking-wider text-dim">
-                {noUses ? "agotada" : a.cd > 0 ? `recarga ${a.cd}` : "lista"}
-                {a.usesLeft !== null && !noUses ? ` · ${a.usesLeft}` : ""}
+            <div className="flex items-center gap-1">
+              <span className="text-[12px] leading-none">{s.icon}</span>
+              <span className="flex-1 truncate font-body text-[0.78rem] font-bold text-ink">{s.name}</span>
+              <span className="num text-[0.7rem] text-dim">{ROMAN[s.level - 1]}</span>
+            </div>
+            <div className="mt-1 flex items-center justify-between text-[0.72rem] text-dim">
+              <span className="key">{s.key === 'Espacio' ? 'esp' : s.key}</span>
+              <span className="num">
+                {s.uses !== null
+                  ? `${s.uses} usos`
+                  : cd > 0
+                    ? `${cd} t`
+                    : s.active
+                      ? 'activa'
+                      : 'lista'}
               </span>
-            </span>
-            <span className="absolute right-1 top-1 font-heading text-[0.36rem] text-dim/60">{i === 0 ? "ESP" : "E"}</span>
+            </div>
+            {s.cooldownMax > 0 && (
+              <div className="mt-1 h-[4px] overflow-hidden bg-[#08060f]">
+                <div
+                  className="h-full bg-jade"
+                  style={{ width: `${(1 - ratio) * 100}%` }}
+                />
+              </div>
+            )}
           </button>
         );
       })}
