@@ -1,19 +1,11 @@
 // ============================================================================
-// BOARD — el tablero: canvas + controles táctiles (deslizar y cruceta).
+// BOARD — tablero táctil. La dirección se controla con gestos sobre el canvas.
 // ----------------------------------------------------------------------------
-// Aquí no hay reglas: solo se pinta el canvas que le pasa RunScreen y se
-// traducen gestos en giros. El bucle de juego vive en RunScreen.
+// El teclado sigue disponible en escritorio; en móvil no hay cruceta que
+// reduzca el espacio útil del tablero.
 // ============================================================================
-
 import { useRef } from "react";
 import { cn } from "@/lib/utils";
-
-const DPAD = [
-  { dir: "up", label: "▲", cls: "col-start-2 row-start-1" },
-  { dir: "left", label: "◀", cls: "col-start-1 row-start-2" },
-  { dir: "down", label: "▼", cls: "col-start-2 row-start-2" },
-  { dir: "right", label: "▶", cls: "col-start-3 row-start-2" },
-];
 
 export default function Board({ canvasRef, onTurn, children, className }) {
   const start = useRef(null);
@@ -47,34 +39,14 @@ export default function Board({ canvasRef, onTurn, children, className }) {
             onPointerDown={handleDown}
             onPointerUp={handleUp}
             onPointerCancel={() => { start.current = null; }}
-            aria-label="Tablero del juego"
+            aria-label="Tablero del juego. Desliza para cambiar la dirección."
           />
           {children}
         </div>
       </div>
-
-      <div className="mt-3 flex items-center justify-between gap-3">
-        <div className="grid grid-cols-3 grid-rows-2 gap-1.5">
-          {DPAD.map((b) => (
-            <button
-              key={b.dir}
-              onClick={() => onTurn(b.dir)}
-              className={cn(
-                "pbtn pbtn-ghost h-10 w-10 justify-center p-0 text-[0.6rem] active:translate-y-[2px]",
-                b.cls
-              )}
-              aria-label={`Girar ${b.dir}`}
-            >
-              {b.label}
-            </button>
-          ))}
-        </div>
-        <p className="text-right font-body text-[0.75rem] leading-snug text-dim/80">
-          Flechas / WASD para girar.
-          <br />
-          Desliza en el tablero en móvil.
-        </p>
-      </div>
+      <p className="mt-2 text-center font-body text-[0.72rem] leading-snug text-dim/80">
+        Desliza sobre el tablero para girar · WASD en ordenador
+      </p>
     </div>
   );
 }
