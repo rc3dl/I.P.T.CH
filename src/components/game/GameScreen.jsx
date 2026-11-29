@@ -6,7 +6,6 @@ import HudRight from '@/components/game/HudRight';
 import CardChoice from '@/components/game/CardChoice';
 import NoticeStrip from '@/components/game/NoticeStrip';
 import TunnelTransition from '@/components/game/TunnelTransition';
-import MobileControls from '@/components/game/MobileControls';
 
 // Tablero al centro, sin nada permanente encima. Los datos viven en los
 // márgenes; en pantallas estrechas pasan a franjas encima y debajo.
@@ -106,7 +105,7 @@ export default function GameScreen({ runOptions, onFinish }) {
   };
 
   const handleBoardPointerDown = (event) => {
-    if (event.pointerType === 'mouse') return;
+    if (event.pointerType === 'mouse' || !event.isPrimary) return;
     pointerStart.current = { x: event.clientX, y: event.clientY, id: event.pointerId };
     try { event.currentTarget.setPointerCapture(event.pointerId); } catch { /* captura opcional */ }
   };
@@ -114,7 +113,7 @@ export default function GameScreen({ runOptions, onFinish }) {
   const handleBoardPointerUp = (event) => {
     const start = pointerStart.current;
     pointerStart.current = null;
-    if (!start) return;
+    if (!start || start.id !== event.pointerId) return;
     const dx = event.clientX - start.x;
     const dy = event.clientY - start.y;
     if (Math.hypot(dx, dy) < 22) return;
@@ -194,8 +193,6 @@ export default function GameScreen({ runOptions, onFinish }) {
         </aside>
       </div>
 
-      <MobileControls onMove={moveDirection} disabled={paused || !!offer || snap?.state === 'over'} />
-
       <div className="play-foot flex items-center justify-center gap-2">
         <button type="button" className="btn-ghost btn-sm" onClick={() => engineRef.current?.togglePause()}>
           {paused ? 'Continuar' : 'Pausa'}
@@ -205,7 +202,7 @@ export default function GameScreen({ runOptions, onFinish }) {
         </button>
         <span className="label-pixel text-[0.4rem] text-dim/60">
           <span className="desktop-control-hint">flechas / wasd · espacio y e habilidades · esc pausa</span>
-          <span className="mobile-control-hint">Desliza o usa la cruceta</span>
+          <span className="mobile-control-hint">Desliza sobre el tablero para girar</span>
         </span>
       </div>
 
