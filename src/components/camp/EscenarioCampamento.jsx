@@ -141,8 +141,11 @@ function Ascuas({ fase, rafaga, reducirMovimiento }) {
     const canvas = lienzo.current;
     const ctx = canvas.getContext('2d');
     const particulas = [];
+    const maxParticulas = window.matchMedia?.('(max-width: 720px)').matches ? 48 : MAX_PARTICULAS;
+    const intervaloCuadro = window.matchMedia?.('(max-width: 720px)').matches ? 1000 / 30 : 0;
     let cuadro = 0;
     let anterior = performance.now();
+    let ultimoDibujo = 0;
 
     const ajustar = () => {
       const r = canvas.getBoundingClientRect();
@@ -151,11 +154,16 @@ function Ascuas({ fase, rafaga, reducirMovimiento }) {
     };
 
     const nueva = (x, y, vx, vy, vida, tam, color) => {
-      if (particulas.length >= MAX_PARTICULAS) return;
+      if (particulas.length >= maxParticulas) return;
       particulas.push({ x, y, vx, vy, vida, max: vida, tam, color });
     };
 
     const bucle = (ahora) => {
+      if (intervaloCuadro && ahora - ultimoDibujo < intervaloCuadro) {
+        cuadro = requestAnimationFrame(bucle);
+        return;
+      }
+      ultimoDibujo = ahora;
       const dt = Math.min(0.05, (ahora - anterior) / 1000);
       anterior = ahora;
       const w = canvas.width;
