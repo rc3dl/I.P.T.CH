@@ -122,7 +122,9 @@ export default function RunScreen() {
   const burst = useCallback((x, y, color, count = 8) => {
     const fx = fxRef.current;
     const amount = Math.round(count * particlesScale(prefsRef.current.particles));
-    const maxParticles = 48;\n    const available = Math.max(0, maxParticles - fx.particles.length);\n    for (let i = 0; i < Math.min(amount, available); i += 1) {
+    const maxParticles = 48;
+    const available = Math.max(0, maxParticles - fx.particles.length);
+    for (let i = 0; i < Math.min(amount, available); i += 1) {
       fx.particles.push({
         x, y,
         vx: (Math.random() - 0.5) * 2.4,
@@ -140,7 +142,9 @@ export default function RunScreen() {
     let raf = 0;
     let last = performance.now();
     let acc = 0;
-    let lastSnap = 0;\n    let lastDraw = 0;\n    const DRAW_INTERVAL = 1000 / 40;
+    let lastSnap = 0;
+    let lastDraw = 0;
+    const DRAW_INTERVAL = 1000 / 40;
 
     const frame = (now) => {
       raf = requestAnimationFrame(frame);
