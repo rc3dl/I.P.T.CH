@@ -8,7 +8,7 @@ Esta versión combina:
 
 - La presentación pixel art: fuentes pixeladas, paneles, botones y estilos visuales propios.
 - La adaptación responsive para pantallas estrechas y orientación horizontal.
-- Controles táctiles mediante cruceta y gestos de deslizamiento sobre el tablero.
+- Controles táctiles mediante gestos de deslizamiento sobre el tablero.
 - La base de juego existente: motor, mapas, cartas, mejoras, peligros, habilidades y guardado local.
 - Configuración de Capacitor para preparar un proyecto Android a partir de la aplicación web.
 
@@ -64,14 +64,13 @@ Si Windows Firewall pregunta, permite el acceso de Node/Vite en la red privada. 
 
 Durante una partida:
 
-- **Cruceta:** pulsa arriba, abajo, izquierda o derecha para cambiar la dirección.
-- **Deslizamiento:** desliza el dedo sobre el área del tablero; el gesto debe superar un desplazamiento mínimo para registrarse.
+- **Deslizamiento:** desliza el dedo sobre el tablero; el gesto debe superar un desplazamiento mínimo para registrarse. En teléfonos no se muestra una cruceta.
 - **Habilidades:** toca los botones de habilidad disponibles en el HUD.
 - **Cartas:** toca la carta que quieras elegir cuando aparezca la selección.
 - **Pausa:** utiliza el botón Pausa; el panel permite continuar o abandonar.
 - **Abandonar:** termina la partida desde el botón correspondiente.
 
-La cruceta se desactiva mientras la partida está pausada, cuando hay una selección de cartas abierta o cuando la partida ha terminado. El motor también recibe las direcciones durante el estado de descanso mediante su método específico.
+Los gestos de dirección se ignoran cuando la partida está pausada, cuando hay una selección de cartas abierta o cuando la partida ha terminado. El motor también recibe las direcciones durante el estado de descanso mediante su método específico.
 
 En ordenador se mantienen las indicaciones de teclado que muestra la interfaz.
 
@@ -83,7 +82,7 @@ La adaptación busca que el juego sea cómodo de usar, no solamente que quepa en
 - La pantalla de partida evita el desplazamiento de la página mientras se juega.
 - El tablero intenta ocupar el mayor cuadrado posible dentro del espacio central disponible.
 - Los laterales del HUD pueden redistribuirse en franjas en pantallas estrechas.
-- Los controles táctiles quedan debajo del área de juego y las acciones de pausa/abandono se mantienen accesibles.
+- El tablero es la superficie táctil de dirección y las acciones de pausa/abandono se mantienen accesibles.
 - Se contemplan cambios de tamaño y orientación mediante observadores de redimensionamiento.
 
 La comodidad final depende de la resolución, relación de aspecto, barras del sistema y navegador del dispositivo. Debe verificarse en teléfonos reales, tanto en vertical como en horizontal.
@@ -187,7 +186,6 @@ I.P.T.CH-main/
 | `src/components/camp/EscenarioCampamento.jsx` | Fondo, plataforma de piedra, braseros y partículas. |
 | `src/components/camp/HojaSeccion.jsx` | Hoja modal donde se abren árbol, tienda, equipo y cofres. |
 | `src/components/game/GameScreen.jsx` | Conecta el motor con Canvas, HUD, eventos táctiles y controles de partida. |
-| `src/components/game/MobileControls.jsx` | Cruceta táctil direccional. |
 | `src/estilos/campamento.css` | Estilos del campamento (cabecera `.pc-*`, fases, móvil vertical y horizontal). |
 | `src/index.css` | Estilos pixel art de la partida y de los paneles reutilizados. |
 | `herramientas/generar_serpiente.py` | Genera el spritesheet y su `.json`. |
@@ -231,7 +229,6 @@ Antes de considerar estable una compilación, comprueba:
 - [ ] El campamento carga, la serpiente anima y las secciones (árbol, tienda, equipo, cofres, registro, ayuda) se abren y se cierran.
 - [ ] JUGAR ejecuta la secuencia completa y entra en la partida una sola vez.
 - [ ] Se puede iniciar una partida y el tablero se ve completo.
-- [ ] La cruceta cambia correctamente la dirección.
 - [ ] Los gestos de deslizamiento cambian correctamente la dirección.
 - [ ] Las habilidades se pueden activar desde el HUD.
 - [ ] La selección de cartas se puede completar.
@@ -265,3 +262,6 @@ Antes de considerar estable una compilación, comprueba:
 **Nombre del paquete:** `snake-evolution-standalone`  
 **Versión declarada en `package.json`:** `1.0.0`  
 **Identificador Android:** `com.snakeevolution.game`
+
+
+En móviles, el lienzo limita la densidad de píxeles a 1,5 y el render se limita a unos 40 FPS; la simulación conserva su reloj independiente. El rendimiento final depende del dispositivo y debe comprobarse en teléfonos reales.
