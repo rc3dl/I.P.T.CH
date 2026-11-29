@@ -1719,7 +1719,7 @@ h3,
 }
 
 /* ---- Adaptación móvil: estética pixel art conservada ----------------------- */
-.mobile-control-area,
+.mobile-control-area { display: none !important; }
 .mobile-control-hint { display: none; }
 
 @media (max-width: 760px) {
@@ -1728,7 +1728,7 @@ h3,
   button, [role="button"] { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 
   
-  /* Partida: HUD compacto, tablero cuadrado en el centro y cruceta abajo. */
+  /* Partida: HUD compacto y tablero táctil como superficie de dirección. */
   .play-shell {
     height: 100dvh;
     min-height: 100svh;
@@ -1778,16 +1778,7 @@ h3,
     border-width: 2px;
     box-shadow: 0 0 0 2px #060410, inset 0 0 0 1px rgba(255, 200, 87, 0.45), 0 0 14px rgba(255, 200, 87, 0.12);
   }
-  .mobile-control-area {
-    display: flex;
-    flex: 0 0 auto;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    min-height: 116px;
-    padding: 2px 0;
-    touch-action: none;
-  }
+  .mobile-control-area { display: none !important; }
   .mobile-pad {
     display: grid;
     grid-template-columns: repeat(3, 43px);
@@ -1834,7 +1825,7 @@ h3,
   .play-shell { gap: 3px; padding-left: 4px; padding-right: 4px; }
   .play-side { max-height: 49px; gap: 3px; }
   .play-side .panel-flat { padding: 3px 5px; }
-  .mobile-control-area { min-height: 105px; gap: 8px; }
+  .mobile-control-area { display: none !important; }
   .mobile-pad { grid-template-columns: repeat(3, 39px); grid-template-rows: repeat(2, 36px); }
   .mobile-pad-button { min-width: 39px; min-height: 36px; }
   .play-foot button { min-width: 75px; }
@@ -1851,7 +1842,7 @@ h3,
   }
   .play-side { flex-direction: column; max-height: none; overflow-y: auto; overflow-x: hidden; }
   .play-side-right .panel-flat { max-width: none; }
-  .mobile-control-area { position: absolute; right: 8px; bottom: 42px; z-index: 8; min-height: 0; }
+  .mobile-control-area { display: none !important; }
   .mobile-pad { grid-template-columns: repeat(3, 34px); grid-template-rows: repeat(2, 31px); }
   .mobile-pad-button { min-width: 34px; min-height: 31px; }
   .mobile-pad-caption { display: none; }
@@ -1867,7 +1858,7 @@ h3,
 }
 
 @media (max-width: 900px) and (orientation: landscape) {
-  .mobile-control-area { position: static; min-height: 0; align-self: center; padding: 0; }
+  .mobile-control-area { display: none !important; }
   .mobile-pad { grid-template-columns: repeat(3, 30px); grid-template-rows: repeat(2, 27px); }
   .mobile-pad-button { min-width: 30px; min-height: 27px; }
   .play-foot { flex-wrap: nowrap; }
@@ -1890,3 +1881,17 @@ h3,
 
 
 
+
+
+/* Ajustes táctiles y de rendimiento visual para Android. */
+@media (max-width: 760px) {
+  .play-shell { gap: 4px; }
+  .play-body { min-height: 0; }
+  .play-board { touch-action: none; }
+  .play-foot { min-height: 38px; }
+  .play-foot button { min-height: 40px; }
+  .canvas-frame::after { opacity: 0.35; }
+}
+@media (prefers-reduced-motion: reduce), (max-width: 760px) {
+  .pc *, .pc *::before, .pc *::after { scroll-behavior: auto; }
+}
