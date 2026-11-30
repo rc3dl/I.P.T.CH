@@ -38,7 +38,7 @@ const BLOCKS = [
 
 export default function Help({ onBack }) {
   return (
-    <div className="mx-auto w-full max-w-2xl px-4 py-6">
+    <main className="help-page mx-auto w-full max-w-2xl px-4 py-6">
       <button type="button" className="btn-ghost btn-sm" onClick={onBack}>
         <ArrowLeft className="h-3.5 w-3.5" /> Volver
       </button>
@@ -53,6 +53,6 @@ export default function Help({ onBack }) {
           </div>
         ))}
       </div>
-    </div>
+    </main>
   );
 }

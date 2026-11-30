@@ -731,3 +731,83 @@
   .pc-nav-boton { padding-block: 6px 5px; }
   .pc-jugar { min-height: 48px; padding-block: 11px; }
 }
+
+
+/* Correcciones de paneles en teléfonos: desplazamiento de tienda y árbol. */
+@media (max-width: 720px) {
+  .pc { min-height: 100dvh; }
+  .pc-hoja-fondo {
+    box-sizing: border-box;
+    align-items: start;
+    justify-items: center;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding-top: max(8px, env(safe-area-inset-top));
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+  .pc-hoja,
+  .pc-hoja--ancha {
+    width: 100%;
+    max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px);
+    min-height: 0;
+    height: auto;
+  }
+  .pc-hoja-cabecera { flex: 0 0 auto; padding: 9px 10px; }
+  .pc-hoja-descripcion { font-size: 0.72rem; line-height: 1.35; }
+  .pc-hoja-cuerpo {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 9px;
+  }
+
+  /* Tienda: dos listas en una sola columna para que no se compriman. */
+  .pc-hoja .shop-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .pc-hoja .shop-col { min-width: 0; }
+  .pc-hoja .shop-item { min-height: 42px; gap: 7px; }
+  .pc-hoja .shop-item-name { white-space: normal; overflow: visible; }
+
+  /* Árbol: ramas desplazables, lienzo con altura propia y ficha debajo. */
+  .pc-hoja .tree-panel {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    min-height: 0;
+    gap: 9px;
+  }
+  .pc-hoja .tree-panel > .flex:first-child { min-width: 0; }
+  .pc-hoja .tree-panel > .flex:first-child > .flex:first-child {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    max-width: 100%;
+    padding: 3px 2px 7px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .pc-hoja .equip-chip { flex: 0 0 auto; min-height: 36px; padding-inline: 9px; }
+  .pc-hoja .tree-canvas {
+    flex: 0 0 340px;
+    width: 100%;
+    min-height: 340px;
+    overflow: hidden;
+  }
+  .pc-hoja .tnode { width: 40px; height: 40px; }
+  .pc-hoja .tnode-label { font-size: 9px; }
+  .pc-hoja .node-panel {
+    flex: 0 0 auto;
+    width: 100%;
+    max-height: none;
+    overflow: visible;
+  }
+  .pc-hoja .node-panel button { min-height: 40px; }
+}
+
+@media (max-width: 390px) {
+  .pc-hoja .tree-canvas { flex-basis: 320px; min-height: 320px; }
+  .pc-hoja .tnode { width: 36px; height: 36px; }
+  .pc-hoja .shop-item { flex-wrap: wrap; }
+}
