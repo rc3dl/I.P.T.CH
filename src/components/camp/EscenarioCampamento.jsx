@@ -35,7 +35,7 @@ function Fondo() {
     <svg
       className="pc-fondo"
       viewBox="0 0 320 180"
-      preserveAspectRatio="none"
+      preserveAspectRatio="xMidYMid meet"
       shapeRendering="crispEdges"
       aria-hidden="true"
     >

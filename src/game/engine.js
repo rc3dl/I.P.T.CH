@@ -1519,9 +1519,9 @@ export default class SnakeEngine {
     return Rest.applyItem(this, item);
   }
 
-  // Limita el repintado del canvas en móviles sin ralentizar ticks ni colisiones.
+  // Mantiene el límite de dibujo móvil en 60 FPS; la simulación sigue por ticks.
   drawIfDue(timestamp) {
-    if (this.isMobile && timestamp - this.lastDrawAt < 1000 / 40) return;
+    if (this.isMobile && timestamp - this.lastDrawAt < 1000 / 60) return;
     this.lastDrawAt = timestamp;
     this.draw();
   }
