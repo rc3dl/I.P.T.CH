@@ -27,7 +27,7 @@ if (!source.includes('SYSTEM_UI_FLAG_IMMERSIVE_STICKY')) {
   if (!source.includes('import android.view.View;')) {
     source = source.replace(
       'import com.getcapacitor.BridgeActivity;',
-      'import com.getcapacitor.BridgeActivity;\\nimport android.view.View;'
+      'import com.getcapacitor.BridgeActivity;\nimport android.view.View;'
     );
   }
   const classDeclaration = 'public class MainActivity extends BridgeActivity {';
