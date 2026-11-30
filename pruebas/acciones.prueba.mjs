@@ -12,13 +12,14 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const tmp = mkdtempSync(path.join(tmpdir(), 'snake-pruebas-'));
 const entrada = path.join(tmp, 'entrada.js');
+const importarArchivo = (archivo) => JSON.stringify(path.join(raiz, archivo));
 await import('node:fs').then(({ writeFileSync }) => writeFileSync(entrada, `
-  export * as acciones from '${raiz}/src/game/acciones.js';
-  export { original } from '${raiz}/pruebas/referencia/homeOriginal.js';
-  export * as guardado from '${raiz}/src/game/save.js';
-  export { CONFIG } from '${raiz}/src/game/config.js';
-  export { TREE } from '${raiz}/src/game/tree.js';
-  export { chestSlots } from '${raiz}/src/game/chests.js';
+  export * as acciones from ${importarArchivo('src/game/acciones.js')};
+  export { original } from ${importarArchivo('pruebas/referencia/homeOriginal.js')};
+  export * as guardado from ${importarArchivo('src/game/save.js')};
+  export { CONFIG } from ${importarArchivo('src/game/config.js')};
+  export { TREE } from ${importarArchivo('src/game/tree.js')};
+  export { chestSlots } from ${importarArchivo('src/game/chests.js')};
 `));
 await build({ entryPoints: [entrada], bundle: true, format: 'esm', platform: 'node', outfile: path.join(tmp, 'paquete.mjs'), alias: { '@': path.join(raiz, 'src') }, logLevel: 'error' });
 // localStorage mínimo para save.js
