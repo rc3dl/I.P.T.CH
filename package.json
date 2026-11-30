@@ -8,8 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "lint": "eslint . --quiet",
-    "android:init": "cap add android",
-    "android:sync": "npm run build && cap sync android",
+    "android:init": "cap add android && node scripts/enable-android-immersive.cjs",
+    "android:sync": "npm run build && cap sync android && node scripts/enable-android-immersive.cjs",
     "android:open": "cap open android",
     "probar": "node --test pruebas/*.prueba.mjs",
     "sprites": "python3 herramientas/generar_serpiente.py"
