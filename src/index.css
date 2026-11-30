@@ -1977,3 +1977,151 @@ h3,
   }
   .play-side { max-height: none; min-height: 0; }
 }
+
+
+/* --------------------------------------------------------------------------
+   MOBILE PORTRAIT FIXES — layout, scrolling and legible in-game menus
+   -------------------------------------------------------------------------- */
+@media (max-width: 760px) {
+  html, body, #root, .game-shell { min-height: 100%; }
+  .game-shell { min-height: 100dvh; overflow-x: hidden; }
+  .help-page {
+    box-sizing: border-box;
+    min-height: 100dvh;
+    padding-top: max(18px, env(safe-area-inset-top));
+    padding-bottom: max(28px, env(safe-area-inset-bottom));
+    overflow: visible;
+  }
+
+  .play-shell {
+    box-sizing: border-box;
+    height: 100dvh;
+    min-height: 0;
+    padding-top: max(5px, env(safe-area-inset-top));
+    padding-bottom: max(5px, env(safe-area-inset-bottom));
+    gap: 3px;
+  }
+  .play-top { min-height: 0; }
+  .play-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas: 'left' 'board' 'right';
+    gap: 2px;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .play-side {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: nowrap;
+    min-width: 0;
+    max-height: 52px;
+    min-height: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 3px 5px;
+    gap: 5px;
+  }
+  .play-side::-webkit-scrollbar { display: none; }
+  .play-side .panel-flat {
+    flex: 0 0 auto;
+    min-width: max-content;
+    padding: 4px 6px;
+  }
+  .play-side-left .panel-flat:nth-child(2) { min-width: 116px; }
+  .play-side-left .combo-ring { width: 42px; height: 42px; }
+  .play-side-left .combo-ring svg { width: 42px; height: 42px; }
+  .play-side-right { max-height: 66px; }
+  .play-side-right .panel-flat:nth-child(2) {
+    flex: 1 0 160px;
+    min-width: 160px;
+    max-width: 68vw;
+  }
+  .play-side-right .panel-flat:nth-child(2) .mt-1 { overflow-x: auto; }
+  .play-side-right .panel-flat:nth-child(2) .mt-1 > div {
+    display: flex;
+    flex-direction: row;
+    width: max-content;
+    gap: 5px;
+  }
+  .play-side-right .skill {
+    width: 118px;
+    min-width: 118px;
+    min-height: 48px;
+    padding: 4px 6px;
+  }
+  .play-board {
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden;
+    touch-action: none;
+  }
+  .canvas-frame {
+    width: min(100%, 100vw - 12px);
+    height: auto !important;
+    max-width: 100%;
+    max-height: 100%;
+    aspect-ratio: 1 / 1;
+  }
+  .canvas-frame canvas { width: 100%; height: 100%; }
+  .play-foot {
+    min-height: 36px;
+    padding-bottom: max(2px, env(safe-area-inset-bottom));
+    gap: 5px;
+  }
+  .play-foot button { min-height: 36px; min-width: 82px; }
+  .play-foot .label-pixel { max-width: 38vw; text-align: center; }
+
+  /* Card selection and pause: dialog fits the viewport and scrolls internally. */
+  .overlay {
+    box-sizing: border-box;
+    align-items: flex-start;
+    justify-content: center;
+    padding: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .overlay > .panel {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 560px;
+    max-height: none;
+    margin: auto 0;
+    padding: 12px;
+  }
+  .overlay .card-choice {
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px;
+  }
+  .overlay .card-choice .mt-2 { font-size: 0.78rem; }
+}
+
+@media (max-width: 420px) and (orientation: portrait) {
+  .play-top .hud-strip { gap: 0; }
+  .play-top .hud-cell { padding: 4px 5px; }
+  .play-top .hud-key { font-size: 0.32rem; }
+  .play-top .hud-val { font-size: 0.62rem; }
+  .play-side { max-height: 48px; }
+  .play-side-right { max-height: 62px; }
+  .play-side .panel-flat { padding: 3px 5px; }
+  .play-foot .label-pixel { font-size: 0.32rem; }
+}
+
+@media (max-height: 640px) and (max-width: 760px) and (orientation: portrait) {
+  .play-shell { gap: 2px; padding-inline: 3px; }
+  .play-side { max-height: 43px; }
+  .play-side-right { max-height: 54px; }
+  .notice-strip { height: 21px; }
+  .play-foot { min-height: 31px; }
+  .play-foot button { min-height: 31px; }
+}
+
+/* Help is a normal page, not a fixed-height modal: vertical scrolling stays enabled. */
+.help-page { width: 100%; }
