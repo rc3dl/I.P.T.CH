@@ -1718,416 +1718,324 @@ h3,
   letter-spacing: 0.02em;
 }
 
-/* ---- Adaptación móvil: estética pixel art conservada ----------------------- */
-.mobile-control-area,
-.mobile-control-hint { display: none; }
-
-@media (max-width: 760px) {
-  html, body, #root { width: 100%; min-height: 100%; overflow-x: hidden; }
-  body { overscroll-behavior: none; }
-  button, [role="button"] { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-
-  
-  /* Partida: HUD compacto, tablero cuadrado en el centro y cruceta abajo. */
-  .play-shell {
-    height: 100dvh;
-    min-height: 100svh;
-    gap: 5px;
-    padding: max(5px, env(safe-area-inset-top)) 6px max(5px, env(safe-area-inset-bottom));
-    touch-action: pan-x pan-y;
-  }
-  .play-top { gap: 3px; }
-  .play-body {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr) auto;
-    grid-template-areas: 'left' 'board' 'right';
-    gap: 4px;
-  }
-  .play-side {
-    flex-direction: row;
-    align-items: center;
-    gap: 5px;
-    max-height: 58px;
-    min-height: 0;
-    padding: 2px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scrollbar-width: none;
-  }
-  .play-side::-webkit-scrollbar { display: none; }
-  .play-side-left .panel-flat,
-  .play-side-right .panel-flat { flex: 0 0 auto; min-width: max-content; padding: 5px 7px; }
-  .play-side .mbar { min-width: 82px; }
-  .play-side .mbar-head { font-size: 0.34rem; }
-  .play-side .combo-ring { width: 43px; height: 43px; flex: 0 0 43px; }
-  .play-side-right .panel-flat { max-width: 48%; }
-  .play-side-right .cards-rail { flex-wrap: nowrap; overflow: hidden; max-width: 100%; }
-  .play-side-right .card-ico { width: 25px; height: 25px; flex: 0 0 25px; }
-  .play-board {
-    min-height: 0;
-    min-width: 0;
-    overflow: hidden;
-    touch-action: none;
-    -webkit-user-select: none;
-    user-select: none;
-  }
-  .canvas-frame {
-    max-width: 100%;
-    max-height: 100%;
-    border-width: 2px;
-    box-shadow: 0 0 0 2px #060410, inset 0 0 0 1px rgba(255, 200, 87, 0.45), 0 0 14px rgba(255, 200, 87, 0.12);
-  }
-  .mobile-control-area {
-    display: flex;
-    flex: 0 0 auto;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    min-height: 116px;
-    padding: 2px 0;
-    touch-action: none;
-  }
-  .mobile-pad {
-    display: grid;
-    grid-template-columns: repeat(3, 43px);
-    grid-template-rows: repeat(2, 39px);
-    gap: 3px;
-  }
-  .mobile-pad-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 43px;
-    min-height: 39px;
-    padding: 0;
-    color: #ffe08a;
-    background: linear-gradient(180deg, #302653, #151027);
-    border: 2px solid #75613a;
-    box-shadow: inset 0 0 0 1px #080611, 0 3px 0 #080611;
-    touch-action: none;
-    user-select: none;
-  }
-  .mobile-pad-button svg { width: 19px; height: 19px; stroke-width: 3; }
-  .mobile-pad-button:active:not(:disabled) { transform: translateY(2px); box-shadow: inset 0 0 0 1px #080611, 0 1px 0 #080611; filter: brightness(1.25); }
-  .mobile-pad-button:disabled { opacity: 0.35; }
-  .mobile-pad-up { grid-column: 2; grid-row: 1; }
-  .mobile-pad-left { grid-column: 1; grid-row: 2; }
-  .mobile-pad-down { grid-column: 2; grid-row: 2; }
-  .mobile-pad-right { grid-column: 3; grid-row: 2; }
-  .mobile-pad-caption { max-width: 110px; font: 0.38rem/1.7 var(--font-heading); letter-spacing: 0.08em; color: var(--ink-dim); }
-  .play-foot { min-height: 40px; gap: 7px; flex-wrap: wrap; padding-bottom: 1px; }
-  .play-foot button { min-height: 36px; min-width: 84px; font-size: 0.5rem; }
-  .desktop-control-hint { display: none; }
-  .mobile-control-hint { display: inline; font: 0.34rem/1.5 var(--font-heading); color: var(--ink-dim); }
-
-  /* Modales y elecciones utilizables con el pulgar sin desbordar la pantalla. */
-  .overlay { padding: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom)); overflow-y: auto; }
-  .overlay .panel { max-height: 90dvh; overflow-y: auto; }
-  .card-choice { min-width: 0; }
-  .skill { min-height: 42px; padding: 0.45rem; }
-  .btn-sm { min-height: 38px; }
-}
-
-/* Teléfonos muy estrechos: menos texto periférico y tablero prioritario. */
-@media (max-width: 390px) {
-  .play-shell { gap: 3px; padding-left: 4px; padding-right: 4px; }
-  .play-side { max-height: 49px; gap: 3px; }
-  .play-side .panel-flat { padding: 3px 5px; }
-  .mobile-control-area { min-height: 105px; gap: 8px; }
-  .mobile-pad { grid-template-columns: repeat(3, 39px); grid-template-rows: repeat(2, 36px); }
-  .mobile-pad-button { min-width: 39px; min-height: 36px; }
-  .play-foot button { min-width: 75px; }
-}
-
-/* Modo horizontal: tablero amplio y controles compactos a los lados. */
-@media (max-width: 900px) and (orientation: landscape) {
-  .play-shell { gap: 3px; padding: 4px 7px; }
-  .play-body {
-    grid-template-columns: minmax(90px, 17%) minmax(0, 1fr) minmax(100px, 18%);
-    grid-template-rows: minmax(0, 1fr);
-    grid-template-areas: 'left board right';
-    gap: 5px;
-  }
-  .play-side { flex-direction: column; max-height: none; overflow-y: auto; overflow-x: hidden; }
-  .play-side-right .panel-flat { max-width: none; }
-  .mobile-control-area { position: absolute; right: 8px; bottom: 42px; z-index: 8; min-height: 0; }
-  .mobile-pad { grid-template-columns: repeat(3, 34px); grid-template-rows: repeat(2, 31px); }
-  .mobile-pad-button { min-width: 34px; min-height: 31px; }
-  .mobile-pad-caption { display: none; }
-  .play-foot { min-height: 35px; }
-}
-
-@media (max-width: 760px) and (orientation: portrait) {
-  .play-side-right { max-height: 78px; }
-  .play-side-right .panel-flat:nth-child(2) { min-width: 0; flex: 1 1 auto; }
-  .play-side-right .panel-flat:nth-child(2) > .mt-1 { overflow-x: auto; }
-  .play-side-right .panel-flat:nth-child(2) .mt-1 > div { flex-direction: row; width: max-content; }
-  .play-side-right .skill { width: 124px; min-width: 124px; min-height: 58px; padding: 4px 6px; }
-}
-
-@media (max-width: 900px) and (orientation: landscape) {
-  .mobile-control-area { position: static; min-height: 0; align-self: center; padding: 0; }
-  .mobile-pad { grid-template-columns: repeat(3, 30px); grid-template-rows: repeat(2, 27px); }
-  .mobile-pad-button { min-width: 30px; min-height: 27px; }
-  .play-foot { flex-wrap: nowrap; }
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* ---- Ajustes de interacción y distribución móvil (swipe, sin cruceta) ---- */
+/* ---- Diseño móvil unificado: HUD y controles sin recortes ------------------ */
 .mobile-control-area,
 .mobile-pad,
 .mobile-pad-button,
 .mobile-pad-caption { display: none !important; }
 
+.mobile-control-hint { display: none; }
+
 @media (max-width: 760px) {
+  html, body, #root {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+  }
+  body { overscroll-behavior: none; }
+  button, [role="button"] {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  /* La pantalla se divide en cabecera, franjas, tablero y pie.
+     Las franjas toman la altura de su contenido; solo el tablero se encoge. */
   .play-shell {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
     height: 100dvh;
     min-height: 0;
+    gap: clamp(3px, 0.6vh, 8px);
+    padding:
+      max(6px, env(safe-area-inset-top))
+      max(6px, env(safe-area-inset-right))
+      max(6px, env(safe-area-inset-bottom))
+      max(6px, env(safe-area-inset-left));
     overflow: hidden;
     touch-action: pan-y;
   }
 
+  .play-top {
+    flex: 0 0 auto;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .play-top > .space-y-1 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 4px;
+  }
+
+  .notice-strip {
+    box-sizing: border-box;
+    flex: 0 0 26px;
+    min-height: 26px;
+    height: 26px;
+    padding-inline: 6px;
+  }
+
   .play-body {
     flex: 1 1 0;
-    min-height: 0;
+    display: grid;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr) auto;
-    grid-template-areas: 'left' 'board' 'right';
-    gap: 3px;
-  }
-
-  .play-board {
-    min-height: 0;
+    grid-template-rows: max-content minmax(0, 1fr) max-content;
+    grid-template-areas: "left" "board" "right";
+    gap: clamp(4px, 0.7vh, 8px);
     min-width: 0;
-    touch-action: none;
-    overscroll-behavior: contain;
-  }
-
-  .canvas-frame {
-    max-width: calc(100vw - 16px);
-    max-height: 100%;
-  }
-
-  .play-foot {
-    flex: 0 0 auto;
-    min-height: 38px;
-    padding-bottom: max(2px, env(safe-area-inset-bottom));
-    flex-wrap: wrap;
-  }
-
-  .play-foot button {
-    min-height: 38px;
-    min-width: 88px;
-  }
-
-  .overlay {
-    align-items: flex-start;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .overlay > .panel {
-    flex: 0 0 auto;
-    width: 100%;
-    max-height: none;
-    margin: auto 0;
-  }
-
-  .card-choice {
-    min-height: 44px;
-    touch-action: manipulation;
-  }
-}
-
-@media (max-width: 390px) {
-  .play-shell { padding-left: 4px; padding-right: 4px; }
-  .play-side { max-height: 46px; }
-  .play-side-right { max-height: 68px; }
-  .play-side .panel-flat { padding: 3px 5px; }
-  .play-foot { gap: 5px; }
-  .play-foot button { min-width: 80px; padding-inline: 7px; }
-}
-
-@media (max-width: 900px) and (orientation: landscape) {
-  .play-shell { min-height: 0; height: 100dvh; }
-  .play-body {
-    grid-template-columns: minmax(78px, 17%) minmax(0, 1fr) minmax(88px, 18%);
-    grid-template-rows: minmax(0, 1fr);
-    grid-template-areas: 'left board right';
-  }
-  .play-side { max-height: none; min-height: 0; }
-}
-
-
-/* --------------------------------------------------------------------------
-   MOBILE PORTRAIT FIXES — layout, scrolling and legible in-game menus
-   -------------------------------------------------------------------------- */
-@media (max-width: 760px) {
-  html, body, #root, .game-shell { min-height: 100%; }
-  .game-shell { min-height: 100dvh; overflow-x: hidden; }
-  .help-page {
-    box-sizing: border-box;
-    min-height: 100dvh;
-    padding-top: max(18px, env(safe-area-inset-top));
-    padding-bottom: max(28px, env(safe-area-inset-bottom));
+    min-height: 0;
     overflow: visible;
   }
 
-  .play-shell {
-    box-sizing: border-box;
-    height: 100dvh;
-    min-height: 0;
-    padding-top: max(5px, env(safe-area-inset-top));
-    padding-bottom: max(5px, env(safe-area-inset-bottom));
-    gap: 3px;
-  }
-  .play-top { min-height: 0; }
-  .play-body {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr) auto;
-    grid-template-areas: 'left' 'board' 'right';
-    gap: 2px;
-    min-height: 0;
-    overflow: hidden;
-  }
+  /* No imponer alturas máximas: el contenido completo determina cada franja.
+     Si los paneles no caben a lo ancho, se desplazan horizontalmente. */
   .play-side {
+    box-sizing: border-box;
     display: flex;
     flex-direction: row;
-    align-items: center;
     flex-wrap: nowrap;
+    align-items: center;
+    align-self: stretch;
+    gap: 7px;
+    width: 100%;
     min-width: 0;
-    max-height: 52px;
-    min-height: 0;
+    min-height: max-content;
+    max-height: none;
+    padding: 6px 7px;
     overflow-x: auto;
-    overflow-y: hidden;
+    overflow-y: visible;
     overscroll-behavior-x: contain;
     -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    padding: 3px 5px;
-    gap: 5px;
+    scrollbar-width: thin;
   }
-  .play-side::-webkit-scrollbar { display: none; }
+
+  .play-side::-webkit-scrollbar { height: 4px; }
   .play-side .panel-flat {
+    box-sizing: border-box;
     flex: 0 0 auto;
     min-width: max-content;
-    padding: 4px 6px;
+    max-width: none;
+    padding: 6px 8px;
   }
-  .play-side-left .panel-flat:nth-child(2) { min-width: 116px; }
-  .play-side-left .combo-ring { width: 42px; height: 42px; }
-  .play-side-left .combo-ring svg { width: 42px; height: 42px; }
-  .play-side-right { max-height: 66px; }
+
+  .play-side-left .panel-flat:nth-child(1) { min-width: 112px; }
+  .play-side-left .panel-flat:nth-child(2) {
+    min-width: 180px;
+    max-width: 46vw;
+  }
+  .play-side-left .panel-flat:nth-child(2) .mbar { min-width: 120px; }
+  .play-side-left .combo-ring {
+    width: 76px;
+    height: 76px;
+    flex: 0 0 76px;
+  }
+  .play-side-left .combo-ring svg {
+    display: block;
+    width: 76px;
+    height: 76px;
+  }
+
+  .play-side-right .panel-flat:nth-child(1) { min-width: 112px; }
+  .play-side-right .cards-rail {
+    display: flex;
+    flex-wrap: nowrap;
+    width: max-content;
+    max-width: none;
+    overflow: visible;
+    gap: 6px;
+    padding: 2px 3px 5px;
+  }
+  .play-side-right .card-ico {
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+  }
   .play-side-right .panel-flat:nth-child(2) {
-    flex: 1 0 160px;
-    min-width: 160px;
-    max-width: 68vw;
+    flex: 0 0 auto;
+    min-width: 190px;
+    max-width: 72vw;
   }
-  .play-side-right .panel-flat:nth-child(2) .mt-1 { overflow-x: auto; }
+  .play-side-right .panel-flat:nth-child(2) > .mt-1 {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: visible;
+    padding: 2px 2px 5px;
+  }
   .play-side-right .panel-flat:nth-child(2) .mt-1 > div {
     display: flex;
     flex-direction: row;
+    align-items: stretch;
     width: max-content;
-    gap: 5px;
+    gap: 6px;
   }
   .play-side-right .skill {
-    width: 118px;
-    min-width: 118px;
-    min-height: 48px;
-    padding: 4px 6px;
+    box-sizing: border-box;
+    flex: 0 0 150px;
+    width: 150px;
+    min-width: 150px;
+    min-height: 62px;
+    padding: 6px 7px;
   }
+  .play-side-right .panel-flat:nth-child(3) { min-width: 112px; }
+
   .play-board {
-    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     min-width: 0;
-    overflow: hidden;
+    min-height: 0;
+    overflow: visible;
     touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
   }
   .canvas-frame {
-    width: min(100%, 100vw - 12px);
-    height: auto !important;
+    box-sizing: border-box;
+    flex: 0 0 auto;
     max-width: 100%;
     max-height: 100%;
-    aspect-ratio: 1 / 1;
+    border-width: 2px;
+    box-shadow:
+      0 0 0 2px #060410,
+      inset 0 0 0 1px rgba(255, 200, 87, 0.45),
+      0 0 14px rgba(255, 200, 87, 0.12);
   }
-  .canvas-frame canvas { width: 100%; height: 100%; }
-  .play-foot {
-    min-height: 36px;
-    padding-bottom: max(2px, env(safe-area-inset-bottom));
-    gap: 5px;
-  }
-  .play-foot button { min-height: 36px; min-width: 82px; }
-  .play-foot .label-pixel { max-width: 38vw; text-align: center; }
+  .canvas-frame canvas { display: block; width: 100%; height: 100%; }
 
-  /* Card selection and pause: dialog fits the viewport and scrolls internally. */
+  .play-foot {
+    box-sizing: border-box;
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 44px;
+    gap: 7px;
+    padding: 4px 2px max(4px, env(safe-area-inset-bottom));
+    overflow: visible;
+  }
+  .play-foot button {
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    min-width: 104px;
+    min-height: 42px;
+    padding: 7px 10px;
+    font-size: clamp(0.43rem, 1.7vw, 0.55rem);
+    white-space: nowrap;
+  }
+  .play-foot .label-pixel {
+    flex: 1 1 100%;
+    max-width: 100%;
+    min-width: 0;
+    text-align: center;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .desktop-control-hint { display: none; }
+  .mobile-control-hint {
+    display: inline;
+    font: 0.38rem/1.5 var(--font-heading);
+    color: var(--ink-dim);
+  }
+
+  /* Diálogos: un único scroll dentro del panel. */
   .overlay {
     box-sizing: border-box;
-    align-items: flex-start;
+    display: flex;
+    align-items: center;
     justify-content: center;
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
     padding: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom));
-    overflow-y: auto;
+    overflow: hidden;
     overscroll-behavior: contain;
-    -webkit-overflow-scrolling: touch;
   }
   .overlay > .panel {
-    flex: 0 0 auto;
+    box-sizing: border-box;
+    flex: 0 1 auto;
     width: 100%;
     max-width: 560px;
-    max-height: none;
-    margin: auto 0;
+    max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px);
+    margin: auto;
     padding: 12px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
   }
   .overlay .card-choice {
+    box-sizing: border-box;
+    width: 100%;
     min-width: 0;
     min-height: 44px;
     padding: 10px;
+    touch-action: manipulation;
   }
-  .overlay .card-choice .mt-2 { font-size: 0.78rem; }
+  .overlay button { flex-shrink: 0; }
+  .skill { min-height: 44px; }
 }
 
+/* Teléfonos estrechos: conserva el tamaño de lectura y permite deslizar las franjas. */
 @media (max-width: 420px) and (orientation: portrait) {
-  .play-top .hud-strip { gap: 0; }
-  .play-top .hud-cell { padding: 4px 5px; }
-  .play-top .hud-key { font-size: 0.32rem; }
-  .play-top .hud-val { font-size: 0.62rem; }
-  .play-side { max-height: 48px; }
-  .play-side-right { max-height: 62px; }
-  .play-side .panel-flat { padding: 3px 5px; }
-  .play-foot .label-pixel { font-size: 0.32rem; }
+  .play-shell { gap: 3px; padding-inline: 4px; }
+  .play-top { gap: 3px; }
+  .play-top .chip { padding: 4px 6px; font-size: 0.42rem; }
+  .play-top .label-pixel { letter-spacing: 0.08em; }
+  .play-side { gap: 5px; padding: 5px; }
+  .play-side .panel-flat { padding: 5px 6px; }
+  .play-side-left .panel-flat:nth-child(2) { min-width: 164px; }
+  .play-side-right .panel-flat:nth-child(2) { min-width: 176px; }
+  .play-side-right .skill { flex-basis: 138px; width: 138px; min-width: 138px; }
+  .play-foot { gap: 5px; }
+  .play-foot button { min-width: 96px; }
 }
 
-@media (max-height: 640px) and (max-width: 760px) and (orientation: portrait) {
-  .play-shell { gap: 2px; padding-inline: 3px; }
-  .play-side { max-height: 43px; }
-  .play-side-right { max-height: 54px; }
-  .notice-strip { height: 21px; }
-  .play-foot { min-height: 31px; }
-  .play-foot button { min-height: 31px; }
+/* Pantallas bajas: el tablero cede espacio antes que los paneles informativos. */
+@media (max-height: 700px) and (max-width: 760px) and (orientation: portrait) {
+  .play-shell { gap: 2px; padding-block: max(3px, env(safe-area-inset-top)) max(3px, env(safe-area-inset-bottom)); }
+  .play-body { gap: 3px; }
+  .play-side { padding-block: 3px; }
+  .play-side-left .combo-ring,
+  .play-side-left .combo-ring svg { width: 62px; height: 62px; }
+  .play-side-left .combo-ring { flex-basis: 62px; }
+  .play-side-right .skill { min-height: 54px; }
+  .play-foot { min-height: 38px; padding-block: 2px; }
+  .play-foot button { min-height: 36px; }
 }
 
-/* Help is a normal page, not a fixed-height modal: vertical scrolling stays enabled. */
+/* Modo horizontal: HUD lateral y tablero central, sin límites de altura arbitrarios. */
+@media (max-width: 900px) and (orientation: landscape) {
+  .play-shell { height: 100dvh; min-height: 0; gap: 3px; padding: 4px 7px; }
+  .play-body {
+    grid-template-columns: minmax(92px, 17%) minmax(0, 1fr) minmax(104px, 19%);
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-areas: "left board right";
+    gap: 5px;
+  }
+  .play-side {
+    flex-direction: column;
+    align-items: stretch;
+    max-height: none;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  .play-side .panel-flat { max-width: 100%; min-width: 0; }
+  .play-side-right .panel-flat:nth-child(2) { max-width: 100%; }
+  .play-side-right .panel-flat:nth-child(2) .mt-1 > div { flex-direction: column; width: 100%; }
+  .play-side-right .skill { flex-basis: auto; width: 100%; min-width: 0; }
+  .play-foot { flex-wrap: nowrap; min-height: 36px; }
+  .play-foot .label-pixel { flex: 0 1 auto; }
+}
+
+/* Ayuda: página independiente con desplazamiento táctil vertical. */
 .help-page { width: 100%; }
-
-
-/* Ayuda: página independiente con desplazamiento táctil real. */
 .help-screen {
   position: fixed;
   inset: 0;
@@ -2146,46 +2054,4 @@ h3,
   touch-action: pan-y;
   padding: max(18px, env(safe-area-inset-top)) 14px max(32px, env(safe-area-inset-bottom));
   background: #090714;
-}
-
-/* Los diálogos de partida tienen un solo scroll: el panel, no el fondo. */
-@media (max-width: 760px) {
-  .overlay {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-    width: 100%;
-    height: 100dvh;
-    max-height: 100dvh;
-    padding: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom));
-    overflow: hidden;
-    overscroll-behavior: contain;
-  }
-
-  .overlay > .panel {
-    flex: 0 1 auto;
-    box-sizing: border-box;
-    width: 100%;
-    max-width: 560px;
-    max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px);
-    margin: auto;
-    overflow-x: hidden;
-    overflow-y: auto;
-    overscroll-behavior-y: contain;
-    -webkit-overflow-scrolling: touch;
-    touch-action: pan-y;
-    padding: 12px;
-  }
-
-  .overlay .card-choice {
-    width: 100%;
-    min-width: 0;
-    min-height: 44px;
-    padding: 10px;
-    touch-action: manipulation;
-  }
-
-  .overlay .card-choice .mt-2 { font-size: 0.78rem; }
-  .overlay button { flex-shrink: 0; }
 }
