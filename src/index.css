@@ -1890,3 +1890,90 @@ h3,
 
 
 
+
+
+/* ---- Ajustes de interacción y distribución móvil (swipe, sin cruceta) ---- */
+.mobile-control-area,
+.mobile-pad,
+.mobile-pad-button,
+.mobile-pad-caption { display: none !important; }
+
+@media (max-width: 760px) {
+  .play-shell {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    touch-action: pan-y;
+  }
+
+  .play-body {
+    flex: 1 1 0;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas: 'left' 'board' 'right';
+    gap: 3px;
+  }
+
+  .play-board {
+    min-height: 0;
+    min-width: 0;
+    touch-action: none;
+    overscroll-behavior: contain;
+  }
+
+  .canvas-frame {
+    max-width: calc(100vw - 16px);
+    max-height: 100%;
+  }
+
+  .play-foot {
+    flex: 0 0 auto;
+    min-height: 38px;
+    padding-bottom: max(2px, env(safe-area-inset-bottom));
+    flex-wrap: wrap;
+  }
+
+  .play-foot button {
+    min-height: 38px;
+    min-width: 88px;
+  }
+
+  .overlay {
+    align-items: flex-start;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .overlay > .panel {
+    flex: 0 0 auto;
+    width: 100%;
+    max-height: none;
+    margin: auto 0;
+  }
+
+  .card-choice {
+    min-height: 44px;
+    touch-action: manipulation;
+  }
+}
+
+@media (max-width: 390px) {
+  .play-shell { padding-left: 4px; padding-right: 4px; }
+  .play-side { max-height: 46px; }
+  .play-side-right { max-height: 68px; }
+  .play-side .panel-flat { padding: 3px 5px; }
+  .play-foot { gap: 5px; }
+  .play-foot button { min-width: 80px; padding-inline: 7px; }
+}
+
+@media (max-width: 900px) and (orientation: landscape) {
+  .play-shell { min-height: 0; height: 100dvh; }
+  .play-body {
+    grid-template-columns: minmax(78px, 17%) minmax(0, 1fr) minmax(88px, 18%);
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-areas: 'left board right';
+  }
+  .play-side { max-height: none; min-height: 0; }
+}

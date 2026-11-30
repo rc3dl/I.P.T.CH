@@ -6,7 +6,6 @@ import HudRight from '@/components/game/HudRight';
 import CardChoice from '@/components/game/CardChoice';
 import NoticeStrip from '@/components/game/NoticeStrip';
 import TunnelTransition from '@/components/game/TunnelTransition';
-import MobileControls from '@/components/game/MobileControls';
 
 // Tablero al centro, sin nada permanente encima. Los datos viven en los
 // márgenes; en pantallas estrechas pasan a franjas encima y debajo.
@@ -72,7 +71,7 @@ export default function GameScreen({ runOptions, onFinish }) {
     if (!el) return undefined;
     const measure = () => {
       const rect = el.getBoundingClientRect();
-      const size = Math.max(120, Math.floor(Math.min(rect.width, rect.height)));
+      const size = Math.max(1, Math.floor(Math.min(rect.width, rect.height)));
       setBoardSize(size);
     };
     measure();
@@ -105,8 +104,13 @@ export default function GameScreen({ runOptions, onFinish }) {
     else engine.queueDir(dir);
   };
 
+  const gestoDisponible = () => {
+    const state = engineRef.current?.state;
+    return !offer && (state === 'playing' || state === 'countdown' || state === 'rest');
+  };
+
   const handleBoardPointerDown = (event) => {
-    if (event.pointerType === 'mouse') return;
+    if (event.pointerType === 'mouse' || !gestoDisponible()) return;
     pointerStart.current = { x: event.clientX, y: event.clientY, id: event.pointerId };
     try { event.currentTarget.setPointerCapture(event.pointerId); } catch { /* captura opcional */ }
   };
@@ -114,7 +118,7 @@ export default function GameScreen({ runOptions, onFinish }) {
   const handleBoardPointerUp = (event) => {
     const start = pointerStart.current;
     pointerStart.current = null;
-    if (!start) return;
+    if (!start || start.id !== event.pointerId || !gestoDisponible()) return;
     const dx = event.clientX - start.x;
     const dy = event.clientY - start.y;
     if (Math.hypot(dx, dy) < 22) return;
@@ -162,6 +166,7 @@ export default function GameScreen({ runOptions, onFinish }) {
           onPointerDown={handleBoardPointerDown}
           onPointerUp={handleBoardPointerUp}
           onPointerCancel={() => { pointerStart.current = null; }}
+          onLostPointerCapture={() => { pointerStart.current = null; }}
         >
           <div className="canvas-frame" style={{ width: boardSize, height: boardSize }}>
             <canvas ref={canvasRef} className="block h-full w-full" />
@@ -194,8 +199,6 @@ export default function GameScreen({ runOptions, onFinish }) {
         </aside>
       </div>
 
-      <MobileControls onMove={moveDirection} disabled={paused || !!offer || snap?.state === 'over'} />
-
       <div className="play-foot flex items-center justify-center gap-2">
         <button type="button" className="btn-ghost btn-sm" onClick={() => engineRef.current?.togglePause()}>
           {paused ? 'Continuar' : 'Pausa'}
@@ -205,7 +208,7 @@ export default function GameScreen({ runOptions, onFinish }) {
         </button>
         <span className="label-pixel text-[0.4rem] text-dim/60">
           <span className="desktop-control-hint">flechas / wasd · espacio y e habilidades · esc pausa</span>
-          <span className="mobile-control-hint">Desliza o usa la cruceta</span>
+          <span className="mobile-control-hint">Desliza sobre el tablero para girar</span>
         </span>
       </div>
 

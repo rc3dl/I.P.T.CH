@@ -31,11 +31,11 @@ También hay un workflow manual en `.github/workflows/android-apk.yml` para gene
 
 ## Controles en teléfono
 
-- Usa la cruceta en pantalla para cambiar de dirección.
-- También puedes deslizar el dedo sobre el tablero.
+- Desliza el dedo sobre el tablero para cambiar de dirección.
+- La dirección se procesa solo durante la partida; los menús, cartas y botones mantienen sus propios toques.
 - Las habilidades y opciones de cartas se activan tocando sus botones.
 - Pausa y Abandonar están en la franja inferior.
 
 ## Diseño adaptable
 
-El campamento pasa a una columna desplazable en vertical; la partida prioriza el tablero cuadrado y mantiene HUD compacto y controles al alcance del pulgar. En horizontal, el tablero utiliza el espacio central y la cruceta se compacta. Se respetan las áreas seguras del dispositivo.
+El campamento pasa a una columna desplazable en vertical; la partida prioriza el tablero cuadrado y mantiene HUD compacto. No hay cruceta superpuesta al tablero. En horizontal, el tablero utiliza el espacio central y la cruceta se compacta. Se respetan las áreas seguras del dispositivo.

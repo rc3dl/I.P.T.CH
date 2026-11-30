@@ -668,3 +668,66 @@
     transition-duration: 0.12s !important;
   }
 }
+
+
+/* ---- Adaptación de altura real en móviles: no recortar el campamento ---- */
+@media (max-width: 720px) and (orientation: portrait) {
+  .pc {
+    height: auto;
+    min-height: 100dvh;
+    grid-template-rows: auto minmax(220px, 1fr) auto;
+    overflow: visible;
+  }
+
+  .pc-cabecera {
+    padding-top: max(10px, env(safe-area-inset-top));
+  }
+
+  .pc-escena {
+    min-height: 220px;
+  }
+
+  .pc-centro {
+    min-height: 220px;
+  }
+
+  .pc-pie {
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .pc-hoja-fondo {
+    overflow-y: auto;
+    place-items: center;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .pc-hoja,
+  .pc-hoja--ancha {
+    width: 100%;
+    max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);
+    height: auto;
+    min-height: 0;
+  }
+
+  .pc-hoja-cuerpo {
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  .pc-hoja .tree-canvas {
+    min-height: 220px;
+  }
+}
+
+@media (max-height: 650px) and (max-width: 720px) and (orientation: portrait) {
+  .pc {
+    grid-template-rows: auto minmax(180px, 1fr) auto;
+  }
+  .pc-escena,
+  .pc-centro { min-height: 180px; }
+  .pc-logo { gap: 6px; }
+  .pc-logo-nombre { font-size: clamp(0.9rem, 4vw, 1.35rem); }
+  .pc-pie { gap: 8px; }
+  .pc-nav-boton { padding-block: 6px 5px; }
+  .pc-jugar { min-height: 48px; padding-block: 11px; }
+}
