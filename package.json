@@ -37,6 +37,6 @@
     "tailwindcss-animate": "^1.0.7",
     "vite": "^8.2.0",
     "@capacitor/cli": "^8.0.0",
-    "esbuild": "^0.25.0"
+    "esbuild": "^0.28.2"
   }
 }
