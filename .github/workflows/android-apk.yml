@@ -1,4 +1,5 @@
 name: Build Android APK
+# Rebuild APK after mobile scrolling and gameplay dialog fixes
 
 on:
   workflow_dispatch:
