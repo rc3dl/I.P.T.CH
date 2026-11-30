@@ -2055,3 +2055,150 @@ h3,
   padding: max(18px, env(safe-area-inset-top)) 14px max(32px, env(safe-area-inset-bottom));
   background: #090714;
 }
+
+
+/* HUD móvil: paneles ajustados al ancho real del teléfono, sin carriles
+   horizontales que empujen la interfaz fuera de pantalla. */
+@media (max-width: 760px) and (orientation: portrait) {
+  .play-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: max-content minmax(0, 1fr) max-content;
+    grid-template-areas: "left" "board" "right";
+    min-width: 0;
+    overflow: visible;
+  }
+
+  .play-side {
+    display: grid;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 0;
+    max-height: none;
+    align-items: stretch;
+    align-content: center;
+    gap: 5px;
+    padding: 3px;
+    overflow: visible;
+  }
+
+  .play-side .panel-flat {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    flex: initial;
+    padding: 5px;
+    overflow: hidden;
+  }
+
+  /* Monedas | multiplicadores | combo: los tres paneles siempre visibles. */
+  .play-side-left {
+    grid-template-columns: minmax(0, .78fr) minmax(0, 1.5fr) minmax(0, .78fr);
+  }
+  .play-side-left .panel-flat:nth-child(1),
+  .play-side-left .panel-flat:nth-child(2),
+  .play-side-left .panel-flat:nth-child(3) {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .play-side-left .mbar-head {
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 2px;
+    font-size: clamp(.31rem, 1.05vw, .4rem);
+    overflow-wrap: anywhere;
+  }
+  .play-side-left .mbar-head > span,
+  .play-side-left .mbar-head .num {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .play-side-left .mbar {
+    min-width: 0;
+    width: 100%;
+  }
+  .play-side-left .combo-ring,
+  .play-side-left .combo-ring svg {
+    width: 48px;
+    height: 48px;
+  }
+  .play-side-left .combo-ring {
+    flex: 0 0 48px;
+  }
+
+  /* Cartas y habilidades se distribuyen en columnas dentro del viewport. */
+  .play-side-right {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .play-side-right .panel-flat:nth-child(1),
+  .play-side-right .panel-flat:nth-child(3) {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .play-side-right .panel-flat:nth-child(2) {
+    grid-column: 1 / -1;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .play-side-right .cards-rail {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    gap: 4px;
+    overflow: visible;
+    padding: 2px 1px;
+  }
+  .play-side-right .card-ico {
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+  }
+  .play-side-right .panel-flat:nth-child(2) > .mt-1 {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: visible;
+  }
+  .play-side-right .panel-flat:nth-child(2) .mt-1 > div {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 100%;
+    min-width: 0;
+    gap: 5px;
+  }
+  .play-side-right .skill {
+    box-sizing: border-box;
+    flex: 1 1 125px;
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 48px;
+    padding: 5px;
+  }
+  .play-side-right .skill > div {
+    min-width: 0;
+  }
+  .play-side-right .skill .truncate {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 390px) and (orientation: portrait) {
+  .play-shell { padding-inline: 3px; }
+  .play-side { gap: 4px; padding: 2px; }
+  .play-side .panel-flat { padding: 4px; }
+  .play-side-left {
+    grid-template-columns: minmax(0, .72fr) minmax(0, 1.45fr) minmax(0, .72fr);
+  }
+  .play-side-left .combo-ring,
+  .play-side-left .combo-ring svg {
+    width: 42px;
+    height: 42px;
+  }
+  .play-side-left .combo-ring { flex-basis: 42px; }
+}
