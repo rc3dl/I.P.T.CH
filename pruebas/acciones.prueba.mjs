@@ -12,7 +12,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const tmp = mkdtempSync(path.join(tmpdir(), 'snake-pruebas-'));
 const entrada = path.join(tmp, 'entrada.js');
-const importarArchivo = (archivo) => JSON.stringify(path.posix.join(path.relative(tmp, raiz).replaceAll('\\\\', '/'), archivo));
+const rutaRelativa = path.relative(tmp, raiz).split(path.sep).join('/');
+const importarArchivo = (archivo) => JSON.stringify(path.posix.join(rutaRelativa, archivo));
 await import('node:fs').then(({ writeFileSync }) => writeFileSync(entrada, `
   export * as acciones from ${importarArchivo('src/game/acciones.js')};
   export { original } from ${importarArchivo('pruebas/referencia/homeOriginal.js')};
