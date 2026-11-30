@@ -38,8 +38,8 @@ export default function SkillTreePanel({ save, onBuy }) {
 
   return (
     <div className="tree-panel">
-      <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <div className="flex flex-wrap gap-1">
+      <div className="tree-layout flex min-w-0 flex-1 flex-col gap-1">
+        <div className="tree-branches flex flex-wrap gap-1">
           {BRANCHES.map((b) => (
             <button
               key={b.id}
