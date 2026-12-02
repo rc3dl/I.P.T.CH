@@ -1,7 +1,7 @@
 import React from 'react';
 import { Flame, Mountain, Snowflake } from 'lucide-react';
 
-export default function HazardBar({ snap }) {
+export default function HazardBar({ snap, compacto = false }) {
   const h = snap?.hazard;
   if (!h) return null;
 
@@ -46,7 +46,7 @@ export default function HazardBar({ snap }) {
         <i style={{ width: `${ratio * 100}%` }} />
       </div>
 
-      <div className="label-pixel mt-1.5 flex items-center justify-between text-[0.4rem] text-dim/70">
+      <div className={`label-pixel mt-1.5 flex items-center justify-between text-[0.4rem] text-dim/70 ${compacto ? 'hidden' : ''}`}>
         <span>
           frente <span className="num text-[0.75rem] tracking-normal">{h.covered}</span>/{h.total}
         </span>

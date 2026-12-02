@@ -1,26 +1,26 @@
-name: Validate mobile adaptation
+name: Validar la versión móvil
 
 on:
   pull_request:
     branches: [main]
   push:
-    branches: [fix/android-mobile-touch-layout]
+    branches: [main]
 
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Descargar el código
         uses: actions/checkout@v4
-      - name: Setup Node
+      - name: Instalar Node
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install dependencies
+      - name: Instalar dependencias
         run: npm install
-      - name: Run lint
+      - name: Lint
         run: npm run lint
-      - name: Run game tests
+      - name: Pruebas automáticas
         run: npm run probar
-      - name: Build web assets
+      - name: Compilar la web
         run: npm run build

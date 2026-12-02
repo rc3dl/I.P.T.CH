@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { cargarGuardado, guardarProgreso } from '@/game/save';
+import { useBotonAtras } from '@/lib/movil';
 import {
   alternarConsumible,
   alternarDesafio,
@@ -57,6 +58,9 @@ export default function Home() {
   };
 
   const irAlCampamento = () => setPantalla('campamento');
+
+  // Botón Atrás de Android: desde Registro, Ayuda o Resultados vuelve al campamento.
+  useBotonAtras(['registro', 'ayuda', 'resultados'].includes(pantalla), irAlCampamento);
 
   return (
     <div className="game-shell">

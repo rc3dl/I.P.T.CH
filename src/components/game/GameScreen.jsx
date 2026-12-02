@@ -3,12 +3,32 @@ import SnakeEngine from '@/game/engine';
 import Hud from '@/components/game/Hud';
 import HudLeft from '@/components/game/HudLeft';
 import HudRight from '@/components/game/HudRight';
+import HudMovil from '@/components/game/HudMovil';
+import GuiaGestos from '@/components/game/GuiaGestos';
 import CardChoice from '@/components/game/CardChoice';
 import NoticeStrip from '@/components/game/NoticeStrip';
 import TunnelTransition from '@/components/game/TunnelTransition';
+import { PAUSA_MS, ReconocedorGestos } from '@/lib/gestos';
+import { useBotonAtras, useEsTactil, vibrar } from '@/lib/movil';
 
-// Tablero al centro, sin nada permanente encima. Los datos viven en los
-// márgenes; en pantallas estrechas pasan a franjas encima y debajo.
+// Clave donde se recuerda que el jugador ya vio la guía de gestos.
+const CLAVE_GUIA = 'snake_evolution_guia_gestos_v1';
+
+function guiaYaVista() {
+  try {
+    return window.localStorage.getItem(CLAVE_GUIA) === '1';
+  } catch {
+    return false;
+  }
+}
+
+// Pantalla de partida.
+//  - Ordenador: tablero al centro, datos en los márgenes, botones de pausa
+//    y abandonar, controles de teclado.
+//  - Teléfono (pantalla táctil): SIN botones. Todo el alto es una superficie
+//    de gestos (ver lib/gestos.js): deslizar gira, tocar usa la primera
+//    habilidad, tocar con dos dedos la segunda y mantener pulsado pausa.
+//    El botón Atrás de Android y salir de la app también pausan.
 export default function GameScreen({ runOptions, onFinish }) {
   const canvasRef = useRef(null);
   const boardRef = useRef(null);
@@ -16,13 +36,18 @@ export default function GameScreen({ runOptions, onFinish }) {
   const finishRef = useRef(onFinish);
   finishRef.current = onFinish;
 
+  const tactil = useEsTactil();
   const [snap, setSnap] = useState(null);
   const [offer, setOffer] = useState(null);
   const [boardSize, setBoardSize] = useState(320);
   const [tunnel, setTunnel] = useState(null);
   const [ya, setYa] = useState(false);
+  const [mostrarGuia, setMostrarGuia] = useState(() => !guiaYaVista());
   const prevCount = useRef(0);
-  const pointerStart = useRef(null);
+  const offerRef = useRef(null);
+  offerRef.current = offer;
+  const temporizadorPausa = useRef(0);
+  const reconocedor = useRef(null);
 
   // La página de juego nunca hace scroll.
   useEffect(() => {
@@ -45,7 +70,10 @@ export default function GameScreen({ runOptions, onFinish }) {
       save: runOptions.save,
       onSnapshot: setSnap,
       onOffer: (cards, meta) => setOffer({ cards, meta }),
-      onEnd: (res) => finishRef.current(res),
+      onEnd: (res) => {
+        vibrar([40, 50, 90]);
+        finishRef.current(res);
+      },
       onTransition: (data) => setTunnel(data),
     });
     engineRef.current = engine;
@@ -88,6 +116,32 @@ export default function GameScreen({ runOptions, onFinish }) {
     engineRef.current?.resize();
   }, [boardSize]);
 
+  // Pausa automática si la app pasa a segundo plano (llamada, pantalla
+  // bloqueada, cambio de app) y con el botón Atrás de Android.
+  const pausarSiJuega = () => {
+    const engine = engineRef.current;
+    if (engine && engine.state === 'playing') engine.togglePause();
+  };
+
+  useEffect(() => {
+    const alOcultar = () => {
+      if (document.visibilityState === 'hidden') pausarSiJuega();
+    };
+    document.addEventListener('visibilitychange', alOcultar);
+    window.addEventListener('pagehide', pausarSiJuega);
+    return () => {
+      document.removeEventListener('visibilitychange', alOcultar);
+      window.removeEventListener('pagehide', pausarSiJuega);
+    };
+  }, []);
+
+  useBotonAtras(true, () => {
+    const engine = engineRef.current;
+    if (!engine || offerRef.current) return;
+    if (engine.state === 'playing') engine.togglePause();
+    else if (engine.state === 'paused') engine.resume();
+  });
+
   const choose = (id) => {
     engineRef.current?.chooseCard(id);
     setOffer(null);
@@ -106,26 +160,70 @@ export default function GameScreen({ runOptions, onFinish }) {
 
   const gestoDisponible = () => {
     const state = engineRef.current?.state;
-    return !offer && (state === 'playing' || state === 'countdown' || state === 'rest');
+    return !offerRef.current && (state === 'playing' || state === 'countdown' || state === 'rest');
   };
 
-  const handleBoardPointerDown = (event) => {
-    if (event.pointerType === 'mouse' || !gestoDisponible()) return;
-    pointerStart.current = { x: event.clientX, y: event.clientY, id: event.pointerId };
-    try { event.currentTarget.setPointerCapture(event.pointerId); } catch { /* captura opcional */ }
+  const ocultarGuia = () => {
+    setMostrarGuia((visible) => {
+      if (visible) {
+        try { window.localStorage.setItem(CLAVE_GUIA, '1'); } catch { /* sin almacenamiento */ }
+      }
+      return false;
+    });
   };
 
-  const handleBoardPointerUp = (event) => {
-    const start = pointerStart.current;
-    pointerStart.current = null;
-    if (!start || start.id !== event.pointerId || !gestoDisponible()) return;
-    const dx = event.clientX - start.x;
-    const dy = event.clientY - start.y;
-    if (Math.hypot(dx, dy) < 22) return;
-    if (Math.abs(dx) > Math.abs(dy)) moveDirection({ x: dx > 0 ? 1 : -1, y: 0 });
-    else moveDirection({ x: 0, y: dy > 0 ? 1 : -1 });
-    event.preventDefault();
+  // El reconocedor se crea una vez; sus acciones leen siempre el estado actual.
+  if (!reconocedor.current) {
+    reconocedor.current = new ReconocedorGestos({
+      alGiro: (dir) => {
+        if (!gestoDisponible()) return;
+        moveDirection(dir);
+        ocultarGuia();
+        vibrar(6);
+      },
+      alHabilidad: (ranura) => {
+        const engine = engineRef.current;
+        if (!engine || offerRef.current || engine.state !== 'playing') return;
+        engine.activate(ranura);
+        vibrar(16);
+      },
+      alPausa: () => {
+        if (offerRef.current) return;
+        pausarSiJuega();
+        vibrar(28);
+      },
+    });
+  }
+
+  // Los gestos valen en cualquier parte de la pantalla, salvo sobre menús.
+  const ignorarEvento = (e) =>
+    e.pointerType === 'mouse' || (e.target.closest && e.target.closest('.overlay, button, a'));
+
+  const alBajar = (e) => {
+    if (ignorarEvento(e)) return;
+    try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* captura opcional */ }
+    reconocedor.current.bajar(e.pointerId, e.clientX, e.clientY, performance.now());
+    window.clearTimeout(temporizadorPausa.current);
+    temporizadorPausa.current = window.setTimeout(
+      () => reconocedor.current.comprobarPausa(performance.now()),
+      PAUSA_MS,
+    );
   };
+  const alMover = (e) => {
+    if (e.pointerType === 'mouse') return;
+    reconocedor.current.mover(e.pointerId, e.clientX, e.clientY);
+  };
+  const alSubir = (e) => {
+    if (e.pointerType === 'mouse') return;
+    reconocedor.current.subir(e.pointerId, performance.now());
+    window.clearTimeout(temporizadorPausa.current);
+  };
+  const alCancelar = () => {
+    reconocedor.current.reiniciar();
+    window.clearTimeout(temporizadorPausa.current);
+  };
+
+  useEffect(() => () => window.clearTimeout(temporizadorPausa.current), []);
 
   const endTunnel = () => {
     setTunnel(null);
@@ -146,28 +244,38 @@ export default function GameScreen({ runOptions, onFinish }) {
     return undefined;
   }, [countdown]);
 
+  // La guía no se queda para siempre: desaparece unos segundos después de empezar.
+  useEffect(() => {
+    if (!mostrarGuia || snap?.state !== 'playing') return undefined;
+    const id = setTimeout(ocultarGuia, 7000);
+    return () => clearTimeout(id);
+  }, [mostrarGuia, snap?.state]);
+
   const paused = snap?.state === 'paused';
 
   return (
-    <div className="play-shell">
+    <div
+      className="play-shell"
+      data-tactil={tactil ? 'true' : 'false'}
+      onPointerDown={alBajar}
+      onPointerMove={alMover}
+      onPointerUp={alSubir}
+      onPointerCancel={alCancelar}
+      onContextMenu={(e) => e.preventDefault()}
+    >
       <div className="play-top space-y-0.5">
-        <Hud snap={snap} />
+        <Hud snap={snap} compacto={tactil} />
         <NoticeStrip notice={snap?.notice} rest={snap?.rest} queued={snap?.queued} />
       </div>
 
       <div className="play-body">
-        <aside className="play-side play-side-left">
-          <HudLeft snap={snap} />
-        </aside>
+        {!tactil && (
+          <aside className="play-side play-side-left">
+            <HudLeft snap={snap} />
+          </aside>
+        )}
 
-        <div
-          ref={boardRef}
-          className="play-board"
-          onPointerDown={handleBoardPointerDown}
-          onPointerUp={handleBoardPointerUp}
-          onPointerCancel={() => { pointerStart.current = null; }}
-          onLostPointerCapture={() => { pointerStart.current = null; }}
-        >
+        <div ref={boardRef} className="play-board">
           <div className="canvas-frame" style={{ width: boardSize, height: boardSize }}>
             <canvas ref={canvasRef} className="block h-full w-full" />
 
@@ -183,6 +291,12 @@ export default function GameScreen({ runOptions, onFinish }) {
               </div>
             )}
 
+            {tactil && mostrarGuia && !paused && !offer && snap && snap.state !== 'rest' && (
+              <div className="guia-sobre-tablero">
+                <GuiaGestos breve />
+              </div>
+            )}
+
             {tunnel && (
               <TunnelTransition
                 from={tunnel.from}
@@ -194,23 +308,30 @@ export default function GameScreen({ runOptions, onFinish }) {
           </div>
         </div>
 
-        <aside className="play-side play-side-right">
-          <HudRight snap={snap} onActivate={(slot) => engineRef.current?.activate(slot)} />
-        </aside>
+        {!tactil && (
+          <aside className="play-side play-side-right">
+            <HudRight snap={snap} onActivate={(slot) => engineRef.current?.activate(slot)} />
+          </aside>
+        )}
       </div>
 
-      <div className="play-foot flex items-center justify-center gap-2">
-        <button type="button" className="btn-ghost btn-sm" onClick={() => engineRef.current?.togglePause()}>
-          {paused ? 'Continuar' : 'Pausa'}
-        </button>
-        <button type="button" className="btn-ghost btn-sm" onClick={() => engineRef.current?.quit()}>
-          Abandonar
-        </button>
-        <span className="label-pixel text-[0.4rem] text-dim/60">
-          <span className="desktop-control-hint">flechas / wasd · espacio y e habilidades · esc pausa</span>
-          <span className="mobile-control-hint">Desliza sobre el tablero para girar</span>
-        </span>
-      </div>
+      {tactil ? (
+        <div className="play-foot">
+          <HudMovil snap={snap} />
+        </div>
+      ) : (
+        <div className="play-foot flex items-center justify-center gap-2">
+          <button type="button" className="btn-ghost btn-sm" onClick={() => engineRef.current?.togglePause()}>
+            {paused ? 'Continuar' : 'Pausa'}
+          </button>
+          <button type="button" className="btn-ghost btn-sm" onClick={() => engineRef.current?.quit()}>
+            Abandonar
+          </button>
+          <span className="label-pixel text-[0.4rem] text-dim/60">
+            flechas / wasd · espacio y e habilidades · esc pausa
+          </span>
+        </div>
+      )}
 
       {offer && (
         <CardChoice offer={offer} hazard={snap?.hazard} onChoose={choose} onReroll={reroll} />
@@ -223,11 +344,12 @@ export default function GameScreen({ runOptions, onFinish }) {
             <p className="mt-3 font-body text-[0.85rem] text-dim">
               La partida está detenida. Los ticks no avanzan.
             </p>
+            {tactil && <GuiaGestos compacta />}
             <div className="mt-5 flex flex-col gap-2">
-              <button type="button" className="btn-primary" onClick={() => engineRef.current?.resume()}>
+              <button type="button" className="btn-primary pausa-boton" onClick={() => engineRef.current?.resume()}>
                 Continuar
               </button>
-              <button type="button" className="btn-ghost" onClick={() => engineRef.current?.quit()}>
+              <button type="button" className="btn-ghost pausa-boton" onClick={() => engineRef.current?.quit()}>
                 Abandonar partida
               </button>
             </div>

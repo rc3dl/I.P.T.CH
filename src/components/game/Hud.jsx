@@ -5,7 +5,8 @@ import { ZONE_LABEL } from '@/game/config';
 import HazardBar from '@/components/game/HazardBar';
 
 // Margen superior: barra V / T y peligro del derrumbe.
-export default function Hud({ snap }) {
+// `compacto` (teléfono) quita la línea de detalle para dejar sitio al tablero.
+export default function Hud({ snap, compacto = false }) {
   if (!snap) return null;
   const pct = Math.min(100, (snap.value / snap.target) * 100);
   const unlocked = snap.exitUnlocked;
@@ -21,6 +22,9 @@ export default function Hud({ snap }) {
         </div>
 
         <div className="flex shrink-0 items-center gap-1.5">
+          {compacto && !unlocked && (
+            <span className="chip num">faltan {Math.max(0, snap.requiredL - snap.length)} seg</span>
+          )}
           {snap.invuln > 0 && (
             <span className="chip chip-hot">
               <Zap className="h-2.5 w-2.5" />
@@ -51,7 +55,7 @@ export default function Hud({ snap }) {
         </span>
       </div>
 
-      <div className="flex items-center justify-between gap-2 text-[0.78rem]">
+      <div className={`flex items-center justify-between gap-2 text-[0.78rem] ${compacto ? 'hidden' : ''}`}>
         <span className="truncate font-body text-dim">
           {unlocked
             ? 'Trampilla abierta · cruza la salida'
@@ -66,7 +70,7 @@ export default function Hud({ snap }) {
       </div>
 
       {snap.hazard ? (
-        <HazardBar snap={snap} />
+        <HazardBar snap={snap} compacto={compacto} />
       ) : (
         <div className="chip chip-gold w-full justify-center py-1.5">
           sala de descanso · sin derrumbe

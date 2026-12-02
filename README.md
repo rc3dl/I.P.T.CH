@@ -143,7 +143,9 @@ El flujo instala dependencias, compila la web, añade/sincroniza Android, compil
 ```text
 I.P.T.CH-main/
 ├── .github/workflows/        # Automatización de compilación Android
-├── herramientas/             # Scripts auxiliares (generador de la serpiente)
+├── herramientas/             # Generadores de la serpiente y de los iconos de Android
+├── recursos-android/         # Iconos y arranque de Android (se copian al compilar)
+├── scripts/                  # Configuración nativa de Android
 ├── pruebas/                  # Pruebas automáticas (node --test)
 ├── public/                   # Recursos públicos
 ├── src/
@@ -153,7 +155,8 @@ I.P.T.CH-main/
 │   │   ├── camp/             # Campamento: escena, serpiente, navegación, hojas
 │   │   ├── game/             # Pantalla de partida, HUD, cartas y controles
 │   │   └── ui/               # Iconos pixel art
-│   ├── estilos/              # CSS del campamento
+│   ├── estilos/              # CSS del campamento y del teléfono
+│   ├── lib/                  # Gestos táctiles, botón Atrás y vibración
 │   ├── game/                 # Motor, reglas, progresión y guardado
 │   ├── pages/                # Pantalla principal (Home)
 │   ├── App.jsx               # Punto de entrada de la interfaz
@@ -187,8 +190,12 @@ I.P.T.CH-main/
 | `src/components/camp/EscenarioCampamento.jsx` | Fondo, plataforma de piedra, braseros y partículas. |
 | `src/components/camp/HojaSeccion.jsx` | Hoja modal donde se abren árbol, tienda, equipo y cofres. |
 | `src/components/game/GameScreen.jsx` | Conecta el motor con Canvas, HUD, eventos táctiles y controles de partida. |
-| `src/components/game/MobileControls.jsx` | Cruceta táctil direccional. |
+| `src/lib/gestos.js` | Reconocedor de gestos (deslizar, tocar, dos dedos, mantener). Sin dependencias. |
+| `src/lib/movil.js` | Detección táctil, botón Atrás de Android y vibración. |
+| `src/components/game/HudMovil.jsx` | Franja informativa de la partida en teléfono. |
+| `scripts/configurar-android.cjs` | Configuración nativa de Android (pantalla completa, muesca, iconos). |
 | `src/estilos/campamento.css` | Estilos del campamento (cabecera `.pc-*`, fases, móvil vertical y horizontal). |
+| `src/estilos/movil.css` | Estilos del teléfono: partida sin botones, HUD compacto, áreas seguras. |
 | `src/index.css` | Estilos pixel art de la partida y de los paneles reutilizados. |
 | `herramientas/generar_serpiente.py` | Genera el spritesheet y su `.json`. |
 | `capacitor.config.json` | Identificador, nombre y carpeta web usada por Capacitor. |

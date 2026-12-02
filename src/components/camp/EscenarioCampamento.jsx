@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef } from 'react';
 import IconoPixel from '@/components/ui/IconoPixel';
+import { esTactil } from '@/lib/movil';
 
 // ---------------------------------------------------------------------------
 // Escenario del campamento: fondo nocturno con ruinas, dos braseros y brasas.
@@ -113,7 +114,9 @@ const BRASEROS = [
   { x: 0.1, y: 0.7 },
   { x: 0.9, y: 0.7 },
 ];
+// En teléfono hay menos partículas: mismo aspecto, menos trabajo para la GPU.
 const MAX_PARTICULAS = 160;
+const MAX_PARTICULAS_TELEFONO = 70;
 const COLORES_BRASA = ['#ffc857', '#ff9a3c', '#e4572e', '#b3202f'];
 
 /**
@@ -141,6 +144,9 @@ function Ascuas({ fase, rafaga, reducirMovimiento }) {
     const canvas = lienzo.current;
     const ctx = canvas.getContext('2d');
     const particulas = [];
+    const telefono = esTactil();
+    const maximo = telefono ? MAX_PARTICULAS_TELEFONO : MAX_PARTICULAS;
+    const densidad = telefono ? 0.6 : 1;
     let cuadro = 0;
     let anterior = performance.now();
 
@@ -151,7 +157,7 @@ function Ascuas({ fase, rafaga, reducirMovimiento }) {
     };
 
     const nueva = (x, y, vx, vy, vida, tam, color) => {
-      if (particulas.length >= MAX_PARTICULAS) return;
+      if (particulas.length >= maximo) return;
       particulas.push({ x, y, vx, vy, vida, max: vida, tam, color });
     };
 
@@ -164,7 +170,7 @@ function Ascuas({ fase, rafaga, reducirMovimiento }) {
 
       // Llamas: más densas cuando la serpiente amenaza.
       BRASEROS.forEach((b) => {
-        const prob = (intensa ? 0.9 : 0.35) * dt * 60;
+        const prob = (intensa ? 0.9 : 0.35) * densidad * dt * 60;
         if (Math.random() < prob) {
           nueva(
             b.x * w + (Math.random() - 0.5) * 14,
@@ -184,7 +190,7 @@ function Ascuas({ fase, rafaga, reducirMovimiento }) {
       // Ráfaga del impacto: sale del centro y se abre en abanico.
       while (rafagaPendiente.current > 0) {
         rafagaPendiente.current -= 1;
-        for (let i = 0; i < 54; i += 1) {
+        for (let i = 0; i < Math.round(54 * densidad); i += 1) {
           const ang = Math.random() * Math.PI * 2;
           const vel = 90 + Math.random() * 260;
           nueva(w * 0.52, h * 0.5, Math.cos(ang) * vel, Math.sin(ang) * vel - 30, 0.5 + Math.random() * 0.7, Math.random() < 0.4 ? 5 : 3, COLORES_BRASA[Math.floor(Math.random() * 4)]);

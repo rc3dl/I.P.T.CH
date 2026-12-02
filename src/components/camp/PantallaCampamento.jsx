@@ -4,6 +4,7 @@ import { ControladorAnimacion } from '@/animacion/controladorAnimacion';
 import { SecuenciaJugar } from '@/animacion/secuenciaJugar';
 import { affordableNodes } from '@/game/tree';
 import { chestSlots } from '@/game/chests';
+import { useBotonAtras } from '@/lib/movil';
 import EscenarioCampamento, { PlataformaPiedra } from './EscenarioCampamento';
 import SerpienteGuardian from './SerpienteGuardian';
 import BarraEstado from './BarraEstado';
@@ -131,6 +132,9 @@ export default function PantallaCampamento({
       window.removeEventListener('pointerdown', alPulsar);
     };
   }, [secuencia, seccion, empezar]);
+
+  // Botón Atrás de Android: cierra la hoja abierta en lugar de salir de la app.
+  useBotonAtras(Boolean(seccion), () => setSeccion(null));
 
   const elegirSeccion = (id) => {
     if (id === 'registro') alAbrirRegistro();

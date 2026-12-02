@@ -139,3 +139,81 @@ src/game/acciones.js
    conservan nombres en inglés.
 7. En móvil horizontal la serpiente se ve a escala 2 (la altura útil es
    pequeña); en vertical, a escala 2 en pantallas de ~390 px de ancho.
+
+
+---
+
+# Segunda entrega — versión de teléfono y puerto de Android
+
+## Qué cambió
+**Juego sin botones en el teléfono** (pantalla táctil): deslizar en cualquier
+parte gira (en cuanto el dedo avanza, sin esperar a levantarlo, y se encadenan
+giros), tocar usa la habilidad 1, tocar con dos dedos la habilidad 2 y mantener
+pulsado pausa. También pausan el botón Atrás de Android y salir de la app.
+Guía de gestos en la primera partida y en el menú de pausa. Vibración corta.
+- Antes: solo se deslizaba sobre el tablero y al levantar el dedo; Pausa,
+  Abandonar y las habilidades eran botones; el tablero ocupaba ~270 px de 390.
+- Ahora: HUD compacto, tablero a todo el ancho y franja informativa
+  (`HudMovil`). Horizontal en tres columnas. El escritorio no cambia.
+
+**Menús**: botones de 44 px, cofres en una fila cada uno en pantallas
+estrechas, Atrás cierra hojas / vuelve al campamento, ayuda actualizada.
+
+**Android**: `scripts/configurar-android.cjs` sustituye al script anterior:
+pantalla completa inmersiva, uso de la muesca, pantalla siempre encendida,
+WebView sin rebote ni menú de pulsación larga, permiso de vibración, icono
+clásico/redondo/adaptable con la serpiente, arranque oscuro sin parpadeo
+blanco. Flujo de CI reescrito (pruebas, SDK de Android, concurrencia,
+tiempo máximo). Sin zoom, áreas seguras con respaldo para el WebView.
+
+**Rendimiento**: menos partículas y sin filtros animados en teléfono; el
+motor aplica los límites de «móvil» a cualquier pantalla táctil (antes solo
+a anchos < 760 px, así que un teléfono en horizontal no los tenía).
+
+## Archivos
+**Nuevos:** `src/lib/gestos.js`, `src/lib/movil.js`, `components/game/HudMovil.jsx`,
+`components/game/GuiaGestos.jsx`, `src/estilos/movil.css`,
+`scripts/configurar-android.cjs`, `herramientas/generar_iconos_android.py`,
+`recursos-android/` (iconos y arranque), `pruebas/gestos.prueba.mjs`.
+**Modificados:** `GameScreen.jsx` (reescrito), `Hud.jsx`, `HazardBar.jsx`
+(modo compacto), `Help.jsx`, `Home.jsx` y `PantallaCampamento.jsx` (Atrás),
+`EscenarioCampamento.jsx`, `engine.js` (una línea: detección táctil),
+`index.css` (cruceta retirada, áreas seguras), `campamento.css`, `index.html`
+(sin zoom), `package.json` (scripts), `README*.md`, flujos de CI.
+**Eliminados:** `MobileControls.jsx` (cruceta sin uso), `scripts/enable-android-immersive.cjs`
+y **`app-debug.apk`** (era de una versión anterior; hay que compilar uno nuevo).
+
+## Verificado (ejecutado)
+- **51 pruebas automáticas** correctas (15 nuevas del reconocedor de gestos).
+- **Chromium con pantalla táctil emulada (390×844)** y toques reales inyectados:
+  sin ningún botón en la partida; deslizar desde el HUD (fuera del tablero) gira;
+  dos giros con un solo gesto; toque → habilidad 0, dos dedos → habilidad 1;
+  un deslizamiento no activa habilidades; mantener pulsado pausa; Atrás pausa
+  y reanuda; segundo plano pausa; Atrás cierra hojas y vuelve de Registro y
+  Resultados; 18 comprobaciones sin errores en consola. (Esta prueba encontró
+  y se corrigió un fallo: el toque de dos dedos se perdía.)
+- Capturas en 390×844, 360×640, 412×915 y 844×390; escritorio con ratón
+  conserva paneles y botones.
+- **Script de Android** ejecutado 3 veces sobre un proyecto simulado con la
+  forma de la plantilla de Capacitor: resultado idéntico en cada ejecución;
+  el `MainActivity.java` generado **compila** (con clases de apoyo que imitan
+  la API de Android).
+
+## NO verificado
+- **No se compiló ningún APK** (sin red, sin Gradle ni SDK de Android). El
+  script se probó sobre una plantilla simulada; la primera compilación real
+  puede revelar diferencias con la plantilla de Capacitor 8 (el script avisa
+  y no se detiene en los pasos no críticos).
+- Nada se probó en un teléfono real: tacto, vibración, muesca, botón Atrás
+  físico y rendimiento en gamas bajas.
+- `lint` no se ejecutó (no está instalado); se revisó a mano que no sobran
+  importaciones. `npm run build` real de Vite tampoco (se usó esbuild).
+- La inmersión y la pantalla encendida se escribieron según la API de
+  Android, pero no se vieron funcionar.
+
+## Decisiones y cosas a vigilar
+- «Sin botones» se aplicó a la **partida**. Los menús (cartas, pausa,
+  resultados, campamento) siguen usando botones, grandes.
+- Tocar usa una habilidad al instante: un toque accidental gasta una carga.
+  Si molesta, se puede pedir doble toque en `src/lib/gestos.js`.
+- Pulsación larga para pausar: 0,65 s (`PAUSA_MS`).

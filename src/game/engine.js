@@ -230,7 +230,7 @@ export default class SnakeEngine {
     if (!this.canvas) return;
     const rect = this.canvas.getBoundingClientRect();
     const cssSize = Math.max(160, Math.floor(rect.width || 400));
-    this.isMobile = window.matchMedia?.('(max-width: 760px)').matches || false;
+    this.isMobile = window.matchMedia?.('(max-width: 760px), (pointer: coarse)').matches || false;
     const dpr = Math.min(window.devicePixelRatio || 1, this.isMobile ? 1.5 : 2);
     const pixelSize = Math.floor(cssSize * dpr);
     if (this.canvas.width !== pixelSize || this.canvas.height !== pixelSize) {
