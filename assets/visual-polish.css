@@ -1,0 +1,6 @@
+/* IPTCH · Promoción 2027 — ajustes visuales compartidos por index.html y galerias.html */
+::selection{background:#d5a43f;color:#0a1d14}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #f1cf78;outline-offset:3px}
+.nav-links a.is-current{color:#f1cf78}
+img{-webkit-user-drag:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition-duration:.01ms!important}}
