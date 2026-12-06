@@ -168,6 +168,25 @@ footer{border-top:1px solid var(--line);background:#030b06;padding:36px 0}.foote
   .product-index-card .index-image{height:260px}
 }
 
+
+/* Carrusel de modelos en la bienvenida */
+.hero-model-carousel{touch-action:pan-y}
+.hero-model-carousel>img{display:block;transition:opacity .28s ease}
+.hero-carousel-controls{position:absolute;z-index:5;left:14px;right:14px;bottom:58px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.hero-carousel-controls>button{pointer-events:auto;width:38px;height:38px;border:1px solid rgba(224,183,91,.65);background:rgba(3,14,8,.78);color:var(--gold2);font-size:25px;line-height:1;cursor:pointer}
+.hero-carousel-dots{display:flex;align-items:center;justify-content:center;gap:9px;pointer-events:auto}
+.hero-carousel-dots button{width:8px;height:8px;padding:0;border:1px solid var(--gold2);border-radius:50%;background:transparent;cursor:pointer}
+.hero-carousel-dots button.active{background:var(--gold2);transform:scale(1.25)}
+.hero-model-carousel .photo-caption{padding-right:72px;padding-left:72px;text-align:center}
+@media(max-width:760px){
+ .hero-model-carousel{height:min(105vw,520px)}
+ .hero-model-carousel>img{object-fit:cover;object-position:center 28%}
+ .hero-carousel-controls{bottom:54px;left:10px;right:10px}
+ .hero-carousel-controls>button{width:34px;height:34px}
+ .hero-model-carousel .photo-caption{padding:16px 54px;font-size:8px;letter-spacing:.12em}
+}
+@media(prefers-reduced-motion:reduce){.hero-model-carousel>img{transition:none}}
+
 </style>
 <link rel="stylesheet" href="assets/visual-polish.css">
 <script>document.documentElement.classList.add("js-ready");</script>
@@ -200,7 +219,19 @@ footer{border-top:1px solid var(--line);background:#030b06;padding:36px 0}.foote
 <div class="disclosure">VISUALIZACIONES CONCEPTUALES · MATERIALES REALES DE REFERENCIA CON FUENTES EN CADA FICHA</div>
 </div>
 <div class="hero-side reveal">
-<div class="hero-photo-frame"><img alt="Chaqueta Varsity verde y crema bordada · diseño vigente de Promoción 2027" data-caption="Chaqueta Varsity verde y crema bordada · diseño vigente de Promoción 2027" loading="eager" src="assets/site_image_002.webp"/><div class="photo-caption">VARSITY · VERSIÓN VIGENTE · PROMOCIÓN 2027</div></div>
+<div class="hero-photo-frame hero-model-carousel" id="heroModelCarousel" aria-roledescription="carrusel" aria-label="Modelos de la colección Promoción 2027">
+  <img id="heroModelImage" alt="Estudiantes mostrando el polo institucional IPTCH" data-caption="Polo IPTCH · modelos de la Promoción 2027" loading="eager" src="assets/modelos_polo.png"/>
+  <div class="photo-caption" id="heroModelCaption">POLO · MODELOS EN USO · PROMOCIÓN 2027</div>
+  <div class="hero-carousel-controls">
+    <button type="button" id="heroModelPrev" aria-label="Modelo anterior">‹</button>
+    <div class="hero-carousel-dots" role="group" aria-label="Elegir modelo">
+      <button type="button" data-hero-index="0" class="active" aria-label="Ver modelos con polo" aria-pressed="true"></button>
+      <button type="button" data-hero-index="1" aria-label="Ver modelos con Varsity" aria-pressed="false"></button>
+      <button type="button" data-hero-index="2" aria-label="Ver modelos con hoodie" aria-pressed="false"></button>
+    </div>
+    <button type="button" id="heroModelNext" aria-label="Modelo siguiente">›</button>
+  </div>
+</div>
 <div class="hero-stamp">IDENTIDAD · ORGULLO · PERTENENCIA</div>
 </div>
 </div>
@@ -445,6 +476,29 @@ footer{border-top:1px solid var(--line);background:#030b06;padding:36px 0}.foote
 <div aria-label="Imagen ampliada" aria-modal="true" class="modal" id="imageModal" role="dialog"><div class="modal-inner"><button aria-label="Cerrar" class="modal-close" id="modalClose">×</button><img alt="Imagen ampliada" id="modalImage" src=""/><div class="modal-caption" id="modalCaption"></div></div></div>
 <button aria-label="Volver arriba" class="to-top" id="toTop">↑</button>
 <script>
+
+const heroModels=[
+ {src:'assets/modelos_polo.png',alt:'Estudiantes mostrando el polo institucional IPTCH',caption:'POLO · MODELOS EN USO · PROMOCIÓN 2027',description:'Polo IPTCH · modelos de la Promoción 2027'},
+ {src:'assets/modelos_varsity.png',alt:'Estudiantes mostrando el frente y la espalda de la chaqueta Varsity IPTCH',caption:'VARSITY · FRENTE Y ESPALDA · PROMOCIÓN 2027',description:'Varsity IPTCH · modelos de la Promoción 2027'},
+ {src:'assets/modelos_hoodie.png',alt:'Estudiantes vistiendo la hoodie institucional IPTCH',caption:'HOODIE · MODELOS EN USO · PROMOCIÓN 2027',description:'Hoodie IPTCH · modelos de la Promoción 2027'}
+];
+(()=>{
+ const frame=document.getElementById('heroModelCarousel'),img=document.getElementById('heroModelImage'),caption=document.getElementById('heroModelCaption');
+ if(!frame||!img||!caption)return;
+ const dots=[...frame.querySelectorAll('[data-hero-index]')];let active=0,timer=null,startX=0;
+ const show=index=>{active=(index+heroModels.length)%heroModels.length;const item=heroModels[active];img.style.opacity='0';window.setTimeout(()=>{img.src=item.src;img.alt=item.alt;img.dataset.caption=item.description;caption.textContent=item.caption;img.style.opacity='1'},140);dots.forEach((dot,i)=>{dot.classList.toggle('active',i===active);dot.setAttribute('aria-pressed',String(i===active))})};
+ const stop=()=>{if(timer!==null){clearInterval(timer);timer=null}};
+ const start=()=>{stop();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>show(active+1),5200)};
+ document.getElementById('heroModelPrev')?.addEventListener('click',()=>{show(active-1);start()});
+ document.getElementById('heroModelNext')?.addEventListener('click',()=>{show(active+1);start()});
+ dots.forEach(dot=>dot.addEventListener('click',()=>{show(Number(dot.dataset.heroIndex));start()}));
+ frame.addEventListener('mouseenter',stop);frame.addEventListener('mouseleave',start);
+ frame.addEventListener('focusin',stop);frame.addEventListener('focusout',start);
+ frame.addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX},{passive:true});
+ frame.addEventListener('touchend',e=>{const delta=e.changedTouches[0].clientX-startX;if(Math.abs(delta)>45){show(active+(delta<0?1:-1));start()}},{passive:true});
+ start();
+})();
+
 const ASSETS='assets/';
 const productViews={
  sueter:{front:{src:'assets/site_image_008.webp',alt:'Suéter IPTCH vista frontal',caption:'Referencia gráfica · Frente'},back:{src:'assets/site_image_009.webp',alt:'Suéter IPTCH vista posterior',caption:'Referencia gráfica · Espalda'}},
