@@ -32,6 +32,7 @@ function PatchRail({title,eyebrow,items,kind}:{title:string;eyebrow:string;items
       </div>
       <div className="patch-card-copy"><span className="mono">{item.number} / PENDING</span><strong>{item.label}</strong><small>{active?"SELECTED":"SELECT"}</small></div>
      </motion.button>
+      <a className="patch-view-link" href={"configurador.html?"+(personal?"personal="+item.id:"program="+item.programId)}>VER EN VARSITY ↗</a>
     </div>;
    })}
   </div></div>
