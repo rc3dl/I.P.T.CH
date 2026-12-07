@@ -1,7 +1,8 @@
 import { useRef, useState } from "react";
+import useEmblaCarousel from "embla-carousel-react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowUpRight, Maximize2, X } from "lucide-react";
-import { motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -9,49 +10,344 @@ import { assetUrl } from "../../data/products";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-type MaterialReference={code:string;name:string;family:string;application:string;target:string;composition:string;image:string;position?:string;sources:{label:string;url:string}[]};
-const materials:MaterialReference[]=[
- {code:"01",name:"Piqué",family:"POLO / KNIT",application:"Cuerpo verde del Polo",target:"200–220 GSM · objetivo",composition:"Algodón o mezcla por validar",image:"site_image_003.webp",sources:[{label:"Piqué blanco · Texturas del Mundo",url:"https://www.texturasdelmundo.cl/cdn/shop/files/preview_images/c54e6c22a00d432a9e03451a97db190e.thumbnail.0000000000.jpg?v=1711647277&width=1946"},{label:"Piqué verde · Possen",url:"https://www.possen.com/cdn/shop/products/f-SH00186.jpg?v=1636707933"}]},
- {code:"02",name:"French Terry",family:"HOODIE / LOOPBACK",application:"Cuerpo y exterior de capucha",target:"Comparar 260 / 280 / 300 GSM",composition:"80% algodón / 20% poliéster · propuesta",image:"site_image_004.webp",sources:[{label:"French Terry verde · referencia anunciada 360 GSM",url:"https://image.made-in-china.com/2f0j00CqRoEfTkHvcd/Textile-Fabric-Wholesale-360-GSM-100-Cotton-Double-Sided-Terry-Fabric-Acid-Wash-French-Terry-Fabrics-Net-for-Clothing.jpg"},{label:"French Terry crema · Jakub Wendler",url:"https://jakubwendler.com.pl/_next/image?q=75&url=%2Fproducts%2FDRESOWKA4.webp&w=3840"},{label:"Interior loopback · Amstii",url:"https://sklep.amstii.pl/wp-content/uploads/2023/10/petelka-ciemny-popiel-melanz-lewa2.jpg"}]},
- {code:"03",name:"Melton-look",family:"VARSITY / BODY",application:"Cuerpo verde oscuro de Varsity",target:"320–360 GSM · objetivo",composition:"Poliéster como opción principal a cotizar",image:"site_image_010.webp",position:"50% 32%",sources:[{label:"Hunter Green Melton · Samson Historical",url:"https://www.samsonhistorical.ca/cdn/shop/files/HunterGreenMelton_5000x.jpg?v=1741644303"}]},
- {code:"04",name:"Cotton Twill",family:"VARSITY / SLEEVES",application:"Paneles textiles crema",target:"240–280 GSM · objetivo",composition:"Mezcla por confirmar",image:"site_image_010.webp",position:"8% 46%",sources:[{label:"Cotton Twill crema · Nationwide Fabric",url:"https://nationwidefabric.com/cdn/shop/products/CottonTwillCream_1024x1024.jpg?v=1628097796"}]},
- {code:"05",name:"Chenille",family:"VARSITY / LETTER",application:"I gótica frontal elevada",target:"Altura y densidad por aprobar",composition:"Hilo y base por especificar",image:"galeria/v02-varsity-inicial-gotica-en-chenille.webp",sources:[{label:"Parche Chenille · Signature Patches",url:"https://my.signaturepatches.com/chenille-patch/chenille-patch.jpg?w=1200"}]},
- {code:"06",name:"Tackle Twill",family:"VARSITY / APPLIQUÉ",application:"CLASS OF 27 y espalda",target:"Capas y contornos por validar",composition:"Aplicación textil multicapa",image:"galeria/r08-detalle-class-of-27-con-dos-laureles.webp",sources:[{label:"Tackle Twill · PatchKraze",url:"https://patchkraze.com/cdn/shop/files/custom_tackle_twill_main_1774617219137.jpg?v=1774624330"}]},
- {code:"07",name:"Rib 2×2",family:"VARSITY / TRIM",application:"Cuello, puños y cintura",target:"Franjas tricolor uniformes",composition:"Elasticidad y recuperación por validar",image:"site_image_010.webp",position:"50% 5%",sources:[{label:"Rib kaki, blanco y oro · Rascol",url:"https://www.rascol.com/36423-thickbox_default/bord-cote-poignets-et-taille-kaki-rayures-blanches-et-or.jpg"}]},
- {code:"08",name:"Single Jersey",family:"HOODIE / LINING",application:"Solo interior dorado de capucha",target:"160–190 GSM · objetivo",composition:"Algodón anunciado en referencia; no seleccionado",image:"site_image_004.webp",position:"50% 58%",sources:[{label:"Single Jersey dorado · referencia anunciada 190 GSM",url:"https://image.made-in-china.com/202f0j00LlqrhgJzgMba/100-Cotton-190GSM-21s-Combed-Plain-Dyed-Single-Jersey-Knit-Fabric-for-Fashion-T-Shirt.webp"}]},
- {code:"09",name:"Gold Embroidery",family:"VARSITY / DECORATION",application:"Laureles dorados y contornos",target:"Prueba de puntada pendiente",composition:"Hilo y soporte sin aprobar",image:"galeria/v04-varsity-laurel-dorado-en-la-espalda.webp",sources:[{label:"Gold embroidery · Sunday Estate",url:"https://sundayestate.co/cdn/shop/files/33618.jpg?v=1776719005&width=3840"}]}
+type MaterialReference = {
+  code: string;
+  name: string;
+  family: string;
+  application: string;
+  target: string;
+  composition: string;
+  image: string;
+  imageFit?: "cover" | "contain";
+  sourceName: string;
+  construction: string;
+  note: string;
+};
+
+const materials: MaterialReference[] = [
+  {
+    code: "01",
+    name: "Piqué forest",
+    family: "POLO / MAIN BODY",
+    application: "Cuerpo verde del Polo institucional",
+    target: "200–220 GSM · objetivo de desarrollo",
+    composition: "Algodón o mezcla algodón/poliéster; por confirmar con proveedor.",
+    image: "material-lab/01-pique-forest-green.avif",
+    sourceName: "01.avif · referencia aportada",
+    construction: "Tejido de punto piqué. Revisar relieve, estabilidad dimensional, tacto y respuesta del jaguar tonal.",
+    note: "No confundir piqué con Single Jersey. No trasladar una composición o gramaje desde la fotografía."
+  },
+  {
+    code: "02",
+    name: "French Terry",
+    family: "HOODIE / LOOPBACK",
+    application: "Cuerpo y exterior de capucha del Hoodie",
+    target: "Comparar muestras 260 / 280 / 300 GSM",
+    composition: "80% algodón / 20% poliéster · mezcla inicial propuesta, no confirmada.",
+    image: "material-lab/02-french-terry-green.webp",
+    sourceName: "02.webp · referencia aportada",
+    construction: "Punto French Terry con superficie exterior compacta y bucles interiores sin cepillar.",
+    note: "El rango de gramaje corresponde a muestras a comparar para IPTCH, no a una medición de esta imagen."
+  },
+  {
+    code: "03",
+    name: "Melton forest",
+    family: "VARSITY / BODY",
+    application: "Cuerpo verde oscuro de la Varsity",
+    target: "320–360 GSM · objetivo de desarrollo",
+    composition: "No determinable por apariencia. Poliéster como opción sintética inicial a cotizar.",
+    image: "material-lab/03-melton-forest-green.webp",
+    sourceName: "03.webp · referencia aportada",
+    construction: "Superficie compacta y mate, con apariencia tipo Melton. Comparar mano, caída, pilling y estabilidad.",
+    note: "La fotografía no confirma composición de fibras ni proveedor."
+  },
+  {
+    code: "04",
+    name: "Cream twill",
+    family: "VARSITY / SLEEVES",
+    application: "Mangas crema de la Varsity",
+    target: "240–280 GSM · objetivo de desarrollo",
+    composition: "Pendiente de ficha técnica y cotización del proveedor.",
+    image: "material-lab/04-twill-cream.webp",
+    sourceName: "04.webp · referencia aportada",
+    construction: "Sarga con diagonal visible. Debe diferenciarse de la superficie compacta del Melton.",
+    note: "Confirmar flexibilidad, resistencia a abrasión, color y comportamiento en costuras."
+  },
+  {
+    code: "05",
+    name: "Chenille",
+    family: "VARSITY / GOTHIC I",
+    application: "Letra I gótica elevada en el frente de Varsity",
+    target: "Altura de pelo, densidad y borde por aprobar",
+    composition: "Hilos, respaldo y entretela por especificar.",
+    image: "material-lab/05-chenille-green-gold-cream.png",
+    imageFit: "contain",
+    sourceName: "05.png · referencia aportada",
+    construction: "Aplicación de chenille de superficie elevada, con contorno bordado. Técnica decorativa distinta de Tackle Twill.",
+    note: "Es una referencia de técnica; no representa un parche personal o académico oficial."
+  },
+  {
+    code: "06",
+    name: "Tackle Twill",
+    family: "VARSITY / APPLIQUÉ",
+    application: "CLASS OF 27 y letras aplicadas",
+    target: "Capas, contorno y puntada por validar",
+    composition: "Tejido de aplicación y soporte por especificar.",
+    image: "material-lab/06-tackle-twill.jpg",
+    sourceName: "06.jpg · referencia aportada",
+    construction: "Piezas de tejido cortadas y aplicadas por capas, con contornos cosidos.",
+    note: "Tackle Twill no es Chenille: no presenta el mismo pelo elevado ni la misma construcción."
+  },
+  {
+    code: "07",
+    name: "Rib 2×2 tricolor",
+    family: "VARSITY / RIB",
+    application: "Cuello, puños y cintura de Varsity",
+    target: "Franjas verde, crema y dorado uniforme",
+    composition: "Pendiente de proveedor y prueba de recuperación elástica.",
+    image: "material-lab/07-rib-green-cream-gold.jpg",
+    sourceName: "07.jpg · referencia aportada",
+    construction: "Tejido de punto acanalado 2×2 con franjas integradas.",
+    note: "Evaluar recuperación, torsión, unión a cuerpo y mangas y estabilidad tras lavado."
+  },
+  {
+    code: "08",
+    name: "Single Jersey ochre",
+    family: "HOODIE / HOOD LINING",
+    application: "Solo forro interior dorado de capucha",
+    target: "160–190 GSM · objetivo de desarrollo",
+    composition: "Pendiente de ficha técnica del proveedor.",
+    image: "material-lab/08-single-jersey-ochre.jpg",
+    sourceName: "08.jpg · referencia aportada",
+    construction: "Punto Single Jersey ligero para forro. No es el tejido principal del Hoodie.",
+    note: "No confundir con French Terry loopback ni transferir su gramaje al cuerpo de la prenda."
+  },
+  {
+    code: "09",
+    name: "Gold laurel embroidery",
+    family: "DECORATION / GOLD THREAD",
+    application: "Laureles dorados del Polo y la Varsity",
+    target: "Prueba de puntada y legibilidad pendiente",
+    composition: "Tipo de hilo, título, soporte y entretela por confirmar.",
+    image: "material-lab/09-gold-laurel-embroidery.webp",
+    sourceName: "09.webp · referencia aportada",
+    construction: "Bordado dorado sobre tejido verde; evaluar densidad, dirección de puntada, relieve y reverso.",
+    note: "La foto no demuestra composición de hilo, solidez de color ni aprobación de fabricación."
+  }
 ];
 
-function MaterialTile({item,index,onOpen}:{item:MaterialReference;index:number;onOpen:(item:MaterialReference)=>void}) {
- return <motion.article className={"material-tile material-tile-"+item.code} initial={{opacity:0,y:28}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.12}} transition={{duration:.55,delay:(index%3)*.06}}>
-  <button className="material-open-button" onClick={()=>onOpen(item)} aria-label={"Ampliar material "+item.name}>
-   <div className="material-image-wrap"><img src={assetUrl(item.image)} alt={"Referencia visual de diseño para "+item.name} loading="lazy" decoding="async" style={{objectPosition:item.position??"50% 50%"}}/><span className="material-image-index mono">{item.code}</span><span className="material-image-open"><Maximize2 size={15}/></span></div>
-   <div className="material-tile-copy"><div className="mono material-sub">{item.family}</div><h3>{item.name}</h3><p>{item.application}</p><div className="material-data-line"><span>{item.target}</span><span>REFERENCE / PENDING</span></div></div>
-  </button>
- </motion.article>;
+function MaterialThumbnail({
+  item,
+  selected,
+  onSelect
+}: {
+  item: MaterialReference;
+  selected: boolean;
+  onSelect: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      className={"material-swatch" + (selected ? " is-selected" : "")}
+      onClick={onSelect}
+      aria-pressed={selected}
+      aria-label={"Seleccionar material " + item.name}
+      data-material-swatch={item.code}
+    >
+      <span className="material-swatch-image">
+        <img src={assetUrl(item.image)} alt="" loading="lazy" decoding="async" />
+        <span className="material-swatch-number mono">{item.code}</span>
+      </span>
+      <span className="material-swatch-label">
+        <strong>{item.name}</strong>
+        <small>{item.family}</small>
+      </span>
+      {selected && <motion.span layoutId="material-swatch-active" className="material-swatch-indicator" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
+    </button>
+  );
 }
 
 export function MaterialLab() {
- const root=useRef<HTMLElement>(null);
- const [selected,setSelected]=useState<MaterialReference|null>(null);
- useGSAP(()=>{
-  const media=gsap.matchMedia();
-  media.add("(prefers-reduced-motion: no-preference)",()=>gsap.utils.toArray<HTMLElement>(".material-tile").forEach(tile=>{
-   const img=tile.querySelector("img");if(!img)return;
-   gsap.fromTo(img,{yPercent:7,scale:1.08},{yPercent:-7,scale:1.015,ease:"none",scrollTrigger:{trigger:tile,start:"top bottom",end:"bottom top",scrub:.7}});
-  }));
-  return ()=>media.revert();
- },{scope:root});
- return <section className="material-section section-pad" id="materiales" ref={root}>
-  <div className="section-intro"><div><p className="eyebrow">02 / MATERIAL LAB</p><h2>TEXTURE IS<br/><em>IDENTITY.</em></h2></div><p>Tejidos y acabados a cotizar. Abre cada referencia para consultar sus fuentes y límites.</p></div>
-  <div className="material-grid">{materials.map((item,index)=><MaterialTile item={item} index={index} onOpen={setSelected} key={item.code}/>)}</div>
-  <div className="material-status-legend"><span><i className="status-dot reference"/> REFERENCIA DE DISEÑO</span><span><i className="status-dot pending"/> MUESTRA FÍSICA PENDIENTE</span><span><i className="status-dot unapproved"/> NO APROBADO PARA PRODUCCIÓN</span></div>
-  <Dialog.Root open={Boolean(selected)} onOpenChange={open=>{if(!open)setSelected(null);}}><Dialog.Portal><Dialog.Overlay className="radix-overlay"/><Dialog.Content className="material-dialog">
-   {selected&&<><Dialog.Close className="dialog-close" aria-label="Cerrar"><X size={24}/></Dialog.Close><Dialog.Title className="sr-only">{selected.name} · Material Lab</Dialog.Title>
-    <div className="material-dialog-grid"><div className="material-dialog-image"><img src={assetUrl(selected.image)} alt={"Referencia visual "+selected.name} loading="eager"/></div><div className="material-dialog-copy"><span className="eyebrow">{selected.code} / {selected.family}</span><h3>{selected.name}</h3><p>{selected.application}</p>
-     <dl><div><dt>OBJETIVO</dt><dd>{selected.target}</dd></div><div><dt>COMPOSICIÓN</dt><dd>{selected.composition}</dd></div><div><dt>ESTADO</dt><dd>Referencia visual. Muestra física solicitada y aprobación pendientes.</dd></div></dl>
-     <div className="material-source-list"><strong>FUENTES ORIGINALES</strong>{selected.sources.map(source=><a href={source.url} key={source.url} target="_blank" rel="noreferrer">{source.label} <ArrowUpRight size={13}/></a>)}</div>
-    </div></div><Dialog.Description className="material-dialog-note">Las fotos locales son referencias de diseño, no macrofotografías de muestras de proveedor. Las fuentes externas no prueban composición ni calidad. Ningún material está aprobado para fabricación.</Dialog.Description></>}
-  </Dialog.Content></Dialog.Portal></Dialog.Root>
- </section>;
+  const root = useRef<HTMLElement>(null);
+  const [selectedCode, setSelectedCode] = useState("01");
+  const [zoomOpen, setZoomOpen] = useState(false);
+  const [detailsOpen, setDetailsOpen] = useState(false);
+  const reduced = useReducedMotion();
+  const [thumbRef, thumbApi] = useEmblaCarousel({
+    align: "start",
+    containScroll: "trimSnaps",
+    dragFree: true,
+    breakpoints: {
+      "(min-width: 900px)": { active: false }
+    }
+  });
+  const active = materials.find((item) => item.code === selectedCode) ?? materials[0];
+
+  useGSAP(() => {
+    const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.fromTo(".material-feature-parallax img", { yPercent: 5, scale: 1.08 }, {
+        yPercent: -5,
+        scale: 1.025,
+        ease: "none",
+        scrollTrigger: {
+          trigger: ".material-experience",
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 0.8
+        }
+      });
+      gsap.fromTo(".material-editorial-number", { y: 44, autoAlpha: 0.18 }, {
+        y: -24,
+        autoAlpha: 0.82,
+        ease: "none",
+        scrollTrigger: {
+          trigger: ".material-section",
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 0.7
+        }
+      });
+    });
+    return () => media.revert();
+  }, { scope: root });
+
+  const selectMaterial = (item: MaterialReference) => {
+    setSelectedCode(item.code);
+    setDetailsOpen(false);
+    thumbApi?.scrollTo(Math.max(0, materials.findIndex((material) => material.code === item.code) - 2));
+  };
+
+  return (
+    <section className="material-section section-pad" id="materiales" ref={root}>
+      <div className="material-heading">
+        <div>
+          <p className="eyebrow">02 / THE MATERIAL ARCHIVE</p>
+          <h2>TEXTURE IS<br/><em>IDENTITY.</em></h2>
+        </div>
+        <div className="material-heading-note">
+          <span className="mono">09 TEXTILE STUDIES / 2027</span>
+          <p>Nueve superficies. Tres prendas. Una identidad.</p>
+        </div>
+      </div>
+
+      <div className="material-experience">
+        <div className="material-feature">
+          <div className="material-feature-topline">
+            <span className="mono">MATERIAL STUDY / {active.code}</span>
+            <span className="material-reference-label"><i/> VISUAL TEXTILE REFERENCE</span>
+          </div>
+          <div className="material-feature-frame">
+            <span className="material-editorial-number" aria-hidden="true">{active.code}</span>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                className={"material-feature-parallax" + (active.imageFit === "contain" ? " fit-contain" : "")}
+                key={active.code}
+                initial={reduced ? false : { opacity: 0, clipPath: "inset(0 0 100% 0)" }}
+                animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
+                exit={{ opacity: 0, clipPath: "inset(0 0 0 100%)" }}
+                transition={{ duration: reduced ? 0 : 0.55, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <img
+                  src={assetUrl(active.image)}
+                  alt={"Referencia visual textil de " + active.name}
+                  loading="eager"
+                  decoding="async"
+                />
+              </motion.div>
+            </AnimatePresence>
+            <button className="material-zoom-trigger" type="button" onClick={() => setZoomOpen(true)} aria-label={"Ampliar imagen " + active.name}>
+              <Maximize2 size={17}/>
+              <span>ZOOM</span>
+            </button>
+            <div className="material-feature-counter mono">{active.code} <i>/</i> 09</div>
+          </div>
+          <div className="material-feature-caption">
+            <div>
+              <p className="mono">{active.family}</p>
+              <h3>{active.name}</h3>
+              <span>{active.application}</span>
+            </div>
+            <div className="material-feature-actions">
+              <span className="material-target">{active.target}</span>
+              <button className="text-arrow" type="button" onClick={() => setDetailsOpen(true)}>TECHNICAL DETAILS <ArrowUpRight size={15}/></button>
+            </div>
+          </div>
+        </div>
+
+        <aside className="material-swatches-panel">
+          <div className="material-swatches-head">
+            <span className="eyebrow">SELECT A SURFACE</span>
+            <span className="mono">01—09</span>
+          </div>
+          <div className="material-swatches-grid" ref={thumbRef}>
+            <div className="material-swatches-track">
+              {materials.map((item) => (
+                <div className="material-swatch-slide" key={item.code}>
+                  <MaterialThumbnail
+                    item={item}
+                    selected={selectedCode === item.code}
+                    onSelect={() => selectMaterial(item)}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="material-swatches-foot">
+            <span className="mono">DRAG TO EXPLORE</span>
+            <span className="mono">09 REFERENCES</span>
+          </div>
+        </aside>
+      </div>
+
+      <div className="material-status-footer">
+        <span><i/> VISUAL TEXTILE REFERENCE</span>
+        <span>PHYSICAL SAMPLE REQUEST / PENDING</span>
+        <span>PRODUCTION APPROVAL / NOT APPROVED</span>
+      </div>
+
+      <Dialog.Root open={zoomOpen} onOpenChange={setZoomOpen}>
+        <Dialog.Portal>
+          <Dialog.Overlay className="radix-overlay"/>
+          <Dialog.Content className="material-zoom-dialog">
+            <Dialog.Close className="dialog-close" aria-label="Cerrar"><X size={24}/></Dialog.Close>
+            <Dialog.Title className="sr-only">{active.name} · ampliación de textura</Dialog.Title>
+            <div className={"material-zoom-image" + (active.imageFit === "contain" ? " fit-contain" : "")}>
+              <img src={assetUrl(active.image)} alt={"Referencia visual ampliada de " + active.name}/>
+            </div>
+            <Dialog.Description className="material-zoom-caption">
+              <span className="mono">{active.code} / {active.family}</span>
+              <strong>{active.name}</strong>
+              <span>VISUAL TEXTILE REFERENCE</span>
+            </Dialog.Description>
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
+
+      <Dialog.Root open={detailsOpen} onOpenChange={setDetailsOpen}>
+        <Dialog.Portal>
+          <Dialog.Overlay className="radix-overlay"/>
+          <Dialog.Content className="material-details-dialog">
+            <Dialog.Close className="dialog-close" aria-label="Cerrar"><X size={24}/></Dialog.Close>
+            <Dialog.Title className="material-details-title">
+              <span className="mono">{active.code} / {active.family}</span>
+              {active.name}
+            </Dialog.Title>
+            <Dialog.Description className="sr-only">Ficha de referencia visual y objetivos de desarrollo</Dialog.Description>
+            <div className="material-details-grid">
+              <img src={assetUrl(active.image)} alt={"Referencia " + active.name}/>
+              <dl>
+                <div><dt>APPLICATION</dt><dd>{active.application}</dd></div>
+                <div><dt>DEVELOPMENT TARGET</dt><dd>{active.target}</dd></div>
+                <div><dt>COMPOSITION</dt><dd>{active.composition}</dd></div>
+                <div><dt>CONSTRUCTION</dt><dd>{active.construction}</dd></div>
+                <div><dt>STATUS</dt><dd>VISUAL TEXTILE REFERENCE · physical sample and manufacturing approval pending</dd></div>
+              </dl>
+            </div>
+            <p className="material-details-note">{active.note} · Fuente integrada: {active.sourceName}. Esta imagen no acredita muestra física ni resultado de ensayo.</p>
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
+    </section>
+  );
 }
