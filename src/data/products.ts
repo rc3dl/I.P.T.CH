@@ -3,6 +3,7 @@ export type ProductId = "polo" | "varsity" | "hoodie";
 
 export interface Product {
   id: ProductId;
+  sourceId: string;
   number: string;
   name: string;
   englishName: string;
@@ -23,6 +24,7 @@ export interface Product {
 export const products: Product[] = [
   {
     id: "polo",
+    sourceId: "iptch-master-brief",
     number: "01",
     name: "Polo IPTCH",
     englishName: "Institutional polo",
@@ -56,6 +58,7 @@ export const products: Product[] = [
   },
   {
     id: "varsity",
+    sourceId: "iptch-master-brief",
     number: "02",
     name: "Varsity Jacket",
     englishName: "Letterman jacket",
@@ -90,6 +93,7 @@ export const products: Product[] = [
   },
   {
     id: "hoodie",
+    sourceId: "iptch-master-brief",
     number: "03",
     name: "Hoodie IPTCH",
     englishName: "Pullover hoodie",

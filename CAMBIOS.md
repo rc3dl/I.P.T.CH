@@ -63,3 +63,7 @@
 
 - Las tarjetas académicas muestran el sourceLabel y distinguen la mención en fuente pública de la confirmación pendiente de oferta 2027; el configurador conserva la misma advertencia al recibir un programId.
 - Workflow #82 (commit 3be6f9a): unit tests, build, Playwright E2E, capturas visuales y despliegue a GitHub Pages completados correctamente.
+
+- Los productos, referencias textiles y ubicaciones de parches ahora enlazan con el registro central de la especificación maestra mediante `sourceId/sourceIds`.
+- Las coordenadas de los tres slots de Varsity se centralizaron y alimentan la vista SVG técnica; no quedan duplicadas en el JSX.
+- Se detallaron las condiciones públicas de Selmond: 100% anticipado en primer pedido, posible 30% para clientes recurrentes estables, crédito/reembolso de muestras sujeto a mínimos y plazos específicos de Varsity.

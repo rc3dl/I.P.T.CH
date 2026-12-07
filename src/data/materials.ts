@@ -9,6 +9,7 @@ export type MaterialReference = {
   image: string;
   imageFit?: "cover" | "contain";
   products: ProductId[];
+  sourceIds: string[];
   status: "visual-reference" | "physical-sample-pending" | "approved";
   isPhysicalSample: boolean;
   sourceName: string;
@@ -22,6 +23,7 @@ export const materials: MaterialReference[] = [
     name: "Piqué forest",
     family: "POLO / MAIN BODY",
     products: ["polo"],
+    sourceIds: ["iptch-master-brief"],
     status: "visual-reference",
     isPhysicalSample: false,
     application: "Cuerpo verde del Polo institucional",
@@ -37,6 +39,7 @@ export const materials: MaterialReference[] = [
     name: "French Terry",
     family: "HOODIE / LOOPBACK",
     products: ["hoodie"],
+    sourceIds: ["iptch-master-brief"],
     status: "visual-reference",
     isPhysicalSample: false,
     application: "Cuerpo y exterior de capucha del Hoodie",
@@ -52,6 +55,7 @@ export const materials: MaterialReference[] = [
     name: "Melton forest",
     family: "VARSITY / BODY",
     products: ["varsity"],
+    sourceIds: ["iptch-master-brief"],
     status: "visual-reference",
     isPhysicalSample: false,
     application: "Cuerpo verde oscuro de la Varsity",
@@ -67,6 +71,7 @@ export const materials: MaterialReference[] = [
     name: "Cream twill reference",
     family: "VARSITY / ALTERNATIVE REFERENCE",
     products: ["varsity"],
+    sourceIds: ["iptch-master-brief"],
     status: "visual-reference",
     isPhysicalSample: false,
     application: "Referencia textil alternativa; la especificación actual de mangas es PU mate tipo gamuza crema",
@@ -82,6 +87,7 @@ export const materials: MaterialReference[] = [
     name: "Chenille",
     family: "VARSITY / GOTHIC I",
     products: ["varsity"],
+    sourceIds: ["iptch-master-brief"],
     status: "visual-reference",
     isPhysicalSample: false,
     application: "Referencia de técnica Chenille; la imagen contiene una letra S, no es el arte final de la I gótica",
@@ -98,6 +104,7 @@ export const materials: MaterialReference[] = [
     name: "Tackle Twill",
     family: "VARSITY / APPLIQUÉ",
     products: ["varsity", "hoodie"],
+    sourceIds: ["iptch-master-brief"],
     status: "visual-reference",
     isPhysicalSample: false,
     application: "CLASS OF 27 y letras aplicadas",
@@ -113,6 +120,7 @@ export const materials: MaterialReference[] = [
     name: "Rib 2×2 tricolor",
     family: "VARSITY / RIB",
     products: ["varsity"],
+    sourceIds: ["iptch-master-brief"],
     status: "visual-reference",
     isPhysicalSample: false,
     application: "Cuello, puños y cintura de Varsity",
@@ -128,6 +136,7 @@ export const materials: MaterialReference[] = [
     name: "Single Jersey ochre",
     family: "HOODIE / HOOD LINING",
     products: ["hoodie"],
+    sourceIds: ["iptch-master-brief"],
     status: "visual-reference",
     isPhysicalSample: false,
     application: "Solo forro interior dorado de capucha",
@@ -143,6 +152,7 @@ export const materials: MaterialReference[] = [
     name: "Gold laurel embroidery",
     family: "DECORATION / GOLD THREAD",
     products: ["polo", "varsity"],
+    sourceIds: ["iptch-master-brief"],
     status: "visual-reference",
     isPhysicalSample: false,
     application: "Laureles dorados del Polo y la Varsity",

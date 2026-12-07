@@ -8,11 +8,14 @@ import { assetUrl } from "../../data/products";
 import { usePersonalizationStore, type ActiveView, type PreviewMode } from "../../stores/personalization-store";
 import { academicEmblems, personalPatches } from "../../data/patches";
 import { academicPrograms } from "../../data/academicPrograms";
-import { varsityDistributionNote } from "../../data/garment-placement";
+import { varsityDistributionNote, varsityPatchSlots } from "../../data/garment-placement";
 
 function VarsityTechnicalView({view,academic,personal}:{view:ActiveView;academic:string|null;personal:string|null}) {
  const academicLabel=academicPrograms.find(item=>"academic-"+item.id===academic)?.shortName??"BACHILLER";
  const personalLabel=personalPatches.find(item=>item.id===personal)?.label??"CONCEPTO";
+ const institutionalSlot=varsityPatchSlots.find(slot=>slot.id==="institutional-left-sleeve")!;
+ const academicSlot=varsityPatchSlots.find(slot=>slot.id==="academic-right-sleeve")!;
+ const personalSlot=varsityPatchSlots.find(slot=>slot.id==="personal-right-chest")!;
  const front=view==="front";
  return <div className="varsity-technical-stage">
   <svg className="varsity-technical-svg" viewBox="0 0 720 650" role="img" aria-label={front?"Vista técnica conceptual frontal de Varsity":"Vista técnica conceptual posterior de Varsity"}>
@@ -33,9 +36,9 @@ function VarsityTechnicalView({view,academic,personal}:{view:ActiveView;academic
     <text x="300" y="266" fill="#f2ead8" fontSize="78" fontFamily="Georgia" fontWeight="bold">I</text>
     <text x="292" y="293" fill="#e5c36f" fontSize="14" letterSpacing="2">CLASS OF 27</text>
     <path d="M282 300q-24 12-26 35m26-27q-17 4-20 17m20-9q-8 0-12 8M405 300q24 12 26 35m-26-27q17 4 20 17m-20-9q8 0 12 8" fill="none" stroke="#d9b75e" strokeWidth="3"/>
-    <g transform="translate(405 225)"><rect width="72" height="58" rx="9" fill="#e7dfcf" stroke="#c99a37" strokeWidth="4"/><text x="36" y="23" textAnchor="middle" fontSize="10" fill="#10281b">PERSONAL</text><text x="36" y="39" textAnchor="middle" fontSize="9" fill="#10281b">{personalLabel.slice(0,12)}</text></g>
-    <g transform="translate(142 330)"><rect width="75" height="64" rx="9" fill="#e7dfcf" stroke="#c99a37" strokeWidth="4"/><text x="37" y="24" textAnchor="middle" fontSize="10" fill="#10281b">IPTCH</text><text x="37" y="42" textAnchor="middle" fontSize="8" fill="#10281b">INSTITUCIONAL</text></g>
-    <g transform="translate(503 330)"><rect width="75" height="64" rx="9" fill="#e7dfcf" stroke="#c99a37" strokeWidth="4"/><text x="37" y="23" textAnchor="middle" fontSize="9" fill="#10281b">ACADEMIA</text><text x="37" y="41" textAnchor="middle" fontSize="9" fill="#10281b">{academicLabel.slice(0,12)}</text></g>
+    <g transform={"translate("+personalSlot.x+" "+personalSlot.y+")"}><rect width={personalSlot.width} height={personalSlot.height} rx="9" fill="#e7dfcf" stroke="#c99a37" strokeWidth="4"/><text x="36" y="23" textAnchor="middle" fontSize="10" fill="#10281b">PERSONAL</text><text x="36" y="39" textAnchor="middle" fontSize="9" fill="#10281b">{personalLabel.slice(0,12)}</text></g>
+    <g transform={"translate("+institutionalSlot.x+" "+institutionalSlot.y+")"}><rect width={institutionalSlot.width} height={institutionalSlot.height} rx="9" fill="#e7dfcf" stroke="#c99a37" strokeWidth="4"/><text x="37" y="24" textAnchor="middle" fontSize="10" fill="#10281b">IPTCH</text><text x="37" y="42" textAnchor="middle" fontSize="8" fill="#10281b">INSTITUCIONAL</text></g>
+    <g transform={"translate("+academicSlot.x+" "+academicSlot.y+")"}><rect width={academicSlot.width} height={academicSlot.height} rx="9" fill="#e7dfcf" stroke="#c99a37" strokeWidth="4"/><text x="37" y="23" textAnchor="middle" fontSize="9" fill="#10281b">ACADEMIA</text><text x="37" y="41" textAnchor="middle" fontSize="9" fill="#10281b">{academicLabel.slice(0,12)}</text></g>
    </g>:<g>
     <text x="360" y="278" textAnchor="middle" fill="#f2ead8" fontSize="43" fontFamily="Georgia" fontWeight="bold" letterSpacing="2">PROMOCIÓN</text>
     <text x="360" y="335" textAnchor="middle" fill="#e4bf64" fontSize="68" fontFamily="Georgia" fontWeight="bold">2027</text>
@@ -89,7 +92,7 @@ export function VarsityConfigurator() {
    <aside className="configurator-controls">
     <div className="control-heading"><span className="mono">01 / PERSONAL DETAIL</span><span className="pending-state">LOCAL PREVIEW</span></div>
     <label className="form-label" htmlFor="student-name">NOMBRE BORDADO</label><input id="student-name" className="text-input" value={name} onChange={e=>setName(e.target.value)} maxLength={24} placeholder="Nombre Apellido"/><p className="field-hint">Previsualización tipográfica: <strong>{name.trim()||"TU NOMBRE"}</strong>. No representa un bordado fotográfico.</p>
-    <div className="config-option"><div><span className="mono">02 / RIGHT SLEEVE</span><h3>Emblema académico</h3><p>Una selección · arte pendiente de aprobación.</p></div><div className="option-selection">{academicItem?academicItem.label:"—"}</div></div>
+    <div className="config-option"><div><span className="mono">02 / RIGHT SLEEVE</span><h3>Emblema académico</h3><p>Una selección · arte pendiente de aprobación.</p></div><div className="option-selection">{academicItem?academicItem.label:"—"}</div>{academicItem&&<small className="field-hint">{academicItem.programStatus==="pending-school-confirmation"?"Denominación por confirmar con el plantel.":academicItem.sourceLabel+" · oferta 2027 por confirmar."}</small>}</div>
     <div className="config-option"><div><span className="mono">03 / RIGHT CHEST</span><h3>Parche personal</h3><p>Una selección · diseño pendiente.</p></div><div className="option-selection">{personalItem?personalItem.label:"—"}</div></div>
     <div className="config-summary-line"><span>LEFT SLEEVE</span><strong>Insignia IPTCH fija</strong></div>
     <div className="config-selection-status"><span><Check size={14}/> {academicItem?"Académico · "+academicItem.label:"Académico pendiente"}</span><span><Check size={14}/> {personalItem?"Personal · "+personalItem.label:"Personal pendiente"}</span></div>

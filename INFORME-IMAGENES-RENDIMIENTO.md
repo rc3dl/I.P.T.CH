@@ -2,7 +2,7 @@
 
 ## Evidencia de build
 
-**Workflow #80 · commit ee99d99 · 7 de diciembre de 2026**
+**Workflow #83 · commit b6bdfe2 · 7 de diciembre de 2026**
 
 - `npm run build`: completó correctamente.
 - Directorio `dist/`: **83 MB** en esa ejecución.
@@ -15,19 +15,19 @@ Tamaño reportado por Vite en el build #70 (KB sin comprimir / gzip):
 
 | Recurso | Tamaño | Gzip |
 |---|---:|---:|
-| main shared JS | 243.05 KB | 77.85 KB |
+| main shared JS | 246.88 KB | 79.07 KB |
 | proxy shared JS | 124.85 KB | 40.82 KB |
 | ScrollTrigger | 115.02 KB | 45.65 KB |
-| ToolsSection | 29.30 KB | 9.75 KB |
+| ToolsSection | 29.30 KB | 9.74 KB |
 | VarsityConfigurator | 30.02 KB | 10.56 KB |
 | ProductSection | 13.04 KB | 4.74 KB |
 | MaterialLab | 13.31 KB | 4.47 KB |
-| PatchGalleries | 10.16 KB | 3.70 KB |
+| PatchGalleries | 10.36 KB | 3.80 KB |
 | ProcessSection | 7.36 KB | 2.83 KB |
 | HeroSection | 6.13 KB | 2.33 KB |
-| IdentityOverview | 2.32 KB | 1.06 KB |
+| IdentityOverview | 2.31 KB | 1.06 KB |
 
-Los módulos de Material Lab, Parches, Configurador, Proceso, Identidad y Herramientas son importaciones diferidas desde rutas separadas. El tamaño total de build no debe interpretarse como descarga inicial.
+Los módulos de Material Lab, Parches, Configurador, Proceso, Identidad y Herramientas son importaciones diferidas desde rutas separadas. El tamaño total de build no debe interpretarse como descarga inicial. En el build #83 el chunk principal fue 246.88 KB (79.07 KB gzip), y los módulos de página se separaron en chunks diferidos.
 
 ## Auditoría de galería
 
@@ -52,6 +52,6 @@ Los módulos de Material Lab, Parches, Configurador, Proceso, Identidad y Herram
 - No se han eliminado duplicados físicos por hash.
 - No se ha completado la auditoría global de hotlinks fuera de la galería histórica.
 - No se midió LCP ni transferencia real de primera carga en un perfil móvil.
-- Workflow #80 completó Playwright, generó y subió capturas visuales y desplegó GitHub Pages correctamente.
+- Workflow #83 completó unit tests, build, Playwright E2E, capturas visuales y despliegue a GitHub Pages correctamente.
 
 No se publican porcentajes de ahorro ni cifras de transferencia que no hayan sido medidas.
