@@ -51,7 +51,8 @@ export const usePersonalizationStore = create<PersonalizationState>()(
     }),
     {
       name: "iptch-personalization-v1",
-      version: 1
+      version: 1,
+      partialize: (state) => ({ ...state, studentName: "" })
     }
   )
 );

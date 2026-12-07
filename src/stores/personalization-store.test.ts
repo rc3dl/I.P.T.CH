@@ -19,9 +19,9 @@ describe("personalization store", () => {
     expect(state.studentName).toBe("ANA DE LEÓN");
   });
 
-  it("persists under the agreed key", () => {
+  it("does not persist the student name in localStorage", () => {
     usePersonalizationStore.getState().setStudentName("IPTCH 2027");
-    expect(localStorage.getItem("iptch-personalization-v1")).toContain("IPTCH 2027");
+    expect(localStorage.getItem("iptch-personalization-v1")).not.toContain("IPTCH 2027");
   });
 
   it("resets selections and name", () => {
