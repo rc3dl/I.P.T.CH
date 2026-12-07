@@ -19,7 +19,7 @@ function VarsityPhoto({view,mode,academic,personal}:{view:ActiveView;mode:Previe
  return <div className={"varsity-photo-stage "+(detail?"is-detail":"is-garment")+" view-"+view} data-photo-view={view}>
   <img className="varsity-photo" src={assetUrl(source)} alt={detail?"Collage fotográfico con detalles de la Varsity original":view==="back"?"Fotografía de referencia Varsity posterior":"Fotografía de referencia Varsity frontal"} loading={detail?"lazy":"eager"} decoding="async"/>
   {layers&&spots&&<>
-   <div className="varsity-layer varsity-patch-layer varsity-patch-academic style={{left:spots.academic.left+"%",top:spots.academic.top+"%",width:spots.academic.width+"%",height:spots.academic.height+"%"}}>
+   <div className="varsity-layer varsity-patch-layer varsity-patch-academic" style={{left:spots.academic.left+"%",top:spots.academic.top+"%",width:spots.academic.width+"%",height:spots.academic.height+"%"} }>
     <span>{academicNo}</span><small>ACADEMIC</small>
    </div>
    <div className="varsity-layer varsity-patch-layer varsity-patch-personal" style={{left:spots.personal.left+"%",top:spots.personal.top+"%",width:spots.personal.width+"%",height:spots.personal.height+"%"}}>
