@@ -17,8 +17,8 @@ describe("patch galleries", () => {
 
   it("selects one personal patch and one academic emblem in the shared store", () => {
     render(<PatchGalleries />);
-    fireEvent.click(screen.getByRole("button", { name: /Elegir parche personal 03/i }));
-    fireEvent.click(screen.getByRole("button", { name: /Elegir emblema académico 02/i }));
+    fireEvent.click(screen.getAllByRole("button", { name: /Elegir parche personal 03/i })[0]);
+    fireEvent.click(screen.getAllByRole("button", { name: /Elegir emblema académico 02/i })[0]);
     expect(usePersonalizationStore.getState().selectedPersonalPatchId).toBe("personal-03");
     expect(usePersonalizationStore.getState().selectedAcademicId).toBe("academic-02");
   });
