@@ -73,6 +73,6 @@ export function HeroSection() {
         <motion.div className="hero-stamp" initial={reduced?false:{opacity:0,rotate:-10,scale:.85}} animate={{opacity:1,rotate:4,scale:1}} transition={{delay:1.15,duration:.7,type:"spring",stiffness:110}}>LA CHORRERA · PANAMÁ</motion.div>
       </div>
     </div>
-    <a className="scroll-cue" href="#coleccion"><span>SCROLL TO DISCOVER</span><ArrowDown size={14}/></a>
+    <a className="scroll-cue" href="coleccion.html"><span>SCROLL TO DISCOVER</span><ArrowDown size={14}/></a>
   </section>;
 }

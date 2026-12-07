@@ -27,28 +27,28 @@ export const products: Product[] = [
     name: "Polo IPTCH",
     englishName: "Institutional polo",
     tagline: "El carácter del jaguar, tejido para todos los días.",
-    description: "Polo de cuerpo verde institucional en piqué y mangas cortas charcoal/negro. Mantiene cuello verde con línea dorada, tapeta con botones dorados, ribetes verde/dorado, jaguar tonal de gran formato y PROMOCIÓN 2027 en espalda. IPTCH y laureles se resuelven con bordado plano.",
+    description: "Polo de cuerpo verde en poliéster 100% apto para sublimación, con jaguar de gran formato sublimado, mangas negras, franja dorada en puños, cuello rib rayado verde/dorado y botones dorado antiguo. IPTCH y laureles se resuelven con bordado plano.",
     image: "site_image_003.webp",
     front: "site_image_008.webp",
     back: "site_image_009.webp",
     detail: "material-pique-concept.svg",
     lookbook: "modelos_polo.png",
-    material: "Piqué 200–220 GSM · rango inicial",
-    summary: "Piqué verde, mangas charcoal, jaguar tonal y bordado plano institucional.",
+    material: "Poliéster 100% · interlock o piqué fino para sublimación · 160–220 GSM",
+    summary: "Poliéster verde sublimado con jaguar, mangas negras y detalles institucionales bordados.",
     specifications: [
-      { label: "Tejido", value: "Piqué", note: "No Single Jersey" },
-      { label: "Gramaje", value: "200–220 GSM", note: "Muestras iniciales" },
-      { label: "Mangas", value: "Charcoal", note: "Contraste oscuro" }
+      { label: "Tejido", value: "Poliéster 100%", note: "Interlock o piqué fino apto para sublimación" },
+      { label: "Gramaje", value: "160–220 GSM", note: "Objetivo; confirmar ficha técnica" },
+      { label: "Mangas", value: "Negras", note: "Franja dorada en puños" }
     ],
     features: [
-      "Cuerpo verde y mangas charcoal/negro en piqué; composición por confirmar.",
-      "Cuello verde con línea dorada, botones dorados y ribete verde/dorado en ambas mangas.",
-      "Jaguar tonal mediante impresión localizada; comparar impresión pigmentaria y serigrafía base agua en muestra.",
+      "Cuerpo de poliéster 100%, interlock o piqué fino apto para sublimación; tipo y gramaje por confirmar.",
+      "Jaguar de gran formato sublimado sobre poliéster; mangas negras con franja dorada, cuello rib rayado verde/dorado y botones dorado antiguo.",
+       
       "IPTCH y laureles en bordado plano; una insignia institucional fija en manga izquierda. Sin parches personales ni académicos."
     ],
     construction: [
-      { label: "Composición", value: "Por confirmar. Alternativa inicial: 60–65% algodón / 35–40% poliéster; no seleccionada." },
-      { label: "Jaguar", value: "Impresión tonal localizada. Comparar pigmentaria y serigrafía base agua compatibles con piqué; probar tacto, adherencia, elasticidad y lavado." },
+      { label: "Composición", value: "Poliéster 100%; interlock o piqué fino compatible con sublimación. Confirmar construcción y gramaje de 160–220 g/m²." },
+      { label: "Jaguar", value: "Sublimación de gran formato sobre poliéster. Solicitar strike-off de color, definición y estabilidad tras lavado." },
       { label: "Bordado", value: "Hilo poliéster, relleno tatami, contornos satinados y entretela adecuada. Sin chenille grueso." },
       { label: "Espalda", value: "PROMOCIÓN 2027 dorado mediante aplicación ligera o impresión con contorno definido, sujeto a muestra física." },
       { label: "Insignia", value: "Una insignia IPTCH fija en manga izquierda. Manga contraria solo conserva diseño tonal. Sin parches personales ni académicos." }
@@ -60,29 +60,29 @@ export const products: Product[] = [
     name: "Varsity Jacket",
     englishName: "Letterman jacket",
     tagline: "Una pieza insignia. Tres capas de identidad.",
-    description: "Cuerpo verde oscuro y mangas textiles crema, con cuello, puños y cintura en rib tricolor verde/crema/dorado. El frente combina I gótica en chenille, CLASS OF 27 en Tackle Twill con laureles, nombre cursivo e insignia institucional. La espalda conserva PROMOCIÓN 2027 y laurel dorado inferior; las mangas llevan franjas diagonales cosidas y sistema de insignias institucional, académico y personal.",
+    description: "Cuerpo verde bosque en Melton de lana/nylon 80/20 como referencia principal y mangas crema en PU mate tipo gamuza de 0.8 mm (alternativa a muestrear: Melton crema), con rib tricolor verde/crema/dorado. El frente combina I gótica en chenille, CLASS OF 27 en Tackle Twill con laureles, nombre cursivo e insignia institucional. La espalda conserva PROMOCIÓN 2027 y laurel dorado inferior; las mangas llevan franjas diagonales cosidas y sistema de insignias institucional, académico y personal.",
     image: "site_image_002.webp",
     front: "site_image_010.webp",
     back: "site_image_011.webp",
     detail: "material-chenille-concept.svg",
     lookbook: "modelos_varsity.png",
-    material: "Melton-look 320–360 GSM · sarga 240–280 GSM",
-    summary: "Cuerpo Melton-look verde, mangas crema, rib tricolor, Chenille y Tackle Twill.",
+    material: "Melton lana/nylon 80/20 (ref. comercial 24 oz) · mangas PU mate tipo gamuza 0.8 mm",
+    summary: "Cuerpo Melton verde, mangas crema mate tipo gamuza, rib tricolor, Chenille y Tackle Twill.",
     specifications: [
-      { label: "Cuerpo", value: "320–360 GSM", note: "Melton-look" },
-      { label: "Mangas", value: "240–280 GSM", note: "Sarga crema" },
+      { label: "Cuerpo", value: "Melton 80/20", note: "Lana/nylon; referencia comercial 24 oz" },
+      { label: "Mangas", value: "PU mate", note: "Tipo gamuza crema · 0.8 mm" },
       { label: "Rib", value: "2×2", note: "Tricolor" }
     ],
     features: [
-      "Cuerpo Melton-look compacto; poliéster como construcción principal inicial.",
-      "Mangas textiles de sarga crema poliéster/algodón, mate y flexible; no cuero ni PU brillante.",
+      "Cuerpo Melton 80% lana / 20% nylon; solicitar gramaje exacto en g/m² y base de medición de la referencia 24 oz.",
+      "Mangas PU mate tipo gamuza crema, espesor de referencia 0.8 mm; alternativa a muestrear: Melton crema. No es cuero genuino ni sarga.",
       "I gótica en chenille con borde satinado; CLASS OF 27 y espalda en Tackle Twill / appliqué.",
       "Manga derecha del estudiante: insignia institucional. Manga izquierda: emblema académico arriba y parche personal abajo."
     ],
     construction: [
-      { label: "Cuerpo principal", value: "Melton-look compacto, poliéster 100% como alternativa sintética inicial; mate, 320–360 GSM." },
-      { label: "Premium", value: "Melton 80% lana / 20% poliamida (nylon); cotización independiente." },
-      { label: "Mangas", value: "Sarga crema; propuesta inicial 65% poliéster / 35% algodón, 240–280 GSM, mate y flexible." },
+      { label: "Cuerpo principal", value: "Melton 80% lana / 20% nylon. Solicitar gramaje en g/m² y base de medición de la referencia comercial 24 oz." },
+      { label: "Alternativa", value: "Mezcla lana/poliéster 400–450 g/m², sujeta a ficha técnica y muestra." },
+      { label: "Mangas", value: "PU mate tipo gamuza crema, 0.8 mm de referencia; alternativa: Melton crema. Confirmar sustrato y desempeño." },
       { label: "Frente", value: "I gótica: chenille con borde satinado. CLASS OF 27: Tackle Twill. Laureles: bordado plano. Nombre: bordado cursivo." },
       { label: "Espalda", value: "PROMOCIÓN 2027 en Tackle Twill o appliqué multicapa; contornos satinados. Laurel inferior bordado plano." },
       { label: "Construcción", value: "Rib 2×2 con franjas uniformes, broches metálicos, bolsillos diagonales reforzados, forro ligero de poliéster y costuras interiores limpias." }
@@ -100,10 +100,10 @@ export const products: Product[] = [
     back: "site_image_013.webp",
     detail: "material-french-terry-loopback.svg",
     lookbook: "modelos_hoodie.png",
-    material: "French Terry loopback · objetivo ~280 GSM",
+    material: "French Terry loopback · objetivo 280–300 GSM",
     summary: "French Terry sin cepillar, capucha forrada en dorado y bolsillo con vivo cosido.",
     specifications: [
-      { label: "Objetivo", value: "~280 GSM", note: "Comparar 260 / 280 / 300" },
+      { label: "Objetivo", value: "280–300 GSM", note: "Comparar muestras físicas" },
       { label: "Mezcla", value: "80 / 20", note: "Propuesta inicial" },
       { label: "Interior", value: "Loopback", note: "Sin cepillar" }
     ],

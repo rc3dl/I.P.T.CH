@@ -16,7 +16,7 @@ function ProductImageDialog({src,alt}:{src:string;alt:string}) {
  return <Dialog.Root><Dialog.Trigger asChild><button className="zoom-image-button" aria-label={"Ampliar "+alt}><Maximize2 size={15}/></button></Dialog.Trigger><Dialog.Portal><Dialog.Overlay className="radix-overlay"/><Dialog.Content className="image-dialog"><Dialog.Close className="dialog-close" aria-label="Cerrar">×</Dialog.Close><Dialog.Title className="sr-only">{alt}</Dialog.Title><img src={src} alt={alt}/><Dialog.Description className="mono tiny">DISEÑO DE COLECCIÓN · REFERENCIA VISUAL</Dialog.Description></Dialog.Content></Dialog.Portal></Dialog.Root>;
 }
 
-export export function ProductDetail({product}:{product:Product}) {
+export function ProductDetail({product}:{product:Product}) {
  const varsity=product.id==="varsity";
  const sharedView=usePersonalizationStore(s=>s.activeView);
  const setSharedView=usePersonalizationStore(s=>s.setActiveView);
