@@ -1,17 +1,34 @@
+import { useRef } from "react";
 import { ClipboardCheck, Factory, Layers3, Ruler, Scissors } from "lucide-react";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-const steps = [
-  { no: "01", title: "Selección textil", desc: "Solicitar swatches y verificar composición, GSM, tacto, color y encogimiento.", icon: Layers3 },
-  { no: "02", title: "Patronaje y corte", desc: "Definir tallas, medidas, holguras y distribución de paneles por prenda.", icon: Ruler },
-  { no: "03", title: "Decoración", desc: "Digitalizar bordados y preparar pruebas de Chenille, Twill, impresión y parches.", icon: Scissors },
-  { no: "04", title: "Confección", desc: "Unir paneles, aplicar rib, montar mangas, capucha, bolsillos y accesorios.", icon: Factory },
-  { no: "05", title: "Control final", desc: "Revisar medidas, costuras, tonos, decoraciones y lavado antes de aprobar.", icon: ClipboardCheck }
+gsap.registerPlugin(ScrollTrigger,useGSAP);
+const steps=[
+ {no:"01",title:"TEXTILE",detail:"Solicitar swatches identificados; comprobar fibra, GSM, color, tacto y encogimiento.",icon:Layers3},
+ {no:"02",title:"PATTERN",detail:"Cerrar tabla de medidas, holguras, tallas, paneles y tolerancias antes del corte.",icon:Ruler},
+ {no:"03",title:"DECORATION",detail:"Digitalizar bordados y aprobar muestras de Chenille, Tackle Twill, impresión y parches.",icon:Scissors},
+ {no:"04",title:"ASSEMBLY",detail:"Confeccionar paneles, mangas, rib, bolsillos, capucha, forro y accesorios.",icon:Factory},
+ {no:"05",title:"QUALITY",detail:"Medir, inspeccionar costuras y decoraciones y repetir controles después del lavado.",icon:ClipboardCheck}
 ];
-
-export function ProcessSection() {
-  return <section className="process-section section-pad" id="proceso">
-    <div className="section-intro"><div><p className="eyebrow">07 / FROM CONCEPT TO GARMENT</p><h2>THE MAKING<br/><em>PROCESS.</em></h2></div><p>Una ruta de desarrollo para preparar las tres prendas y solicitar muestras a los fabricantes. Ningún diseño se libera a producción masiva sin prototipos físicos aprobados.</p></div>
-    <div className="process-steps">{steps.map((step) => { const Icon = step.icon; return <article className="process-step" key={step.no}><span className="mono">{step.no}</span><Icon size={23}/><h3>{step.title}</h3><p>{step.desc}</p></article>; })}</div>
-    <div className="quality-gate"><span className="eyebrow">QUALITY GATE / 1,500 UNITS</span><h3>NO MASS PRODUCTION WITHOUT A PHYSICAL APPROVAL.</h3><p>Comprobar composición, gramaje, encogimiento, solidez al lavado, frote, pilling, resistencia de costuras, bordados, adherencia de aplicaciones, recuperación del rib e inspección después del lavado.</p><div className="iso-row"><span>ISO 5077</span><span>ISO 105-C06</span><span>ISO 12945-2</span><span>ISO 13934-1*</span></div><small>* ISO 13934-1 aplica a tejidos de calada cuando corresponda. Las normas son métodos de ensayo de referencia, no certificaciones ya obtenidas.</small></div>
-  </section>;
+export function ProcessSection(){
+ const root=useRef<HTMLElement>(null);
+ useGSAP(()=>{
+  const items=gsap.utils.toArray<HTMLElement>(".process-step");
+  gsap.fromTo(items,{y:36,autoAlpha:.35},{y:0,autoAlpha:1,stagger:.1,ease:"power2.out",scrollTrigger:{trigger:".process-steps",start:"top 80%",end:"bottom 65%",scrub:.6}});
+  gsap.fromTo(".process-line-progress",{scaleX:0},{scaleX:1,transformOrigin:"left center",ease:"none",scrollTrigger:{trigger:".process-steps",start:"top 75%",end:"bottom 48%",scrub:.5}});
+ },{scope:root});
+ return <section className="process-section section-pad" id="proceso" ref={root}>
+  <div className="section-intro"><div><p className="eyebrow">07 / FROM CONCEPT TO GARMENT</p><h2>THE MAKING<br/><em>PROCESS.</em></h2></div><p>TEXTILE → PATTERN → DECORATION → ASSEMBLY → QUALITY</p></div>
+  <div className="process-timeline"><div className="process-line" aria-hidden="true"><span className="process-line-progress"/></div><div className="process-steps">{steps.map(step=>{const Icon=step.icon;return <article className="process-step" key={step.no}><span className="mono">{step.no}</span><Icon size={24}/><h3>{step.title}</h3><details><summary>EXPAND</summary><p>{step.detail}</p></details></article>;})}</div></div>
+  <div className="quality-gate"><span className="eyebrow">QUALITY GATE / BEFORE BULK PRODUCTION</span><h3>NO MASS PRODUCTION WITHOUT A PHYSICAL APPROVAL.</h3>
+   <div className="quality-categories">
+    <details><summary>MATERIALS <span>01</span></summary><p>Comprobar composición declarada, GSM, color, encogimiento y recuperación del rib. Solicitar ficha del proveedor y muestra identificada para cada tejido.</p></details>
+    <details><summary>CONSTRUCTION <span>02</span></summary><p>Revisar medidas, tolerancias, resistencia de costuras, refuerzos de bolsillos, uniones de mangas, fijación de broches, forro y acabados interiores.</p></details>
+    <details><summary>TESTING <span>03</span></summary><p>Evaluar solidez al lavado y al frote, pilling, resistencia de costuras, adherencia de aplicaciones y cambios dimensionales después del lavado.</p><div className="iso-row"><span>ISO 5077</span><span>ISO 105-C06</span><span>ISO 12945-2</span><span>ISO 13934-1*</span></div><small>* ISO 13934-1 aplica a tejidos de calada cuando corresponda. Son métodos de ensayo de referencia, no certificaciones obtenidas.</small></details>
+    <details><summary>APPROVAL <span>04</span></summary><p>La muestra maestra debe quedar firmada y documentada. Ninguna fotografía de referencia, render ni ficha preliminar reemplaza la aprobación física final.</p></details>
+   </div>
+  </div>
+ </section>;
 }

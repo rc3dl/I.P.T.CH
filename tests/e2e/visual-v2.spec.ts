@@ -1,0 +1,70 @@
+import { expect, test } from "@playwright/test";
+import { mkdirSync } from "node:fs";
+
+const output="artifacts/screenshots";
+const viewports=[
+ {name:"1440-desktop",width:1440,height:1000},
+ {name:"1280-laptop",width:1280,height:900},
+ {name:"768-tablet",width:768,height:1024},
+ {name:"390-mobile",width:390,height:844},
+ {name:"360-mobile-small",width:360,height:800}
+];
+
+test("responsive visual evidence at five viewport sizes",async({page})=>{
+ mkdirSync(output,{recursive:true});
+ for(const size of viewports){
+  await page.setViewportSize({width:size.width,height:size.height});
+  await page.goto("/");
+  await page.evaluate(()=>document.fonts.ready);
+  await expect(page.locator(".hero-section")).toBeVisible();
+  await page.waitForFunction(()=>document.querySelector(".hero-section")?.getAttribute("data-hero-ready")==="true",{timeout:7000});
+  await page.locator(".hero-section").screenshot({path:output+"/"+size.name+"-hero.jpg",type:"jpeg",quality:82});
+ }
+ await page.setViewportSize({width:1440,height:1000});
+ await page.goto("/");
+ await page.evaluate(()=>document.fonts.ready);
+ const sections=[
+  ["#coleccion","collection"],[".product-varsity","varsity"],[".product-hoodie","hoodie"],
+  ["#materiales","material-lab"],["#identidad","identity"],["#parches","patches"],
+  ["#personaliza","configurator"],["#mi-kit","my-kit"],["#proceso","process"],[".site-footer","footer"]
+ ];
+ for(const [selector,name] of sections){
+  const el=page.locator(selector).first();
+  await el.scrollIntoViewIfNeeded();
+  await expect(el).toBeVisible();
+  await el.screenshot({path:output+"/1440-"+name+".jpg",type:"jpeg",quality:82});
+ }
+});
+
+test("photo configurator preserves selected patches across front, back and detail views",async({page})=>{
+ await page.goto("/");
+ const config=page.locator("#personaliza");
+ await config.scrollIntoViewIfNeeded();
+ await expect(config.getByRole("img",{name:/Fotografía de referencia Varsity frontal/i})).toBeVisible();
+ await page.getByRole("button",{name:"Elegir parche personal 03"}).click();
+ await page.getByRole("button",{name:"Elegir emblema académico 02"}).click();
+ await page.locator("#student-name").fill("ANA IPTCH");
+ await expect(config.locator(".varsity-name-layer")).toContainText("ANA IPTCH");
+ await expect(config.locator(".varsity-patch-academic")).toContainText("02");
+ await expect(config.locator(".varsity-patch-personal")).toContainText("03");
+ await config.getByRole("tab",{name:"BACK"}).click();
+ await expect(config.getByRole("img",{name:/Fotografía de referencia Varsity posterior/i})).toBeVisible();
+ await expect(config.locator(".varsity-patch-academic")).toContainText("02");
+ await expect(config.locator(".varsity-patch-personal")).toContainText("03");
+ await config.getByRole("tab",{name:"SLEEVE DETAILS"}).click();
+ await expect(config.getByRole("img",{name:/Collage fotográfico con detalles/i})).toBeVisible();
+ await config.getByRole("button",{name:"Ampliar fotografía de Varsity"}).click();
+ await expect(page.getByRole("dialog")).toBeVisible();
+ await page.getByRole("button",{name:"Cerrar"}).click();
+ await page.reload();
+ await expect(page.locator("#student-name")).toHaveValue("ANA IPTCH");
+ await expect(page.getByRole("button",{name:"Elegir parche personal 03"})).toHaveAttribute("aria-pressed","true");
+});
+
+test("reduced motion disables cinematic entrance sequencing",async({page})=>{
+ await page.emulateMedia({reducedMotion:"reduce"});
+ await page.goto("/");
+ await expect(page.locator(".hero-section")).toHaveAttribute("data-motion","reduced");
+ await expect(page.locator(".hero-section")).toHaveAttribute("data-hero-ready","true");
+ await expect(page.locator(".hero-brand-word")).toBeVisible();
+});

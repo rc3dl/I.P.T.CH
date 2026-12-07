@@ -19,7 +19,7 @@ test("the personal and academic catalogues show only pending placeholders", asyn
   await page.goto("/");
   await expect(page.getByRole("button", { name: /Elegir parche personal/i })).toHaveCount(10);
   await expect(page.getByRole("button", { name: /Elegir emblema académico/i })).toHaveCount(9);
-  await expect(page.getByText("Diseño pendiente").first()).toBeVisible();
+  await expect(page.getByText("PLACEHOLDER").first()).toBeVisible();
 });
 
 test("selections and name stay synchronized with the configurator and My Kit", async ({ page }) => {
@@ -34,8 +34,8 @@ test("selections and name stay synchronized with the configurator and My Kit", a
   await page.reload();
   await expect(page.locator("#student-name")).toHaveValue("ANA IPTCH");
   await expect(page.getByRole("button", { name: "Elegir parche personal 03" })).toHaveAttribute("aria-pressed", "true");
-  await page.locator("#personaliza").getByRole("tab", { name: "ESPALDA" }).click();
-  await expect(page.getByRole("img", { name: /Ilustración 2D posterior/i })).toBeVisible();
+  await page.locator("#personaliza").getByRole("tab", { name: "BACK" }).click();
+  await expect(page.locator("#personaliza").getByRole("img", { name: /Fotografía de referencia Varsity posterior/i })).toBeVisible();
   await expect(page.locator("#mi-kit")).toContainText("Parche 03");
 });
 
