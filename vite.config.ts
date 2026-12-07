@@ -12,7 +12,7 @@ function preserveOriginalAssets() {
     name: "preserve-original-iptch-assets",
     apply: "build" as const,
     async closeBundle() {
-      await cp(resolve(root, "assets"), resolve(root, "dist/assets"), { recursive: true, force: true, filter: (source) => !["/modelos_varsity.png", "/modelos_polo.png", "/modelos_hoodie.png"].some((suffix) => source.endsWith(suffix)) });
+      await cp(resolve(root, "assets"), resolve(root, "dist/assets"), { recursive: true, force: true });
       await cp(resolve(root, ".nojekyll"), resolve(root, "dist/.nojekyll"));
     }
   };

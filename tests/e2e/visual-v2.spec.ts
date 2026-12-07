@@ -10,6 +10,16 @@ const viewports=[
  {name:"360-mobile-small",width:360,height:800}
 ];
 
+test("the three supplied student lookbook photos are published and load",async({page})=>{
+ await page.goto("/");
+ for(const [id,file] of [["polo","modelos_polo.png"],["varsity","modelos_varsity.png"],["hoodie","modelos_hoodie.png"]]){
+  const photo=page.locator('[data-lookbook="'+id+'"] img');
+  await expect(photo).toBeVisible();
+  await expect(photo).toHaveAttribute("src",new RegExp(file.replace(".","\\.")));
+  await expect.poll(()=>photo.evaluate((img:HTMLImageElement)=>img.naturalWidth)).toBeGreaterThan(0);
+ }
+});
+
 test("responsive visual evidence at five viewport sizes",async({page})=>{
  test.setTimeout(90000);
  mkdirSync(output,{recursive:true});

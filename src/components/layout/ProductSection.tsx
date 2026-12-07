@@ -44,6 +44,17 @@ function ProductDetail({product}:{product:Product}) {
     </Tabs.Root><div className="viewer-caption"><span className="mono">DESIGN REFERENCE / 2027</span><span>0{view==="front"?1:view==="back"?2:3} / 03</span></div>
    </div>
   </div>
+  <figure className="product-lookbook" data-lookbook={product.id}>
+   <div className="product-lookbook-image">
+    <img src={assetUrl(product.lookbook)} alt={"Estudiantes vistiendo " + product.name + " de la Promoción 2027"} loading="lazy" decoding="async"/>
+    <ProductImageDialog src={assetUrl(product.lookbook)} alt={"Lookbook en uso · " + product.name}/>
+   </div>
+   <figcaption>
+    <span className="mono">IPTCH / LOOKBOOK · EN USO</span>
+    <strong>{product.name}</strong>
+    <small>Fotografía de referencia · Promoción 2027</small>
+   </figcaption>
+  </figure>
  </motion.article>;
 }
 

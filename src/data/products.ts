@@ -12,6 +12,7 @@ export interface Product {
   front: string;
   back: string;
   detail: string;
+  lookbook: string;
   material: string;
   summary: string;
   specifications: { label: string; value: string; note?: string }[];
@@ -31,6 +32,7 @@ export const products: Product[] = [
     front: "site_image_008.webp",
     back: "site_image_009.webp",
     detail: "material-pique-concept.svg",
+    lookbook: "modelos_polo.png",
     material: "Piqué 200–220 GSM · rango inicial",
     summary: "Piqué verde, mangas charcoal, jaguar tonal y bordado plano institucional.",
     specifications: [
@@ -63,6 +65,7 @@ export const products: Product[] = [
     front: "site_image_010.webp",
     back: "site_image_011.webp",
     detail: "material-chenille-concept.svg",
+    lookbook: "modelos_varsity.png",
     material: "Melton-look 320–360 GSM · sarga 240–280 GSM",
     summary: "Cuerpo Melton-look verde, mangas crema, rib tricolor, Chenille y Tackle Twill.",
     specifications: [
@@ -96,6 +99,7 @@ export const products: Product[] = [
     front: "site_image_012.webp",
     back: "site_image_013.webp",
     detail: "material-french-terry-loopback.svg",
+    lookbook: "modelos_hoodie.png",
     material: "French Terry loopback · objetivo ~280 GSM",
     summary: "French Terry sin cepillar, capucha forrada en dorado y bolsillo con vivo cosido.",
     specifications: [
