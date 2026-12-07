@@ -86,3 +86,6 @@
 - **Workflow #98 (commit `afd0af7`):** unit tests, build, Playwright E2E, capturas visuales y despliegue a GitHub Pages completados correctamente. Se verificaron 3 archivos de tests aprobados; el job terminó en éxito.
 - **Workflow #97 (commit `098576e`):** terminó en `startup_failure`; no debe contarse como ejecución de pruebas.
 - **Limitación:** no se ha recibido insignia institucional oficial, aprobación de artes ni las tres bases fotográficas limpias. No se simulan ni se marcan como completadas.
+
+- Se ampliaron las pruebas del store para verificar que los IDs de parches sobreviven a los cambios Front/Back/Details y que el reinicio restablece también vista y modo de previsualización.
+- Se añadieron pruebas E2E del configurador: selección por query string, persistencia de las selecciones al alternar vistas y reinicio de los valores visibles. Estas pruebas quedan sujetas al resultado del workflow generado por este commit.
