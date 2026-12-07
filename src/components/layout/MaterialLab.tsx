@@ -55,7 +55,7 @@ export function MaterialLab() {
     containScroll: "trimSnaps",
     dragFree: true,
     breakpoints: {
-      "(min-width: 900px)": { active: false }
+      "(min-width: 1024px)": { active: false }
     }
   });
   const active = materials.find((item) => item.code === selectedCode) ?? materials[0];
@@ -111,8 +111,8 @@ export function MaterialLab() {
       <div className="material-experience">
         <div className="material-feature">
           <div className="material-feature-topline">
-            <span className="mono">MATERIAL STUDY / {active.code}</span>
-            <span className="material-reference-label"><i/> VISUAL TEXTILE REFERENCE</span>
+            <span className="mono">ESTUDIO TEXTIL / {active.code}</span>
+            <span className="material-reference-label"><i/> REFERENCIA TEXTIL VISUAL</span>
           </div>
           <div className="material-feature-frame">
             <span className="material-editorial-number" aria-hidden="true">{active.code}</span>
@@ -139,7 +139,7 @@ export function MaterialLab() {
             </button>
             <div className="material-feature-counter mono">{active.code} <i>/</i> 09</div>
           </div>
-          <div className="material-feature-caption">
+          <div className="material-feature-caption" aria-live="polite" aria-atomic="true" data-active-material={active.code}>
             <div>
               <p className="mono">{active.family}</p>
               <h3>{active.name}</h3>
@@ -147,17 +147,17 @@ export function MaterialLab() {
             </div>
             <div className="material-feature-actions">
               <span className="material-target">{active.target}</span>
-              <button className="text-arrow" type="button" onClick={() => setDetailsOpen(true)}>TECHNICAL DETAILS <ArrowUpRight size={15}/></button>
+              <button className="text-arrow" type="button" onClick={() => setDetailsOpen(true)}>FICHA TÉCNICA <ArrowUpRight size={15}/></button>
             </div>
           </div>
         </div>
 
         <aside className="material-swatches-panel">
           <div className="material-swatches-head">
-            <span className="eyebrow">SELECT A SURFACE</span>
+            <span className="eyebrow">SELECCIONAR TEXTURA</span>
             <span className="mono">01—09</span>
           </div>
-          <div className="material-swatches-grid" ref={thumbRef}>
+          <div className="material-swatches-grid" ref={thumbRef} aria-label="Referencias textiles; usa las flechas para recorrer las opciones">
             <div className="material-swatches-track">
               {materials.map((item) => (
                 <div className="material-swatch-slide" key={item.code}>
@@ -171,16 +171,16 @@ export function MaterialLab() {
             </div>
           </div>
           <div className="material-swatches-foot">
-            <span className="mono">DRAG TO EXPLORE</span>
-            <span className="mono">09 REFERENCES</span>
+            <span className="mono">DESLIZA PARA EXPLORAR</span>
+            <span className="mono">09 REFERENCIAS</span>
           </div>
         </aside>
       </div>
 
       <div className="material-status-footer">
         <span><i/> {active.status==="visual-reference"?"REFERENCIA VISUAL":active.status==="physical-sample-pending"?"MUESTRA FÍSICA PENDIENTE":"MUESTRA APROBADA"}</span>
-        <span>PHYSICAL SAMPLE REQUEST / PENDING</span>
-        <span>PRODUCTION APPROVAL / NOT APPROVED</span>
+        <span>MUESTRA FÍSICA · PENDIENTE</span>
+        <span>PRODUCCIÓN · NO APROBADA</span>
       </div>
 
       <Dialog.Root open={zoomOpen} onOpenChange={setZoomOpen}>
@@ -195,7 +195,7 @@ export function MaterialLab() {
             <Dialog.Description className="material-zoom-caption">
               <span className="mono">{active.code} / {active.family}</span>
               <strong>{active.name}</strong>
-              <span>VISUAL TEXTILE REFERENCE</span>
+              <span>REFERENCIA TEXTIL VISUAL</span>
             </Dialog.Description>
           </Dialog.Content>
         </Dialog.Portal>
