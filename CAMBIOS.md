@@ -75,3 +75,5 @@
 - **Especificación:** se documentan Atelier Nord, OUTFIT y Salsa Apparel como las tres referencias obligatorias, con funciones y exclusiones adaptadas a IPTCH en la sección 3.1.
 - **Build:** se elimina la importación TypeScript no utilizada en src/components/layout/PatchArtwork.tsx, que impedía el build de producción del workflow #95.
 - **QA:** el commit previo 3b7cf4c tuvo tests unitarios correctos, pero el build falló por TS6133; la siguiente ejecución debe validar este arreglo antes de declarar Pages actualizado.
+- Se amplía el alcance 9.2 del configurador: se definen las bases FRONT, BACK y SLEEVE DETAILS limpias, sus condiciones de consistencia y las capas 2D con anclajes normalizados. Se comprobó visualmente que los recursos actuales de Varsity contienen diseños incorporados y no pueden servir como fondos de capas.
+- Hasta integrar esas bases, se mantiene la foto conceptual sin capas y la vista técnica SVG separadas; no se inventa una simulación fotográfica ni se superponen parches sobre imágenes antiguas.
