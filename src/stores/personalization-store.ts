@@ -45,7 +45,7 @@ export const usePersonalizationStore = create<PersonalizationState>()(
           "Emblema académico: " + (state.selectedAcademicId ?? "Pendiente de elegir"),
           "Parche personal: " + (state.selectedPersonalPatchId ?? "Pendiente de elegir"),
           "Configuración: simulación local; insignias oficiales pendientes"
-        ].join("\\n");
+        ].join("\n");
       }
     }),
     {

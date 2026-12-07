@@ -3,7 +3,7 @@ import * as Select from "@radix-ui/react-select";
 import * as Tooltip from "@radix-ui/react-tooltip";
 import * as Tabs from "@radix-ui/react-tabs";
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowLeftRight, Maximize2, RotateCcw, ChevronDown } from "lucide-react";
+import { ArrowLeftRight, Maximize2, RotateCcw } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { assetUrl } from "../../data/products";
 import { usePersonalizationStore } from "../../stores/personalization-store";
