@@ -73,3 +73,7 @@ El nombre usado para la vista previa no se persiste en localStorage. La configur
 ## Preservación
 
 La herramienta de presupuesto existente se conserva dentro de Herramientas. Esta implementación no crea una segunda calculadora, checkout, formulario de pedido ni flujo de pago.
+
+
+## Organización del repositorio
+Consulta [docs/README.md](docs/README.md) para el mapa de carpetas. La especificación maestra, la gestión del proyecto y los informes técnicos están agrupados dentro de `docs/`.

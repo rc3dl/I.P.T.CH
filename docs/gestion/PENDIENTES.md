@@ -71,3 +71,10 @@ Revisar cada punto sobre la versión actual, registrar evidencia y corregir solo
 7. Actualización de métricas y documentación.
 
 **Regla:** las confirmaciones externas permanecen abiertas hasta que exista evidencia verificable. No inventar archivos de arte, muestras físicas, proveedores, especificaciones aprobadas ni compromisos de fabricación.
+
+
+## E. Evolución de dirección visual
+- [ ] Aplicar y revisar la nueva dirección editorial en cada página secundaria, no solo en el sistema global: colección, materiales, parches, configurador, galerías, proceso, identidad, herramientas, fabricante y transparencia.
+- [ ] Comprobar jerarquía tipográfica, contraste, superficies marfil/verde, navegación y comportamiento responsive con capturas reales después del despliegue.
+- [ ] Auditar los recursos numerados que permanecen en raíz (1.avif–9.webp) y reubicarlos solo después de verificar referencias y procedencia.
+- [ ] Revisar el hero frente a la referencia: composición fotográfica, encuadre, continuidad de luz y presentación de los tres productos, sin usar la imagen de referencia como sustituto de fotografías reales.

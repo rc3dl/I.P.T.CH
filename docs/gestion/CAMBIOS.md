@@ -89,3 +89,12 @@
 
 - Se ampliaron las pruebas del store para verificar que los IDs de parches sobreviven a los cambios Front/Back/Details y que el reinicio restablece también vista y modo de previsualización.
 - Se añadieron pruebas E2E del configurador: selección por query string, persistencia de las selecciones al alternar vistas y reinicio de los valores visibles. Estas pruebas quedan sujetas al resultado del workflow generado por este commit.
+
+
+## Evolución de dirección visual y organización · 7 de diciembre de 2026
+- Se incorporó la referencia visual compartida por el usuario en `docs/referencias/direccion-visual-promocion-2027.webp` y se documentó como dirección principal de evolución.
+- Se aplicó una primera capa de identidad visual global: verde bosque, oro antiguo, marfil cálido, tipografía editorial serif, botones redondeados, bordes suaves y mayor coherencia en navegación, titulares, tarjetas y hero.
+- El hero ahora comunica «Más que una generación. Una identidad.» y conserva el carrusel de prendas y sus animaciones existentes.
+- Se reorganizó documentación en `docs/gestion/`, `docs/tecnico/`, `docs/especificaciones/` y `docs/referencias/`; se añadió `docs/README.md`.
+- Los HTML de entrada y configuración permanecen en raíz porque Vite los usa como entradas multi-page. No se movieron recursos usados por el código.
+- **Límite:** es la primera pasada del sistema visual; falta revisar página por página y validar la referencia con capturas reales. No se sustituyeron fotografías ni se inventaron nuevos diseños de prendas.

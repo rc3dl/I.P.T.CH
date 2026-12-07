@@ -58,7 +58,7 @@ export function HeroSection() {
     <div className="hero-inner">
       <div className="hero-copy">
         <p className="eyebrow hero-kicker"><span className="eyebrow-mark"/> IPTCH · PROMOCIÓN 2027</p>
-        <h1 aria-label="IPTCH, Promoción 2027"><span className="hero-brand-word" aria-hidden="true">{["M","Á","S"].map((v,i)=><span className="hero-brand-char" key={v+i}>{v}</span>)}</span><span className="hero-title-lock">QUE UNA <em>GENERACIÓN.</em></span></h1>
+        <h1 aria-label="Más que una generación. Una identidad."><span className="hero-brand-word" aria-hidden="true">{["M","Á","S"].map((v,i)=><span className="hero-brand-char" key={v+i}>{v}</span>)}</span><span className="hero-title-lock">QUE UNA <em>GENERACIÓN.</em></span></h1>
         <p className="hero-slogan">Una identidad.</p>
         <div className="hero-actions"><a className="button-gold" href="coleccion.html">EXPLORAR COLECCIÓN <MoveUpRight size={15}/></a><a className="button-ghost" href="configurador.html">PERSONALIZAR VARSITY</a></div>
         <p className="hero-description">Diseño. Calidad. Legado. Una colección que representa a quienes somos y lo que construimos juntos.</p><div className="hero-footnote mono">CULTURA · TRABAJO · PROGRESO</div>
