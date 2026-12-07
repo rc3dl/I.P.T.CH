@@ -29,5 +29,16 @@ test("reset button restores the configurator defaults",async({page})=>{
  await expect(page.getByRole("tab",{name:"FRONT"})).toHaveAttribute("aria-selected","true");
 });
 
+test("patch artwork renders textile backing and unique SVG definitions",async({page})=>{
+ await page.goto("parches.html");
+ const artwork=page.locator(".patch-symbol");
+ await expect(artwork).toHaveCount(15);
+ await expect(artwork.first().locator(".patch-fabric-base")).toHaveCount(1);
+ await expect(artwork.first().locator(".patch-stitch-line")).toHaveCount(1);
+ const ids=await page.locator("linearGradient[id^='patch-gradient-']").evaluateAll(nodes=>nodes.map(node=>node.id));
+ expect(ids.length).toBe(15);
+ expect(new Set(ids).size).toBe(ids.length);
+});
+
 test("gallery clearly explains conceptual status",async({page})=>{await page.goto("galerias.html");await expect(page.getByRole("heading",{name:/ARTE CONCEPTUAL/i})).toBeVisible();await expect(page.getByText(/no representan necesariamente prendas fabricadas/i)).toBeVisible();});
 test("mobile navigation has no horizontal overflow",async({page})=>{await page.setViewportSize({width:390,height:844});await page.goto("/");await page.getByRole("button",{name:"Abrir menú"}).click();await expect(page.getByRole("navigation",{name:"Navegación móvil"})).toBeVisible();await expect(page.locator("body")).toHaveJSProperty("scrollWidth",await page.evaluate(()=>document.documentElement.clientWidth));});
