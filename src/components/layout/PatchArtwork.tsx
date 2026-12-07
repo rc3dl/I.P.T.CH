@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 type PatchArtworkProps = {
   id: string;
   kind: "personal" | "academic";
@@ -55,24 +57,57 @@ function AcademicMark({ id }: { id: string }) {
   }
 }
 
+const personalNames: Record<string, string> = {
+  "personal-01": "Laurel", "personal-02": "Estrella", "personal-03": "Engranaje",
+  "personal-04": "Libro", "personal-05": "Átomo", "personal-06": "Llave inglesa",
+  "personal-07": "Rueda alada", "personal-08": "Martillo", "personal-09": "Compás",
+  "personal-10": "Antorcha"
+};
+const academicNames: Record<string, string> = {
+  electronica: "Electrónica", "tecnologia-mecanica": "Tecnología Mecánica",
+  refrigeracion: "Refrigeración", maritimo: "Marítimo", informatica: "Informática"
+};
+
 export function PatchArtwork({ id, kind }: PatchArtworkProps) {
+  const uniqueId = useId().replace(/:/g, "");
+  const gradientId = "patch-gradient-" + uniqueId;
+  const fabricId = "patch-fabric-" + uniqueId;
+  const label = (kind === "personal" ? personalNames[id] : academicNames[id]) ?? "Motivo conceptual";
+  const shield = kind === "academic"
+    ? "M18 5H82L94 17V69Q50 97 6 69V17Z"
+    : "M20 5H80Q94 5 94 20V67Q50 96 6 67V20Q6 5 20 5Z";
   return (
     <svg
       className="patch-symbol"
       viewBox="0 0 100 100"
       role="img"
-      aria-label={kind === "personal" ? "Motivo gráfico conceptual" : "Símbolo académico conceptual"}
+      aria-label={(kind === "personal" ? "Motivo personal" : "Emblema académico") + " conceptual: " + label}
+      data-artwork-kind={kind}
+      data-artwork-id={id}
       focusable="false"
     >
       <defs>
-        <linearGradient id="patch-ink" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#f6e3a8" />
-          <stop offset="1" stopColor="#c99a37" />
+        <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#23583d" />
+          <stop offset=".52" stopColor="#103522" />
+          <stop offset="1" stopColor="#071d13" />
         </linearGradient>
+        <pattern id={fabricId} width="4" height="4" patternUnits="userSpaceOnUse">
+          <path d="M0 0L4 4M4 0L0 4" stroke="#d6bd82" strokeWidth=".35" opacity=".2" />
+        </pattern>
       </defs>
-      <g color="#f1cf78" stroke="url(#patch-ink)">
+      <path className="patch-fabric-shadow" d={shield} transform="translate(0 2)" fill="#020a06" opacity=".65" />
+      <path className="patch-fabric-base" d={shield} fill={"url(#" + gradientId + ")"} stroke="#c79b45" strokeWidth="3" />
+      <path d={shield} fill={"url(#" + fabricId + ")"} />
+      <path className="patch-stitch-line" d={kind === "academic" ? "M20 10H80L89 19V66Q50 91 11 66V19Z" : "M21 10H79Q89 10 89 21V64Q50 89 11 64V21Q11 10 21 10Z"} fill="none" stroke="#e4c77f" strokeWidth="1.4" strokeDasharray="2.2 2.8" opacity=".9" />
+      <path d="M35 15H65" stroke="#e5c77b" strokeWidth="1.5" opacity=".8" />
+      <circle cx="50" cy="15" r="2" fill="#e5c77b" />
+      <g className="patch-embroidered-mark" transform="translate(14 14) scale(.72)" color="#f1cf78">
         {kind === "personal" ? <PersonalMark id={id} /> : <AcademicMark id={id} />}
       </g>
+      <path d="M35 84H65" stroke="#e5c77b" strokeWidth="1.2" opacity=".65" />
+      <circle cx="29" cy="84" r="1.5" fill="#e5c77b" />
+      <circle cx="71" cy="84" r="1.5" fill="#e5c77b" />
     </svg>
   );
 }
