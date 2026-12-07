@@ -23,7 +23,8 @@ function PatchRail({title,eyebrow,items,kind}:{title:string;eyebrow:string;items
   <div className="patch-collection-head"><div><p className="eyebrow">{eyebrow}</p><h3>{title}</h3><p>{personal?"10 diseños · placeholders temporales":"5 programas mencionados en fuentes recientes · validar con el plantel"}</p></div><div className="rail-controls"><button onClick={prev} aria-label={"Anterior "+title}><ArrowLeft size={16}/></button><button onClick={next} aria-label={"Siguiente "+title}><ArrowRight size={16}/></button></div></div>
   <div className="embla patch-embla" ref={viewportRef} tabIndex={0}><div className="embla__container patch-track">
    {items.map(item=>{
-    const active=selectedId===item.id;\n    const PersonalSymbol=personalSymbols[Number(item.number)-1]??Star;
+    const active=selectedId===item.id;
+    const PersonalSymbol=personalSymbols[Number(item.number)-1]??Star;
     return <div className="embla__slide patch-slide" key={item.id}>
      <motion.button type="button" layout transition={{type:"spring",stiffness:420,damping:32}} aria-pressed={active} aria-label={"Elegir "+(personal?"parche personal ":"emblema académico ")+item.number} className={"patch-card "+(active?"selected":"")} onClick={()=>select(active?null:item.id)} whileTap={{scale:.965}}>
       <div className={"patch-art patch-art-"+kind}><div className="patch-art-inner"><span className="patch-number mono">{item.number}</span>{personal?<PersonalSymbol size={34} strokeWidth={1.6}/>:null}<b>{item.label}</b><small>{personal?"CONCEPTO PERSONAL · PENDIENTE":"DISEÑO DEL PARCHE PENDIENTE"}</small></div>
@@ -39,7 +40,9 @@ function PatchRail({title,eyebrow,items,kind}:{title:string;eyebrow:string;items
 
 export function PatchGalleries() {
  const personal=usePersonalizationStore(s=>s.selectedPersonalPatchId);
- const academic=usePersonalizationStore(s=>s.selectedAcademicId);\n const personalItem=personalPatches.find(item=>item.id===personal);\n const academicItem=academicEmblems.find(item=>item.id===academic);
+ const academic=usePersonalizationStore(s=>s.selectedAcademicId);
+ const personalItem=personalPatches.find(item=>item.id===personal);
+ const academicItem=academicEmblems.find(item=>item.id===academic);
  return <section className="patch-section section-pad" id="parches">
   <div className="section-intro"><div><p className="eyebrow">04 / PATCH STUDIO</p><h2>MAKE IT<br/><em>YOURS.</em></h2></div><p>Cada parche académico identifica un bachillerato por su nombre. La oferta 2027 y el arte oficial requieren confirmación institucional.</p></div>
   <LayoutGroup id="iptch-patch-catalog"><PatchRail title="Personal patches" eyebrow="01 / PERSONAL · 10 OPTIONS" items={personalPatches} kind="personal"/><PatchRail title="Academic emblems" eyebrow="02 / ACADEMIC · 05 PROGRAMMES" items={academicEmblems} kind="academic"/></LayoutGroup>
