@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import * as Select from "@radix-ui/react-select";
 import * as Tabs from "@radix-ui/react-tabs";
 import * as Dialog from "@radix-ui/react-dialog";
@@ -65,18 +65,21 @@ export function VarsityConfigurator() {
  const academic=usePersonalizationStore(s=>s.selectedAcademicId);
  const personal=usePersonalizationStore(s=>s.selectedPersonalPatchId);
  const reset=usePersonalizationStore(s=>s.resetConfiguration);
+ const selectAcademic=usePersonalizationStore(s=>s.selectAcademic);
+ const selectPersonalPatch=usePersonalizationStore(s=>s.selectPersonalPatch);
+ useEffect(()=>{const params=new URLSearchParams(window.location.search);const program=params.get("program");const personalId=params.get("personal");if(program&&academicEmblems.some(item=>item.programId===program))selectAcademic("academic-"+program);if(personalId&&personalPatches.some(item=>item.id===personalId))selectPersonalPatch(personalId);},[selectAcademic,selectPersonalPatch]);
  const academicItem=useMemo(()=>academicEmblems.find(item=>item.id===academic),[academic]);
  const personalItem=useMemo(()=>personalPatches.find(item=>item.id===personal),[personal]);
  return <section className="configurator-section section-pad" id="personaliza">
-  <div className="section-intro"><div><p className="eyebrow">05 / VARSITY CUSTOMIZER</p><h2>MAKE IT<br/><em>YOURS.</em></h2></div><p>Personaliza nombre e insignias sobre la fotografía de diseño original.</p></div>
+  <div className="section-intro"><div><p className="eyebrow">05 / VARSITY CUSTOMIZER</p><h2>MAKE IT<br/><em>YOURS.</em></h2></div><p>Alterna entre la fotografía conceptual de referencia y la distribución técnica 2D. Selecciona los motivos y revisa su ubicación provisional.</p></div>
   <div className="configurator-layout">
    <div className="configurator-preview">
-    <div className="preview-topbar"><span className="mono">VARSITY / 2027</span><Select.Root value={mode} onValueChange={v=>setMode(v as PreviewMode)}><Select.Trigger className="mode-select-trigger" aria-label="Modo de previsualización"><Select.Value/></Select.Trigger><Select.Portal><Select.Content className="select-content" position="popper"><Select.Viewport><Select.Item className="select-item" value="technical"><Select.ItemText>CAPAS DE PERSONALIZACIÓN</Select.ItemText></Select.Item><Select.Item className="select-item" value="reference"><Select.ItemText>FOTO SIN CAPAS</Select.ItemText></Select.Item></Select.Viewport></Select.Content></Select.Portal></Select.Root></div>
+    <div className="preview-topbar"><span className="mono">VARSITY / 2027</span><Select.Root value={mode} onValueChange={v=>setMode(v as PreviewMode)}><Select.Trigger className="mode-select-trigger" aria-label="Modo de previsualización"><Select.Value/></Select.Trigger><Select.Portal><Select.Content className="select-content" position="popper"><Select.Viewport><Select.Item className="select-item" value="technical"><Select.ItemText>VISTA TÉCNICA 2D</Select.ItemText></Select.Item><Select.Item className="select-item" value="reference"><Select.ItemText>FOTO SIN CAPAS</Select.ItemText></Select.Item></Select.Viewport></Select.Content></Select.Portal></Select.Root></div>
     <Tabs.Root value={view} onValueChange={v=>setView(v as ActiveView)}>
      <Tabs.List className="tab-list configurator-tabs" aria-label="Vista de chaqueta"><Tabs.Trigger value="front">FRONT</Tabs.Trigger><Tabs.Trigger value="back">BACK</Tabs.Trigger><Tabs.Trigger value="detail">SLEEVE DETAILS</Tabs.Trigger></Tabs.List>
      <div className="configurator-canvas varsity-photo-canvas"><AnimatePresence mode="wait"><motion.div key={view+mode} className="configurator-art-wrap varsity-photo-wrap" initial={{opacity:0,clipPath:"inset(0 0 100% 0)",scale:1.015}} animate={{opacity:1,clipPath:"inset(0 0 0% 0)",scale:1}} exit={{opacity:0,clipPath:"inset(0 100% 0 0)",scale:.99}} transition={{duration:.34,ease:[.22,1,.36,1]}}><VarsityPhoto view={view} mode={mode} academic={academic} personal={personal}/></motion.div></AnimatePresence>
       {mode==="reference"&&<p className="reference-warning">FOTOGRAFÍA ORIGINAL DE DISEÑO · SIN CAPAS DINÁMICAS</p>}
-      {mode==="technical"&&<p className="reference-warning">{view==="detail"?"DETALLES DE DISEÑO · REFERENCIA FOTOGRÁFICA":view==="front"?"CAPAS DE PREVISUALIZACIÓN · EL FRENTE CONSERVA ARTE DE MANGA ANTERIOR":"INSIGNIA IPTCH FIJA INTEGRADA EN LA FOTO · SIN DUPLICAR"}</p>}
+      {mode==="technical"&&<p className="reference-warning">{view==="detail"?"DETALLES DE DISEÑO · REFERENCIA FOTOGRÁFICA":view==="front"?"VISTA TÉCNICA 2D · DISTRIBUCIÓN PROVISIONAL":"ESPALDA · ARTE CONCEPTUAL · PENDIENTE DE MUESTRA"}</p>}
      </div>
     </Tabs.Root>
     <div className="viewer-bottomline"><span className="mono">PHOTO REFERENCE / FRONT / BACK / DETAIL</span>
@@ -86,12 +89,12 @@ export function VarsityConfigurator() {
    <aside className="configurator-controls">
     <div className="control-heading"><span className="mono">01 / PERSONAL DETAIL</span><span className="pending-state">LOCAL PREVIEW</span></div>
     <label className="form-label" htmlFor="student-name">NOMBRE BORDADO</label><input id="student-name" className="text-input" value={name} onChange={e=>setName(e.target.value)} maxLength={24} placeholder="ESCRIBE TU NOMBRE"/><p className="field-hint">Previsualización tipográfica: <strong>{name.trim()||"TU NOMBRE"}</strong>. No representa un bordado fotográfico.</p>
-    <div className="config-option"><div><span className="mono">02 / LEFT SLEEVE · UPPER</span><h3>Emblema académico</h3><p>Una selección · arte pendiente de aprobación.</p></div><div className="option-selection">{academicItem?academicItem.label:"—"}</div></div>
-    <div className="config-option"><div><span className="mono">03 / LEFT SLEEVE · LOWER</span><h3>Parche personal</h3><p>Una selección · diseño pendiente.</p></div><div className="option-selection">{personalItem?personalItem.label:"—"}</div></div>
+    <div className="config-option"><div><span className="mono">02 / LEFT SLEEVE</span><h3>Emblema académico</h3><p>Una selección · arte pendiente de aprobación.</p></div><div className="option-selection">{academicItem?academicItem.label:"—"}</div></div>
+    <div className="config-option"><div><span className="mono">03 / RIGHT CHEST</span><h3>Parche personal</h3><p>Una selección · diseño pendiente.</p></div><div className="option-selection">{personalItem?personalItem.label:"—"}</div></div>
     <div className="config-summary-line"><span>RIGHT SLEEVE</span><strong>Insignia IPTCH fija</strong></div>
     <div className="config-selection-status"><span><Check size={14}/> {academicItem?"Académico · "+academicItem.label:"Académico pendiente"}</span><span><Check size={14}/> {personalItem?"Personal · "+personalItem.label:"Personal pendiente"}</span></div>
     <p className="placement-note">{varsityDistributionNote}</p>
-    <button className="button-ghost reset-button" onClick={reset}><RotateCcw size={15}/> REINICIAR CONFIGURACIÓN</button><a className="button-gold full-button" href="#mi-kit">VER MI KIT</a>
+    <button className="button-ghost reset-button" onClick={reset}><RotateCcw size={15}/> REINICIAR CONFIGURACIÓN</button><a className="button-gold full-button" href="herramientas.html">VER MI KIT</a>
    </aside>
   </div>
  </section>;
