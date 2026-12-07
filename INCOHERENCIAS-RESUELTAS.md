@@ -27,3 +27,5 @@
 
 - Los cuatro peritos históricos (Fontanería, Soldadura, Ebanistería y Chapistería) se conservan como registros separados, ocultos y marcados como históricos; no se mezclan con los bachilleratos.
 - Se centralizaron las fuentes académicas y del proveedor con URL, fecha de publicación cuando está disponible, fecha de consulta, alcance y limitaciones.
+
+- Los términos de pago de Selmond se distinguen de las condiciones negociadas: 100% anticipado en primer pedido, posible 30% en relaciones recurrentes estables y muestra reembolsable/acreditable sujeta a mínimos son declaraciones públicas que deben confirmarse por escrito.

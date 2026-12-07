@@ -67,3 +67,6 @@
 - Los productos, referencias textiles y ubicaciones de parches ahora enlazan con el registro central de la especificación maestra mediante `sourceId/sourceIds`.
 - Las coordenadas de los tres slots de Varsity se centralizaron y alimentan la vista SVG técnica; no quedan duplicadas en el JSX.
 - Se detallaron las condiciones públicas de Selmond: 100% anticipado en primer pedido, posible 30% para clientes recurrentes estables, crédito/reembolso de muestras sujeto a mínimos y plazos específicos de Varsity.
+
+- Workflow #84 (commit d1b5483): unit tests, build, Playwright E2E, capturas visuales y despliegue completados correctamente.
+- La ficha del fabricante ahora detalla el 100% anticipado del primer pedido, la condición de hasta 30% para relaciones recurrentes estables, el saldo antes del envío y el posible reembolso/crédito de muestras sujeto a mínimos, siempre como declaraciones de Selmond y no condiciones obtenidas por IPTCH.
