@@ -1,27 +1,26 @@
-# Material Lab — procedencia y estado de las referencias
+# IPTCH Material Lab — referencias visuales suministradas
 
-Fecha de auditoría: 2026-12-06.
+Los nueve archivos originales se subieron al directorio raíz del repositorio en el commit `f650ac82f0c9d5b12d951a310031865d4e303d3e`. Se conservan intactos. Las copias de esta carpeta se integran en la página mediante `assetUrl()` y la canalización existente de Vite, que copia `assets/` a `dist/assets/`.
 
-**No se archivaron las 12 imágenes externas en este commit.** La descarga de binarios no estuvo disponible en el entorno de trabajo y las condiciones de redistribución/licencia no se pudieron comprobar. Por eso la página no hace hotlink de esas fotografías ni se afirma que están descargadas o autorizadas. Los enlaces se muestran como procedencia externa en las fichas ampliadas. Las imágenes locales empleadas en la interfaz son referencias del diseño IPTCH ya existentes en el repositorio, no macrofotografías de muestras textiles.
+| Orden | Archivo integrado | Original preservado | Uso visual |
+|---:|---|---|---|
+| 01 | `01-pique-forest-green.avif` | `/1.avif` | Piqué verde oscuro · Polo |
+| 02 | `02-french-terry-green.webp` | `/2.webp` | French Terry loopback · Hoodie |
+| 03 | `03-melton-forest-green.webp` | `/3.webp` | Melton forest · cuerpo Varsity |
+| 04 | `04-twill-cream.webp` | `/4.webp` | Sarga crema · mangas Varsity |
+| 05 | `05-chenille-green-gold-cream.png` | `/5.png` | Chenille · letra gótica I |
+| 06 | `06-tackle-twill.jpg` | `/6.jpg` | Tackle Twill · CLASS OF 27 |
+| 07 | `07-rib-green-cream-gold.jpg` | `/7.jpg` | Rib 2×2 tricolor · cuello, puños y cintura |
+| 08 | `08-single-jersey-ochre.jpg` | `/8.jpg` | Single Jersey dorado · solo forro de capucha |
+| 09 | `09-gold-laurel-embroidery.webp` | `/9.webp` | Bordado de laurel dorado · decoración |
 
-| # | Archivo previsto | Fuente indicada | Nota de uso |
-|---|---|---|---|
-| 01 | `pique-white-macro.jpg` | https://www.texturasdelmundo.cl/cdn/shop/files/preview_images/c54e6c22a00d432a9e03451a97db190e.thumbnail.0000000000.jpg?v=1711647277&width=1946 | Piqué blanco; binario no recuperado; licencia no verificada |
-| 02 | `pique-dark-green.jpg` | https://www.possen.com/cdn/shop/products/f-SH00186.jpg?v=1636707933 | Piqué verde; binario no recuperado; licencia no verificada |
-| 03 | `french-terry-green.jpg` | https://image.made-in-china.com/2f0j00CqRoEfTkHvcd/Textile-Fabric-Wholesale-360-GSM-100-Cotton-Double-Sided-Terry-Fabric-Acid-Wash-French-Terry-Fabrics-Net-for-Clothing.jpg | La referencia anuncia 360 GSM; no confundir con objetivo Hoodie 260–300 GSM |
-| 04 | `french-terry-cream.webp` | https://jakubwendler.com.pl/_next/image?q=75&url=%2Fproducts%2FDRESOWKA4.webp&w=3840 | Superficie French Terry; binario no archivado |
-| 05 | `french-terry-loopback.jpg` | https://sklep.amstii.pl/wp-content/uploads/2023/10/petelka-ciemny-popiel-melanz-lewa2.jpg | Bucles interiores; binario no archivado |
-| 06 | `melton-hunter-green.jpg` | https://www.samsonhistorical.ca/cdn/shop/files/HunterGreenMelton_5000x.jpg?v=1741644303 | Referencia Melton visual; composición del producto IPTCH sigue sin validar |
-| 07 | `twill-cream.jpg` | https://nationwidefabric.com/cdn/shop/products/CottonTwillCream_1024x1024.jpg?v=1628097796 | Sarga crema; binario no archivado |
-| 08 | `chenille-letter.jpg` | https://my.signaturepatches.com/chenille-patch/chenille-patch.jpg?w=1200 | Referencia de superficie elevada; binario no recuperado |
-| 09 | `tackle-twill-letters.jpg` | https://patchkraze.com/cdn/shop/files/custom_tackle_twill_main_1774617219137.jpg?v=1774624330 | Aplicación multicapa; técnica distinta de Chenille |
-| 10 | `rib-green-gold.jpg` | https://www.rascol.com/36423-thickbox_default/bord-cote-poignets-et-taille-kaki-rayures-blanches-et-or.jpg | Referencia rib verde y oro; binario no archivado |
-| 11 | `single-jersey-gold.webp` | https://image.made-in-china.com/202f0j00LlqrhgJzgMba/100-Cotton-190GSM-21s-Combed-Plain-Dyed-Single-Jersey-Knit-Fabric-for-Fashion-T-Shirt.webp | Referencia anuncia 190 GSM; solo forro interior capucha |
-| 12 | `gold-laurel-embroidery.jpg` | https://sundayestate.co/cdn/shop/files/33618.jpg?v=1776719005&width=3840 | Referencia de hilo/acabado dorado; no es muestra aprobada |
+## Integridad y límites
 
-## Reglas
-- Los GSM y composiciones de referencias externas no se trasladan a la ficha del producto IPTCH salvo que estén documentados como objetivos separados.
-- El French Terry #03 anuncia 360 GSM; el Single Jersey #11 anuncia 190 GSM.
-- Chenille y Tackle Twill se describen como técnicas diferentes.
-- Ninguna imagen de catálogo acredita muestra solicitada, recibida o aprobada.
-- Antes de incorporar un archivo descargado, comprobar permiso de uso y atribución del titular.
+- Las copias mantienen el formato y los bytes originales; no se recomprimieron ni alteraron.
+- La referencia #01 se mantiene en AVIF, #02–04 y #09 en WebP, #05 en PNG y #06–08 en JPEG.
+- No se infiere composición de fibra ni GSM desde la apariencia visual.
+- Los rangos 200–220 GSM (Polo), 260/280/300 GSM a comparar (Hoodie), 320–360 GSM (cuerpo Varsity), 240–280 GSM (mangas Varsity) y 160–190 GSM (forro Single Jersey) son objetivos de desarrollo, no propiedades aprobadas por estas imágenes.
+- Chenille y Tackle Twill son técnicas distintas.
+- Estado de los nueve elementos: **VISUAL TEXTILE REFERENCE**. No hay constancia de solicitud, recepción ni aprobación de muestras físicas.
+
+Estas imágenes se usan como referencias visuales aportadas para el proyecto, no como pruebas de calidad o muestras de producción aprobadas.
