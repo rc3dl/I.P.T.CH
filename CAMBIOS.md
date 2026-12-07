@@ -57,3 +57,6 @@
 - Se registran por separado cuatro peritos históricos como categoría oculta; no se mezclan con bachilleratos ni se publican como oferta vigente.
 - La página de Parches usa el encabezado YOUR FIELD. YOUR PATCH. y cada tarjeta ofrece enlace al configurador con su programId o id personal.
 - La vista de Identidad enlaza la insignia de referencia al archivo de Galería.
+
+- Workflow #80 (commit ee99d99): unit tests, build, E2E, subida de capturas, configuración de Pages, subida del build y despliegue completados correctamente.
+- Se centralizaron las fuentes académicas e industriales en `src/data/sources.ts`; se conservan cuatro peritos históricos ocultos y separados de los bachilleratos.

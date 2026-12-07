@@ -175,7 +175,7 @@ footer{border-top:1px solid var(--line);background:#030b06;padding:36px 0}.foote
   const heading=$('.section-kicker',section);if(heading)heading.textContent=heading.textContent.replace(/·\s*\d+\s*IMÁGENES/i,'· '+count+' IMÁGENES');
   const chip=$('.g-chips a[href="#'+section.id+'"] b');if(chip)chip.textContent=String(count);
   $$('.g-card',section).forEach(card=>{const caption=$('figcaption',card);if(caption&&!$('.g-status-tag',caption)){const tag=document.createElement('small');tag.className='g-status-tag';const type=section.id==='g-modelos'?'AI LOOKBOOK / CONCEPT':section.id==='g-parches'?'PATCH CONCEPT / NOT OFFICIAL':section.id==='g-general'?'IDENTITY / VISUAL REFERENCE':'GARMENT CONCEPT / RENDER';tag.textContent=type+' · APPROVAL NOT CONFIRMED';caption.append(tag);}});
-  $('.slot',section).forEach(slot=>{if(!$('.g-status-tag',slot)){const tag=document.createElement('small');tag.className='g-status-tag';tag.textContent='AI LOOKBOOK / CONCEPT · APPROVAL NOT CONFIRMED';slot.append(tag);}});
+  $$('.slot',section).forEach(slot=>{if(!$('.g-status-tag',slot)){const tag=document.createElement('small');tag.className='g-status-tag';tag.textContent='AI LOOKBOOK / CONCEPT · APPROVAL NOT CONFIRMED';slot.append(tag);}});
  });
  const heroDescription=$('.g-hero p');if(heroDescription)heroDescription.textContent=heroDescription.textContent.replace(/\d+ piezas/,galleryTotal+' imágenes');
  /* scrollspy de chips */

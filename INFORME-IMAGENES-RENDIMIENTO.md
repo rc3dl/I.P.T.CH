@@ -15,17 +15,17 @@ Tamaño reportado por Vite en el build #70 (KB sin comprimir / gzip):
 
 | Recurso | Tamaño | Gzip |
 |---|---:|---:|
-| main shared JS | 242.91 KB | 77.77 KB |
+| main shared JS | 243.05 KB | 77.85 KB |
 | proxy shared JS | 124.85 KB | 40.82 KB |
 | ScrollTrigger | 115.02 KB | 45.65 KB |
-| ToolsSection | 28.78 KB | 9.54 KB |
-| VarsityConfigurator | 29.74 KB | 10.45 KB |
+| ToolsSection | 29.30 KB | 9.75 KB |
+| VarsityConfigurator | 30.02 KB | 10.56 KB |
 | ProductSection | 13.04 KB | 4.74 KB |
-| MaterialLab | 12.58 KB | 4.32 KB |
-| PatchGalleries | 10.02 KB | 3.66 KB |
-| ProcessSection | 7.36 KB | 2.82 KB |
+| MaterialLab | 13.31 KB | 4.47 KB |
+| PatchGalleries | 10.16 KB | 3.70 KB |
+| ProcessSection | 7.36 KB | 2.83 KB |
 | HeroSection | 6.13 KB | 2.33 KB |
-| IdentityOverview | 2.22 KB | 1.01 KB |
+| IdentityOverview | 2.32 KB | 1.06 KB |
 
 Los módulos de Material Lab, Parches, Configurador, Proceso, Identidad y Herramientas son importaciones diferidas desde rutas separadas. El tamaño total de build no debe interpretarse como descarga inicial.
 
@@ -52,6 +52,6 @@ Los módulos de Material Lab, Parches, Configurador, Proceso, Identidad y Herram
 - No se han eliminado duplicados físicos por hash.
 - No se ha completado la auditoría global de hotlinks fuera de la galería histórica.
 - No se midió LCP ni transferencia real de primera carga en un perfil móvil.
-- No se dispone aún de capturas de Playwright de una ejecución final completa.
+- Workflow #80 completó Playwright, generó y subió capturas visuales y desplegó GitHub Pages correctamente.
 
 No se publican porcentajes de ahorro ni cifras de transferencia que no hayan sido medidas.
