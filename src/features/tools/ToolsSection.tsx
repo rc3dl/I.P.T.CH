@@ -49,11 +49,11 @@ function MyKitSummary() {
         <div className="kit-summary-grid">
           <div><span className="mono">ESTUDIANTE</span><strong>{studentName.trim() || "Nombre pendiente"}</strong></div>
           <div><span className="mono">ACADÉMICO</span><strong>{academic ? academic.label : "Pendiente de elegir"}</strong></div>
-          <div><span className="mono">PERSONAL</span><strong>{personal ? "Parche " + personal.number : "Pendiente de elegir"}</strong></div>
+          <div><span className="mono">PERSONAL</span><strong>{personal ? personal.label : "Pendiente de elegir"}</strong></div>
           <div><span className="mono">ESTADO</span><strong>{academic && personal && studentName.trim() ? "Configuración completa" : "Configuración parcial"}</strong></div>
         </div>
         <div className="kit-patch-previews"><div><span className="kit-patch-shape academic">{academic?.number ?? "—"}</span><small>ACADÉMICO · {academic ? "PENDIENTE DE ARTE" : "SIN ELEGIR"}</small></div><div><span className="kit-patch-shape personal">{personal?.number ?? "—"}</span><small>PERSONAL · {personal ? "PENDIENTE DE ARTE" : "SIN ELEGIR"}</small></div></div>
-        <p className="kit-note">Las insignias seleccionadas son marcadores temporales. Los nueve emblemas académicos y los diez parches personales oficiales aún están pendientes de aprobación.</p>
+        <p className="kit-note">Las insignias seleccionadas son marcadores temporales. Los cinco programas académicos visibles proceden de una fuente pública reciente y requieren confirmación del plantel. Los diez motivos personales son conceptos provisionales; su arte final también requiere aprobación.</p>
         <div className="kit-actions"><a className="button-gold" href="#personaliza">EDITAR MI VARSITY <ArrowUpRight size={15}/></a><button className="button-ghost" onClick={copySummary}><Copy size={15}/> COPIAR RESUMEN</button></div>
       </div>
       <Toast.Provider swipeDirection="right">

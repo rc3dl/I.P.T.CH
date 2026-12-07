@@ -20,13 +20,13 @@ function PatchRail({title,eyebrow,items,kind}:{title:string;eyebrow:string;items
   return()=>node.removeEventListener("keydown",keyboard);
  },[api]);
  return <div className={"patch-collection patch-collection-"+kind}>
-  <div className="patch-collection-head"><div><p className="eyebrow">{eyebrow}</p><h3>{title}</h3><p>{personal?"10 diseños · placeholders temporales":"5 programas mencionados en fuentes recientes · validar con el plantel"}</p></div><div className="rail-controls"><button onClick={prev} aria-label={"Anterior "+title}><ArrowLeft size={16}/></button><button onClick={next} aria-label={"Siguiente "+title}><ArrowRight size={16}/></button></div></div>
+  <div className="patch-collection-head"><div><p className="eyebrow">{eyebrow}</p><h3>{title}</h3><p>{personal?"10 motivos personales conceptuales · aprobación pendiente":"5 programas mencionados en fuentes recientes · validar con el plantel"}</p></div><div className="rail-controls"><button onClick={prev} aria-label={"Anterior "+title}><ArrowLeft size={16}/></button><button onClick={next} aria-label={"Siguiente "+title}><ArrowRight size={16}/></button></div></div>
   <div className="embla patch-embla" ref={viewportRef} tabIndex={0}><div className="embla__container patch-track">
    {items.map(item=>{
     const active=selectedId===item.id;
     const PersonalSymbol=personalSymbols[Number(item.number)-1]??Star;
     return <div className="embla__slide patch-slide" key={item.id}>
-     <motion.button type="button" layout transition={{type:"spring",stiffness:420,damping:32}} aria-pressed={active} aria-label={"Elegir "+(personal?"parche personal ":"emblema académico ")+item.number} className={"patch-card "+(active?"selected":"")} onClick={()=>select(active?null:item.id)} whileTap={{scale:.965}}>
+     <motion.button type="button" layout transition={{type:"spring",stiffness:420,damping:32}} aria-pressed={active} aria-label={"Elegir "+(personal?"parche personal ":"emblema académico ")+item.number+" · "+item.label} className={"patch-card "+(active?"selected":"")} onClick={()=>select(active?null:item.id)} whileTap={{scale:.965}}>
       <div className={"patch-art patch-art-"+kind}><div className="patch-art-inner"><span className="patch-number mono">{item.number}</span>{personal?<PersonalSymbol size={34} strokeWidth={1.6}/>:null}<b>{item.label}</b><small>{personal?"CONCEPTO PERSONAL · PENDIENTE":"DISEÑO DEL PARCHE PENDIENTE"}</small></div>
        <AnimatePresence>{active&&<motion.span layoutId={"patch-selection-"+kind} className="patch-selection-ring" initial={{opacity:0,scale:.7}} animate={{opacity:1,scale:1}} exit={{opacity:0,scale:.78}} transition={{type:"spring",stiffness:420,damping:30}}><Check size={16}/></motion.span>}</AnimatePresence>
       </div>

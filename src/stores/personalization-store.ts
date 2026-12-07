@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { academicEmblems, personalPatches } from "../data/patches";
 
 export type ActiveView = "front" | "back" | "detail";
 export type PreviewMode = "technical" | "reference";
@@ -42,8 +43,8 @@ export const usePersonalizationStore = create<PersonalizationState>()(
         return [
           "IPTCH · PROMOCIÓN 2027",
           "Nombre: " + (state.studentName.trim() || "Sin definir"),
-          "Emblema académico: " + (state.selectedAcademicId ?? "Pendiente de elegir"),
-          "Parche personal: " + (state.selectedPersonalPatchId ?? "Pendiente de elegir"),
+          "Emblema académico: " + (academicEmblems.find(item => item.id === state.selectedAcademicId)?.label ?? "Pendiente de elegir"),
+          "Parche personal: " + (personalPatches.find(item => item.id === state.selectedPersonalPatchId)?.label ?? "Pendiente de elegir"),
           "Configuración: simulación local; insignias oficiales pendientes"
         ].join("\n");
       }
