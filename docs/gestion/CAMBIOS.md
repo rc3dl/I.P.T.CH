@@ -105,3 +105,11 @@
 - **Dirección visual:** se tomó como guía la referencia aportada, archivada en `docs/referencias/direccion-visual-promocion-2027.webp`. Se añadió al Inicio una franja editorial marfil con tres accesos fotográficos a Material Lab, Parches y Configurador, usando recursos locales ya existentes y textos breves. La novena referencia textil (bordado de laurel dorado) se reutiliza desde `assets/material-lab/09-gold-laurel-embroidery.webp`; no se crea otra copia.
 - **Alcance:** se conserva el hero, el carrusel, la navegación, las páginas multipágina y las herramientas existentes. El nuevo bloque se adapta a móvil en composición horizontal imagen/texto y respeta `prefers-reduced-motion`.
 - **Verificación pendiente:** ejecutar nuevamente Playwright y confirmar el workflow completo antes de afirmar que GitHub Pages se publicó.
+
+## Material Lab · segunda pasada editorial · 7 de diciembre de 2026
+- **Archivo:** `src/styles/index.css`.
+- **Cambio:** se amplió la macrofotografía principal y se trasladaron las nueve referencias a una franja editorial inferior; en escritorio se muestran en una retícula de nueve muestras con etiquetas legibles.
+- **Dirección:** la franja utiliza marfil cálido y tarjetas verde bosque con acento dorado, reforzando la continuidad de la referencia visual de Promoción 2027.
+- **Responsive:** en tablet y móvil se conserva el carrusel táctil existente; no se reemplazó Embla ni se alteró la selección de muestras.
+- **Preservación:** se mantienen los nueve materiales, sus datos, estados, fichas técnicas, zoom, cross-fade y avisos de muestra física pendiente.
+- **Verificación:** cambio CSS únicamente; pendiente confirmar build y revisión visual en el navegador después del despliegue.

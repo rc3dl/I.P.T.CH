@@ -1035,3 +1035,69 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:760px){.home-feature-links{grid-template-columns:1fr;margin:52px -15px 0;padding:20px 18px}.home-feature-card{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);min-height:148px}.home-feature-image{height:100%;min-height:148px}.home-feature-copy{align-content:center;padding:13px}.home-feature-copy strong{font-size:25px}.home-feature-copy>span{font-size:10px}.home-feature-copy b{font-size:7px;line-height:1.5}}
 @media(prefers-reduced-motion:reduce){.home-feature-card,.home-feature-image img{transition:none!important}}
 
+
+
+/* MATERIAL LAB · editorial textile archive refinement */
+.material-experience {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 38px);
+}
+.material-feature-frame {
+  min-height: clamp(360px, 46vw, 640px);
+  aspect-ratio: 1.68;
+}
+.material-swatches-panel {
+  min-width: 0;
+  padding: clamp(18px, 2.5vw, 30px);
+  border: 0;
+  border-radius: 12px;
+  background: #eee7d7;
+}
+.material-swatches-head,
+.material-swatches-foot {
+  color: #203528;
+}
+.material-swatches-head .eyebrow { color: #203528; }
+.material-swatches-head .mono:last-child,
+.material-swatches-foot { color: #657366; }
+.material-swatch {
+  border-color: rgba(18, 43, 29, .2);
+  border-radius: 7px;
+  background: #102b1d;
+}
+.material-swatch-label strong { color: #f2ead8; }
+.material-swatch-label small { color: #c3c8b9; }
+.material-swatch-image { aspect-ratio: 1.3; }
+.material-swatch.is-selected {
+  border-color: #9a702e;
+  background: #173b27;
+  box-shadow: 0 0 0 1px rgba(154, 112, 46, .22);
+}
+.material-swatch-indicator { background: #9a702e; }
+@media (min-width: 1024px) {
+  .material-swatches-track {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: clamp(8px, 1vw, 14px);
+  }
+  .material-swatch-slide { min-width: 0; }
+  .material-swatch-label { padding: 10px 8px 12px; }
+  .material-swatch-label strong { font-size: clamp(12px, .95vw, 15px); }
+  .material-swatch-label small { font-size: 8px; }
+}
+@media (max-width: 1023px) {
+  .material-swatches-panel { padding: 18px; }
+  .material-swatches-track { display: flex; width: 100%; }
+  .material-swatch-slide { flex: 0 0 170px; }
+}
+@media (max-width: 760px) {
+  .material-feature-frame {
+    min-height: 270px;
+    aspect-ratio: 1.08;
+  }
+  .material-swatches-panel { padding: 14px; }
+  .material-swatch-slide { flex-basis: 154px; }
+  .material-swatch-label strong { font-size: 14px; }
+  .material-swatch-label small { font-size: 9px; }
+}
