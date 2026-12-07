@@ -9,7 +9,7 @@ import { usePersonalizationStore, type ActiveView, type PreviewMode } from "../.
 import { academicEmblems, personalPatches } from "../../data/patches";
 import { varsitySleevePlacement, varsityDistributionNote } from "../../data/garment-placement";
 
-function VarsityPhoto({view,mode,name,academic,personal}:{view:ActiveView;mode:PreviewMode;name:string;academic:string|null;personal:string|null}) {
+function VarsityPhoto({view,mode,academic,personal}:{view:ActiveView;mode:PreviewMode;academic:string|null;personal:string|null}) {
  const detail=view==="detail";
  const source=detail?"site_image_002.webp":view==="back"?"site_image_011.webp":"site_image_010.webp";
  const spots=detail?null:varsitySleevePlacement[view];
@@ -52,13 +52,13 @@ export function VarsityConfigurator() {
     <div className="preview-topbar"><span className="mono">VARSITY / 2027</span><Select.Root value={mode} onValueChange={v=>setMode(v as PreviewMode)}><Select.Trigger className="mode-select-trigger" aria-label="Modo de previsualización"><Select.Value/></Select.Trigger><Select.Portal><Select.Content className="select-content" position="popper"><Select.Viewport><Select.Item className="select-item" value="technical"><Select.ItemText>CAPAS DE PERSONALIZACIÓN</Select.ItemText></Select.Item><Select.Item className="select-item" value="reference"><Select.ItemText>FOTO SIN CAPAS</Select.ItemText></Select.Item></Select.Viewport></Select.Content></Select.Portal></Select.Root></div>
     <Tabs.Root value={view} onValueChange={v=>setView(v as ActiveView)}>
      <Tabs.List className="tab-list configurator-tabs" aria-label="Vista de chaqueta"><Tabs.Trigger value="front">FRONT</Tabs.Trigger><Tabs.Trigger value="back">BACK</Tabs.Trigger><Tabs.Trigger value="detail">SLEEVE DETAILS</Tabs.Trigger></Tabs.List>
-     <div className="configurator-canvas varsity-photo-canvas"><AnimatePresence mode="wait"><motion.div key={view+mode} className="configurator-art-wrap varsity-photo-wrap" initial={{opacity:0,clipPath:"inset(0 0 100% 0)",scale:1.015}} animate={{opacity:1,clipPath:"inset(0 0 0% 0)",scale:1}} exit={{opacity:0,clipPath:"inset(0 100% 0 0)",scale:.99}} transition={{duration:.34,ease:[.22,1,.36,1]}}><VarsityPhoto view={view} mode={mode} name={name} academic={academic} personal={personal}/></motion.div></AnimatePresence>
+     <div className="configurator-canvas varsity-photo-canvas"><AnimatePresence mode="wait"><motion.div key={view+mode} className="configurator-art-wrap varsity-photo-wrap" initial={{opacity:0,clipPath:"inset(0 0 100% 0)",scale:1.015}} animate={{opacity:1,clipPath:"inset(0 0 0% 0)",scale:1}} exit={{opacity:0,clipPath:"inset(0 100% 0 0)",scale:.99}} transition={{duration:.34,ease:[.22,1,.36,1]}}><VarsityPhoto view={view} mode={mode} academic={academic} personal={personal}/></motion.div></AnimatePresence>
       {mode==="reference"&&<p className="reference-warning">FOTOGRAFÍA ORIGINAL DE DISEÑO · SIN CAPAS DINÁMICAS</p>}
       {mode==="technical"&&<p className="reference-warning">{view==="detail"?"DETALLES DE DISEÑO · REFERENCIA FOTOGRÁFICA":"CAPAS DE PREVISUALIZACIÓN · LA FOTO MAESTRA CONSERVA PARCHES ANTIGUOS"}</p>}
      </div>
     </Tabs.Root>
     <div className="viewer-bottomline"><span className="mono">PHOTO REFERENCE / FRONT / BACK / DETAIL</span>
-     <Dialog.Root><Dialog.Trigger asChild><button className="icon-button" aria-label="Ampliar fotografía de Varsity"><Maximize2 size={17}/></button></Dialog.Trigger><Dialog.Portal><Dialog.Overlay className="radix-overlay"/><Dialog.Content className="image-dialog varsity-zoom-dialog"><Dialog.Close className="dialog-close" aria-label="Cerrar"><X size={24}/></Dialog.Close><Dialog.Title className="sr-only">Vista ampliada de Varsity</Dialog.Title><VarsityPhoto view={view} mode={mode} name={name} academic={academic} personal={personal}/></Dialog.Content></Dialog.Portal></Dialog.Root>
+     <Dialog.Root><Dialog.Trigger asChild><button className="icon-button" aria-label="Ampliar fotografía de Varsity"><Maximize2 size={17}/></button></Dialog.Trigger><Dialog.Portal><Dialog.Overlay className="radix-overlay"/><Dialog.Content className="image-dialog varsity-zoom-dialog"><Dialog.Close className="dialog-close" aria-label="Cerrar"><X size={24}/></Dialog.Close><Dialog.Title className="sr-only">Vista ampliada de Varsity</Dialog.Title><VarsityPhoto view={view} mode={mode} academic={academic} personal={personal}/></Dialog.Content></Dialog.Portal></Dialog.Root>
     </div>
    </div>
    <aside className="configurator-controls">
