@@ -45,7 +45,7 @@ export function PatchGalleries() {
  const personalItem=personalPatches.find(item=>item.id===personal);
  const academicItem=academicEmblems.find(item=>item.id===academic);
  return <section className="patch-section section-pad" id="parches">
-  <div className="section-intro"><div><p className="eyebrow">04 / PATCH STUDIO</p><h2>MAKE IT<br/><em>YOURS.</em></h2></div><p>Cada parche académico identifica un bachillerato por su nombre. La oferta 2027 y el arte oficial requieren confirmación institucional.</p></div>
+  <div className="section-intro"><div><p className="eyebrow">04 / PATCH STUDIO</p><h2>YOUR FIELD.<br/><em>YOUR PATCH.</em></h2></div><p>Cada parche académico identifica un bachillerato por su nombre. La oferta 2027 y el arte oficial requieren confirmación institucional.</p></div>
   <LayoutGroup id="iptch-patch-catalog"><PatchRail title="Personal patches" eyebrow="01 / PERSONAL · 10 OPTIONS" items={personalPatches} kind="personal"/><PatchRail title="Academic emblems" eyebrow="02 / ACADEMIC · 05 PROGRAMMES" items={academicEmblems} kind="academic"/></LayoutGroup>
   <div className="patch-selection-summary"><div><span className="mono">PERSONAL</span><strong>{personalItem?.label??"—"}</strong></div><span className="patch-summary-plus">+</span><div><span className="mono">ACADEMIC</span><strong>{academicItem?.label??"—"}</strong></div><a className="text-arrow" href="configurador.html">VER EN VARSITY <MoveUpRight size={15}/></a></div>
  </section>;

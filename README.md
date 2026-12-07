@@ -52,7 +52,8 @@ Las páginas usan React y comparten el encabezado. Los módulos de sección se c
 
 - `src/data/products.ts`: especificaciones de los tres productos y helper `assetUrl()`.
 - `src/data/materials.ts`: nueve referencias textiles, producto relacionado y estado de referencia.
-- `src/data/academicPrograms.ts`: nombres de programas, fuente y estado de verificación.
+- `src/data/academicPrograms.ts`: nombres de programas, sourceId y estado de verificación; peritos históricos se conservan separados y ocultos.
+- `src/data/sources.ts`: fuentes académicas, históricas y comerciales, fecha de consulta y límites de lo que cada fuente demuestra.
 - `src/data/patches.ts`: diez motivos personales provisionales y opciones académicas relacionadas por `programId`.
 - `src/data/garment-placement.ts`: slots y ubicación provisional de parches.
 - `src/stores/personalization-store.ts`: selección de parche, vista y nombre de ejemplo.

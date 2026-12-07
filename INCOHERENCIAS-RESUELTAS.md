@@ -24,3 +24,6 @@
 - El arte final de la letra I, la insignia y los parches requiere aprobación.
 - La vista técnica es una distribución esquemática, no un patrón de confección.
 - No se afirma que existan muestras físicas, pruebas de laboratorio ni certificaciones aprobadas.
+
+- Los cuatro peritos históricos (Fontanería, Soldadura, Ebanistería y Chapistería) se conservan como registros separados, ocultos y marcados como históricos; no se mezclan con los bachilleratos.
+- Se centralizaron las fuentes académicas y del proveedor con URL, fecha de publicación cuando está disponible, fecha de consulta, alcance y limitaciones.

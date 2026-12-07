@@ -2,12 +2,12 @@
 
 ## Evidencia de build
 
-**Workflow #70 · commit ed94305 · 7 de diciembre de 2026**
+**Workflow #80 · commit ee99d99 · 7 de diciembre de 2026**
 
 - `npm run build`: completó correctamente.
 - Directorio `dist/`: **83 MB** en esa ejecución.
 - Esta cifra incluye los recursos copiados para publicación y no representa el peso descargado en la primera visita.
-- La instalación de Chromium/E2E fue cancelada por un push posterior; no se considera evidencia de QA visual completo.
+- Unit tests, build, Playwright E2E, capturas visuales y despliegue a GitHub Pages completaron correctamente en esta ejecución.
 
 ## Chunks medidos por Vite
 

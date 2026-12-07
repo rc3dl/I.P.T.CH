@@ -42,8 +42,9 @@ export const products: Product[] = [
     ],
     features: [
       "Cuerpo de poliéster 100%, interlock o piqué fino apto para sublimación; tipo y gramaje por confirmar.",
-      "Jaguar de gran formato sublimado sobre poliéster; mangas negras con franja dorada, cuello rib rayado verde/dorado y botones dorado antiguo.",
-       "Cuello rib rayado verde/dorado, botones dorado antiguo y bordado plano IPTCH/laureles; una insignia institucional fija en manga izquierda."
+      "Jaguar de gran formato sublimado sobre poliéster; solicitar strike-off de color y estabilidad.",
+      "Mangas negras con franja dorada en puños; cuello rib rayado verde/dorado y botones dorado antiguo.",
+      "IPTCH y laureles en bordado plano; una insignia institucional fija en manga izquierda."
     ],
     construction: [
       { label: "Composición", value: "Poliéster 100%; interlock o piqué fino compatible con sublimación. Confirmar construcción y gramaje de 160–220 g/m²." },

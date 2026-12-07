@@ -4,7 +4,7 @@ import { assetUrl } from "../../data/products";
 
 const identityItems=[
  {id:"01",title:"PROMOCIÓN",short:"2027",body:"Identidad de generación · diseño final pendiente.",kind:"generation",href:"configurador.html"},
- {id:"02",title:"INSTITUCIONAL",short:"IPTCH",body:"Insignia original de referencia.",kind:"institution",href:"#referencia-insignia"},
+ {id:"02",title:"INSTITUCIONAL",short:"IPTCH",body:"Insignia original de referencia.",kind:"institution",href:"galerias.html"},
  {id:"03",title:"ACADÉMICA",short:"05",body:"Cinco programas mencionados en fuentes recientes; oferta 2027 pendiente de confirmar.",kind:"academic",href:"parches.html"},
  {id:"04",title:"PERSONAL",short:"10",body:"Diez motivos personales conceptuales; arte final pendiente de aprobación.",kind:"personal",href:"parches.html"}
 ];

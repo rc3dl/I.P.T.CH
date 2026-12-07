@@ -52,3 +52,8 @@
 - Build TypeScript + Vite: completó correctamente en workflow #70 (commit `ed94305`); esa ejecución se canceló durante la instalación de Chromium antes de E2E y despliegue.
 - Workflow #77: unit tests pasaron; build fue cancelado por un push posterior.
 - El estado del workflow más reciente debe revisarse antes de declarar QA final; no se afirma aquí que Playwright ni el despliegue de la última revisión estén completados.
+
+- Se añadieron source records académicos, históricos y de Selmond con fecha de consulta, alcance y limitaciones.
+- Se registran por separado cuatro peritos históricos como categoría oculta; no se mezclan con bachilleratos ni se publican como oferta vigente.
+- La página de Parches usa el encabezado YOUR FIELD. YOUR PATCH. y cada tarjeta ofrece enlace al configurador con su programId o id personal.
+- La vista de Identidad enlaza la insignia de referencia al archivo de Galería.
