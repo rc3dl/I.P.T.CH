@@ -1,4 +1,5 @@
 import { resolve } from "node:path";
+import { cp } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
@@ -6,9 +7,20 @@ import tailwindcss from "@tailwindcss/vite";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
 
+function preserveOriginalAssets() {
+  return {
+    name: "preserve-original-iptch-assets",
+    apply: "build" as const,
+    async closeBundle() {
+      await cp(resolve(root, "assets"), resolve(root, "dist/assets"), { recursive: true, force: true });
+      await cp(resolve(root, ".nojekyll"), resolve(root, "dist/.nojekyll"));
+    }
+  };
+}
+
 export default defineConfig({
   base: "/I.P.T.CH/",
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), preserveOriginalAssets()],
   build: {
     outDir: "dist",
     emptyOutDir: true,
