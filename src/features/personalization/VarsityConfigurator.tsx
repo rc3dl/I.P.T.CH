@@ -18,7 +18,7 @@ function VarsityTechnicalView({view,academic,personal}:{view:ActiveView;academic
  const academicSlot=varsityPatchSlots.find(slot=>slot.id==="academic-right-sleeve")!;
  const personalSlot=varsityPatchSlots.find(slot=>slot.id==="personal-right-chest")!;
  const front=view==="front";
- return <div className="varsity-technical-stage">
+ return <div className="varsity-technical-stage" data-active-academic={academic??""} data-active-personal={personal??""}>
   <svg className="varsity-technical-svg" viewBox="0 0 720 650" role="img" aria-label={front?"Vista técnica conceptual frontal de Varsity":"Vista técnica conceptual posterior de Varsity"}>
    <defs><linearGradient id="v-body" x1="0" x2="1"><stop offset="0" stopColor="#0b2418"/><stop offset=".5" stopColor="#183c29"/><stop offset="1" stopColor="#091c12"/></linearGradient><pattern id="v-stitch" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 0L8 8" stroke="#d7bd83" strokeWidth=".7" opacity=".55"/></pattern></defs>
    <path d="M270 118L310 88H410L450 118L520 155L595 425L510 454L466 258V548Q360 585 254 548V258L210 454L125 425L200 155Z" fill="url(#v-body)" stroke="#d7c59d" strokeWidth="5"/>
