@@ -1,29 +1,47 @@
 # IPTCH · Promoción 2027
 
-Sitio estático para el catálogo de propuestas de la Promoción 2027 del IPTCH.
+Frontend editorial React para el catálogo de la colección universitaria IPTCH Promoción 2027.
 
-## Publicación
+## Stack
 
-- Repositorio: [rc3dl/I.P.T.CH](https://github.com/rc3dl/I.P.T.CH)
-- Rama: `main`
-- Página esperada: https://rc3dl.github.io/I.P.T.CH/
+- React 19 + TypeScript + Vite (multipágina).
+- Tailwind CSS 4 mediante el plugin oficial de Vite; estilos de marca propios.
+- Motion for React para transiciones y estados visuales.
+- GSAP + ScrollTrigger para la apertura editorial y secuencias de scroll.
+- Zustand + persist para una sola configuración de personalización local.
+- Embla Carousel para lookbook y catálogos de insignias.
+- Radix UI para Dialog, Tabs, Accordion, Select, Popover, Tooltip y Toast; componentes estilizados con la identidad IPTCH.
+- Vitest + React Testing Library + Playwright.
 
-En GitHub, abre **Settings → Pages → Build and deployment**, selecciona **Deploy from a branch**, elige `main` y la carpeta `/(root)`, y guarda.
+## Ejecutar localmente
 
-## Archivos de imágenes pendientes
+npm install
+npm run dev
 
-Sube la carpeta `assets/` del paquete original conservando su estructura. Como mínimo, el catálogo hace referencia a:
+La aplicación local usa la base /I.P.T.CH/, igual que GitHub Pages. Abre http://localhost:5173/I.P.T.CH/.
 
-- `assets/modelos_varsity.webp`
-- `assets/modelos_hoodie.webp`
-- `assets/modelos_polo.webp`
-- `assets/visual-polish.css`
-- `assets/gallery.css`
-- `assets/galeria/`
-- Otras imágenes `assets/site_image_*.webp` y recursos del catálogo.
+Para crear la compilación y verla localmente:
 
-## Completar con el paquete original
+npm run build
+npm run preview
 
-El ZIP de entrega contiene el catálogo completo. Para recuperar su diseño y todas sus galerías, coloca en la raíz del repositorio el `index.html`, `galerias.html` y la carpeta `assets/` del directorio `IPTCH_PROMOCION_2027_ENTREGA/`. Los HTML del paquete original sustituyen las páginas provisionales que están actualmente en este repositorio.
+Pruebas:
 
-**Nota:** las imágenes y diseños son referencias de propuesta; valida insignias, emblemas, lema y especificaciones con el instituto y los proveedores antes de producir.
+npm test
+npm run test:e2e
+
+La primera instalación local crea package-lock.json con las versiones directas fijadas en package.json. El workflow de GitHub Actions regenera ese lockfile en el runner antes de npm ci, para que el despliegue no dependa de un lockfile generado por otra máquina.
+
+## Páginas
+
+- index.html → aplicación React principal.
+- galerias.html → archivo histórico original, conservado como segunda entrada HTML de Vite para mantener /I.P.T.CH/galerias.html.
+
+## Recursos y decisiones
+
+- Se reutilizan los modelos y las referencias originales que ya estaban en assets/.
+- Los nuevos paneles del Material Lab y la vista 2D del configurador son ilustraciones conceptuales, no fotografías de muestras ni prototipos.
+- El configurador Varsity utiliza una ilustración SVG técnica de frente y espalda para mostrar las posiciones desde la perspectiva de quien viste la chaqueta. Las fotos originales siguen disponibles en modo de referencia y no reciben parches superpuestos.
+- No se incluye un visor 3D: no existe un archivo GLB propio ni geometría textil validada de la Varsity. No se finge un modelo 3D mediante rotación de fotografías.
+- Los diez diseños personales y los nueve emblemas académicos se mantienen como placeholders numerados, sin nombres de especialidad ni símbolos inventados.
+- Los materiales y gramajes siguen siendo objetivos de desarrollo pendientes de muestras físicas.

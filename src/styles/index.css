@@ -492,3 +492,16 @@ img { max-width: 100%; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .collection-marquee div { animation: none; }
 }
+
+/* Styled Radix primitives */
+.mode-select-trigger { min-height: 31px; padding: 0 9px; display: inline-flex; align-items: center; gap: 9px; border: 1px solid rgba(216,174,86,.35); background: rgba(7,22,14,.8); color: var(--gold-light); font: 7px var(--font-mono); letter-spacing: .08em; cursor: pointer; }
+.select-content { z-index: 1800; min-width: 145px; overflow: hidden; padding: 5px; border: 1px solid rgba(216,174,86,.45); background: #0b2116; box-shadow: 0 15px 45px rgba(0,0,0,.45); }
+.select-item { position: relative; display: flex; align-items: center; min-height: 34px; padding: 0 10px; color: #d4dfd6; font: 8px var(--font-mono); letter-spacing: .08em; cursor: pointer; outline: none; }
+.select-item[data-highlighted] { color: #08150e; background: var(--gold-light); }
+.radix-tooltip { z-index: 2000; padding: 8px 10px; border: 1px solid rgba(216,174,86,.38); background: #102b1d; color: var(--cream); font: 8px var(--font-mono); letter-spacing: .04em; box-shadow: 0 9px 22px rgba(0,0,0,.35); }
+.tooltip-arrow { fill: #102b1d; }
+.popover-trigger { width: 23px; height: 23px; margin-left: auto; flex: 0 0 auto; display: inline-grid; place-items: center; border: 1px solid rgba(216,174,86,.48); border-radius: 50%; background: transparent; color: var(--gold-light); font: 11px var(--font-mono); cursor: pointer; }
+.popover-content { z-index: 1900; width: min(300px,80vw); padding: 16px; border: 1px solid rgba(216,174,86,.45); background: #102b1d; box-shadow: 0 14px 38px rgba(0,0,0,.4); outline: none; }
+.popover-content strong { color: var(--gold-light); font: 700 20px var(--font-display); text-transform: uppercase; }
+.popover-content p { color: #b3c0b6; font-size: 10px; line-height: 1.7; }
+@media(max-width:620px){.tool-disclaimer{align-items:flex-start}.popover-trigger{margin-left:auto}}
