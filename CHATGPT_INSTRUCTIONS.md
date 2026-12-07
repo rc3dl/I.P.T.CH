@@ -18,13 +18,13 @@ Antes de comenzar una tarea, revisa las versiones actuales en `main` de:
 
 1. `CHATGPT_INSTRUCTIONS.md` — este manual: reglas de trabajo, arquitectura, tecnologías y criterios permanentes.
 2. `README.md` — estructura real, comandos, páginas y datos centralizados.
-3. `ESPECIFICACION_TECNICA_MAESTRA_IPTCH_PROMOCION_2027 (1).md` — fuente principal de requisitos de producto, dirección visual, animaciones, materiales, configurador, fuentes y límites.
-4. `PENDIENTES.md` — decisiones o entregables que aún esperan confirmación o trabajo.
-5. `CAMBIOS.md` — historial de implementaciones y verificaciones registradas.
+3. `docs/especificaciones/ESPECIFICACION_TECNICA_MAESTRA_IPTCH_PROMOCION_2027 (1).md` — fuente principal de requisitos de producto, dirección visual, animaciones, materiales, configurador, fuentes y límites.
+4. `docs/gestion/PENDIENTES.md` — decisiones o entregables que aún esperan confirmación o trabajo.
+5. `docs/gestion/CAMBIOS.md` — historial de implementaciones y verificaciones registradas.
 
 Si estos documentos se contradicen, inspecciona el código y el historial reciente de GitHub. No des por vigente una instrucción antigua si el código y una decisión posterior la sustituyeron. La especificación maestra define el alcance; este manual ayuda a ejecutar de forma consistente; el código confirma lo que realmente está implementado.
 
-**Mantenimiento de documentación:** cuando un punto de trabajo quede realmente completado y comprobado, actualiza su estado y retíralo de la lista activa de `PENDIENTES.md` si ya no requiere acción. Conserva el registro de lo realizado en `CAMBIOS.md`. No borres pendientes que dependan de una aprobación, muestra, documento o respuesta externa todavía no recibida. No elimines requisitos permanentes de este manual solo porque una tarea puntual ya se haya completado.
+**Mantenimiento de documentación:** cuando un punto de trabajo quede realmente completado y comprobado, actualiza su estado y retíralo de la lista activa de `docs/gestion/PENDIENTES.md` si ya no requiere acción. Conserva el registro de lo realizado en `docs/gestion/CAMBIOS.md`. No borres pendientes que dependan de una aprobación, muestra, documento o respuesta externa todavía no recibida. No elimines requisitos permanentes de este manual solo porque una tarea puntual ya se haya completado.
 
 ## 3. Stack y herramientas existentes
 
@@ -42,7 +42,7 @@ No introduzcas una arquitectura paralela. El proyecto ya utiliza:
 - Vitest + Testing Library para pruebas unitarias/componentes.
 - Playwright para pruebas end-to-end.
 
-Consulta `package.json` antes de añadir dependencias. Prioriza lo que ya está instalado. Una dependencia nueva requiere una necesidad real que no cubran las herramientas existentes y debe justificarse en `CAMBIOS.md`.
+Consulta `package.json` antes de añadir dependencias. Prioriza lo que ya está instalado. Una dependencia nueva requiere una necesidad real que no cubran las herramientas existentes y debe justificarse en `docs/gestion/CAMBIOS.md`.
 
 ## 4. Arquitectura actual
 
@@ -246,7 +246,7 @@ No conviertas objetivos de desarrollo en características confirmadas. Gramajes,
 - La distribución de slots se centraliza en `src/data/garment-placement.ts`.
 - La vista técnica SVG muestra una distribución conceptual; no es un patrón industrial ni una aprobación de fabricación.
 - Las fotografías existentes de Varsity contienen arte incorporado. No las uses como fondos limpios para superponer nuevos parches si ya incluyen textos o insignias.
-- El pendiente de desarrollo visual importante es disponer de bases fotográficas conceptuales coherentes y limpias de la misma chaqueta para FRONT, BACK y SLEEVE DETAILS, sin letras ni parches, y superponer las capas 2D con anclajes normalizados. Consulta `PENDIENTES.md` antes de afirmar que esto ya está resuelto.
+- El pendiente de desarrollo visual importante es disponer de bases fotográficas conceptuales coherentes y limpias de la misma chaqueta para FRONT, BACK y SLEEVE DETAILS, sin letras ni parches, y superponer las capas 2D con anclajes normalizados. Consulta `docs/gestion/PENDIENTES.md` antes de afirmar que esto ya está resuelto.
 - La vista de referencia y la vista técnica deben diferenciarse claramente; no finjas que la foto cambia realmente por capas si no existe esa integración.
 
 ### 8.6 Herramientas locales y privacidad
@@ -277,7 +277,7 @@ No conviertas objetivos de desarrollo en características confirmadas. Gramajes,
 9. **Assets con trazabilidad:** verifica que el archivo exista, usa rutas compatibles con GitHub Pages y texto alternativo adecuado. No inventes rutas.
 10. **Sin contenido falso:** no inventes aprobación, fabricación, certificaciones, proveedores confirmados, programas vigentes o resultados de pruebas.
 11. **Cambios enfocados:** trabaja sobre el alcance pedido, pero mejora activamente lo necesario para cumplirlo. No reemplaces una solución funcional por otra sin motivo técnico.
-12. **Documenta decisiones:** actualiza `CAMBIOS.md` con archivos, motivo, implementación, límites y pruebas. Actualiza `PENDIENTES.md` cuando un pendiente se resuelva o cambie.
+12. **Documenta decisiones:** actualiza `docs/gestion/CAMBIOS.md` con archivos, motivo, implementación, límites y pruebas. Actualiza `docs/gestion/PENDIENTES.md` cuando un pendiente se resuelva o cambie.
 13. **No declares éxito anticipado:** un commit no demuestra que compile, que las pruebas pasen ni que Pages esté actualizado.
 14. **Verifica el resultado real:** cuando sea posible ejecuta tests, build, E2E y revisa la web desplegada. Si no puedes ejecutar algo, dilo claramente y deja el paso pendiente.
 
@@ -290,7 +290,7 @@ Al auditar el proyecto, organiza los hallazgos en cuatro grupos distintos:
 3. **Documentación y mediciones:** informes que deben actualizarse con datos de un build o prueba real; nunca copiar cifras antiguas como si fueran actuales.
 4. **Confirmaciones externas:** aprobaciones, artes, muestras, fichas, compromisos o archivos que dependen del instituto, equipo de promoción o fabricante.
 
-No conviertas un pendiente externo en un bug de código ni cierres un pendiente sin evidencia. Si una tarea se completa, elimina solo ese punto de la lista activa, registra archivos/cambio/pruebas en `CAMBIOS.md` y conserva los requisitos permanentes. Cuando falte un recurso indispensable, prepara el punto de integración y deja explícita la dependencia; no fabriques un sustituto que parezca oficial.
+No conviertas un pendiente externo en un bug de código ni cierres un pendiente sin evidencia. Si una tarea se completa, elimina solo ese punto de la lista activa, registra archivos/cambio/pruebas en `docs/gestion/CAMBIOS.md` y conserva los requisitos permanentes. Cuando falte un recurso indispensable, prepara el punto de integración y deja explícita la dependencia; no fabriques un sustituto que parezca oficial.
 
 ## 10. Comandos oficiales
 
@@ -354,7 +354,7 @@ Cuando el usuario aporte una captura, imagen de referencia o nuevo brief visual:
 Al iniciar una sesión de trabajo en este repositorio, el agente debe:
 
 1. Leer este archivo completo.
-2. Leer el README, la especificación maestra, `PENDIENTES.md` y `CAMBIOS.md`.
+2. Leer el README, la especificación maestra, `docs/gestion/PENDIENTES.md` y `docs/gestion/CAMBIOS.md`.
 3. Revisar el estado real de la rama y del código antes de hacer cambios.
 4. Responder al usuario confirmando explícitamente: **«He leído y completado la revisión de CHATGPT_INSTRUCTIONS.md y he identificado la arquitectura, reglas técnicas y especificaciones del proyecto.»**
 5. Si alguna sección no pudo revisarse, indicarlo; no afirmar que la lectura fue completa.
@@ -363,4 +363,8 @@ Al iniciar una sesión de trabajo en este repositorio, el agente debe:
 ---
 
 **Última actualización:** 7 de diciembre de 2026.  
-**Nota:** este manual describe la implementación observada en el repositorio al momento de su actualización. Si el código evoluciona, actualiza las secciones afectadas y conserva la trazabilidad en `CAMBIOS.md`.
+**Nota:** este manual describe la implementación observada en el repositorio al momento de su actualización. Si el código evoluciona, actualiza las secciones afectadas y conserva la trazabilidad en `docs/gestion/CAMBIOS.md`.
+
+
+## 12. Dirección visual aprobada como referencia de evolución
+La referencia visual vigente está archivada en `docs/referencias/direccion-visual-promocion-2027.webp`. Su lenguaje guía es: verde bosque profundo, oro antiguo, marfil cálido, tipografía editorial serif de alto contraste, fotografía de prendas y estudiantes como protagonista, composición amplia y limpia, tarjetas fotográficas con esquinas suaves y microinteracciones discretas. Evolucionar todas las páginas hacia ese sistema sin borrar contenido, navegación, funciones, estructura multi-page ni advertencias de estado del proyecto. No convertir la referencia en una plantilla literal ni sustituir fotografías existentes por una captura de la referencia. Mantener contraste, responsive y reduced motion.
