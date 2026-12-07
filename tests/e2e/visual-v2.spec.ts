@@ -10,6 +10,16 @@ const viewports=[
  {name:"360-mobile-small",width:360,height:800}
 ];
 
+test("Material Lab presents nine selectable textile references",async({page})=>{
+ await page.goto("/");
+ const section=page.locator("#materiales");
+ await section.scrollIntoViewIfNeeded();
+ await expect(section.locator(".material-swatch")).toHaveCount(9);
+ await section.getByRole("button",{name:/Seleccionar material French Terry/i}).click();
+ await expect(section.locator(".material-feature-topline")).toContainText("02");
+ await expect(section.locator(".material-feature-caption h3")).toHaveText("French Terry");
+});
+
 test("the three supplied student lookbook photos are published and load",async({page})=>{
  await page.goto("/");
  for(const [id,file] of [["polo","modelos_polo.png"],["varsity","modelos_varsity.png"],["hoodie","modelos_hoodie.png"]]){
