@@ -42,3 +42,24 @@ test("patch artwork renders textile backing and unique SVG definitions",async({p
 
 test("gallery clearly explains conceptual status",async({page})=>{await page.goto("galerias.html");await expect(page.getByRole("heading",{name:/ARTE CONCEPTUAL/i})).toBeVisible();await expect(page.getByText(/no representan necesariamente prendas fabricadas/i)).toBeVisible();});
 test("mobile navigation has no horizontal overflow",async({page})=>{await page.setViewportSize({width:390,height:844});await page.goto("/");await page.getByRole("button",{name:"Abrir menú"}).click();await expect(page.getByRole("navigation",{name:"Navegación móvil"})).toBeVisible();await expect(page.locator("body")).toHaveJSProperty("scrollWidth",await page.evaluate(()=>document.documentElement.clientWidth));});
+
+test("quality checklist tolerates malformed browser storage and persists valid checks",async({page})=>{
+ await page.addInitScript(()=>localStorage.setItem("iptch-quality-v2",JSON.stringify({invalid:true})));
+ await page.goto("herramientas.html");
+ await page.getByRole("tab",{name:"CALIDAD"}).click();
+ await expect(page.getByText("0 / 13")).toBeVisible();
+ await page.getByLabel("Composición y gramaje verificados con proveedor").check();
+ await expect(page.getByText("1 / 13")).toBeVisible();
+ await page.reload();
+ await page.getByRole("tab",{name:"CALIDAD"}).click();
+ await expect(page.getByText("1 / 13")).toBeVisible();
+ await expect(page.getByLabel("Composición y gramaje verificados con proveedor")).toBeChecked();
+});
+
+test("budget ignores negative amounts and keeps student count integral",async({page})=>{
+ await page.goto("herramientas.html");
+ await page.getByRole("tab",{name:/PRESUPUESTO/i}).click();
+ await page.getByLabel("VARSITY · USD").fill("-25");
+ await expect(page.getByText(/Dentro del límite de referencia/)).toBeVisible();
+ await expect(page.getByText(/Base editable: 1,500 estudiantes/)).toBeVisible();
+});
