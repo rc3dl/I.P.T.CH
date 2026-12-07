@@ -48,7 +48,7 @@ function MyKitSummary() {
         <div className="mykit-heading"><div><p className="eyebrow">YOUR LOCAL CONFIGURATION</p><h3>MI KIT<span> / 2027</span></h3></div><span className="local-pill">NO ES UN PEDIDO</span></div>
         <div className="kit-summary-grid">
           <div><span className="mono">ESTUDIANTE</span><strong>{studentName.trim() || "Nombre pendiente"}</strong></div>
-          <div><span className="mono">ACADÉMICO</span><strong>{academic ? "Emblema " + academic.number : "Pendiente de elegir"}</strong></div>
+          <div><span className="mono">ACADÉMICO</span><strong>{academic ? academic.label : "Pendiente de elegir"}</strong></div>
           <div><span className="mono">PERSONAL</span><strong>{personal ? "Parche " + personal.number : "Pendiente de elegir"}</strong></div>
           <div><span className="mono">ESTADO</span><strong>{academic && personal && studentName.trim() ? "Configuración completa" : "Configuración parcial"}</strong></div>
         </div>

@@ -36,7 +36,7 @@ export export function ProductDetail({product}:{product:Product}) {
       <p className="tech-note">Objetivos de desarrollo para cotización. Materiales, composición, gramaje y acabados requieren ficha verificable y muestra física aprobada.</p>
     </Accordion.Content></Accordion.Item></Accordion.Root>
     <div className="product-status"><span>DESIGN REFERENCE</span><span>MATERIALS / PENDING VALIDATION</span></div>
-    {varsity&&<a className="text-arrow" href="#personaliza">PERSONALIZA ESTA PRENDA <ArrowUpRight size={15}/></a>}
+    {varsity&&<a className="text-arrow" href="configurador.html">PERSONALIZA ESTA PRENDA <ArrowUpRight size={15}/></a>}
    </div>
    <div className="product-viewer"><div className="viewer-topline"><span>IPTCH / GARMENT STUDY</span><span>{product.number} — 2027</span></div>
     <Tabs.Root value={view} onValueChange={setView} className="product-tabs"><Tabs.List className="tab-list" aria-label={"Vistas de "+product.name}><Tabs.Trigger value="front">FRONT</Tabs.Trigger><Tabs.Trigger value="back">BACK</Tabs.Trigger><Tabs.Trigger value="detail">DETAILS</Tabs.Trigger></Tabs.List>
