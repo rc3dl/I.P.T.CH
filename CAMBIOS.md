@@ -70,3 +70,8 @@
 
 - Workflow #84 (commit d1b5483): unit tests, build, Playwright E2E, capturas visuales y despliegue completados correctamente.
 - La ficha del fabricante ahora detalla el 100% anticipado del primer pedido, la condición de hasta 30% para relaciones recurrentes estables, el saldo antes del envío y el posible reembolso/crédito de muestras sujeto a mínimos, siempre como declaraciones de Selmond y no condiciones obtenidas por IPTCH.
+
+## Referencias visuales y funcionales Visual Experience 2.1
+- **Especificación:** se documentan Atelier Nord, OUTFIT y Salsa Apparel como las tres referencias obligatorias, con funciones y exclusiones adaptadas a IPTCH en la sección 3.1.
+- **Build:** se elimina la importación TypeScript no utilizada en src/components/layout/PatchArtwork.tsx, que impedía el build de producción del workflow #95.
+- **QA:** el commit previo 3b7cf4c tuvo tests unitarios correctos, pero el build falló por TS6133; la siguiente ejecución debe validar este arreglo antes de declarar Pages actualizado.
