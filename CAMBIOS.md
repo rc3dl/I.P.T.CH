@@ -77,3 +77,12 @@
 - **QA:** el commit previo 3b7cf4c tuvo tests unitarios correctos, pero el build falló por TS6133; la siguiente ejecución debe validar este arreglo antes de declarar Pages actualizado.
 - Se amplía el alcance 9.2 del configurador: se definen las bases FRONT, BACK y SLEEVE DETAILS limpias, sus condiciones de consistencia y las capas 2D con anclajes normalizados. Se comprobó visualmente que los recursos actuales de Varsity contienen diseños incorporados y no pueden servir como fondos de capas.
 - Hasta integrar esas bases, se mantiene la foto conceptual sin capas y la vista técnica SVG separadas; no se inventa una simulación fotográfica ni se superponen parches sobre imágenes antiguas.
+
+## Auditoría de pendientes y estado real · 7 de diciembre de 2026
+- **Documentación:** `PENDIENTES.md` reorganizado en implementación confirmada, cola de verificación, documentación y confirmaciones externas. Los puntos de verificación no se presentan como bugs confirmados.
+- **Parches:** se verificó que existen diez motivos personales y cinco emblemas académicos SVG; siguen siendo conceptos lineales, no artes textiles finales aprobados. No se declara terminada la tarea de arte.
+- **Configurador:** el modo técnico sí refleja selecciones mediante SVG; el modo fotográfico no aplica capas. Las bases FRONT/BACK actuales contienen diseños y SLEEVE DETAILS es una composición de referencia. La implementación fotográfica por capas sigue pendiente de recursos limpios.
+- **Estado persistido:** el store Zustand mantiene IDs seleccionados, nombre, vista y modo; el nombre no se persiste. El reinicio vuelve a los valores iniciales. Falta validar el flujo completo en navegador en los distintos viewports.
+- **Workflow #98 (commit `afd0af7`):** unit tests, build, Playwright E2E, capturas visuales y despliegue a GitHub Pages completados correctamente. Se verificaron 3 archivos de tests aprobados; el job terminó en éxito.
+- **Workflow #97 (commit `098576e`):** terminó en `startup_failure`; no debe contarse como ejecución de pruebas.
+- **Limitación:** no se ha recibido insignia institucional oficial, aprobación de artes ni las tres bases fotográficas limpias. No se simulan ni se marcan como completadas.
