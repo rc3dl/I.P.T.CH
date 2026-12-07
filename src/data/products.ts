@@ -9,6 +9,8 @@ export interface Product {
   englishName: string;
   tagline: string;
   description: string;
+  intendedUse: string;
+  detailNote: string;
   image: string;
   front: string;
   back: string;
@@ -30,6 +32,8 @@ export const products: Product[] = [
     englishName: "Institutional polo",
     tagline: "El carácter del jaguar, tejido para todos los días.",
     description: "Polo de cuerpo verde en poliéster 100% apto para sublimación, con jaguar de gran formato sublimado, mangas negras, franja dorada en puños, cuello rib rayado verde/dorado y botones dorado antiguo. IPTCH y laureles se resuelven con bordado plano.",
+    intendedUse: "Prenda ligera para uso cotidiano, sujeta a validar el tejido, el gramaje y el color mediante ficha técnica y muestra física.",
+    detailNote: "La imagen ampliada es una referencia de textura textil; no demuestra la construcción final del Polo ni el resultado de sublimación.",
     image: "site_image_003.webp",
     front: "site_image_008.webp",
     back: "site_image_009.webp",
@@ -64,6 +68,8 @@ export const products: Product[] = [
     englishName: "Letterman jacket",
     tagline: "Una pieza insignia. Tres capas de identidad.",
     description: "Cuerpo verde bosque en Melton de lana/nylon 80/20 como referencia principal y mangas crema en PU mate tipo gamuza de 0.8 mm (alternativa a muestrear: Melton crema), con rib tricolor verde/crema/dorado. El frente combina I gótica en chenille, CLASS OF 27 en Tackle Twill con laureles, nombre cursivo e insignia institucional. La espalda conserva PROMOCIÓN 2027 y laurel dorado inferior; las mangas llevan franjas diagonales cosidas y sistema de insignias institucional, académico y personal.",
+    intendedUse: "Prenda para ceremonias, espacios con aire acondicionado, noches y fotografías. El peso y la caída definitivos dependen de la muestra física.",
+    detailNote: "La referencia de Chenille muestra una letra S y documenta la técnica; no es el arte final de la I gótica de la promoción.",
     image: "site_image_002.webp",
     front: "site_image_010.webp",
     back: "site_image_011.webp",
@@ -99,6 +105,8 @@ export const products: Product[] = [
     englishName: "Pullover hoodie",
     tagline: "Comfort de colección, con detalles que hablan por sí solos.",
     description: "Hoodie pullover sin cremallera, de cuerpo verde institucional en French Terry loopback sin cepillar. Mantiene exterior de capucha verde e interior dorado ligero, cordones crema con terminales metálicas dorado antiguo solo en tallas donde resulte apropiado; omitirlos en tallas infantiles o juveniles por prudencia, bolsillo canguro con vivo textil dorado, IPTCH en el pecho, insignia institucional en una manga, 2027 vertical en la opuesta, nombre cursivo y PROMOCIÓN 2027 en espalda.",
+    intendedUse: "Prenda de uso cotidiano, condicionada a validar el gramaje, la caída y la comodidad en Panamá.",
+    detailNote: "La referencia visual muestra Single Jersey dorado para el forro interior de capucha; no es una muestra física aprobada.",
     image: "site_image_004.webp",
     front: "site_image_012.webp",
     back: "site_image_013.webp",
