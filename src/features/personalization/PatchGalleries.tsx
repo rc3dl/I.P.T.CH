@@ -19,16 +19,16 @@ function PatchRail({title,eyebrow,items,kind}:{title:string;eyebrow:string;items
   return()=>node.removeEventListener("keydown",keyboard);
  },[api]);
  return <div className={"patch-collection patch-collection-"+kind}>
-  <div className="patch-collection-head"><div><p className="eyebrow">{eyebrow}</p><h3>{title}</h3><p>{personal?"10 diseños · placeholders temporales":"9 emblemas · originales pendientes"}</p></div><div className="rail-controls"><button onClick={prev} aria-label={"Anterior "+title}><ArrowLeft size={16}/></button><button onClick={next} aria-label={"Siguiente "+title}><ArrowRight size={16}/></button></div></div>
+  <div className="patch-collection-head"><div><p className="eyebrow">{eyebrow}</p><h3>{title}</h3><p>{personal?"10 diseños · placeholders temporales":"5 programas mencionados en fuentes recientes · validar con el plantel"}</p></div><div className="rail-controls"><button onClick={prev} aria-label={"Anterior "+title}><ArrowLeft size={16}/></button><button onClick={next} aria-label={"Siguiente "+title}><ArrowRight size={16}/></button></div></div>
   <div className="embla patch-embla" ref={viewportRef} tabIndex={0}><div className="embla__container patch-track">
    {items.map(item=>{
     const active=selectedId===item.id;
     return <div className="embla__slide patch-slide" key={item.id}>
      <motion.button type="button" layout transition={{type:"spring",stiffness:420,damping:32}} aria-pressed={active} aria-label={"Elegir "+(personal?"parche personal ":"emblema académico ")+item.number} className={"patch-card "+(active?"selected":"")} onClick={()=>select(active?null:item.id)} whileTap={{scale:.965}}>
-      <div className={"patch-art patch-art-"+kind}><div className="patch-art-inner"><span className="patch-number mono">{item.number}</span><b>{personal?"PERSONAL":"ACADEMIC"}</b><small>PLACEHOLDER</small></div>
+      <div className={"patch-art patch-art-"+kind}><div className="patch-art-inner"><span className="patch-number mono">{item.number}</span><b>{personal?"PERSONAL":item.label}</b><small>{personal?"CONCEPTO PENDIENTE":"DISEÑO DEL PARCHE PENDIENTE"}</small></div>
        <AnimatePresence>{active&&<motion.span layoutId={"patch-selection-"+kind} className="patch-selection-ring" initial={{opacity:0,scale:.7}} animate={{opacity:1,scale:1}} exit={{opacity:0,scale:.78}} transition={{type:"spring",stiffness:420,damping:30}}><Check size={16}/></motion.span>}</AnimatePresence>
       </div>
-      <div className="patch-card-copy"><span className="mono">{item.number} / PENDING</span><strong>{personal?"Diseño personal":"Escudo académico"}</strong><small>{active?"SELECTED":"SELECT"}</small></div>
+      <div className="patch-card-copy"><span className="mono">{item.number} / PENDING</span><strong>{item.label}</strong><small>{active?"SELECTED":"SELECT"}</small></div>
      </motion.button>
     </div>;
    })}
@@ -40,8 +40,8 @@ export function PatchGalleries() {
  const personal=usePersonalizationStore(s=>s.selectedPersonalPatchId);
  const academic=usePersonalizationStore(s=>s.selectedAcademicId);
  return <section className="patch-section section-pad" id="parches">
-  <div className="section-intro"><div><p className="eyebrow">04 / PATCH STUDIO</p><h2>MAKE IT<br/><em>YOURS.</em></h2></div><p>Una pieza personal + un emblema académico.</p></div>
-  <LayoutGroup id="iptch-patch-catalog"><PatchRail title="Personal patches" eyebrow="01 / PERSONAL · 10 OPTIONS" items={personalPatches} kind="personal"/><PatchRail title="Academic emblems" eyebrow="02 / ACADEMIC · 09 OPTIONS" items={academicEmblems} kind="academic"/></LayoutGroup>
-  <div className="patch-selection-summary"><div><span className="mono">PERSONAL</span><strong>{personal?"Parche "+personal.slice(-2):"—"}</strong></div><span className="patch-summary-plus">+</span><div><span className="mono">ACADEMIC</span><strong>{academic?"Emblema "+academic.slice(-2):"—"}</strong></div><a className="text-arrow" href="#personaliza">VER EN VARSITY <MoveUpRight size={15}/></a></div>
+  <div className="section-intro"><div><p className="eyebrow">04 / PATCH STUDIO</p><h2>MAKE IT<br/><em>YOURS.</em></h2></div><p>Cada parche académico identifica un bachillerato por su nombre. La oferta 2027 y el arte oficial requieren confirmación institucional.</p></div>
+  <LayoutGroup id="iptch-patch-catalog"><PatchRail title="Personal patches" eyebrow="01 / PERSONAL · 10 OPTIONS" items={personalPatches} kind="personal"/><PatchRail title="Academic emblems" eyebrow="02 / ACADEMIC · 05 PROGRAMMES" items={academicEmblems} kind="academic"/></LayoutGroup>
+  <div className="patch-selection-summary"><div><span className="mono">PERSONAL</span><strong>{personal?"Parche "+personal.slice(-2):"—"}</strong></div><span className="patch-summary-plus">+</span><div><span className="mono">ACADEMIC</span><strong>{academic?"Emblema "+academic.slice(-2):"—"}</strong></div><a className="text-arrow" href="configurador.html">VER EN VARSITY <MoveUpRight size={15}/></a></div>
  </section>;
 }

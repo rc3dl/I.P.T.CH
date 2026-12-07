@@ -6,7 +6,7 @@ import { Check, Maximize2, RotateCcw, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { assetUrl } from "../../data/products";
 import { usePersonalizationStore, type ActiveView, type PreviewMode } from "../../stores/personalization-store";
-import { academicEmblems, personalPatches } from "../../data/patches";
+import { academicEmblems, personalPatches } from "../../data/patches";\nimport { academicPrograms } from "../../data/academicPrograms";
 import { varsitySleevePlacement, varsityDistributionNote } from "../../data/garment-placement";
 
 function VarsityPhoto({view,mode,academic,personal}:{view:ActiveView;mode:PreviewMode;academic:string|null;personal:string|null}) {
@@ -14,7 +14,7 @@ function VarsityPhoto({view,mode,academic,personal}:{view:ActiveView;mode:Previe
  const source=detail?"site_image_002.webp":view==="back"?"site_image_011.webp":"site_image_010.webp";
  const spots=detail?null:varsitySleevePlacement[view];
  const layers=mode==="technical"&&!detail;
- const academicNo=academic?.slice(-2)??"—";
+ const academicNo=academic?academicPrograms.find(item=>"academic-"+item.id===academic)?.shortName??"—":"—";
  const personalNo=personal?.slice(-2)??"—";
  return <div className={"varsity-photo-stage "+(detail?"is-detail":"is-garment")+" view-"+view} data-photo-view={view}>
   <img className="varsity-photo" src={assetUrl(source)} alt={detail?"Collage fotográfico con detalles de la Varsity original":view==="back"?"Fotografía de referencia Varsity posterior":"Fotografía de referencia Varsity frontal"} loading={detail?"lazy":"eager"} decoding="async"/>
@@ -61,10 +61,10 @@ export function VarsityConfigurator() {
    <aside className="configurator-controls">
     <div className="control-heading"><span className="mono">01 / PERSONAL DETAIL</span><span className="pending-state">LOCAL PREVIEW</span></div>
     <label className="form-label" htmlFor="student-name">NOMBRE BORDADO</label><input id="student-name" className="text-input" value={name} onChange={e=>setName(e.target.value)} maxLength={24} placeholder="ESCRIBE TU NOMBRE"/><p className="field-hint">Previsualización tipográfica: <strong>{name.trim()||"TU NOMBRE"}</strong>. No representa un bordado fotográfico.</p>
-    <div className="config-option"><div><span className="mono">02 / LEFT SLEEVE · UPPER</span><h3>Emblema académico</h3><p>Una selección · diseño pendiente.</p></div><div className="option-selection">{academicItem?"N.º "+academicItem.number:"—"}</div></div>
+    <div className="config-option"><div><span className="mono">02 / LEFT SLEEVE · UPPER</span><h3>Emblema académico</h3><p>Una selección · arte pendiente de aprobación.</p></div><div className="option-selection">{academicItem?academicItem.label:"—"}</div></div>
     <div className="config-option"><div><span className="mono">03 / LEFT SLEEVE · LOWER</span><h3>Parche personal</h3><p>Una selección · diseño pendiente.</p></div><div className="option-selection">{personalItem?"N.º "+personalItem.number:"—"}</div></div>
     <div className="config-summary-line"><span>RIGHT SLEEVE</span><strong>Insignia IPTCH fija</strong></div>
-    <div className="config-selection-status"><span><Check size={14}/> {academicItem?"Académico "+academicItem.number:"Académico pendiente"}</span><span><Check size={14}/> {personalItem?"Personal "+personalItem.number:"Personal pendiente"}</span></div>
+    <div className="config-selection-status"><span><Check size={14}/> {academicItem?"Académico · "+academicItem.label:"Académico pendiente"}</span><span><Check size={14}/> {personalItem?"Personal "+personalItem.number:"Personal pendiente"}</span></div>
     <p className="placement-note">{varsityDistributionNote}</p>
     <button className="button-ghost reset-button" onClick={reset}><RotateCcw size={15}/> REINICIAR CONFIGURACIÓN</button><a className="button-gold full-button" href="#mi-kit">VER MI KIT</a>
    </aside>
