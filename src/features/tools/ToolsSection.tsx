@@ -52,6 +52,7 @@ function MyKitSummary() {
           <div><span className="mono">PERSONAL</span><strong>{personal ? "Parche " + personal.number : "Pendiente de elegir"}</strong></div>
           <div><span className="mono">ESTADO</span><strong>{academic && personal && studentName.trim() ? "Configuración completa" : "Configuración parcial"}</strong></div>
         </div>
+        <div className="kit-patch-previews"><div><span className="kit-patch-shape academic">{academic?.slice(-2) ?? "—"}</span><small>ACADÉMICO · {academic ? "PENDIENTE DE ARTE" : "SIN ELEGIR"}</small></div><div><span className="kit-patch-shape personal">{personal?.slice(-2) ?? "—"}</span><small>PERSONAL · {personal ? "PENDIENTE DE ARTE" : "SIN ELEGIR"}</small></div></div>
         <p className="kit-note">Las insignias seleccionadas son marcadores temporales. Los nueve emblemas académicos y los diez parches personales oficiales aún están pendientes de aprobación.</p>
         <div className="kit-actions"><a className="button-gold" href="#personaliza">EDITAR MI VARSITY <ArrowUpRight size={15}/></a><button className="button-ghost" onClick={copySummary}><Copy size={15}/> COPIAR RESUMEN</button></div>
       </div>
@@ -63,6 +64,36 @@ function MyKitSummary() {
       </Toast.Provider>
     </div>
   );
+}
+
+const decisionItems = [
+  { label: "Dirección Collegiate Streetwear", status: "vigente", detail: "Lenguaje universitario, urbano y editorial." },
+  { label: "Paleta cromática", status: "vigente", detail: "Verde institucional, dorado antiguo y crema." },
+  { label: "Tres modelos principales", status: "vigente", detail: "Polo, Varsity y Hoodie como colección base." },
+  { label: "Diseños originales de las prendas", status: "vigente", detail: "Imágenes maestras conservadas como referencias conceptuales." },
+  { label: "Composición textil", status: "por validar", detail: "Pendiente de fichas y swatches identificados de proveedores." },
+  { label: "Prototipos físicos", status: "pendiente", detail: "Se requiere una muestra de cada prenda antes de fabricar." },
+  { label: "Diez parches personales", status: "pendiente", detail: "Faltan los diseños y archivos finales de estudiantes." },
+  { label: "Nueve emblemas académicos", status: "pendiente", detail: "Faltan los nueve recursos oficiales." },
+  { label: "Insignia institucional", status: "referencia", detail: "Archivo original disponible; digitalización para bordado por validar." },
+  { label: "Pruebas de calidad", status: "pendiente", detail: "Encogimiento, lavado, solidez, pilling, costuras y adornos." },
+  { label: "Cotizaciones y precios", status: "pendiente", detail: "No hay precios comerciales confirmados." },
+  { label: "Producción masiva · 1,500 unidades", status: "no aprobado", detail: "No autorizar hasta aprobar muestras y prototipos por escrito." }
+];
+
+function DecisionStatus() {
+  const [filter, setFilter] = useState("todos");
+  const [query, setQuery] = useState("");
+  const filters = ["todos", "vigente", "por validar", "pendiente", "referencia", "no aprobado"];
+  const visible = decisionItems.filter((item) => (filter === "todos" || item.status === filter) && (item.label + " " + item.detail).toLowerCase().includes(query.toLowerCase()));
+  return <div className="decision-tool">
+    <div className="decision-toolbar">
+      <div className="decision-filters">{filters.map((value) => <button key={value} className={filter === value ? "active" : ""} onClick={() => setFilter(value)}>{value}</button>)}</div>
+      <input className="decision-search" aria-label="Buscar estado" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar decisión..."/>
+    </div>
+    <div className="decision-list">{visible.map((item, index) => <div className="decision-row" key={item.label}><span className="mono">{String(index + 1).padStart(2,"0")}</span><div><strong>{item.label}</strong><p>{item.detail}</p></div><span className={"decision-state state-" + item.status.replaceAll(" ","-")}>{item.status}</span></div>)}</div>
+    <p className="tool-footnote">“Vigente” describe una dirección visual seleccionada; no significa que el producto o sus materiales estén aprobados para fabricación.</p>
+  </div>;
 }
 
 function BudgetTool() {
@@ -116,13 +147,13 @@ export function ToolsSection() {
     <section className="tools-section section-pad" id="herramientas">
       <div className="section-intro"><div><p className="eyebrow">06 / THE WORKROOM</p><h2>BUILD IT.<br/><em>PLAN IT.</em></h2></div><p>Herramientas locales para organizar las elecciones, estimar el presupuesto y preparar la validación de muestras. No hay pedidos ni pagos.</p></div>
       <MyKitSummary/>
-      <Tabs.Root defaultValue="budget" className="tools-tabs">
-        <Tabs.List className="tool-tab-list" aria-label="Herramientas de colección">
+      <Tabs.Root defaultValue="status" className="tools-tabs">
+        <Tabs.List className="tool-tab-list" aria-label="Herramientas de colección">\n          <Tabs.Trigger value="status">ESTADO</Tabs.Trigger>
           <Tabs.Trigger value="budget"><Wallet size={15}/> PRESUPUESTO</Tabs.Trigger>
           <Tabs.Trigger value="quality">CALIDAD</Tabs.Trigger>
           <Tabs.Trigger value="compare">COMPARAR</Tabs.Trigger>
         </Tabs.List>
-        <Tabs.Content value="budget" className="tool-tab-panel"><BudgetTool/></Tabs.Content>
+        <Tabs.Content value="status" className="tool-tab-panel"><DecisionStatus/></Tabs.Content>\n        <Tabs.Content value="budget" className="tool-tab-panel"><BudgetTool/></Tabs.Content>
         <Tabs.Content value="quality" className="tool-tab-panel"><QualityTool/></Tabs.Content>
         <Tabs.Content value="compare" className="tool-tab-panel"><ComparisonTool/></Tabs.Content>
       </Tabs.Root>
