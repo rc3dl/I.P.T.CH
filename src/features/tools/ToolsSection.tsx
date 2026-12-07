@@ -1,0 +1,132 @@
+import { useEffect, useMemo, useState } from "react";
+import * as Tabs from "@radix-ui/react-tabs";
+import * as Popover from "@radix-ui/react-popover";
+import * as Toast from "@radix-ui/react-toast";
+import { ArrowUpRight, Check, Copy, Info, RotateCcw, Wallet } from "lucide-react";
+import { motion } from "motion/react";
+import { academicEmblems, personalPatches } from "../../data/patches";
+import { assetUrl } from "../../data/products";
+import { usePersonalizationStore } from "../../stores/personalization-store";
+
+const qualityChecks = [
+  "Composición y gramaje verificados con proveedor",
+  "Muestra piqué 200–220 GSM recibida",
+  "French Terry: muestras 260 / 280 / 300 GSM",
+  "Melton-look y sarga crema recibidos",
+  "Rib 2×2 tricolor aprobado",
+  "Prueba de impresión tonal del jaguar",
+  "Muestra Chenille y Tackle Twill",
+  "Prueba de bordado y appliqué",
+  "Encogimiento y solidez al lavado",
+  "Pilling y resistencia de costuras",
+  "Prototipo físico de cada prenda",
+  "Inspección posterior al lavado",
+  "Aprobación escrita antes de producción masiva"
+];
+
+function MyKitSummary() {
+  const academicId = usePersonalizationStore((state) => state.selectedAcademicId);
+  const personalId = usePersonalizationStore((state) => state.selectedPersonalPatchId);
+  const studentName = usePersonalizationStore((state) => state.studentName);
+  const getSummary = usePersonalizationStore((state) => state.getSummary);
+  const academic = academicEmblems.find((item) => item.id === academicId);
+  const personal = personalPatches.find((item) => item.id === personalId);
+  const [toastOpen, setToastOpen] = useState(false);
+
+  const copySummary = async () => {
+    try {
+      await navigator.clipboard.writeText(getSummary());
+      setToastOpen(true);
+    } catch {
+      setToastOpen(false);
+    }
+  };
+
+  return (
+    <div className="mykit-layout" id="mi-kit">
+      <div className="mykit-thumb"><img src={assetUrl("site_image_002.webp")} alt="Chaqueta Varsity de referencia" loading="lazy"/><span className="mono">PREVIEW / VARSITY 2027</span></div>
+      <div className="mykit-content">
+        <div className="mykit-heading"><div><p className="eyebrow">YOUR LOCAL CONFIGURATION</p><h3>MI KIT<span> / 2027</span></h3></div><span className="local-pill">NO ES UN PEDIDO</span></div>
+        <div className="kit-summary-grid">
+          <div><span className="mono">ESTUDIANTE</span><strong>{studentName.trim() || "Nombre pendiente"}</strong></div>
+          <div><span className="mono">ACADÉMICO</span><strong>{academic ? "Emblema " + academic.number : "Pendiente de elegir"}</strong></div>
+          <div><span className="mono">PERSONAL</span><strong>{personal ? "Parche " + personal.number : "Pendiente de elegir"}</strong></div>
+          <div><span className="mono">ESTADO</span><strong>{academic && personal && studentName.trim() ? "Configuración completa" : "Configuración parcial"}</strong></div>
+        </div>
+        <p className="kit-note">Las insignias seleccionadas son marcadores temporales. Los nueve emblemas académicos y los diez parches personales oficiales aún están pendientes de aprobación.</p>
+        <div className="kit-actions"><a className="button-gold" href="#personaliza">EDITAR MI VARSITY <ArrowUpRight size={15}/></a><button className="button-ghost" onClick={copySummary}><Copy size={15}/> COPIAR RESUMEN</button></div>
+      </div>
+      <Toast.Provider swipeDirection="right">
+        <Toast.Root open={toastOpen} onOpenChange={setToastOpen} className="toast-root">
+          <Toast.Title>Resumen copiado</Toast.Title><Toast.Description>Tu configuración local está en el portapapeles.</Toast.Description>
+        </Toast.Root>
+        <Toast.Viewport className="toast-viewport"/>
+      </Toast.Provider>
+    </div>
+  );
+}
+
+function BudgetTool() {
+  const [students, setStudents] = useState(1500);
+  const [varsity, setVarsity] = useState("");
+  const [hoodie, setHoodie] = useState("");
+  const [polo, setPolo] = useState("");
+  const [extras, setExtras] = useState("");
+  const total = useMemo(() => [varsity, hoodie, polo, extras].reduce((sum, value) => sum + (Number(value) || 0), 0), [varsity, hoodie, polo, extras]);
+  const format = (value: number) => new Intl.NumberFormat("es-PA", { style: "currency", currency: "USD" }).format(value);
+  return <div className="budget-tool">
+    <div className="tool-disclaimer"><Info size={17}/> Introduce estimaciones propias. No son cotizaciones ni precios recibidos de fabricantes.</div>
+    <div className="budget-inputs">
+      <label>ESTUDIANTES<input type="number" min="1" value={students} onChange={(e) => setStudents(Math.max(1, Number(e.target.value) || 1))}/></label>
+      <label>VARSITY · USD<input type="number" min="0" step=".5" value={varsity} onChange={(e) => setVarsity(e.target.value)}/></label>
+      <label>HOODIE · USD<input type="number" min="0" step=".5" value={hoodie} onChange={(e) => setHoodie(e.target.value)}/></label>
+      <label>POLO · USD<input type="number" min="0" step=".5" value={polo} onChange={(e) => setPolo(e.target.value)}/></label>
+      <label>PARCHES / EXTRAS · USD<input type="number" min="0" step=".5" value={extras} onChange={(e) => setExtras(e.target.value)}/></label>
+    </div>
+    <div className="budget-result"><div><span className="mono">TOTAL POR ESTUDIANTE</span><strong>{format(total)}</strong><small>{total <= 100 ? "Dentro del límite de referencia" : "Supera el límite de referencia"}</small></div><div><span className="mono">TOTAL DE LA PROMOCIÓN</span><strong>{format(total * students)}</strong><small>Base editable: {students.toLocaleString("es-PA")} estudiantes</small></div></div>
+    <div className="budget-meter"><span style={{ width: Math.min(total / 100 * 100, 100) + "%" }}/></div>
+    <p className="tool-footnote">Límite de referencia: USD 100 por estudiante para las tres prendas y extras. Margen: {format(100 - total)}.</p>
+  </div>;
+}
+
+function QualityTool() {
+  const [checked, setChecked] = useState<string[]>(() => {
+    try { return JSON.parse(localStorage.getItem("iptch-quality-v2") || "[]") as string[]; } catch { return []; }
+  });
+  useEffect(() => { localStorage.setItem("iptch-quality-v2", JSON.stringify(checked)); }, [checked]);
+  const toggle = (item: string) => setChecked((current) => current.includes(item) ? current.filter((value) => value !== item) : [...current, item]);
+  return <div className="quality-tool">
+    <div className="quality-progress"><strong>{checked.length} / {qualityChecks.length}</strong><span>CONTROLES MARCADOS EN ESTE NAVEGADOR</span><div><i style={{ width: (checked.length / qualityChecks.length * 100) + "%" }}/></div></div>
+    <div className="quality-list">{qualityChecks.map((item) => <label key={item} className={checked.includes(item) ? "done" : ""}><input type="checkbox" checked={checked.includes(item)} onChange={() => toggle(item)}/><span>{item}</span></label>)}</div>
+    <div className="standards-note">Métodos de ensayo de referencia: ISO 5077 (cambios dimensionales), ISO 105-C06 (solidez al lavado), ISO 12945-2 (pilling) e ISO 13934-1 (tracción de tejidos de calada cuando aplique). No se declara cumplimiento sin informes de ensayo.</div>
+  </div>;
+}
+
+function ComparisonTool() {
+  return <div className="comparison-wrap"><table className="comparison-table"><thead><tr><th>DETALLE</th><th>VARSITY</th><th>HOODIE</th><th>POLO</th></tr></thead><tbody>
+    <tr><th>Construcción</th><td>Melton-look + sarga crema</td><td>French Terry loopback</td><td>Piqué</td></tr>
+    <tr><th>Gramaje</th><td>320–360 / 240–280 GSM</td><td>260 / 280 / 300 GSM</td><td>200–220 GSM</td></tr>
+    <tr><th>Decoración</th><td>Chenille, Tackle Twill y bordado</td><td>Appliqué ligero, bordado y cinta</td><td>Jaguar impreso y bordado plano</td></tr>
+    <tr><th>Personalización</th><td>Emblema académico + parche personal + nombre</td><td>Nombre, identidad común</td><td>Identidad común</td></tr>
+    <tr><th>Estado</th><td>Materiales por validar</td><td>Materiales por validar</td><td>Materiales por validar</td></tr>
+  </tbody></table></div>;
+}
+
+export function ToolsSection() {
+  return (
+    <section className="tools-section section-pad" id="herramientas">
+      <div className="section-intro"><div><p className="eyebrow">06 / THE WORKROOM</p><h2>BUILD IT.<br/><em>PLAN IT.</em></h2></div><p>Herramientas locales para organizar las elecciones, estimar el presupuesto y preparar la validación de muestras. No hay pedidos ni pagos.</p></div>
+      <MyKitSummary/>
+      <Tabs.Root defaultValue="budget" className="tools-tabs">
+        <Tabs.List className="tool-tab-list" aria-label="Herramientas de colección">
+          <Tabs.Trigger value="budget"><Wallet size={15}/> PRESUPUESTO</Tabs.Trigger>
+          <Tabs.Trigger value="quality">CALIDAD</Tabs.Trigger>
+          <Tabs.Trigger value="compare">COMPARAR</Tabs.Trigger>
+        </Tabs.List>
+        <Tabs.Content value="budget" className="tool-tab-panel"><BudgetTool/></Tabs.Content>
+        <Tabs.Content value="quality" className="tool-tab-panel"><QualityTool/></Tabs.Content>
+        <Tabs.Content value="compare" className="tool-tab-panel"><ComparisonTool/></Tabs.Content>
+      </Tabs.Root>
+    </section>
+  );
+}
