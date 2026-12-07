@@ -1,0 +1,12 @@
+export type AcademicProgramStatus = "recently-reported" | "historical-unconfirmed" | "officially-confirmed" | "pending-school-confirmation";
+export interface AcademicProgram { id:string; officialName:string; shortName:string; category:"bachillerato"|"perito"; status:AcademicProgramStatus; sourceLabel:string; patchApproval:"approved"|"concept"|"pending"; visible:boolean; historicalNames?:string[] }
+export const academicPrograms:AcademicProgram[] = [
+{id:"electronica",officialName:"Bachiller en Electrónica",shortName:"Electrónica",category:"bachillerato",status:"recently-reported",sourceLabel:"Asamblea Nacional · 04-02-2025",patchApproval:"pending",visible:true},
+{id:"tecnologia-mecanica",officialName:"Bachiller en Tecnología Mecánica",shortName:"Tecnología Mecánica",category:"bachillerato",status:"recently-reported",sourceLabel:"Asamblea Nacional · 04-02-2025",patchApproval:"pending",visible:true},
+{id:"refrigeracion",officialName:"Bachiller en Refrigeración",shortName:"Refrigeración",category:"bachillerato",status:"recently-reported",sourceLabel:"Asamblea Nacional · 04-02-2025",patchApproval:"pending",visible:true},
+{id:"maritimo",officialName:"Bachiller Marítimo",shortName:"Marítimo",category:"bachillerato",status:"recently-reported",sourceLabel:"Asamblea Nacional · 04-02-2025",patchApproval:"pending",visible:true},
+{id:"informatica",officialName:"Bachiller en Informática",shortName:"Informática",category:"bachillerato",status:"pending-school-confirmation",sourceLabel:"Asamblea Nacional 2025 / Decreto Ejecutivo 39 de 2023",patchApproval:"pending",visible:true,historicalNames:["Bachillerato en Tecnología e Informática"]},
+{id:"electricidad",officialName:"Bachiller Industrial en Electricidad",shortName:"Electricidad",category:"bachillerato",status:"historical-unconfirmed",sourceLabel:"Oferta Académica IPTCH · 2017",patchApproval:"pending",visible:false},
+{id:"construccion",officialName:"Bachiller Industrial en Construcción",shortName:"Construcción",category:"bachillerato",status:"historical-unconfirmed",sourceLabel:"Oferta Académica IPTCH · 2017",patchApproval:"pending",visible:false},
+{id:"autotronica",officialName:"Bachiller Industrial en Autotrónica",shortName:"Autotrónica",category:"bachillerato",status:"historical-unconfirmed",sourceLabel:"Oferta Académica IPTCH · 2017",patchApproval:"pending",visible:false}
+];
