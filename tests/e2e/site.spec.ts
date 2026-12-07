@@ -2,5 +2,32 @@ import{expect,test}from"@playwright/test";
 test("home is a short entry point and each section has its own URL",async({page})=>{await page.goto("/");await expect(page.getByRole("heading",{name:/THREE PIECES/i})).toBeVisible();await expect(page.locator("#materiales")).toHaveCount(0);await expect(page.locator("#parches")).toHaveCount(0);for(const p of ["coleccion.html","polo.html","varsity.html","hoodie.html","materiales.html","parches.html","configurador.html","proceso.html","identidad.html","herramientas.html","fabricante.html","transparencia.html","galerias.html"]){const res=await page.request.get(p);expect(res.ok(),p).toBeTruthy();}});
 test("academic patches identify their programme and open its Varsity preview",async({page})=>{await page.goto("parches.html");await expect(page.getByText("Bachiller en Electrónica").first()).toBeVisible();await expect(page.getByText("Bachiller en Tecnología Mecánica").first()).toBeVisible();await expect(page.getByText("Bachiller en Refrigeración").first()).toBeVisible();await expect(page.getByText("Bachiller Marítimo").first()).toBeVisible();await expect(page.getByText("Bachiller en Informática").first()).toBeVisible();await expect(page.getByText(/Asamblea Nacional · 04-02-2025/).first()).toBeVisible();await page.locator('a[href="configurador.html?program=tecnologia-mecanica"]').click();await expect(page).toHaveURL(/configurador.html\?program=tecnologia-mecanica/);await expect(page.getByText("Bachiller en Tecnología Mecánica").first()).toBeVisible();});
 test("configurator keeps the student name and academic choice",async({page})=>{await page.goto("configurador.html");await page.locator("#student-name").fill("ANA IPTCH");await expect(page.locator("#student-name")).toHaveValue("ANA IPTCH");});
+test("patch selections remain available across Front, Back and Sleeve Details",async({page})=>{
+ await page.goto("configurador.html?program=electronica&personal=personal-07");
+ const stage=page.locator(".varsity-technical-stage");
+ await expect(stage).toHaveAttribute("data-active-academic","academic-electronica");
+ await expect(stage).toHaveAttribute("data-active-personal","personal-07");
+ await page.getByRole("tab",{name:"BACK"}).click();
+ await expect(page.getByRole("tab",{name:"BACK"})).toHaveAttribute("aria-selected","true");
+ await page.getByRole("tab",{name:"FRONT"}).click();
+ await expect(stage).toHaveAttribute("data-active-academic","academic-electronica");
+ await expect(stage).toHaveAttribute("data-active-personal","personal-07");
+ await page.getByRole("tab",{name:"SLEEVE DETAILS"}).click();
+ await expect(page.getByRole("tab",{name:"SLEEVE DETAILS"})).toHaveAttribute("aria-selected","true");
+ await page.getByRole("tab",{name:"FRONT"}).click();
+ await expect(stage).toHaveAttribute("data-active-academic","academic-electronica");
+ await expect(stage).toHaveAttribute("data-active-personal","personal-07");
+});
+
+test("reset button restores the configurator defaults",async({page})=>{
+ await page.goto("configurador.html?program=electronica&personal=personal-07");
+ await page.locator("#student-name").fill("ANA IPTCH");
+ await page.getByRole("button",{name:/REINICIAR CONFIGURACIÓN/i}).click();
+ await expect(page.locator("#student-name")).toHaveValue("");
+ await expect(page.locator(".config-option").nth(0)).toContainText("—");
+ await expect(page.locator(".config-option").nth(1)).toContainText("—");
+ await expect(page.getByRole("tab",{name:"FRONT"})).toHaveAttribute("aria-selected","true");
+});
+
 test("gallery clearly explains conceptual status",async({page})=>{await page.goto("galerias.html");await expect(page.getByRole("heading",{name:/ARTE CONCEPTUAL/i})).toBeVisible();await expect(page.getByText(/no representan necesariamente prendas fabricadas/i)).toBeVisible();});
 test("mobile navigation has no horizontal overflow",async({page})=>{await page.setViewportSize({width:390,height:844});await page.goto("/");await page.getByRole("button",{name:"Abrir menú"}).click();await expect(page.getByRole("navigation",{name:"Navegación móvil"})).toBeVisible();await expect(page.locator("body")).toHaveJSProperty("scrollWidth",await page.evaluate(()=>document.documentElement.clientWidth));});
