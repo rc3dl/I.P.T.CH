@@ -8,29 +8,53 @@ import { assetUrl } from "../../data/products";
 import { usePersonalizationStore, type ActiveView, type PreviewMode } from "../../stores/personalization-store";
 import { academicEmblems, personalPatches } from "../../data/patches";
 import { academicPrograms } from "../../data/academicPrograms";
-import { varsitySleevePlacement, varsityDistributionNote } from "../../data/garment-placement";
+import { varsityDistributionNote } from "../../data/garment-placement";
 
+function VarsityTechnicalView({view,academic,personal}:{view:ActiveView;academic:string|null;personal:string|null}) {
+ const academicLabel=academicPrograms.find(item=>"academic-"+item.id===academic)?.shortName??"BACHILLER";
+ const personalLabel=personalPatches.find(item=>item.id===personal)?.label??"CONCEPTO";
+ const front=view==="front";
+ return <div className="varsity-technical-stage">
+  <svg className="varsity-technical-svg" viewBox="0 0 720 650" role="img" aria-label={front?"Vista técnica conceptual frontal de Varsity":"Vista técnica conceptual posterior de Varsity"}>
+   <defs><linearGradient id="v-body" x1="0" x2="1"><stop offset="0" stopColor="#0b2418"/><stop offset=".5" stopColor="#183c29"/><stop offset="1" stopColor="#091c12"/></linearGradient><pattern id="v-stitch" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 0L8 8" stroke="#d7bd83" strokeWidth=".7" opacity=".55"/></pattern></defs>
+   <path d="M270 118L310 88H410L450 118L520 155L595 425L510 454L466 258V548Q360 585 254 548V258L210 454L125 425L200 155Z" fill="url(#v-body)" stroke="#d7c59d" strokeWidth="5"/>
+   <path d="M270 118L200 155L125 425L210 454L254 258Z" fill="#e6dfcf" stroke="#b7a989" strokeWidth="4"/>
+   <path d="M450 118L520 155L595 425L510 454L466 258Z" fill="#e6dfcf" stroke="#b7a989" strokeWidth="4"/>
+   <path d="M254 548Q360 580 466 548L466 574Q360 610 254 574Z" fill="#123c27" stroke="#d2b45e" strokeWidth="5"/>
+   <path d="M254 548Q360 580 466 548" fill="none" stroke="#f1dfbb" strokeWidth="8"/>
+   <path d="M270 118L310 88H410L450 118L424 164H296Z" fill="#153b27" stroke="#d4b45e" strokeWidth="5"/>
+   <path d="M296 164L360 205L424 164" fill="none" stroke="#e8dfca" strokeWidth="8"/>
+   <path d="M360 205V548" stroke="#c8b06c" strokeWidth="5"/>
+   <path d="M350 216V540" stroke="#e8dfca" strokeWidth="2" opacity=".8"/>
+   <path d="M190 405L210 454L228 398" fill="none" stroke="#d2b45e" strokeWidth="8"/>
+   <path d="M530 405L510 454L492 398" fill="none" stroke="#d2b45e" strokeWidth="8"/>
+   <g fill="#c99a37" stroke="#f2dfac" strokeWidth="2">{[250,320,390,460].map(y=><circle key={y} cx="360" cy={y} r="6"/>)}</g>
+   {front?<g>
+    <text x="300" y="266" fill="#f2ead8" fontSize="78" fontFamily="Georgia" fontWeight="bold">I</text>
+    <text x="292" y="293" fill="#e5c36f" fontSize="14" letterSpacing="2">CLASS OF 27</text>
+    <path d="M282 300q-24 12-26 35m26-27q-17 4-20 17m20-9q-8 0-12 8M405 300q24 12 26 35m-26-27q17 4 20 17m-20-9q8 0 12 8" fill="none" stroke="#d9b75e" strokeWidth="3"/>
+    <g transform="translate(405 225)"><rect width="72" height="58" rx="9" fill="#e7dfcf" stroke="#c99a37" strokeWidth="4"/><text x="36" y="23" textAnchor="middle" fontSize="10" fill="#10281b">PERSONAL</text><text x="36" y="39" textAnchor="middle" fontSize="9" fill="#10281b">{personalLabel.slice(0,12)}</text></g>
+    <g transform="translate(142 330)"><rect width="75" height="64" rx="9" fill="#e7dfcf" stroke="#c99a37" strokeWidth="4"/><text x="37" y="24" textAnchor="middle" fontSize="10" fill="#10281b">IPTCH</text><text x="37" y="42" textAnchor="middle" fontSize="8" fill="#10281b">INSTITUCIONAL</text></g>
+    <g transform="translate(503 330)"><rect width="75" height="64" rx="9" fill="#e7dfcf" stroke="#c99a37" strokeWidth="4"/><text x="37" y="23" textAnchor="middle" fontSize="9" fill="#10281b">ACADEMIA</text><text x="37" y="41" textAnchor="middle" fontSize="9" fill="#10281b">{academicLabel.slice(0,12)}</text></g>
+   </g>:<g>
+    <text x="360" y="278" textAnchor="middle" fill="#f2ead8" fontSize="43" fontFamily="Georgia" fontWeight="bold" letterSpacing="2">PROMOCIÓN</text>
+    <text x="360" y="335" textAnchor="middle" fill="#e4bf64" fontSize="68" fontFamily="Georgia" fontWeight="bold">2027</text>
+    <path d="M270 405q-42 20-48 70m48-52q-30 9-36 32m36-12q-15 1-22 15m202-53q42 20 48 70m-48-52q30 9 36 32m-36-12q15 1 22 15" fill="none" stroke="#d9b75e" strokeWidth="4"/>
+   </g>}
+   <g fill="none" stroke="#e9d7aa" strokeWidth="2" opacity=".7"><path d="M204 455L210 474M516 455L510 474M255 578L255 593M465 578L465 593"/></g>
+  </svg>
+  <p className="technical-preview-note">PREVISUALIZACIÓN DE DISTRIBUCIÓN · CONCEPTUAL · PENDIENTE DE MUESTRA FÍSICA Y CONFIRMACIÓN INSTITUCIONAL</p>
+ </div>;
+}
 function VarsityPhoto({view,mode,academic,personal}:{view:ActiveView;mode:PreviewMode;academic:string|null;personal:string|null}) {
  const detail=view==="detail";
  const source=detail?"site_image_002.webp":view==="back"?"site_image_011.webp":"site_image_010.webp";
- const spots=detail?null:varsitySleevePlacement[view];
- const layers=mode==="technical"&&!detail;
- const academicNo=academic?academicPrograms.find(item=>"academic-"+item.id===academic)?.shortName??"—":"—";
- const personalNo=personal?.slice(-2)??"—";
+ if(mode==="technical"&&!detail)return <VarsityTechnicalView view={view} academic={academic} personal={personal}/>;
  return <div className={"varsity-photo-stage "+(detail?"is-detail":"is-garment")+" view-"+view} data-photo-view={view}>
-  <img className="varsity-photo" src={assetUrl(source)} alt={detail?"Collage fotográfico con detalles de la Varsity original":view==="back"?"Fotografía de referencia Varsity posterior":"Fotografía de referencia Varsity frontal"} loading={detail?"lazy":"eager"} decoding="async"/>
-  {layers&&spots&&<>
-   <div className="varsity-layer varsity-patch-layer varsity-patch-academic" style={{left:spots.academic.left+"%",top:spots.academic.top+"%",width:spots.academic.width+"%",height:spots.academic.height+"%"} }>
-    <span>{academicNo}</span><small>ACADEMIC</small>
-   </div>
-   <div className="varsity-layer varsity-patch-layer varsity-patch-personal" style={{left:spots.personal.left+"%",top:spots.personal.top+"%",width:spots.personal.width+"%",height:spots.personal.height+"%"}}>
-    <span>{personalNo}</span><small>PERSONAL</small>
-   </div>
-  </>}
+  <img className="varsity-photo" src={assetUrl(source)} alt={detail?"Collage fotográfico de detalles de diseño Varsity":view==="back"?"Fotografía conceptual de referencia Varsity posterior":"Fotografía conceptual de referencia Varsity frontal"} loading={detail?"lazy":"eager"} decoding="async"/>
   {detail&&<span className="varsity-detail-caption">FRONT · BACK · EMBROIDERY / DESIGN DETAILS</span>}
  </div>;
 }
-
 export function VarsityConfigurator() {
  const view=usePersonalizationStore(s=>s.activeView);
  const setView=usePersonalizationStore(s=>s.setActiveView);

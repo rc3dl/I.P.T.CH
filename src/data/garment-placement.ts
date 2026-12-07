@@ -1,15 +1,8 @@
-export type VarsitySide="wearers-right"|"wearers-left";
-export type RelativePlacement={left:number;top:number;width:number;height:number;side:VarsitySide};
-export const varsitySleevePlacement={
- front:{
-  institutional:{left:5.5,top:29,width:17,height:19,side:"wearers-right"},
-  academic:{left:78,top:25.5,width:16.5,height:15,side:"wearers-left"},
-  personal:{left:79,top:43,width:14.5,height:13,side:"wearers-left"}
- },
- back:{
-  institutional:{left:79,top:29,width:17,height:18,side:"wearers-right"},
-  academic:{left:5.5,top:27,width:16.5,height:15,side:"wearers-left"},
-  personal:{left:6.5,top:44,width:14.5,height:13,side:"wearers-left"}
- }
-} satisfies Record<"front"|"back",Record<"institutional"|"academic"|"personal",RelativePlacement>>;
-export const varsityDistributionNote="Perspectiva de quien viste la prenda: insignia IPTCH fija en manga derecha; emblema académico arriba y parche personal abajo en manga izquierda. La posición visual se invierte entre frente y espalda.";
+export type PatchSlotId="institutional-left-sleeve"|"academic-right-sleeve"|"personal-right-chest";
+export interface PatchSlot{id:PatchSlotId;label:string;view:"front"|"back";status:"Decidido provisional";description:string}
+export const varsityPatchSlots:PatchSlot[]=[
+{id:"institutional-left-sleeve",label:"Insignia institucional",view:"front",status:"Decidido provisional",description:"Manga izquierda; usar únicamente la insignia oficial."},
+{id:"academic-right-sleeve",label:"Parche académico",view:"front",status:"Decidido provisional",description:"Manga derecha; el programa se asocia mediante programId."},
+{id:"personal-right-chest",label:"Parche personal",view:"front",status:"Decidido provisional",description:"Pecho derecho, tamaño pequeño; motivo personal provisional."}
+];
+export const varsityDistributionNote="Distribución provisional: insignia institucional en manga izquierda, parche académico en manga derecha y parche personal pequeño en pecho derecho. Requiere confirmación del instituto y del arte final.";
