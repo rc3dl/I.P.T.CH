@@ -15,6 +15,7 @@ test("the three supplied student lookbook photos are published and load",async({
  for(const [id,file] of [["polo","modelos_polo.png"],["varsity","modelos_varsity.png"],["hoodie","modelos_hoodie.png"]]){
   const photo=page.locator('[data-lookbook="'+id+'"] img');
   await expect(photo).toBeVisible();
+  await photo.scrollIntoViewIfNeeded();
   await expect(photo).toHaveAttribute("src",new RegExp(file.replace(".","\\.")));
   await expect.poll(()=>photo.evaluate((img:HTMLImageElement)=>img.naturalWidth)).toBeGreaterThan(0);
  }
