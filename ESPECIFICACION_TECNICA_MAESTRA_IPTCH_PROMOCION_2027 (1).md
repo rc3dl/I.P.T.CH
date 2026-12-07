@@ -1709,7 +1709,9 @@ Comprobar que:
 
 - seleccionar un material actualiza imagen, nombre y datos;
 - cambiar de prenda actualiza la ficha completa;
-- cambiar frontal/espalda en Varsity modifica la vista técnica;
+- cambiar frontal/espalda/detalle de manga en Varsity conserva las selecciones y actualiza la vista con transición breve;
+- las bases fotográficas limpias solo aceptan capas 2D cuando FRONT, BACK y SLEEVE DETAILS existen y corresponden al mismo modelo;
+- las fotografías conceptuales actuales con adornos incorporados nunca reciben parches superpuestos;
 - seleccionar un parche actualiza la zona asignada;
 - reset devuelve al estado inicial;
 - los badges incluyen texto accesible;
@@ -1998,7 +2000,7 @@ El trabajo no está terminado hasta que se cumpla todo lo siguiente:
 | Polo | No se presenta como piqué de algodón sublimado |
 | Imágenes IA | Todas las visualizaciones conceptuales llevan aviso visible |
 | Material Lab | Las nueve referencias existen, son legibles y tienen estado correcto |
-| Configurador | Vista fotográfica y vista técnica están claramente separadas |
+| Configurador | Vista fotográfica, configurador fotográfico 2D (cuando existan las tres bases limpias) y vista técnica SVG están claramente diferenciados; no hay capas sobre fotos con arte antiguo |
 | Letra Varsity | Se entiende como una I gótica |
 | Parches | Diez motivos personales diferenciados y nueve opciones académicas provisionales |
 | Ubicaciones | Insignia izquierda, parche académico derecha y parche personal pecho derecho, como decisión provisional |
