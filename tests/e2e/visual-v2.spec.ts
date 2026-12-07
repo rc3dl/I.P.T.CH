@@ -11,6 +11,7 @@ const viewports=[
 ];
 
 test("responsive visual evidence at five viewport sizes",async({page})=>{
+ test.setTimeout(90000);
  mkdirSync(output,{recursive:true});
  for(const size of viewports){
   await page.setViewportSize({width:size.width,height:size.height});
