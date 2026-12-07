@@ -169,12 +169,12 @@ footer{border-top:1px solid var(--line);background:#030b06;padding:36px 0}.foote
    const c=$('#g-modelos');$('.section-kicker',c).textContent=$('.section-kicker',c).textContent.replace(/·\s*\d+ IM/,'· '+($$('.g-card',c).length+ok)+' IM')};
    const t=new Image();t.onload=show;t.src=im.getAttribute('src');});
  /* Contadores derivados del contenido real y etiquetas de estado */
- const categories=$('.g-cat');let galleryTotal=0;
+ const categories=$$('.g-cat');let galleryTotal=0;
  categories.forEach(section=>{
-  const count=$('.g-card',section).length+$('.slot',section).length;galleryTotal+=count;
+  const count=$$('.g-card',section).length+$$('.slot',section).length;galleryTotal+=count;
   const heading=$('.section-kicker',section);if(heading)heading.textContent=heading.textContent.replace(/·\s*\d+\s*IMÁGENES/i,'· '+count+' IMÁGENES');
   const chip=$('.g-chips a[href="#'+section.id+'"] b');if(chip)chip.textContent=String(count);
-  $('.g-card',section).forEach(card=>{const caption=$('figcaption',card);if(caption&&!$('.g-status-tag',caption)){const tag=document.createElement('small');tag.className='g-status-tag';tag.textContent='ARCHIVO VISUAL · CONCEPTUAL / REFERENCIA · APROBACIÓN NO CONFIRMADA';caption.append(tag);}});
+  $$('.g-card',section).forEach(card=>{const caption=$('figcaption',card);if(caption&&!$('.g-status-tag',caption)){const tag=document.createElement('small');tag.className='g-status-tag';tag.textContent='ARCHIVO VISUAL · CONCEPTUAL / REFERENCIA · APROBACIÓN NO CONFIRMADA';caption.append(tag);}});
  });
  const heroDescription=$('.g-hero p');if(heroDescription)heroDescription.textContent=heroDescription.textContent.replace(/\d+ piezas/,galleryTotal+' imágenes');
  /* scrollspy de chips */
