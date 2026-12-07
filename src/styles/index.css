@@ -961,3 +961,35 @@ img { max-width: 100%; }
   .material-status-footer { display: grid; grid-template-columns: 1fr; }
   .material-status-footer span { min-width: 0; }
 }
+
+
+/* Patch artwork · bordado conceptual sobre base textil */
+.patch-art-inner {
+  width: 132px;
+  height: 132px;
+  gap: 1px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+.patch-art-academic .patch-art-inner { border-radius: 0; transform: none; }
+.patch-art-inner .patch-symbol {
+  width: 82px;
+  height: 82px;
+  flex: 0 0 82px;
+  overflow: visible;
+  filter: drop-shadow(0 5px 5px rgba(0,0,0,.36));
+}
+.patch-art-academic .patch-art-inner .patch-symbol { width: 82px; height: 82px; }
+.patch-art-inner .patch-number { color: #e8d49d; font-size: 8px; line-height: 1; }
+.patch-art-inner b { max-width: 100%; color: #f4e6c2; font: 700 12px/.95 var(--font-display); text-align: center; }
+.patch-art-inner small { color: #cbb98e; font: 6px/1.1 var(--font-mono); letter-spacing: .035em; }
+.patch-embroidered-mark { filter: drop-shadow(0 1px 0 rgba(0,0,0,.55)); }
+.patch-stitch-line { stroke-linecap: round; }
+@media(max-width:620px) {
+  .patch-art-inner { width: 126px; height: 132px; }
+  .patch-art-inner .patch-symbol,.patch-art-academic .patch-art-inner .patch-symbol { width: 78px; height: 78px; flex-basis: 78px; }
+  .patch-art-inner b { font-size: 11px; }
+  .patch-art-inner small { font-size: 5.5px; }
+}
