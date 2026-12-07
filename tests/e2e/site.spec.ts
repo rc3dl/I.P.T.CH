@@ -41,7 +41,18 @@ test("patch artwork renders textile backing and unique SVG definitions",async({p
 });
 
 test("gallery clearly explains conceptual status",async({page})=>{await page.goto("galerias.html");await expect(page.getByRole("heading",{name:/ARTE CONCEPTUAL/i})).toBeVisible();await expect(page.getByText(/no representan necesariamente prendas fabricadas/i)).toBeVisible();});
-test("mobile navigation has no horizontal overflow",async({page})=>{await page.setViewportSize({width:390,height:844});await page.goto("/");await page.getByRole("button",{name:"Abrir menú"}).click();await expect(page.getByRole("navigation",{name:"Navegación móvil"})).toBeVisible();await expect(page.locator("body")).toHaveJSProperty("scrollWidth",await page.evaluate(()=>document.documentElement.clientWidth));});
+test("mobile navigation has no horizontal overflow",async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto("/");
+ await page.getByRole("button",{name:"Abrir menú"}).click();
+ await expect(page.getByRole("navigation",{name:"Navegación móvil"})).toBeVisible();
+ const diagnostic=await page.evaluate(()=>{
+  const width=document.documentElement.clientWidth;
+  const describe=(el)=>{const r=el.getBoundingClientRect(),s=getComputedStyle(el);return {tag:el.tagName,className:typeof el.className==="string"?el.className:"",id:el.id,left:+r.left.toFixed(2),right:+r.right.toFixed(2),width:+r.width.toFixed(2),position:s.position,transform:s.transform,overflowX:s.overflowX,marginRight:s.marginRight,paddingRight:s.paddingRight};};
+  return {innerWidth,clientWidth:width,htmlScrollWidth:document.documentElement.scrollWidth,bodyScrollWidth:document.body.scrollWidth,html:describe(document.documentElement),body:describe(document.body),bodyInlineStyle:document.body.getAttribute("style"),scrollLocked:document.body.getAttribute("data-scroll-locked"),overflowing:[...document.querySelectorAll("body *")].map(describe).filter(x=>x.right>width+.5||x.left<-.5).sort((a,b)=>b.right-a.right).slice(0,30)};
+ });
+ expect(await page.locator("body").evaluate(el=>el.scrollWidth),JSON.stringify(diagnostic,null,2)).toBe(diagnostic.clientWidth);
+});
 
 test("quality checklist tolerates malformed browser storage and persists valid checks",async({page})=>{
  await page.addInitScript(()=>{if(!sessionStorage.getItem("iptch-quality-seeded")){localStorage.setItem("iptch-quality-v2",JSON.stringify({invalid:true}));sessionStorage.setItem("iptch-quality-seeded","1");}});
