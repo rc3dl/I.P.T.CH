@@ -21,3 +21,5 @@
 - Equipo de promoción: confirmar la ubicación y uso final de los elementos gráficos y el tono digital frente al color físico aprobado.
 - Equipo de desarrollo: terminar la revisión de duplicados por hash, hotlinks externos y métricas de transferencia inicial.
 - Equipo de desarrollo: revisar y archivar capturas reales de Playwright tras una ejecución completa del workflow.
+
+- Equipo de desarrollo / recursos visuales: crear o incorporar tres bases fotográficas conceptuales limpias para el configurador Varsity 2D: FRONT, BACK y SLEEVE DETAILS. Deben ser el mismo modelo de chaqueta y no contener letras, textos, insignias, bordados ni parches. Las imágenes actuales site_image_010.webp, site_image_011.webp, site_image_002.webp y product_varsity_actual.webp no sirven como fondos de capas porque ya contienen arte aplicado.
