@@ -170,13 +170,46 @@ Esta exclusión también significa que el apartado del fabricante no debe conver
 
 La dirección visual debe sentirse como una **campaña editorial de moda universitaria**, con mezcla de heritage collegiate, streetwear juvenil y fotografía de producto. Debe verse cuidada, con personalidad y coherente con el IPTCH.
 
-Referencias de intención visual:
+Referencias de intención visual — tres sitios obligatorios:
 
-- **Atelier Nord:** escala de textiles, fotografías macro, textura, paletas de color, selector de materiales que se siente como una experiencia de moda y no como una tabla de datos.
-- **OUTFIT:** fluidez de movimiento, cambios de estado, continuidad entre escenas y transiciones elegantes.
-- Presentaciones editoriales de prendas: fotografía grande, espacio negativo, tipografía con carácter y composición asimétrica.
+1. **[Atelier Nord · Fashion e-commerce landing page](https://freedesignmd.com/landingpage/atelier-nord)** — referencia principal para el lenguaje editorial y Material Lab.
+   - Tipografía de gran escala y estrecha, titulares que se revelan por letras y conviven con la fotografía.
+   - Lookbook con zoom-parallax que parte de un encuadre cercano y termina en una retícula editorial asimétrica.
+   - Fotografías macro de tejido que permiten leer trama, pliegues, relieve y acabado.
+   - Selector de swatches que cambia el color/material mediante cross-fade sin perder continuidad de luz y textura.
+   - Entradas por reveal y cambios de estado con sensación elástica; las animaciones deben responder a la interacción, no ejecutarse como decoración permanente.
+   - En IPTCH se adapta el masthead, la retícula, el zoom-parallax y el cross-fade de Material Lab. No se copia el carrito, el quick-add de compra ni el lenguaje de tienda.
 
-No copies literalmente esas páginas. Traduce sus principios al lenguaje visual de la promoción.
+2. **[OUTFIT® by ++hellohello](https://outfit.hellohello.is/)** — referencia para la composición de moda y el ritmo visual.
+   - Priorizar fotografía de prendas, imágenes grandes y una galería que construya la experiencia antes que el texto.
+   - Mantener navegación compacta, jerarquía tipográfica clara y copy muy reducido.
+   - Estudiar la continuidad entre imágenes, cambios de escena y comportamiento de navegación en la web viva; trasladar únicamente los movimientos que aporten continuidad y no ralenticen la exploración.
+   - En IPTCH se adapta la sensación editorial limpia y la secuencia visual; se conservan los colores, identidad, navegación y contenido propios del colegio. No se sustituye la barra de navegación ni se copia la marca OUTFIT.
+
+3. **[Salsa Apparel · Custom team uniforms & sublimated sportswear](https://www.salsaapparel.com/)** — referencia funcional para el configurador de prendas.
+   - Flujo guiado y comprensible: selección de categoría/producto, personalización, datos y resultado; mostrar el progreso para que se entienda en qué etapa está el usuario.
+   - Cambios de vista **Front / Back** visibles y directos, con controles separados de la imagen.
+   - Previsualización del diseño mientras se modifican opciones; selección de paneles, colores, nombres, números y logotipos como patrón de interacción, adaptado solo a los elementos que IPTCH permite personalizar.
+   - Diferenciar de forma explícita los renders/ilustraciones de previsualización de las fotografías de trabajos terminados.
+   - En IPTCH se adapta el flujo por pasos y las vistas frontales, posteriores y de detalles de manga. No se copia el giro 3D por arrastre, la cotización, el roster de jugadores, el pago, la tienda ni el proceso de pedido; el configurador IPTCH sigue siendo una simulación local 2D, sin pedidos ni promesas de producción.
+
+### Cómo se combinan las tres referencias
+
+- **Atelier Nord = lenguaje visual, macrotexturas, lookbook y transiciones de Material Lab.**
+- **OUTFIT = composición editorial, fotografía protagonista, ritmo y reducción del texto.**
+- **Salsa Apparel = estructura de interacción del configurador, estados de selección y vistas por cara.**
+
+### Reglas de movimiento que se deben respetar
+
+- Cross-fade al cambiar muestra o producto; no reemplazar instantáneamente una imagen si la continuidad ayuda a comprender el cambio.
+- Reveal tipográfico y de fotografía para abrir escenas; zoom-parallax solo en escenas editoriales de escritorio.
+- Transiciones breves con easing suave y resortes solo para controles o estados activos; nunca hacer que el usuario espere para navegar.
+- La vista Front / Back / Sleeve Details cambia con un fade corto y conserva las selecciones del usuario.
+- No mezclar dos motores para animar la misma propiedad de un elemento. GSAP/ScrollTrigger dirige escenas de scroll; Motion dirige estados y transiciones; CSS resuelve hover/focus.
+- Desactivar scrub, parallax, marquee y desplazamientos no esenciales cuando la preferencia de movimiento reducido está activa.
+- No importar assets, fuentes, CSS o código de esos sitios. Usarlos como referencias de comportamiento y dirección; el contenido visual de IPTCH debe salir de sus recursos propios y estar etiquetado según su estado real.
+
+No copies literalmente esas páginas. Traduce sus principios al lenguaje visual de la promoción, mantén la identidad verde bosque/dorado/crema y no comprometas rendimiento, legibilidad, accesibilidad ni rapidez de navegación.
 
 ## 3.2. Paleta
 
@@ -2637,6 +2670,9 @@ No rehagas la migración tecnológica ni reemplaces componentes estables sin nec
 
 E. ENTREGA Y PRUEBAS
 Entrega mapa de rutas, lista de archivos creados/modificados, dependencias nuevas justificadas, pruebas de cada URL, prueba de carga directa y refresh, revisión responsive, reporte de bundle inicial frente a chunks diferidos y capturas de las páginas principales. No declares que una sección está terminada si contiene placeholders sin etiquetar.
+
+F. APLICAR LAS TRES REFERENCIAS WEB
+Usa Atelier Nord para escala editorial, macrotexturas, swatches, cross-fade y zoom-parallax; OUTFIT para la composición image-first, continuidad y copy mínimo; Salsa Apparel para el flujo de configurador y vistas Front/Back. La adaptación concreta, los elementos que sí se toman y los que se excluyen están detallados en la sección 3.1. No copies sus marcas, fotografías ni código. IPTCH no tendrá giro 3D, carrito, checkout, cotización ni envío de pedidos. Las tres referencias deben verse reflejadas en las decisiones de interfaz y en las pruebas de aceptación, no limitarse a aparecer como enlaces en la documentación.
 ```
 
 ## 33.4. Criterios de aceptación adicionales
