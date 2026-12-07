@@ -19,10 +19,7 @@ function VarsityPhoto({view,mode,academic,personal}:{view:ActiveView;mode:Previe
  return <div className={"varsity-photo-stage "+(detail?"is-detail":"is-garment")+" view-"+view} data-photo-view={view}>
   <img className="varsity-photo" src={assetUrl(source)} alt={detail?"Collage fotográfico con detalles de la Varsity original":view==="back"?"Fotografía de referencia Varsity posterior":"Fotografía de referencia Varsity frontal"} loading={detail?"lazy":"eager"} decoding="async"/>
   {layers&&spots&&<>
-   {view==="back"&&<div className="varsity-layer varsity-institutional-layer" style={{left:spots.institutional.left+"%",top:spots.institutional.top+"%",width:spots.institutional.width+"%",height:spots.institutional.height+"%"}}>
-    <img src={assetUrl("site_image_005.webp")} alt="Referencia de insignia institucional IPTCH" loading="lazy"/><span>IPTCH</span>
-   </div>}
-   <div className="varsity-layer varsity-patch-layer varsity-patch-academic" style={{left:spots.academic.left+"%",top:spots.academic.top+"%",width:spots.academic.width+"%",height:spots.academic.height+"%"}}>
+   <div className="varsity-layer varsity-patch-layer varsity-patch-academic style={{left:spots.academic.left+"%",top:spots.academic.top+"%",width:spots.academic.width+"%",height:spots.academic.height+"%"}}>
     <span>{academicNo}</span><small>ACADEMIC</small>
    </div>
    <div className="varsity-layer varsity-patch-layer varsity-patch-personal" style={{left:spots.personal.left+"%",top:spots.personal.top+"%",width:spots.personal.width+"%",height:spots.personal.height+"%"}}>
@@ -54,7 +51,7 @@ export function VarsityConfigurator() {
      <Tabs.List className="tab-list configurator-tabs" aria-label="Vista de chaqueta"><Tabs.Trigger value="front">FRONT</Tabs.Trigger><Tabs.Trigger value="back">BACK</Tabs.Trigger><Tabs.Trigger value="detail">SLEEVE DETAILS</Tabs.Trigger></Tabs.List>
      <div className="configurator-canvas varsity-photo-canvas"><AnimatePresence mode="wait"><motion.div key={view+mode} className="configurator-art-wrap varsity-photo-wrap" initial={{opacity:0,clipPath:"inset(0 0 100% 0)",scale:1.015}} animate={{opacity:1,clipPath:"inset(0 0 0% 0)",scale:1}} exit={{opacity:0,clipPath:"inset(0 100% 0 0)",scale:.99}} transition={{duration:.34,ease:[.22,1,.36,1]}}><VarsityPhoto view={view} mode={mode} academic={academic} personal={personal}/></motion.div></AnimatePresence>
       {mode==="reference"&&<p className="reference-warning">FOTOGRAFÍA ORIGINAL DE DISEÑO · SIN CAPAS DINÁMICAS</p>}
-      {mode==="technical"&&<p className="reference-warning">{view==="detail"?"DETALLES DE DISEÑO · REFERENCIA FOTOGRÁFICA":"CAPAS DE PREVISUALIZACIÓN · LA FOTO MAESTRA CONSERVA PARCHES ANTIGUOS"}</p>}
+      {mode==="technical"&&<p className="reference-warning">{view==="detail"?"DETALLES DE DISEÑO · REFERENCIA FOTOGRÁFICA":view==="front"?"CAPAS DE PREVISUALIZACIÓN · EL FRENTE CONSERVA ARTE DE MANGA ANTERIOR":"INSIGNIA IPTCH FIJA INTEGRADA EN LA FOTO · SIN DUPLICAR"}</p>}
      </div>
     </Tabs.Root>
     <div className="viewer-bottomline"><span className="mono">PHOTO REFERENCE / FRONT / BACK / DETAIL</span>

@@ -20,6 +20,14 @@ test("Material Lab presents nine selectable textile references",async({page})=>{
  await expect(section.locator(".material-feature-caption h3")).toHaveText("French Terry");
 });
 
+test("the five manufacturing stages use clearly labelled visual references",async({page})=>{
+ await page.goto("/");
+ const process=page.locator("#proceso");
+ await process.scrollIntoViewIfNeeded();
+ await expect(process.locator(".process-step-visual")).toHaveCount(5);
+ await expect(process.locator(".process-visual-note")).toContainText("NO SON REGISTROS");
+});
+
 test("the three supplied student lookbook photos are published and load",async({page})=>{
  await page.goto("/");
  for(const [id,file] of [["polo","modelos_polo.png"],["varsity","modelos_varsity.png"],["hoodie","modelos_hoodie.png"]]){
@@ -81,6 +89,7 @@ test("photo configurator preserves selected patches across front, back and detai
  await config.scrollIntoViewIfNeeded();
  await config.getByRole("tab",{name:"BACK"}).click();
  await expect(config.getByRole("img",{name:/Fotografía de referencia Varsity posterior/i})).toBeVisible();
+ await expect(config.locator(".varsity-institutional-layer")).toHaveCount(0);
  await expect(config.locator(".varsity-patch-academic")).toContainText("02");
  await expect(config.locator(".varsity-patch-personal")).toContainText("03");
  await config.screenshot({path:output+"/1440-configurator-back-selected.jpg",type:"jpeg",quality:84});

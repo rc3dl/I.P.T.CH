@@ -896,3 +896,32 @@ img { max-width: 100%; }
  .material-zoom-dialog { padding:14px; }
  .material-status-footer { display:grid; grid-template-columns:1fr; }
 }
+
+/* Final visual QA refinements */
+.material-section { scroll-margin-top:88px; }
+.hero-brand-char:first-child { position:relative; min-width:.32em; text-align:center; }
+.hero-brand-char:first-child::before,.hero-brand-char:first-child::after { content:""; position:absolute; left:23%; width:54%; height:.045em; background:currentColor; pointer-events:none; }
+.hero-brand-char:first-child::before { top:.015em; }
+.hero-brand-char:first-child::after { bottom:.045em; }
+@media(max-width:760px) {
+ .hero-stamp { top:auto; right:7px; bottom:67px; width:max-content; max-width:calc(100% - 18px); height:auto; min-height:0; padding:7px 9px; white-space:nowrap; }
+}
+
+/* Manufacturing process visual references */
+.process-step { min-height:340px; display:flex; flex-direction:column; align-items:stretch; padding:14px; }
+.process-step-visual { position:relative; width:100%; height:112px; min-height:112px; margin:10px 0 12px; overflow:hidden; border:1px solid rgba(216,174,86,.2); background:#0b2116; }
+.process-step-visual img { display:block; width:100%; height:100%; object-fit:cover; }
+.process-step-visual figcaption { position:absolute; left:0; right:0; bottom:0; padding:6px 7px; color:var(--gold-light); background:linear-gradient(0deg,rgba(3,12,7,.92),rgba(3,12,7,.2)); font:6px var(--font-mono); letter-spacing:.07em; }
+.process-step>svg { margin:0 0 10px; color:var(--gold-light); }
+.process-step h3 { margin:0 0 8px; }
+.process-step details { margin-top:auto; }
+.process-visual-note { max-width:var(--max); margin:14px auto 0; color:#829487; font-size:7px; letter-spacing:.09em; }
+@media(max-width:1023px) {
+ .process-steps { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .process-step { min-height:320px; }
+}
+@media(max-width:620px) {
+ .process-steps { grid-template-columns:1fr; }
+ .process-step { min-height:0; }
+ .process-step-visual { height:165px; min-height:165px; }
+}

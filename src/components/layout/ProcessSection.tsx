@@ -3,14 +3,15 @@ import { ClipboardCheck, Factory, Layers3, Ruler, Scissors } from "lucide-react"
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { assetUrl } from "../../data/products";
 
 gsap.registerPlugin(ScrollTrigger,useGSAP);
 const steps=[
- {no:"01",title:"TEXTILE",detail:"Solicitar swatches identificados; comprobar fibra, GSM, color, tacto y encogimiento.",icon:Layers3},
- {no:"02",title:"PATTERN",detail:"Cerrar tabla de medidas, holguras, tallas, paneles y tolerancias antes del corte.",icon:Ruler},
- {no:"03",title:"DECORATION",detail:"Digitalizar bordados y aprobar muestras de Chenille, Tackle Twill, impresión y parches.",icon:Scissors},
- {no:"04",title:"ASSEMBLY",detail:"Confeccionar paneles, mangas, rib, bolsillos, capucha, forro y accesorios.",icon:Factory},
- {no:"05",title:"QUALITY",detail:"Medir, inspeccionar costuras y decoraciones y repetir controles después del lavado.",icon:ClipboardCheck}
+ {no:"01",title:"TEXTILE",detail:"Solicitar swatches identificados; comprobar fibra, GSM, color, tacto y encogimiento.",image:"material-lab/01-pique-forest-green.avif",alt:"Referencia visual de tejido piqué verde oscuro",visualLabel:"VISUAL TEXTILE REFERENCE",icon:Layers3},
+ {no:"02",title:"PATTERN",detail:"Cerrar tabla de medidas, holguras, tallas, paneles y tolerancias antes del corte.",image:"site_image_002.webp",alt:"Vistas frontal y posterior del diseño Varsity como referencia de silueta",visualLabel:"GARMENT SHAPE / DESIGN REFERENCE",icon:Ruler},
+ {no:"03",title:"DECORATION",detail:"Digitalizar bordados y aprobar muestras de Chenille, Tackle Twill, impresión y parches.",image:"material-lab/05-chenille-green-gold-cream.png",alt:"Referencia visual de aplicación Chenille verde, crema y dorado",visualLabel:"DECORATION / VISUAL REFERENCE",icon:Scissors},
+ {no:"04",title:"ASSEMBLY",detail:"Confeccionar paneles, mangas, rib, bolsillos, capucha, forro y accesorios.",image:"modelos_varsity.png",alt:"Estudiantes vistiendo la Varsity IPTCH como referencia de prenda terminada",visualLabel:"GARMENT IN USE / VISUAL REFERENCE",icon:Factory},
+ {no:"05",title:"QUALITY",detail:"Medir, inspeccionar costuras y decoraciones y repetir controles después del lavado.",image:"material-lab/09-gold-laurel-embroidery.webp",alt:"Detalle de bordado de laurel dorado para inspección visual",visualLabel:"STITCH DETAIL / NOT A TEST RESULT",icon:ClipboardCheck}
 ];
 export function ProcessSection(){
  const root=useRef<HTMLElement>(null);
@@ -21,7 +22,8 @@ export function ProcessSection(){
  },{scope:root});
  return <section className="process-section section-pad" id="proceso" ref={root}>
   <div className="section-intro"><div><p className="eyebrow">07 / FROM CONCEPT TO GARMENT</p><h2>THE MAKING<br/><em>PROCESS.</em></h2></div><p>TEXTILE → PATTERN → DECORATION → ASSEMBLY → QUALITY</p></div>
-  <div className="process-timeline"><div className="process-line" aria-hidden="true"><span className="process-line-progress"/></div><div className="process-steps">{steps.map(step=>{const Icon=step.icon;return <article className="process-step" key={step.no}><span className="mono">{step.no}</span><Icon size={24}/><h3>{step.title}</h3><details><summary>EXPAND</summary><p>{step.detail}</p></details></article>;})}</div></div>
+  <div className="process-timeline"><div className="process-line" aria-hidden="true"><span className="process-line-progress"/></div><div className="process-steps">{steps.map(step=>{const Icon=step.icon;return <article className="process-step" key={step.no}><span className="mono">{step.no}</span><figure className="process-step-visual"><img src={assetUrl(step.image)} alt={step.alt} loading="lazy" decoding="async"/><figcaption>{step.visualLabel}</figcaption></figure><Icon size={24}/><h3>{step.title}</h3><details><summary>EXPAND</summary><p>{step.detail}</p></details></article>;})}</div></div>
+  <p className="process-visual-note mono">IMÁGENES DE REFERENCIA DEL DISEÑO · NO SON REGISTROS DE FABRICACIÓN NI RESULTADOS DE ENSAYO</p>
   <div className="quality-gate"><span className="eyebrow">QUALITY GATE / BEFORE BULK PRODUCTION</span><h3>NO MASS PRODUCTION WITHOUT A PHYSICAL APPROVAL.</h3>
    <div className="quality-categories">
     <details><summary>MATERIALS <span>01</span></summary><p>Comprobar composición declarada, GSM, color, encogimiento y recuperación del rib. Solicitar ficha del proveedor y muestra identificada para cada tejido.</p></details>
