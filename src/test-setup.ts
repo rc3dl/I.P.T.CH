@@ -30,3 +30,15 @@ Object.defineProperty(window, "cancelAnimationFrame", {
   writable: true,
   value: (id: number) => window.clearTimeout(id)
 });
+
+class IntersectionObserverMock {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+  takeRecords() { return []; }
+}
+
+Object.defineProperty(globalThis, "IntersectionObserver", {
+  writable: true,
+  value: IntersectionObserverMock
+});
