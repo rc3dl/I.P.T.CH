@@ -52,7 +52,7 @@ function MyKitSummary() {
           <div><span className="mono">PERSONAL</span><strong>{personal ? "Parche " + personal.number : "Pendiente de elegir"}</strong></div>
           <div><span className="mono">ESTADO</span><strong>{academic && personal && studentName.trim() ? "Configuración completa" : "Configuración parcial"}</strong></div>
         </div>
-        <div className="kit-patch-previews"><div><span className="kit-patch-shape academic">{academic?.slice(-2) ?? "—"}</span><small>ACADÉMICO · {academic ? "PENDIENTE DE ARTE" : "SIN ELEGIR"}</small></div><div><span className="kit-patch-shape personal">{personal?.slice(-2) ?? "—"}</span><small>PERSONAL · {personal ? "PENDIENTE DE ARTE" : "SIN ELEGIR"}</small></div></div>
+        <div className="kit-patch-previews"><div><span className="kit-patch-shape academic">{academic?.number ?? "—"}</span><small>ACADÉMICO · {academic ? "PENDIENTE DE ARTE" : "SIN ELEGIR"}</small></div><div><span className="kit-patch-shape personal">{personal?.number ?? "—"}</span><small>PERSONAL · {personal ? "PENDIENTE DE ARTE" : "SIN ELEGIR"}</small></div></div>
         <p className="kit-note">Las insignias seleccionadas son marcadores temporales. Los nueve emblemas académicos y los diez parches personales oficiales aún están pendientes de aprobación.</p>
         <div className="kit-actions"><a className="button-gold" href="#personaliza">EDITAR MI VARSITY <ArrowUpRight size={15}/></a><button className="button-ghost" onClick={copySummary}><Copy size={15}/> COPIAR RESUMEN</button></div>
       </div>
