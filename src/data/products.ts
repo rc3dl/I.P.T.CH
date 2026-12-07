@@ -31,7 +31,7 @@ export const products: Product[] = [
     image: "site_image_003.webp",
     front: "site_image_008.webp",
     back: "site_image_009.webp",
-    detail: "material-pique-concept.svg",
+    detail: "material-lab/01-pique-forest-green.avif",
     lookbook: "modelos_polo.png",
     material: "Poliéster 100% · interlock o piqué fino para sublimación · 160–220 GSM",
     summary: "Poliéster verde sublimado con jaguar, mangas negras y detalles institucionales bordados.",
@@ -43,15 +43,14 @@ export const products: Product[] = [
     features: [
       "Cuerpo de poliéster 100%, interlock o piqué fino apto para sublimación; tipo y gramaje por confirmar.",
       "Jaguar de gran formato sublimado sobre poliéster; mangas negras con franja dorada, cuello rib rayado verde/dorado y botones dorado antiguo.",
-       
-      "IPTCH y laureles en bordado plano; una insignia institucional fija en manga izquierda. Sin parches personales ni académicos."
+       "Cuello rib rayado verde/dorado, botones dorado antiguo y bordado plano IPTCH/laureles; una insignia institucional fija en manga izquierda."
     ],
     construction: [
       { label: "Composición", value: "Poliéster 100%; interlock o piqué fino compatible con sublimación. Confirmar construcción y gramaje de 160–220 g/m²." },
       { label: "Jaguar", value: "Sublimación de gran formato sobre poliéster. Solicitar strike-off de color, definición y estabilidad tras lavado." },
       { label: "Bordado", value: "Hilo poliéster, relleno tatami, contornos satinados y entretela adecuada. Sin chenille grueso." },
       { label: "Espalda", value: "PROMOCIÓN 2027 dorado mediante aplicación ligera o impresión con contorno definido, sujeto a muestra física." },
-      { label: "Insignia", value: "Una insignia IPTCH fija en manga izquierda. Manga contraria solo conserva diseño tonal. Sin parches personales ni académicos." }
+      { label: "Insignia", value: "Una insignia IPTCH fija en manga izquierda. No añadir parches personales ni académicos al Polo." }
     ]
   },
   {
@@ -64,7 +63,7 @@ export const products: Product[] = [
     image: "site_image_002.webp",
     front: "site_image_010.webp",
     back: "site_image_011.webp",
-    detail: "material-chenille-concept.svg",
+    detail: "material-lab/05-chenille-green-gold-cream.png",
     lookbook: "modelos_varsity.png",
     material: "Melton lana/nylon 80/20 (ref. comercial 24 oz) · mangas PU mate tipo gamuza 0.8 mm",
     summary: "Cuerpo Melton verde, mangas crema mate tipo gamuza, rib tricolor, Chenille y Tackle Twill.",
@@ -77,7 +76,7 @@ export const products: Product[] = [
       "Cuerpo Melton 80% lana / 20% nylon; solicitar gramaje exacto en g/m² y base de medición de la referencia 24 oz.",
       "Mangas PU mate tipo gamuza crema, espesor de referencia 0.8 mm; alternativa a muestrear: Melton crema. No es cuero genuino ni sarga.",
       "I gótica en chenille con borde satinado; CLASS OF 27 y espalda en Tackle Twill / appliqué.",
-      "Manga derecha del estudiante: insignia institucional. Manga izquierda: emblema académico arriba y parche personal abajo."
+      "Insignia institucional en manga izquierda, parche académico en manga derecha y parche personal pequeño en pecho derecho; distribución provisional."
     ],
     construction: [
       { label: "Cuerpo principal", value: "Melton 80% lana / 20% nylon. Solicitar gramaje en g/m² y base de medición de la referencia comercial 24 oz." },
@@ -94,11 +93,11 @@ export const products: Product[] = [
     name: "Hoodie IPTCH",
     englishName: "Pullover hoodie",
     tagline: "Comfort de colección, con detalles que hablan por sí solos.",
-    description: "Hoodie pullover sin cremallera, de cuerpo verde institucional en French Terry loopback sin cepillar. Mantiene exterior de capucha verde e interior dorado ligero, cordones crema con terminales metálicas dorado antiguo, bolsillo canguro con vivo textil dorado, IPTCH en el pecho, insignia institucional en una manga, 2027 vertical en la opuesta, nombre cursivo y PROMOCIÓN 2027 en espalda.",
+    description: "Hoodie pullover sin cremallera, de cuerpo verde institucional en French Terry loopback sin cepillar. Mantiene exterior de capucha verde e interior dorado ligero, cordones crema con terminales metálicas dorado antiguo solo en tallas donde resulte apropiado; omitirlos en tallas infantiles o juveniles por prudencia, bolsillo canguro con vivo textil dorado, IPTCH en el pecho, insignia institucional en una manga, 2027 vertical en la opuesta, nombre cursivo y PROMOCIÓN 2027 en espalda.",
     image: "site_image_004.webp",
     front: "site_image_012.webp",
     back: "site_image_013.webp",
-    detail: "material-french-terry-loopback.svg",
+    detail: "material-lab/02-french-terry-green.webp",
     lookbook: "modelos_hoodie.png",
     material: "French Terry loopback · objetivo 280–300 GSM",
     summary: "French Terry sin cepillar, capucha forrada en dorado y bolsillo con vivo cosido.",

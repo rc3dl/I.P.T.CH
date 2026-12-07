@@ -9,11 +9,11 @@ import { usePersonalizationStore } from "../../stores/personalization-store";
 
 const qualityChecks = [
   "Composición y gramaje verificados con proveedor",
-  "Muestra piqué 200–220 GSM recibida",
+  "Polo: muestra de poliéster sublimable 160–220 GSM recibida",
   "French Terry: muestras 260 / 280 / 300 GSM",
-  "Melton-look y sarga crema recibidos",
+  "Melton lana/nylon y PU mate tipo gamuza crema recibidos",
   "Rib 2×2 tricolor aprobado",
-  "Prueba de impresión tonal del jaguar",
+  "Strike-off de sublimación del jaguar sobre poliéster",
   "Muestra Chenille y Tackle Twill",
   "Prueba de bordado y appliqué",
   "Encogimiento y solidez al lavado",
@@ -54,7 +54,7 @@ function MyKitSummary() {
         </div>
         <div className="kit-patch-previews"><div><span className="kit-patch-shape academic">{academic?.number ?? "—"}</span><small>ACADÉMICO · {academic ? "PENDIENTE DE ARTE" : "SIN ELEGIR"}</small></div><div><span className="kit-patch-shape personal">{personal?.number ?? "—"}</span><small>PERSONAL · {personal ? "PENDIENTE DE ARTE" : "SIN ELEGIR"}</small></div></div>
         <p className="kit-note">Las insignias seleccionadas son marcadores temporales. Los cinco programas académicos visibles proceden de una fuente pública reciente y requieren confirmación del plantel. Los diez motivos personales son conceptos provisionales; su arte final también requiere aprobación.</p>
-        <div className="kit-actions"><a className="button-gold" href="#personaliza">EDITAR MI VARSITY <ArrowUpRight size={15}/></a><button className="button-ghost" onClick={copySummary}><Copy size={15}/> COPIAR RESUMEN</button></div>
+        <div className="kit-actions"><a className="button-gold" href="configurador.html">EDITAR MI VARSITY <ArrowUpRight size={15}/></a><button className="button-ghost" onClick={copySummary}><Copy size={15}/> COPIAR RESUMEN</button></div>
       </div>
       <Toast.Provider swipeDirection="right">
         <Toast.Root open={toastOpen} onOpenChange={setToastOpen} className="toast-root">
@@ -73,8 +73,8 @@ const decisionItems = [
   { label: "Diseños originales de las prendas", status: "vigente", detail: "Imágenes maestras conservadas como referencias conceptuales." },
   { label: "Composición textil", status: "por validar", detail: "Pendiente de fichas y swatches identificados de proveedores." },
   { label: "Prototipos físicos", status: "pendiente", detail: "Se requiere una muestra de cada prenda antes de fabricar." },
-  { label: "Diez parches personales", status: "pendiente", detail: "Faltan los diseños y archivos finales de estudiantes." },
-  { label: "Nueve emblemas académicos", status: "pendiente", detail: "Faltan los nueve recursos oficiales." },
+  { label: "Diez motivos personales", status: "pendiente", detail: "Existen conceptos provisionales; falta aprobar el arte textil final." },
+  { label: "Oferta académica y parches", status: "por validar", detail: "Cinco programas aparecen en fuentes recientes; el plantel debe confirmar oferta 2027 y nombres oficiales." },
   { label: "Insignia institucional", status: "referencia", detail: "Archivo original disponible; digitalización para bordado por validar." },
   { label: "Pruebas de calidad", status: "pendiente", detail: "Encogimiento, lavado, solidez, pilling, costuras y adornos." },
   { label: "Cotizaciones y precios", status: "pendiente", detail: "No hay precios comerciales confirmados." },
@@ -134,9 +134,9 @@ function QualityTool() {
 
 function ComparisonTool() {
   return <div className="comparison-wrap"><table className="comparison-table"><thead><tr><th>DETALLE</th><th>VARSITY</th><th>HOODIE</th><th>POLO</th></tr></thead><tbody>
-    <tr><th>Construcción</th><td>Melton-look + sarga crema</td><td>French Terry loopback</td><td>Piqué</td></tr>
-    <tr><th>Gramaje</th><td>320–360 / 240–280 GSM</td><td>260 / 280 / 300 GSM</td><td>200–220 GSM</td></tr>
-    <tr><th>Decoración</th><td>Chenille, Tackle Twill y bordado</td><td>Appliqué ligero, bordado y cinta</td><td>Jaguar impreso y bordado plano</td></tr>
+    <tr><th>Construcción</th><td>Melton lana/nylon + PU mate tipo gamuza</td><td>French Terry loopback</td><td>Poliéster 100% para sublimación</td></tr>
+    <tr><th>Objetivo</th><td>Melton 80/20; referencia 24 oz sin conversión confirmada · PU 0.8 mm</td><td>280–300 GSM; comparar muestras</td><td>160–220 GSM; ficha pendiente</td></tr>
+    <tr><th>Decoración</th><td>Chenille, bordado plano y Tackle Twill</td><td>Appliqué ligero y bordado</td><td>Jaguar sublimado y bordado plano</td></tr>
     <tr><th>Personalización</th><td>Emblema académico + parche personal + nombre</td><td>Nombre, identidad común</td><td>Identidad común</td></tr>
     <tr><th>Estado</th><td>Materiales por validar</td><td>Materiales por validar</td><td>Materiales por validar</td></tr>
   </tbody></table></div>;
@@ -148,12 +148,14 @@ export function ToolsSection() {
       <div className="section-intro"><div><p className="eyebrow">06 / THE WORKROOM</p><h2>BUILD IT.<br/><em>PLAN IT.</em></h2></div><p>Herramientas locales para organizar las elecciones, estimar el presupuesto y preparar la validación de muestras. No hay pedidos ni pagos.</p></div>
       <MyKitSummary/>
       <Tabs.Root defaultValue="status" className="tools-tabs">
-        <Tabs.List className="tool-tab-list" aria-label="Herramientas de colección">\n          <Tabs.Trigger value="status">ESTADO</Tabs.Trigger>
+        <Tabs.List className="tool-tab-list" aria-label="Herramientas de colección">
+          <Tabs.Trigger value="status">ESTADO</Tabs.Trigger>
           <Tabs.Trigger value="budget"><Wallet size={15}/> PRESUPUESTO</Tabs.Trigger>
           <Tabs.Trigger value="quality">CALIDAD</Tabs.Trigger>
           <Tabs.Trigger value="compare">COMPARAR</Tabs.Trigger>
         </Tabs.List>
-        <Tabs.Content value="status" className="tool-tab-panel"><DecisionStatus/></Tabs.Content>\n        <Tabs.Content value="budget" className="tool-tab-panel"><BudgetTool/></Tabs.Content>
+        <Tabs.Content value="status" className="tool-tab-panel"><DecisionStatus/></Tabs.Content>
+        <Tabs.Content value="budget" className="tool-tab-panel"><BudgetTool/></Tabs.Content>
         <Tabs.Content value="quality" className="tool-tab-panel"><QualityTool/></Tabs.Content>
         <Tabs.Content value="compare" className="tool-tab-panel"><ComparisonTool/></Tabs.Content>
       </Tabs.Root>
