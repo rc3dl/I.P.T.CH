@@ -281,6 +281,17 @@ No conviertas objetivos de desarrollo en características confirmadas. Gramajes,
 13. **No declares éxito anticipado:** un commit no demuestra que compile, que las pruebas pasen ni que Pages esté actualizado.
 14. **Verifica el resultado real:** cuando sea posible ejecuta tests, build, E2E y revisa la web desplegada. Si no puedes ejecutar algo, dilo claramente y deja el paso pendiente.
 
+## 9.1. Clasificación obligatoria de pendientes
+
+Al auditar el proyecto, organiza los hallazgos en cuatro grupos distintos:
+
+1. **Implementación confirmada:** existe evidencia directa de una función o entregable que falta o está incompleto.
+2. **Cola de verificación:** observaciones que podrían ser problemas, pero deben reproducirse en el código/navegador antes de etiquetarlas como errores.
+3. **Documentación y mediciones:** informes que deben actualizarse con datos de un build o prueba real; nunca copiar cifras antiguas como si fueran actuales.
+4. **Confirmaciones externas:** aprobaciones, artes, muestras, fichas, compromisos o archivos que dependen del instituto, equipo de promoción o fabricante.
+
+No conviertas un pendiente externo en un bug de código ni cierres un pendiente sin evidencia. Si una tarea se completa, elimina solo ese punto de la lista activa, registra archivos/cambio/pruebas en `CAMBIOS.md` y conserva los requisitos permanentes. Cuando falte un recurso indispensable, prepara el punto de integración y deja explícita la dependencia; no fabriques un sustituto que parezca oficial.
+
 ## 10. Comandos oficiales
 
 Usa los scripts de `package.json`:
