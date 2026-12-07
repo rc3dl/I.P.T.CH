@@ -786,3 +786,13 @@ img { max-width: 100%; }
 @media(max-width:390px){
  .hero-cinematic .hero-copy h1 .hero-title-lock{font-size:clamp(15px,4.5vw,17px);letter-spacing:.025em}
 }
+
+
+/* Identity grid correction: override the legacy absolute card anchor */
+.identity-block>.identity-art-link{position:relative;inset:auto;display:flex;width:100%;height:100%;flex-direction:column;align-items:stretch}
+.identity-art{display:grid;width:100%;height:clamp(230px,24vw,310px);min-height:230px;flex:0 0 auto;place-items:center;position:relative}
+.identity-mark{display:flex;align-items:center;justify-content:center;flex-direction:column;width:min(66%,220px);height:auto;aspect-ratio:1;margin:auto;opacity:1;visibility:visible;flex:0 0 auto}
+.identity-art>img{display:block;width:auto;max-width:78%;height:auto;max-height:78%;object-fit:contain;opacity:1;visibility:visible}
+.identity-copy{position:relative;z-index:1;min-height:106px;padding:15px 45px 18px 3px}
+.identity-arrow{z-index:2}
+@media(max-width:720px){.identity-art{height:190px;min-height:190px}.identity-mark{width:72%}.identity-copy{min-height:100px;padding:12px 38px 15px 2px}}

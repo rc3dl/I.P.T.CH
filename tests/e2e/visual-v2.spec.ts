@@ -33,6 +33,10 @@ test("responsive visual evidence at five viewport sizes",async({page})=>{
   const el=page.locator(selector).first();
   await el.scrollIntoViewIfNeeded();
   await expect(el).toBeVisible();
+  if(selector==="#identidad"){
+   await expect(el.locator(".identity-mark")).toHaveCount(3);
+   await expect(el.locator(".identity-art > img")).toBeVisible();
+  }
   await page.waitForTimeout(750);
   await el.screenshot({path:output+"/1440-"+name+".jpg",type:"jpeg",quality:82});
  }
