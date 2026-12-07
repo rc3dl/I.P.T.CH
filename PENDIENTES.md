@@ -35,7 +35,6 @@ Revisar cada punto sobre la versión actual, registrar evidencia y corregir solo
 
 ## D. Confirmaciones externas (no son bugs de código)
 
-# Pendientes de confirmación externa
 
 - Instituto: confirmar la oferta académica completa 2026/2027 y los nombres oficiales de cada bachillerato; los programas históricos no se publican como vigentes.
 - Instituto: confirmar si Informática se denomina oficialmente «Bachiller en Informática» o «Bachillerato en Tecnología e Informática».
