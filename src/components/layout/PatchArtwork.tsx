@@ -1,5 +1,3 @@
-import type { JSX } from "react";
-
 type PatchArtworkProps = {
   id: string;
   kind: "personal" | "academic";
