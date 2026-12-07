@@ -9,12 +9,12 @@ describe("personalization store", () => {
 
   it("stores one academic emblem, one personal patch and the student name", () => {
     const store = usePersonalizationStore.getState();
-    store.selectAcademic("academic-03");
+    store.selectAcademic("academic-tecnologia-mecanica");
     store.selectPersonalPatch("personal-07");
     store.setStudentName("ANA DE LEÓN");
 
     const state = usePersonalizationStore.getState();
-    expect(state.selectedAcademicId).toBe("academic-03");
+    expect(state.selectedAcademicId).toBe("academic-tecnologia-mecanica");
     expect(state.selectedPersonalPatchId).toBe("personal-07");
     expect(state.studentName).toBe("ANA DE LEÓN");
   });
@@ -25,7 +25,7 @@ describe("personalization store", () => {
   });
 
   it("resets selections and name", () => {
-    usePersonalizationStore.getState().selectAcademic("academic-01");
+    usePersonalizationStore.getState().selectAcademic("academic-electronica");
     usePersonalizationStore.getState().selectPersonalPatch("personal-01");
     usePersonalizationStore.getState().setStudentName("ESTUDIANTE");
     usePersonalizationStore.getState().resetConfiguration();

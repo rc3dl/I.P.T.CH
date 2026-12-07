@@ -60,7 +60,7 @@ export function HeroSection() {
         <p className="eyebrow hero-kicker"><span className="eyebrow-mark"/> IPTCH · PROMOCIÓN 2027</p>
         <h1 aria-label="IPTCH, Promoción 2027"><span className="hero-brand-word" aria-hidden="true">{["I","P","T","C","H"].map((v,i)=><span className="hero-brand-char" key={v+i}>{v}</span>)}</span><span className="hero-title-lock">PROMOCIÓN <em>2027</em></span></h1>
         <p className="hero-slogan">IPTCH... SOY YO.</p>
-        <div className="hero-actions"><a className="button-gold" href="#coleccion">EXPLORAR COLECCIÓN <MoveUpRight size={15}/></a><a className="button-ghost" href="#personaliza">PERSONALIZAR VARSITY</a></div>
+        <div className="hero-actions"><a className="button-gold" href="coleccion.html">EXPLORAR COLECCIÓN <MoveUpRight size={15}/></a><a className="button-ghost" href="configurador.html">PERSONALIZAR VARSITY</a></div>
         <div className="hero-footnote mono">CULTURA · TRABAJO · PROGRESO</div>
       </div>
       <div className="hero-art">
