@@ -11,8 +11,9 @@ describe("patch galleries", () => {
 
   it("renders ten personal and nine academic pending placeholders", () => {
     render(<PatchGalleries />);
-    expect(screen.getAllByText("Diseño pendiente").length).toBeGreaterThanOrEqual(10);
-    expect(screen.getAllByText(/Emblema académico pendiente/).length).toBe(9);
+    expect(screen.getAllByRole("button", { name: /Elegir parche personal/i })).toHaveLength(10);
+    expect(screen.getAllByRole("button", { name: /Elegir emblema académico/i })).toHaveLength(9);
+    expect(screen.getAllByText("PLACEHOLDER").length).toBe(19);
   });
 
   it("selects one personal patch and one academic emblem in the shared store", () => {
