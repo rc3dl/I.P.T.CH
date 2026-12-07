@@ -6,7 +6,8 @@ import { Check, Maximize2, RotateCcw, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { assetUrl } from "../../data/products";
 import { usePersonalizationStore, type ActiveView, type PreviewMode } from "../../stores/personalization-store";
-import { academicEmblems, personalPatches } from "../../data/patches";\nimport { academicPrograms } from "../../data/academicPrograms";
+import { academicEmblems, personalPatches } from "../../data/patches";
+import { academicPrograms } from "../../data/academicPrograms";
 import { varsitySleevePlacement, varsityDistributionNote } from "../../data/garment-placement";
 
 function VarsityPhoto({view,mode,academic,personal}:{view:ActiveView;mode:PreviewMode;academic:string|null;personal:string|null}) {
