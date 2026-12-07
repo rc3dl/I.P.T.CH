@@ -1,25 +1,57 @@
 # Informe de imágenes y rendimiento
 
+## Evidencia de build
+
+**Workflow #70 · commit ed94305 · 7 de diciembre de 2026**
+
+- `npm run build`: completó correctamente.
+- Directorio `dist/`: **83 MB** en esa ejecución.
+- Esta cifra incluye los recursos copiados para publicación y no representa el peso descargado en la primera visita.
+- La instalación de Chromium/E2E fue cancelada por un push posterior; no se considera evidencia de QA visual completo.
+
+## Chunks medidos por Vite
+
+Tamaño reportado por Vite en el build #70 (KB sin comprimir / gzip):
+
+| Recurso | Tamaño | Gzip |
+|---|---:|---:|
+| main shared JS | 242.91 KB | 77.77 KB |
+| proxy shared JS | 124.85 KB | 40.82 KB |
+| ScrollTrigger | 115.02 KB | 45.65 KB |
+| ToolsSection | 28.78 KB | 9.54 KB |
+| VarsityConfigurator | 29.74 KB | 10.45 KB |
+| ProductSection | 13.04 KB | 4.74 KB |
+| MaterialLab | 12.58 KB | 4.32 KB |
+| PatchGalleries | 10.02 KB | 3.66 KB |
+| ProcessSection | 7.36 KB | 2.82 KB |
+| HeroSection | 6.13 KB | 2.33 KB |
+| IdentityOverview | 2.22 KB | 1.01 KB |
+
+Los módulos de Material Lab, Parches, Configurador, Proceso, Identidad y Herramientas son importaciones diferidas desde rutas separadas. El tamaño total de build no debe interpretarse como descarga inicial.
+
+## Auditoría de galería
+
+- Ocurrencias locales de rutas revisadas: 281.
+- Rutas locales únicas: 275.
+- Referencias faltantes tras corregir las tres extensiones de lookbook: 0.
+- Etiquetas `src`/ `data-full` externas de imágenes en `galerias.html`: 0.
+- Imágenes HTML en el archivo histórico: 142.
+- Las seis ocurrencias repetidas no se consideran seis archivos duplicados; son referencias repetidas y requieren análisis por hash antes de retirar recursos.
+
 ## Cambios realizados
+
+- Se corrigieron tres rutas históricas que solicitaban `modelos_polo.webp`, `modelos_varsity.webp` y `modelos_hoodie.webp`; los recursos reales son PNG.
 - Se conservaron las nueve referencias locales de Material Lab.
-- Se corrigieron las rutas de las tres imágenes lookbook de la galería histórica: los archivos disponibles son PNG, no WebP.
-- La portada carga el Hero y un resumen visual de las tres prendas; Material Lab, Parches, Configurador, Proceso e Identidad se cargan como módulos diferidos en páginas independientes.
-- Se preservó el copiado de la carpeta de assets y .nojekyll durante el build de Vite.
+- Se centralizaron las nueve referencias en `src/data/materials.ts` con producto relacionado, estado y marca de muestra física.
+- Se separó el contenido de las páginas mediante imports diferidos.
+- Se añadieron avisos de estado conceptual/referencia a las tarjetas de la galería.
 
-## Etiquetado y veracidad
-- La galería informa que reúne arte conceptual, renders, mockups y referencias visuales.
-- Cada tarjeta histórica incorpora una nota de estado: archivo visual conceptual/referencia, aprobación no confirmada.
-- Polo: la sublimación requiere poliéster 100%; la composición y gramaje siguen sujetos a ficha y muestra.
-- Varsity: la referencia local de twill no representa el PU mate tipo gamuza especificado para las mangas.
+## No realizado / no medido todavía
 
-## Contadores
-Los totales por categoría y el total del archivo se calculan en navegador a partir de las tarjetas y slots presentes; no se mantiene un total manual separado.
+- No se han convertido imágenes adicionales a WebP/AVIF en esta fase.
+- No se han eliminado duplicados físicos por hash.
+- No se ha completado la auditoría global de hotlinks fuera de la galería histórica.
+- No se midió LCP ni transferencia real de primera carga en un perfil móvil.
+- No se dispone aún de capturas de Playwright de una ejecución final completa.
 
-## Métricas pendientes
-No se declaran tamaños de build, peso de primera carga, LCP, transferencia ni reducciones por compresión hasta que una ejecución de producción complete build y permita medir los chunks. El tamaño del directorio de build no equivale al peso descargado en la primera visita.
-
-## Pendientes
-- Calcular hashes de assets para detectar duplicados reales.
-- Auditar todas las referencias externas y hotlinks.
-- Medir los tres recursos principales del Hero y las imágenes de lookbook en tamaño real.
-- Adjuntar capturas de navegador una vez que Playwright complete las nuevas rutas.
+No se publican porcentajes de ahorro ni cifras de transferencia que no hayan sido medidas.

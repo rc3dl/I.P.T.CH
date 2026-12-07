@@ -1,47 +1,74 @@
 # IPTCH · Promoción 2027
 
-Frontend editorial React para el catálogo de la colección universitaria IPTCH Promoción 2027.
+Experiencia web editorial para la colección conceptual del Instituto Profesional y Técnico de La Chorrera. El catálogo presenta Polo, Varsity y Hoodie, materiales, identidad, parches, proceso y herramientas de revisión.
 
-## Stack
+## Stack actual
 
-- React 19 + TypeScript + Vite (multipágina).
-- Tailwind CSS 4 mediante el plugin oficial de Vite; estilos de marca propios.
-- Motion for React para transiciones y estados visuales.
-- GSAP + ScrollTrigger para la apertura editorial y secuencias de scroll.
-- Zustand + persist para una sola configuración de personalización local.
-- Embla Carousel para lookbook y catálogos de insignias.
-- Radix UI para Dialog, Tabs, Accordion, Select, Popover, Tooltip y Toast; componentes estilizados con la identidad IPTCH.
+- React 19 + TypeScript + Vite 6.
+- Tailwind CSS 4.
+- Motion for React para transiciones y microinteracciones.
+- GSAP + ScrollTrigger para secuencias de scroll.
+- Zustand para la configuración local de Varsity.
+- Embla Carousel para carruseles.
+- Radix UI para controles y diálogos accesibles.
+- Lucide React para iconografía.
 - Vitest + React Testing Library + Playwright.
 
-## Ejecutar localmente
+## Desarrollo y verificación
 
+```bash
 npm install
 npm run dev
-
-La aplicación local usa la base /I.P.T.CH/, igual que GitHub Pages. Abre http://localhost:5173/I.P.T.CH/.
-
-Para crear la compilación y verla localmente:
-
+npm test
 npm run build
 npm run preview
-
-Pruebas:
-
-npm test
 npm run test:e2e
+```
 
-La primera instalación local crea package-lock.json con las versiones directas fijadas en package.json. El workflow de GitHub Actions regenera ese lockfile en el runner antes de npm ci, para que el despliegue no dependa de un lockfile generado por otra máquina.
+Vite utiliza la base `/I.P.T.CH/`, igual que GitHub Pages. En desarrollo, abre la URL que informa Vite bajo esa base. El workflow de Actions ejecuta tests, build, pruebas de navegador y despliegue.
 
-## Páginas
+## Arquitectura de páginas
 
-- index.html → aplicación React principal.
-- galerias.html → archivo histórico original, conservado como segunda entrada HTML de Vite para mantener /I.P.T.CH/galerias.html.
+| Página | Archivo de entrada | Propósito |
+|---|---|---|
+| Inicio | `index.html` | Hero editorial, aviso conceptual y resumen de tres prendas |
+| Colección | `coleccion.html` | Catálogo completo de Polo, Varsity y Hoodie |
+| Polo | `polo.html` | Ficha independiente del Polo |
+| Varsity | `varsity.html` | Ficha independiente de Varsity |
+| Hoodie | `hoodie.html` | Ficha independiente del Hoodie |
+| Materiales | `materiales.html` | Material Lab con nueve referencias |
+| Galería | `galerias.html` | Archivo histórico de renders, lookbook y referencias |
+| Parches | `parches.html` | Diez conceptos personales y programas académicos |
+| Configurador | `configurador.html` | Vista fotográfica de referencia y previsualización técnica 2D |
+| Proceso | `proceso.html` | Etapas de desarrollo y controles de calidad |
+| Identidad | `identidad.html` | Identidad de generación, institucional, académica y personal |
+| Mi Kit y herramientas | `herramientas.html` | Configuración local, estado, presupuesto existente y calidad |
+| Fabricante | `fabricante.html` | Declaraciones públicas de Selmond y verificación pendiente |
+| Transparencia | `transparencia.html` | Límites entre concepto, referencia, muestra y aprobación |
 
-## Recursos y decisiones
+Las páginas usan React y comparten el encabezado. Los módulos de sección se cargan con `React.lazy`/ `Suspense`. `galerias.html` conserva su implementación histórica y su URL directa.
 
-- Se reutilizan los modelos y las referencias originales que ya estaban en assets/.
-- Los nuevos paneles del Material Lab y la vista 2D del configurador son ilustraciones conceptuales, no fotografías de muestras ni prototipos.
-- El configurador Varsity utiliza una ilustración SVG técnica de frente y espalda para mostrar las posiciones desde la perspectiva de quien viste la chaqueta. Las fotos originales siguen disponibles en modo de referencia y no reciben parches superpuestos.
-- No se incluye un visor 3D: no existe un archivo GLB propio ni geometría textil validada de la Varsity. No se finge un modelo 3D mediante rotación de fotografías.
-- Los diez diseños personales y los nueve emblemas académicos se mantienen como placeholders numerados, sin nombres de especialidad ni símbolos inventados.
-- Los materiales y gramajes siguen siendo objetivos de desarrollo pendientes de muestras físicas.
+## Datos centralizados
+
+- `src/data/products.ts`: especificaciones de los tres productos y helper `assetUrl()`.
+- `src/data/materials.ts`: nueve referencias textiles, producto relacionado y estado de referencia.
+- `src/data/academicPrograms.ts`: nombres de programas, fuente y estado de verificación.
+- `src/data/patches.ts`: diez motivos personales provisionales y opciones académicas relacionadas por `programId`.
+- `src/data/garment-placement.ts`: slots y ubicación provisional de parches.
+- `src/stores/personalization-store.ts`: selección de parche, vista y nombre de ejemplo.
+
+El nombre usado para la vista previa no se persiste en localStorage. La configuración se presenta como simulación local, no como pedido.
+
+## Límites de veracidad
+
+- Las fotografías de modelos y renders son referencias conceptuales, no pruebas de prendas fabricadas.
+- Las nueve imágenes de Material Lab son referencias visuales, no muestras físicas aprobadas.
+- La especificación del Polo requiere poliéster 100% para la sublimación; el tipo de punto y el gramaje siguen pendientes de ficha y muestra.
+- El Melton y el PU de las mangas Varsity requieren confirmación física. La referencia comercial de 24 oz no se convierte a g/m² sin confirmar su base de medición.
+- Los cinco programas académicos visibles aparecen en fuentes públicas recientes, pero la oferta 2027 debe confirmarse con el IPTCH.
+- Selmond es un candidato evaluado. Sus cifras y condiciones se atribuyen a su propia web; no son auditorías independientes ni certificaciones verificadas.
+- No existe visor 3D de prendas ni aprobación de producción masiva.
+
+## Preservación
+
+La herramienta de presupuesto existente se conserva dentro de Herramientas. Esta implementación no crea una segunda calculadora, checkout, formulario de pedido ni flujo de pago.

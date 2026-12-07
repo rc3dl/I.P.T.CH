@@ -1,10 +1,54 @@
-# Cambios
-- Separación de la web en páginas HTML independientes.
-- Carga diferida de módulos con React.lazy.
-- Catálogo de bachilleratos trazable centralizado.
-- Se conserva la galería histórica y las herramientas existentes.
+# Registro de cambios · IPTCH Promoción 2027
 
-- Se corrigieron las rutas de las tres fotografías lookbook históricas a sus extensiones PNG reales.
-- Se añadieron contadores de galería calculados desde las tarjetas/slots presentes y etiquetas de archivo conceptual/referencia.
-- Se corrigió la especificación del Polo para sublimación sobre poliéster 100% y la manga Varsity para PU mate tipo gamuza; la referencia de twill queda explícitamente como alternativa, no como manga aprobada.
-- Se incorporaron diez motivos personales distintos como conceptos provisionales y se asociaron los cinco programas académicos visibles con IDs estables.
+## Arquitectura multipágina
+- **Archivos:** `src/app/RouteApp.tsx`, `src/app/PageFrame.tsx`, `src/main.tsx`, entradas HTML y `vite.config.ts`.
+- **Cambio:** Inicio breve y páginas independientes para Colección, Polo, Varsity, Hoodie, Materiales, Parches, Configurador, Proceso, Identidad, Herramientas, Fabricante y Transparencia.
+- **Motivo:** cumplir la nueva arquitectura de la sección 30 sin eliminar `galerias.html`.
+- **Implementación:** rutas por archivo HTML, componentes de página compartidos y módulos cargados bajo demanda con React.lazy/Suspense.
+- **Dependencias:** se reutilizan React, Vite y Radix existentes; no se añadió una librería de routing.
+
+## Navegación y accesibilidad
+- **Archivos:** `src/components/layout/SiteHeader.tsx`, `src/app/PageFrame.tsx`, `src/styles/index.css`.
+- **Cambio:** navegación por páginas reales, enlace para saltar al contenido, estado activo mediante aria-current y menú móvil que cierra al navegar.
+- **Motivo:** la antigua navegación por anclas dejó de corresponder a la estructura multipágina.
+- **Implementación:** enlaces HTML y atributos accesibles; páginas conservan rutas directas y recarga.
+
+## Catálogo académico y parches
+- **Archivos:** `src/data/academicPrograms.ts`, `src/data/patches.ts`, `src/features/personalization/PatchGalleries.tsx`.
+- **Cambio:** cinco bachilleratos nombrados según fuente pública reciente, diez motivos personales diferentes y asociación por IDs estables.
+- **Motivo:** evitar nombres inventados y tarjetas académicas genéricas.
+- **Implementación:** los programas históricos no confirmados quedan ocultos; las tarjetas académicas muestran el nombre completo y estado pendiente; los motivos personales usan iconos diferentes y se etiquetan como conceptos.
+- **Dependencias:** Embla, Motion y Lucide existentes.
+
+## Configurador Varsity
+- **Archivos:** `src/features/personalization/VarsityConfigurator.tsx`, `src/data/garment-placement.ts`.
+- **Cambio:** se separa la fotografía conceptual sin capas de la previsualización técnica SVG 2D.
+- **Motivo:** no superponer parches sobre fotos que ya contienen arte antiguo.
+- **Implementación:** la vista técnica distingue insignia izquierda, parche académico derecho y parche personal en pecho derecho; los enlaces de Parches pasan el programId al configurador.
+- **Límite:** es una distribución conceptual, no un patrón industrial ni una muestra aprobada.
+
+## Productos y materiales
+- **Archivos:** `src/data/products.ts`, `src/data/materials.ts`, `src/components/layout/MaterialLab.tsx`.
+- **Cambio:** Polo definido como poliéster 100% apto para sublimación; Varsity como Melton lana/nylon 80/20 y manga PU mate tipo gamuza de 0.8 mm; nueve referencias textiles centralizadas.
+- **Motivo:** corregir contradicciones con la especificación maestra.
+- **Implementación:** materiales tienen producto asociado y estado de referencia visual; la referencia de twill no se presenta como la manga aprobada; la foto de Chenille con letra S no se presenta como arte final de la I.
+- **Límite:** gramajes, composición y acabados siguen pendientes de ficha y muestra física.
+
+## Galería y recursos
+- **Archivos:** `galerias.html`, `src/components/layout/HeroSection.tsx`.
+- **Cambio:** aviso conceptual visible, etiquetas de estado, contadores derivados del contenido y rutas PNG correctas para los tres modelos históricos.
+- **Motivo:** evitar afirmar que los renders son prendas fabricadas y corregir tres rutas inexistentes WebP.
+- **Implementación:** contadores de categorías calculados desde tarjetas/slots; las imágenes faltantes se enlazan a los PNG que existen en assets.
+- **Verificación de rutas:** se comprobaron 275 referencias locales únicas de la galería; no quedaron referencias rotas entre las 281 ocurrencias revisadas.
+
+## Herramientas, privacidad y fabricante
+- **Archivos:** `src/features/tools/ToolsSection.tsx`, `src/stores/personalization-store.ts`, `src/app/RouteApp.tsx`.
+- **Cambio:** checklist y comparación alineados con las especificaciones; el nombre de ejemplo no se guarda en localStorage; se explican las declaraciones de Selmond como no verificadas.
+- **Motivo:** proteger el dato de ejemplo y evitar cifras presentadas como hechos auditados.
+- **Preservación:** la herramienta de presupuesto preexistente se mantiene; no se crea una segunda.
+
+## Pruebas registradas
+- Vitest/Testing Library: 5 tests anteriores pasaron en workflow #62; el nuevo test de catálogo y referencias se incorporó después.
+- Build TypeScript + Vite: completó correctamente en workflow #70 (commit `ed94305`); esa ejecución se canceló durante la instalación de Chromium antes de E2E y despliegue.
+- Workflow #77: unit tests pasaron; build fue cancelado por un push posterior.
+- El estado del workflow más reciente debe revisarse antes de declarar QA final; no se afirma aquí que Playwright ni el despliegue de la última revisión estén completados.
