@@ -813,25 +813,45 @@ No lo conviertas en un editor industrial complejo. No añadas barras laterales c
 
 ## 9.2. Modos de visualización
 
-Mantén dos modos diferenciados:
+Mantén diferenciadas la referencia completa, la configuración fotográfica 2D y la vista técnica:
 
-### A. Referencia fotográfica
+### A. Referencia fotográfica actual
 
-- Usa la fotografía/render vigente de la Varsity.
+- Usa las fotografías/renders completos que ya existen solo como referencia conceptual.
 - Conserva el tamaño y proporción natural de la imagen.
 - No superpongas parches artificiales sobre una fotografía que ya contiene ilustraciones o decoraciones antiguas.
-- Etiqueta el modo como **Visualización conceptual IA**.
-- Si la foto muestra un emblema o una manga anterior que no coincide con la especificación vigente, identifícala como referencia no definitiva o reemplázala por un render actualizado.
+- Etiqueta el modo como **Visualización conceptual IA · referencia no definitiva** cuando el contenido gráfico no esté validado.
+- Si la foto muestra un emblema, una letra, una manga o un arte anterior que no coincide con la especificación vigente, mantén el aviso de referencia no definitiva.
 
-### B. Vista técnica 2D
+### B. Configurador fotográfico 2D — requisito de Visual Experience 2.1
 
-- Utiliza la ilustración vectorial técnica de frente y espalda ya disponible.
+Cuando existan bases limpias y coherentes, el configurador debe mostrar la prenda como fotografía conceptual 2D y permitir cambiar las capas seleccionables sin simular 3D.
+
+Se necesitan tres recursos base independientes:
+
+1. **FRONT:** chaqueta completa de frente, sin letras, textos, insignias, números, bordados ni parches incorporados.
+2. **BACK:** chaqueta completa desde atrás, igualmente limpia y sin arte aplicado.
+3. **SLEEVE DETAILS:** fotografía de detalle de mangas y zonas de aplicación, sin insignias ni bordados preexistentes.
+
+Las tres imágenes deben representar el mismo modelo de chaqueta: proporciones, materiales, iluminación, escala, fondo y ángulo coherentes. Deben conservar espacio visible alrededor de la prenda y suficiente detalle para distinguir cuerpo, mangas, cuello, puños y rib.
+
+Las capas de letras, textos, insignias y parches se ubican sobre esas bases mediante coordenadas normalizadas (porcentaje del ancho/alto o un mapa de anclajes único). Los elementos deben mantener su posición y proporción en escritorio y móvil. Cambiar Front / Back / Sleeve Details debe usar un cross-fade corto y conservar las selecciones; las capas solo aparecen en la vista donde corresponden.
+
+Cada base se etiqueta como **Base fotográfica conceptual IA · no es muestra física**. Cada arte superpuesto mantiene su propio estado: conceptual, pendiente o aprobado. La fotografía limpia no convierte un parche conceptual en uno aprobado.
+
+**No uses como base limpia** los archivos actuales `site_image_010.webp`, `site_image_011.webp`, `site_image_002.webp` ni `product_varsity_actual.webp`: ya contienen letras, textos, parches, bordados o composiciones de detalle. Tampoco elimines los adornos mediante máscaras o recortes que dañen la textura del tejido. Se deben incorporar recursos limpios creados para esta finalidad y revisados visualmente.
+
+Si todavía no están disponibles las tres bases limpias, conserva la referencia fotográfica sin capas y la vista técnica SVG 2D como alternativas separadas. No presentes el SVG como fotografía ni bloquees el resto del configurador.
+
+### C. Vista técnica 2D
+
+- Conserva la ilustración vectorial técnica de frente y espalda como vista esquemática complementaria.
 - Las zonas de aplicación de parches deben estar claramente separadas.
 - Los parches se muestran como elementos gráficos diferenciados, no como simples rectángulos numerados.
 - La vista debe actualizarse desde la configuración central y reflejar la ubicación seleccionada.
-- Etiqueta la vista como **Previsualización de distribución · pendiente de muestra física**.
+- Etiqueta la vista como **Previsualización de distribución · conceptual · pendiente de muestra física**.
 
-No elimines un aviso de inconsistencia mientras el arte incorrecto siga visible en el modo fotográfico. Primero corrige el recurso y después quita el aviso.
+No elimines un aviso de inconsistencia mientras el arte incorrecto siga visible en el modo fotográfico. Primero incorpora y verifica el recurso correcto y después actualiza el aviso.
 
 ## 9.3. Elementos y ubicaciones
 
@@ -2030,7 +2050,7 @@ MATERIAL LAB
 Conserva las nueve imágenes locales y su asignación semántica. Rediseña el panel para que el material seleccionado sea grande y legible. No utilices la imagen de chenille con una S como letra final I. No confundas Single Jersey con piqué ni French Terry con fleece. Las imágenes son referencias visuales, salvo que el proyecto registre una muestra física validada.
 
 CONFIGURADOR
-Separa claramente la foto de referencia IA de la vista técnica SVG 2D. No superpongas parches sobre una fotografía con arte antiguo. Construye la previsualización de las posiciones en SVG y sincronízala con el store existente. No simules 3D rotando fotografías.
+Separa la referencia fotográfica actual de la vista técnica SVG 2D. No superpongas parches sobre una fotografía con arte antiguo. Para la experiencia fotográfica 2D de Visual Experience 2.1, incorpora solo cuando existan las tres bases limpias FRONT, BACK y SLEEVE DETAILS definidas en 9.2.B; ubica las capas con coordenadas normalizadas y sincronízalas con el store existente. Mientras falten esas bases, conserva la vista de referencia sin capas y el SVG técnico como alternativas. No simules 3D rotando fotografías.
 
 PARCHES
 Mantén nueve opciones académicas provisionales llamadas Bachillerato 1–9. Construye diez motivos personales distintos: laurel, estrella, engranaje, libro, átomo, llave inglesa, rueda alada, martillo, compás y antorcha. Identifícalos como conceptos provisionales, no como diseños oficiales.
