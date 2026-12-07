@@ -60,3 +60,6 @@
 
 - Workflow #80 (commit ee99d99): unit tests, build, E2E, subida de capturas, configuración de Pages, subida del build y despliegue completados correctamente.
 - Se centralizaron las fuentes académicas e industriales en `src/data/sources.ts`; se conservan cuatro peritos históricos ocultos y separados de los bachilleratos.
+
+- Las tarjetas académicas muestran el sourceLabel y distinguen la mención en fuente pública de la confirmación pendiente de oferta 2027; el configurador conserva la misma advertencia al recibir un programId.
+- Workflow #82 (commit 3be6f9a): unit tests, build, Playwright E2E, capturas visuales y despliegue a GitHub Pages completados correctamente.
