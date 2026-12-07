@@ -44,7 +44,7 @@ test("gallery clearly explains conceptual status",async({page})=>{await page.got
 test("mobile navigation has no horizontal overflow",async({page})=>{await page.setViewportSize({width:390,height:844});await page.goto("/");await page.getByRole("button",{name:"Abrir menú"}).click();await expect(page.getByRole("navigation",{name:"Navegación móvil"})).toBeVisible();await expect(page.locator("body")).toHaveJSProperty("scrollWidth",await page.evaluate(()=>document.documentElement.clientWidth));});
 
 test("quality checklist tolerates malformed browser storage and persists valid checks",async({page})=>{
- await page.addInitScript(()=>localStorage.setItem("iptch-quality-v2",JSON.stringify({invalid:true})));
+ await page.addInitScript(()=>{if(!sessionStorage.getItem("iptch-quality-seeded")){localStorage.setItem("iptch-quality-v2",JSON.stringify({invalid:true}));sessionStorage.setItem("iptch-quality-seeded","1");}});
  await page.goto("herramientas.html");
  await page.getByRole("tab",{name:"CALIDAD"}).click();
  await expect(page.getByText("0 / 13")).toBeVisible();

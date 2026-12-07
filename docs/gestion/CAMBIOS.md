@@ -98,3 +98,10 @@
 - Se reorganizó documentación en `docs/gestion/`, `docs/tecnico/`, `docs/especificaciones/` y `docs/referencias/`; se añadió `docs/README.md`.
 - Los HTML de entrada y configuración permanecen en raíz porque Vite los usa como entradas multi-page. No se movieron recursos usados por el código.
 - **Límite:** es la primera pasada del sistema visual; falta revisar página por página y validar la referencia con capturas reales. No se sustituyeron fotografías ni se inventaron nuevos diseños de prendas.
+
+
+## Diagnóstico de interrupción y continuación visual · 7 de diciembre de 2026
+- **Workflow #116 (commit `c5c9270`):** Vitest y build de producción pasaron; Playwright ejecutó 14 pruebas y 13 pasaron. La única falla fue el test del checklist de calidad: el propio `addInitScript` volvía a escribir el almacenamiento malformado en cada recarga, borrando la selección válida antes de verificar persistencia. Se corrigió el test para sembrar el dato inválido una sola vez por sesión; no se cambió el comportamiento de almacenamiento de la herramienta.
+- **Dirección visual:** se tomó como guía la referencia aportada, archivada en `docs/referencias/direccion-visual-promocion-2027.webp`. Se añadió al Inicio una franja editorial marfil con tres accesos fotográficos a Material Lab, Parches y Configurador, usando recursos locales ya existentes y textos breves. La novena referencia textil (bordado de laurel dorado) se reutiliza desde `assets/material-lab/09-gold-laurel-embroidery.webp`; no se crea otra copia.
+- **Alcance:** se conserva el hero, el carrusel, la navegación, las páginas multipágina y las herramientas existentes. El nuevo bloque se adapta a móvil en composición horizontal imagen/texto y respeta `prefers-reduced-motion`.
+- **Verificación pendiente:** ejecutar nuevamente Playwright y confirmar el workflow completo antes de afirmar que GitHub Pages se publicó.
