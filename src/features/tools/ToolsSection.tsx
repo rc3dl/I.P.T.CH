@@ -102,12 +102,18 @@ function BudgetTool() {
   const [hoodie, setHoodie] = useState("");
   const [polo, setPolo] = useState("");
   const [extras, setExtras] = useState("");
-  const total = useMemo(() => [varsity, hoodie, polo, extras].reduce((sum, value) => sum + (Number(value) || 0), 0), [varsity, hoodie, polo, extras]);
+  const total = useMemo(() => {
+    const amount = (value: string) => {
+      const parsed = Number(value);
+      return Number.isFinite(parsed) ? Math.max(0, parsed) : 0;
+    };
+    return Math.round(([varsity, hoodie, polo, extras].reduce((sum, value) => sum + amount(value), 0) + Number.EPSILON) * 100) / 100;
+  }, [varsity, hoodie, polo, extras]);
   const format = (value: number) => new Intl.NumberFormat("es-PA", { style: "currency", currency: "USD" }).format(value);
   return <div className="budget-tool">
     <div className="tool-disclaimer"><Info size={17}/> Introduce estimaciones propias. No son cotizaciones ni precios recibidos de fabricantes.<Popover.Root><Popover.Trigger asChild><button className="popover-trigger" aria-label="Información del presupuesto">?</button></Popover.Trigger><Popover.Portal><Popover.Content className="popover-content" side="bottom" align="end"><strong>Referencia de presupuesto</strong><p>El límite de USD 100 es una referencia del proyecto para las tres prendas juntas. Introduce importes cuando recibas cotizaciones formales.</p><Popover.Arrow className="tooltip-arrow"/></Popover.Content></Popover.Portal></Popover.Root></div>
     <div className="budget-inputs">
-      <label>ESTUDIANTES<input type="number" min="1" value={students} onChange={(e) => setStudents(Math.max(1, Number(e.target.value) || 1))}/></label>
+      <label>ESTUDIANTES<input type="number" min="1" value={students} onChange={(e) => setStudents(Math.max(1, Math.floor(Number(e.target.value) || 1)))}/></label>
       <label>VARSITY · USD<input type="number" min="0" step=".5" value={varsity} onChange={(e) => setVarsity(e.target.value)}/></label>
       <label>HOODIE · USD<input type="number" min="0" step=".5" value={hoodie} onChange={(e) => setHoodie(e.target.value)}/></label>
       <label>POLO · USD<input type="number" min="0" step=".5" value={polo} onChange={(e) => setPolo(e.target.value)}/></label>
@@ -121,9 +127,18 @@ function BudgetTool() {
 
 function QualityTool() {
   const [checked, setChecked] = useState<string[]>(() => {
-    try { return JSON.parse(localStorage.getItem("iptch-quality-v2") || "[]") as string[]; } catch { return []; }
+    try {
+      const saved: unknown = JSON.parse(localStorage.getItem("iptch-quality-v2") || "[]");
+      if (!Array.isArray(saved)) return [];
+      return [...new Set(saved.filter((item): item is string => typeof item === "string" && qualityChecks.includes(item)))];
+    } catch {
+      return [];
+    }
   });
-  useEffect(() => { localStorage.setItem("iptch-quality-v2", JSON.stringify(checked)); }, [checked]);
+  useEffect(() => {
+    try { localStorage.setItem("iptch-quality-v2", JSON.stringify(checked)); }
+    catch { /* El checklist sigue funcionando aunque el navegador bloquee el almacenamiento. */ }
+  }, [checked]);
   const toggle = (item: string) => setChecked((current) => current.includes(item) ? current.filter((value) => value !== item) : [...current, item]);
   return <div className="quality-tool">
     <div className="quality-progress"><strong>{checked.length} / {qualityChecks.length}</strong><span>CONTROLES MARCADOS EN ESTE NAVEGADOR</span><div><i style={{ width: (checked.length / qualityChecks.length * 100) + "%" }}/></div></div>
