@@ -88,7 +88,7 @@ export function VarsityConfigurator() {
    </div>
    <aside className="configurator-controls">
     <div className="control-heading"><span className="mono">01 / PERSONAL DETAIL</span><span className="pending-state">LOCAL PREVIEW</span></div>
-    <label className="form-label" htmlFor="student-name">NOMBRE BORDADO</label><input id="student-name" className="text-input" value={name} onChange={e=>setName(e.target.value)} maxLength={24} placeholder="ESCRIBE TU NOMBRE"/><p className="field-hint">Previsualización tipográfica: <strong>{name.trim()||"TU NOMBRE"}</strong>. No representa un bordado fotográfico.</p>
+    <label className="form-label" htmlFor="student-name">NOMBRE BORDADO</label><input id="student-name" className="text-input" value={name} onChange={e=>setName(e.target.value)} maxLength={24} placeholder="Nombre Apellido"/><p className="field-hint">Previsualización tipográfica: <strong>{name.trim()||"TU NOMBRE"}</strong>. No representa un bordado fotográfico.</p>
     <div className="config-option"><div><span className="mono">02 / RIGHT SLEEVE</span><h3>Emblema académico</h3><p>Una selección · arte pendiente de aprobación.</p></div><div className="option-selection">{academicItem?academicItem.label:"—"}</div></div>
     <div className="config-option"><div><span className="mono">03 / RIGHT CHEST</span><h3>Parche personal</h3><p>Una selección · diseño pendiente.</p></div><div className="option-selection">{personalItem?personalItem.label:"—"}</div></div>
     <div className="config-summary-line"><span>LEFT SLEEVE</span><strong>Insignia IPTCH fija</strong></div>

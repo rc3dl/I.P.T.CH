@@ -50,7 +50,7 @@ function MyKitSummary() {
           <div><span className="mono">ESTUDIANTE</span><strong>{studentName.trim() || "Nombre pendiente"}</strong></div>
           <div><span className="mono">ACADÉMICO</span><strong>{academic ? academic.label : "Pendiente de elegir"}</strong></div>
           <div><span className="mono">PERSONAL</span><strong>{personal ? personal.label : "Pendiente de elegir"}</strong></div>
-          <div><span className="mono">ESTADO</span><strong>{academic && personal && studentName.trim() ? "Configuración completa" : "Configuración parcial"}</strong></div>
+          <div><span className="mono">ESTADO</span><strong>{academic && personal && studentName.trim() ? "Selección completa · vista previa" : "Selección parcial"}</strong></div>
         </div>
         <div className="kit-patch-previews"><div><span className="kit-patch-shape academic">{academic?.number ?? "—"}</span><small>ACADÉMICO · {academic ? "PENDIENTE DE ARTE" : "SIN ELEGIR"}</small></div><div><span className="kit-patch-shape personal">{personal?.number ?? "—"}</span><small>PERSONAL · {personal ? "PENDIENTE DE ARTE" : "SIN ELEGIR"}</small></div></div>
         <p className="kit-note">Las insignias seleccionadas son marcadores temporales. Los cinco programas académicos visibles proceden de una fuente pública reciente y requieren confirmación del plantel. Los diez motivos personales son conceptos provisionales; su arte final también requiere aprobación.</p>
@@ -68,7 +68,7 @@ function MyKitSummary() {
 
 const decisionItems = [
   { label: "Dirección Collegiate Streetwear", status: "vigente", detail: "Lenguaje universitario, urbano y editorial." },
-  { label: "Paleta cromática", status: "vigente", detail: "Verde institucional, dorado antiguo y crema." },
+  { label: "Paleta cromática", status: "por validar", detail: "Dirección digital verde, dorado antiguo y crema; tonos físicos pendientes de lab dip." },
   { label: "Tres modelos principales", status: "vigente", detail: "Polo, Varsity y Hoodie como colección base." },
   { label: "Diseños originales de las prendas", status: "vigente", detail: "Imágenes maestras conservadas como referencias conceptuales." },
   { label: "Composición textil", status: "por validar", detail: "Pendiente de fichas y swatches identificados de proveedores." },
@@ -146,7 +146,7 @@ export function ToolsSection() {
   return (
     <section className="tools-section section-pad" id="herramientas">
       <div className="section-intro"><div><p className="eyebrow">06 / THE WORKROOM</p><h2>BUILD IT.<br/><em>PLAN IT.</em></h2></div><p>Herramientas locales para organizar las elecciones, estimar el presupuesto y preparar la validación de muestras. No hay pedidos ni pagos.</p></div>
-      <MyKitSummary/>
+      <MyKitSummary/><p className="tool-footnote size-guide-note">GUÍA DE TALLAS: medidas oficiales pendientes de la hoja graduada del fabricante. No se publica una tabla de medidas hasta recibir y validar ese documento.</p>
       <Tabs.Root defaultValue="status" className="tools-tabs">
         <Tabs.List className="tool-tab-list" aria-label="Herramientas de colección">
           <Tabs.Trigger value="status">ESTADO</Tabs.Trigger>

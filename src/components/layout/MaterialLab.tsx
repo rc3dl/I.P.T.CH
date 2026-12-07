@@ -178,7 +178,7 @@ export function MaterialLab() {
       </div>
 
       <div className="material-status-footer">
-        <span><i/> VISUAL TEXTILE REFERENCE</span>
+        <span><i/> {active.status==="visual-reference"?"REFERENCIA VISUAL":active.status==="physical-sample-pending"?"MUESTRA FÍSICA PENDIENTE":"MUESTRA APROBADA"}</span>
         <span>PHYSICAL SAMPLE REQUEST / PENDING</span>
         <span>PRODUCTION APPROVAL / NOT APPROVED</span>
       </div>
