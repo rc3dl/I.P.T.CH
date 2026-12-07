@@ -19,16 +19,15 @@ function VarsityPhoto({view,mode,name,academic,personal}:{view:ActiveView;mode:P
  return <div className={"varsity-photo-stage "+(detail?"is-detail":"is-garment")+" view-"+view} data-photo-view={view}>
   <img className="varsity-photo" src={assetUrl(source)} alt={detail?"Collage fotográfico con detalles de la Varsity original":view==="back"?"Fotografía de referencia Varsity posterior":"Fotografía de referencia Varsity frontal"} loading={detail?"lazy":"eager"} decoding="async"/>
   {layers&&spots&&<>
-   <div className="varsity-layer varsity-institutional-layer" style={{left:spots.institutional.left+"%",top:spots.institutional.top+"%",width:spots.institutional.width+"%",height:spots.institutional.height+"%"}}>
+   {view==="back"&&<div className="varsity-layer varsity-institutional-layer" style={{left:spots.institutional.left+"%",top:spots.institutional.top+"%",width:spots.institutional.width+"%",height:spots.institutional.height+"%"}}>
     <img src={assetUrl("site_image_005.webp")} alt="Referencia de insignia institucional IPTCH" loading="lazy"/><span>IPTCH</span>
-   </div>
+   </div>}
    <div className="varsity-layer varsity-patch-layer varsity-patch-academic" style={{left:spots.academic.left+"%",top:spots.academic.top+"%",width:spots.academic.width+"%",height:spots.academic.height+"%"}}>
     <span>{academicNo}</span><small>ACADEMIC</small>
    </div>
    <div className="varsity-layer varsity-patch-layer varsity-patch-personal" style={{left:spots.personal.left+"%",top:spots.personal.top+"%",width:spots.personal.width+"%",height:spots.personal.height+"%"}}>
     <span>{personalNo}</span><small>PERSONAL</small>
    </div>
-   {view==="front"&&<div className="varsity-name-layer">{name.trim()||"TU NOMBRE"}</div>}
   </>}
   {detail&&<span className="varsity-detail-caption">FRONT · BACK · EMBROIDERY / DESIGN DETAILS</span>}
  </div>;
@@ -64,7 +63,7 @@ export function VarsityConfigurator() {
    </div>
    <aside className="configurator-controls">
     <div className="control-heading"><span className="mono">01 / PERSONAL DETAIL</span><span className="pending-state">LOCAL PREVIEW</span></div>
-    <label className="form-label" htmlFor="student-name">NOMBRE BORDADO</label><input id="student-name" className="text-input" value={name} onChange={e=>setName(e.target.value)} maxLength={24} placeholder="ESCRIBE TU NOMBRE"/><p className="field-hint">Vista tipográfica provisional.</p>
+    <label className="form-label" htmlFor="student-name">NOMBRE BORDADO</label><input id="student-name" className="text-input" value={name} onChange={e=>setName(e.target.value)} maxLength={24} placeholder="ESCRIBE TU NOMBRE"/><p className="field-hint">Previsualización tipográfica: <strong>{name.trim()||"TU NOMBRE"}</strong>. No representa un bordado fotográfico.</p>
     <div className="config-option"><div><span className="mono">02 / LEFT SLEEVE · UPPER</span><h3>Emblema académico</h3><p>Una selección · diseño pendiente.</p></div><div className="option-selection">{academicItem?"N.º "+academicItem.number:"—"}</div></div>
     <div className="config-option"><div><span className="mono">03 / LEFT SLEEVE · LOWER</span><h3>Parche personal</h3><p>Una selección · diseño pendiente.</p></div><div className="option-selection">{personalItem?"N.º "+personalItem.number:"—"}</div></div>
     <div className="config-summary-line"><span>RIGHT SLEEVE</span><strong>Insignia IPTCH fija</strong></div>

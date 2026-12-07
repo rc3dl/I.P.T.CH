@@ -44,7 +44,7 @@ test("photo configurator preserves selected patches across front, back and detai
  await page.getByRole("button",{name:"Elegir parche personal 03"}).click();
  await page.getByRole("button",{name:"Elegir emblema académico 02"}).click();
  await page.locator("#student-name").fill("ANA IPTCH");
- await expect(config.locator(".varsity-name-layer")).toContainText("ANA IPTCH");
+ await expect(config.locator(".field-hint")).toContainText("ANA IPTCH");
  await expect(config.locator(".varsity-patch-academic")).toContainText("02");
  await expect(config.locator(".varsity-patch-personal")).toContainText("03");
  await config.getByRole("tab",{name:"BACK"}).click();
