@@ -172,11 +172,11 @@ footer{border-top:1px solid var(--line);background:#030b06;padding:36px 0}.foote
  const categories=$('.g-cat');let galleryTotal=0;
  categories.forEach(section=>{
   const count=$('.g-card',section).length+$('.slot',section).length;galleryTotal+=count;
-  const heading=$('.section-kicker',section);if(heading)heading.textContent=heading.textContent.replace(/·\\s*\\d+\\s*IMÁGENES/i,'· '+count+' IMÁGENES');
+  const heading=$('.section-kicker',section);if(heading)heading.textContent=heading.textContent.replace(/·\s*\d+\s*IMÁGENES/i,'· '+count+' IMÁGENES');
   const chip=$('.g-chips a[href="#'+section.id+'"] b');if(chip)chip.textContent=String(count);
   $('.g-card',section).forEach(card=>{const caption=$('figcaption',card);if(caption&&!$('.g-status-tag',caption)){const tag=document.createElement('small');tag.className='g-status-tag';tag.textContent='ARCHIVO VISUAL · CONCEPTUAL / REFERENCIA · APROBACIÓN NO CONFIRMADA';caption.append(tag);}});
  });
- const heroDescription=$('.g-hero p');if(heroDescription)heroDescription.textContent=heroDescription.textContent.replace(/\\d+ piezas/,galleryTotal+' imágenes');
+ const heroDescription=$('.g-hero p');if(heroDescription)heroDescription.textContent=heroDescription.textContent.replace(/\d+ piezas/,galleryTotal+' imágenes');
  /* scrollspy de chips */
  const chips=$$('.g-chips a');
  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){chips.forEach(c=>c.classList.toggle('on',c.dataset.spy===e.target.id));
