@@ -2,8 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import * as Tabs from "@radix-ui/react-tabs";
 import * as Popover from "@radix-ui/react-popover";
 import * as Toast from "@radix-ui/react-toast";
-import { ArrowUpRight, Check, Copy, Info, RotateCcw, Wallet } from "lucide-react";
-import { motion } from "motion/react";
+import { ArrowUpRight, Copy, Info, Wallet } from "lucide-react";
 import { academicEmblems, personalPatches } from "../../data/patches";
 import { assetUrl } from "../../data/products";
 import { usePersonalizationStore } from "../../stores/personalization-store";
@@ -75,7 +74,7 @@ function BudgetTool() {
   const total = useMemo(() => [varsity, hoodie, polo, extras].reduce((sum, value) => sum + (Number(value) || 0), 0), [varsity, hoodie, polo, extras]);
   const format = (value: number) => new Intl.NumberFormat("es-PA", { style: "currency", currency: "USD" }).format(value);
   return <div className="budget-tool">
-    <div className="tool-disclaimer"><Info size={17}/> Introduce estimaciones propias. No son cotizaciones ni precios recibidos de fabricantes.</div>
+    <div className="tool-disclaimer"><Info size={17}/> Introduce estimaciones propias. No son cotizaciones ni precios recibidos de fabricantes.<Popover.Root><Popover.Trigger asChild><button className="popover-trigger" aria-label="Información del presupuesto">?</button></Popover.Trigger><Popover.Portal><Popover.Content className="popover-content" side="bottom" align="end"><strong>Referencia de presupuesto</strong><p>El límite de USD 100 es una referencia del proyecto para las tres prendas juntas. Introduce importes cuando recibas cotizaciones formales.</p><Popover.Arrow className="tooltip-arrow"/></Popover.Content></Popover.Portal></Popover.Root></div>
     <div className="budget-inputs">
       <label>ESTUDIANTES<input type="number" min="1" value={students} onChange={(e) => setStudents(Math.max(1, Number(e.target.value) || 1))}/></label>
       <label>VARSITY · USD<input type="number" min="0" step=".5" value={varsity} onChange={(e) => setVarsity(e.target.value)}/></label>

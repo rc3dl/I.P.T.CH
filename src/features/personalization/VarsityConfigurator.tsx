@@ -1,7 +1,9 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
+import * as Select from "@radix-ui/react-select";
+import * as Tooltip from "@radix-ui/react-tooltip";
 import * as Tabs from "@radix-ui/react-tabs";
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowLeftRight, Check, Maximize2, RotateCcw, Shirt } from "lucide-react";
+import { ArrowLeftRight, Maximize2, RotateCcw, ChevronDown } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { assetUrl } from "../../data/products";
 import { usePersonalizationStore } from "../../stores/personalization-store";
@@ -101,7 +103,7 @@ export function VarsityConfigurator() {
       </div>
       <div className="configurator-layout">
         <div className="configurator-preview">
-          <div className="preview-topbar"><span className="mono">VARSITY / 2027</span><div className="mode-switch"><button className={mode === "technical" ? "active" : ""} onClick={() => setMode("technical")}>CAPAS 2D</button><button className={mode === "reference" ? "active" : ""} onClick={() => setMode("reference")}>FOTO ORIGINAL</button></div></div>
+          <div className="preview-topbar"><span className="mono">VARSITY / 2027</span><Select.Root value={mode} onValueChange={(value) => setMode(value as "technical" | "reference")}><Select.Trigger className="mode-select-trigger" aria-label="Modo de previsualización"><Select.Value/></Select.Trigger><Select.Portal><Select.Content className="select-content" position="popper"><Select.Viewport><Select.Item className="select-item" value="technical"><Select.ItemText>CAPAS 2D</Select.ItemText></Select.Item><Select.Item className="select-item" value="reference"><Select.ItemText>FOTO ORIGINAL</Select.ItemText></Select.Item></Select.Viewport></Select.Content></Select.Portal></Select.Root></div>
           <Tabs.Root value={view} onValueChange={(value) => setView(value as "front" | "back" | "detail")}>
             <Tabs.List className="tab-list configurator-tabs" aria-label="Vista de chaqueta">
               <Tabs.Trigger value="front">FRENTE</Tabs.Trigger><Tabs.Trigger value="back">ESPALDA</Tabs.Trigger><Tabs.Trigger value="detail">DETALLES</Tabs.Trigger>
@@ -118,7 +120,7 @@ export function VarsityConfigurator() {
               {mode === "technical" && view !== "detail" && <p className="reference-warning">VISTA ESQUEMÁTICA · UBICACIÓN SEGÚN LA PERSPECTIVA DE QUIEN VISTE LA CHAQUETA.</p>}
             </div>
           </Tabs.Root>
-          <div className="viewer-bottomline"><span className="mono">FRONT / BACK / DETAIL</span><Dialog.Root><Dialog.Trigger asChild><button className="icon-button" aria-label="Ampliar configuración"><Maximize2 size={17}/></button></Dialog.Trigger><Dialog.Portal><Dialog.Overlay className="radix-overlay"/><Dialog.Content className="image-dialog"><Dialog.Close className="dialog-close">×</Dialog.Close><Dialog.Title className="sr-only">Vista ampliada de Varsity</Dialog.Title><GarmentFlat view={view === "back" ? "back" : "front"} name={name} academic={academic} personal={personal}/></Dialog.Content></Dialog.Portal></Dialog.Root></div>
+          <div className="viewer-bottomline"><span className="mono">FRONT / BACK / DETAIL</span><Dialog.Root><Tooltip.Provider delayDuration={250}><Tooltip.Root><Tooltip.Trigger asChild><Dialog.Trigger asChild><button className="icon-button" aria-label="Ampliar configuración"><Maximize2 size={17}/></button></Dialog.Trigger></Tooltip.Trigger><Tooltip.Portal><Tooltip.Content className="radix-tooltip" side="top">Ampliar vista 2D<Tooltip.Arrow className="tooltip-arrow"/></Tooltip.Content></Tooltip.Portal></Tooltip.Root></Tooltip.Provider><Dialog.Portal><Dialog.Overlay className="radix-overlay"/><Dialog.Content className="image-dialog"><Dialog.Close className="dialog-close">×</Dialog.Close><Dialog.Title className="sr-only">Vista ampliada de Varsity</Dialog.Title><GarmentFlat view={view === "back" ? "back" : "front"} name={name} academic={academic} personal={personal}/></Dialog.Content></Dialog.Portal></Dialog.Root></div>
         </div>
         <aside className="configurator-controls">
           <div className="control-heading"><span className="mono">01 / PERSONAL DETAIL</span><span className="pending-state">CONFIGURACIÓN LOCAL</span></div>
