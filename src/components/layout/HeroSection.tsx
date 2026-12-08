@@ -10,9 +10,9 @@ import { assetUrl } from "../../data/products";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const slides = [
-  { src: "product_varsity_actual.webp", title: "VARSITY", subtitle: "THE SIGNATURE PIECE", alt: "Varsity IPTCH Promoción 2027, referencia de diseño" },
-  { src: "product_polo_actual.webp", title: "POLO", subtitle: "EVERYDAY IDENTITY", alt: "Polo IPTCH Promoción 2027, referencia de diseño" },
-  { src: "product_hoodie_actual.webp", title: "HOODIE", subtitle: "CAMPUS ESSENTIAL", alt: "Hoodie IPTCH Promoción 2027, referencia de diseño" }
+  { src: "site_image_002.webp", title: "VARSITY", subtitle: "THE SIGNATURE PIECE", alt: "Varsity IPTCH Promoción 2027, referencia de diseño" },
+  { src: "site_image_003.webp", title: "POLO", subtitle: "EVERYDAY IDENTITY", alt: "Polo IPTCH Promoción 2027, referencia de diseño" },
+  { src: "site_image_004.webp", title: "HOODIE", subtitle: "CAMPUS ESSENTIAL", alt: "Hoodie IPTCH Promoción 2027, referencia de diseño" }
 ];
 
 export function HeroSection() {
