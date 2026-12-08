@@ -2,7 +2,6 @@ import { useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowUpRight, ChevronDown, Menu, ShoppingBag, X } from "lucide-react";
 import { assetUrl } from "../../data/products";
-import "../../styles/home-page.css";
 
 const homeLinks = [
   ["Inicio", "index.html"],
