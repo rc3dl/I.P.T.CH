@@ -569,3 +569,71 @@
   .home-feature-card,
   .home-feature-card > img { transition: none !important; }
 }
+
+
+/* EXACT REFERENCE IMAGE CROPS · source: docs/referencias/direccion-visual-promocion-2027.webp */
+.site-header--home .brand-lockup { gap: 0; }
+.site-header--home .home-brand-wordmark {
+  display: block;
+  flex: 0 0 auto;
+  width: 270px;
+  height: 90px;
+  background-repeat: no-repeat;
+  background-size: 552% 1103%;
+  background-position: 5% 2%;
+}
+.home-hero-photo { width: min(66%, 1040px); }
+.home-hero-photo-crop {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-size: 154% 140%;
+  background-position: 100% 35%;
+}
+.home-hero-photo::after { display: none; }
+.home-feature-card {
+  padding: 0;
+  min-height: 0;
+  aspect-ratio: 2.5;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 15px 32px rgba(18, 31, 20, .17);
+  background-repeat: no-repeat;
+  background-size: 350% 586%;
+  background-color: #071e13;
+}
+.home-feature-card::after { display: none; }
+.home-feature-card--material { background-position: 5.5% 97%; }
+.home-feature-card--patches { background-position: 49.5% 97%; }
+.home-feature-card--configurator { background-position: 95% 97%; }
+.home-feature-card > .sr-only { position: absolute; }
+@media (max-width: 1120px) {
+  .site-header--home .home-brand-wordmark {
+    width: 235px;
+    height: 78px;
+  }
+}
+@media (max-width: 900px) {
+  .home-hero-photo { width: 74%; }
+}
+@media (max-width: 640px) {
+  .site-header--home .home-brand-wordmark {
+    width: 208px;
+    height: 69px;
+  }
+  .home-hero-photo {
+    top: auto;
+    right: -8%;
+    bottom: 0;
+    width: 116%;
+    height: 360px;
+  }
+  .home-hero-photo-crop {
+    background-size: 154% 140%;
+    background-position: 100% 35%;
+  }
+  .home-feature-card {
+    aspect-ratio: 2.5;
+    min-height: 0;
+  }
+}

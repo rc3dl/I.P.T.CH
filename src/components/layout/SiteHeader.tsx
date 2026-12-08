@@ -55,23 +55,12 @@ export function SiteHeader() {
           <a className="brand-lockup" href="index.html" aria-label="IPTCH Promoción 2027, inicio">
             {isHome ? (
               <>
-                <svg className="home-brand-laurel" viewBox="0 0 64 72" aria-hidden="true">
-                  <path d="M29 64C17 54 11 39 12 17M35 64C47 54 53 39 52 17" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                  <g fill="currentColor">
-                    <path d="M13 22C5 20 4 12 6 7C13 9 17 15 13 22Z" />
-                    <path d="M16 33C8 33 4 27 5 21C13 21 18 26 16 33Z" />
-                    <path d="M20 44C12 46 7 41 6 35C14 33 20 37 20 44Z" />
-                    <path d="M25 54C18 58 12 54 10 49C17 45 23 48 25 54Z" />
-                    <path d="M51 22C59 20 60 12 58 7C51 9 47 15 51 22Z" />
-                    <path d="M48 33C56 33 60 27 59 21C51 21 46 26 48 33Z" />
-                    <path d="M44 44C52 46 57 41 58 35C50 33 44 37 44 44Z" />
-                    <path d="M39 54C46 58 52 54 54 49C47 45 41 48 39 54Z" />
-                  </g>
-                </svg>
-                <span>
-                  <strong>IPTCH</strong>
-                  <small>PROMOCIÓN 2027</small>
-                </span>
+                <span
+                  className="home-brand-wordmark"
+                  role="img"
+                  aria-label="IPTCH · Promoción 2027"
+                  style={{ backgroundImage: `url(${assetUrl("homepage-reference.webp")})` }}
+                />
               </>
             ) : (
               <>

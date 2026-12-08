@@ -8,13 +8,7 @@ export function HeroSection() {
   return (
     <section className="home-hero" id="inicio" aria-labelledby="home-hero-title">
       <div className="home-hero-photo" aria-hidden="true">
-        <img
-          src={assetUrl("galeria/g040-amigos-de-la-promocion-2027.webp")}
-          alt=""
-          loading="eager"
-          fetchPriority="high"
-          decoding="async"
-        />
+        <div className="home-hero-photo-crop" style={{ backgroundImage: `url(${assetUrl("homepage-reference.webp")})` }} />
       </div>
 
       <div className="home-hero-inner">
