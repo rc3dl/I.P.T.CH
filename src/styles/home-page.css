@@ -226,8 +226,8 @@
   border-bottom: 0;
   backdrop-filter: blur(8px);
 }
-.site-header--home .nav-shell {
-  min-height: 88px;
+ .site-header--home .nav-shell {
+  min-height: 130px;
   width: min(1440px, calc(100% - 64px));
   gap: 24px;
 }
@@ -272,7 +272,7 @@
 
 .home-hero {
   position: relative;
-  min-height: min(850px, 82svh);
+  min-height: min(850px, 80.7svh);
   padding: 112px 32px 72px;
   display: flex;
   align-items: center;
@@ -629,7 +629,7 @@
     height: 360px;
   }
   .home-hero-photo-crop {
-    background-size: 154% 140%;
+    background-size: auto 140%;
     background-position: 100% 35%;
   }
   .home-feature-card {
