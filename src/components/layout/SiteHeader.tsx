@@ -9,7 +9,8 @@ const homeLinks = [
   ["Parches", "parches.html"],
   ["Galería", "galerias.html"],
   ["Proceso", "proceso.html"],
-  ["Identidad", "identidad.html"]
+  ["Identidad", "identidad.html"],
+  ["Comunidad", "comunidad.html"]
 ] as const;
 
 const allMobileLinks = [
@@ -25,7 +26,8 @@ const allMobileLinks = [
   ["Identidad", "identidad.html"],
   ["Mi Kit", "herramientas.html"],
   ["Fabricante", "fabricante.html"],
-  ["Transparencia", "transparencia.html"]
+  ["Transparencia", "transparencia.html"],
+  ["Comunidad", "comunidad.html"]
 ] as const;
 
 const legacyLinks = [
@@ -34,7 +36,8 @@ const legacyLinks = [
   ["Galería", "galerias.html"],
   ["Parches", "parches.html"],
   ["Proceso", "proceso.html"],
-  ["Identidad", "identidad.html"]
+  ["Identidad", "identidad.html"],
+  ["Comunidad", "comunidad.html"]
 ] as const;
 
 export function SiteHeader() {
