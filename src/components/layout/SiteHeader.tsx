@@ -61,7 +61,7 @@ export function SiteHeader() {
               <>
                 <a href="index.html" aria-current={current === "index.html" ? "page" : undefined}>Inicio</a>
                 <div className="home-collection-dropdown">
-                  <a href="coleccion.html" aria-current={current === "coleccion.html" ? "page" : undefined}>
+                  <a href="coleccion.html">
                     Colección <ChevronDown size={15} aria-hidden="true" />
                   </a>
                   <div className="home-collection-menu">
