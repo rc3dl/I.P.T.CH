@@ -1,4 +1,4 @@
-import{lazy,Suspense}from"react";import{PageFrame}from"./PageFrame";import{assetUrl}from"../data/products";import{ArrowUpRight}from"lucide-react";import{sourceRecords}from"../data/sources";import{projectStatusRecords}from"../data/projectStatus";
+import{lazy,Suspense}from"react";import{PageFrame}from"./PageFrame";import{assetUrl}from"../data/products";import{sourceRecords}from"../data/sources";import{projectStatusRecords}from"../data/projectStatus";
 const Hero=lazy(()=>import("../components/layout/HeroSection").then(m=>({default:m.HeroSection})));
 const Catalogue=lazy(()=>import("../components/layout/ProductSection").then(m=>({default:m.ProductSections})));
 const Material=lazy(()=>import("../components/layout/MaterialLab").then(m=>({default:m.MaterialLab})));
