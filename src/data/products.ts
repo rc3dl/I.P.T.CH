@@ -38,7 +38,7 @@ export const products: Product[] = [
     front: "site_image_008.webp",
     back: "site_image_009.webp",
     detail: "material-lab/01-pique-forest-green.avif",
-    lookbook: "modelos_polo.webp",
+    lookbook: "modelos_polo.png",
     material: "Poliéster 100% · interlock o piqué fino para sublimación · 160–220 GSM",
     summary: "Poliéster verde sublimado con jaguar, mangas negras y detalles institucionales bordados.",
     specifications: [
@@ -73,8 +73,8 @@ export const products: Product[] = [
     image: "site_image_002.webp",
     front: "site_image_010.webp",
     back: "site_image_011.webp",
-    detail: "material-lab/05-chenille-green-gold-cream.webp",
-    lookbook: "modelos_varsity.webp",
+    detail: "material-lab/05-chenille-green-gold-cream.png",
+    lookbook: "modelos_varsity.png",
     material: "Melton lana/nylon 80/20 (ref. comercial 24 oz) · mangas PU mate tipo gamuza 0.8 mm",
     summary: "Cuerpo Melton verde, mangas crema mate tipo gamuza, rib tricolor, Chenille y Tackle Twill.",
     specifications: [
@@ -111,7 +111,7 @@ export const products: Product[] = [
     front: "site_image_012.webp",
     back: "site_image_013.webp",
     detail: "material-lab/02-french-terry-green.webp",
-    lookbook: "modelos_hoodie.webp",
+    lookbook: "modelos_hoodie.png",
     material: "French Terry loopback · objetivo 280–300 GSM",
     summary: "French Terry sin cepillar, capucha forrada en dorado y bolsillo con vivo cosido.",
     specifications: [

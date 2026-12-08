@@ -1,1 +1,1 @@
-import{StrictMode}from"react";import ReactDOM from"react-dom/client";import{RouteApp}from"./app/RouteApp";import"./styles/index.css";ReactDOM.createRoot(document.getElementById("root")!).render(<StrictMode><RouteApp/></StrictMode>);
+import{StrictMode}from"react";import ReactDOM from"react-dom/client";import{RouteApp}from"./app/RouteApp";import"./styles/index.css";import"./styles/editorial.css";ReactDOM.createRoot(document.getElementById("root")!).render(<StrictMode><RouteApp/></StrictMode>);

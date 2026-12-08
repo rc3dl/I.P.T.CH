@@ -8,3 +8,17 @@ img{-webkit-user-drag:none}
 
 /* Shared visual language: forest / antique gold / warm ivory / editorial serif */
 .nav-links a.is-current{color:#e5c987}.nav-links a:hover{color:#e5c987}.nav-cta{border-radius:999px;font-family:'Cormorant Garamond',Georgia,serif;text-transform:none;letter-spacing:.02em}.btn-primary,.btn-outline{border-radius:999px;font-family:'Cormorant Garamond',Georgia,serif;text-transform:none;letter-spacing:.02em}.g-card,.product-index-card,.featured,.slot{border-radius:10px}
+
+/* ── Identidad editorial 2027 (galería heredada) ── */
+:root{--bg:#0a2218;--bg2:#0b271b;--panel:#0e2a1e;--gold:#c8a24a;--gold2:#e2c47c;--cream:#efe5d0;--mono:'Manrope',system-ui,sans-serif}
+body .site-header{background:linear-gradient(180deg,rgba(8,28,19,.94),rgba(8,28,19,.55));border:0;backdrop-filter:blur(10px)}
+body .brand strong{font:600 38px/.9 var(--display);letter-spacing:.01em}
+body .brand small{font:500 11px var(--mono);letter-spacing:.26em}
+body .nav-links a{font:500 19px var(--display);letter-spacing:.01em;text-transform:none;color:var(--cream)}
+body .nav-links a.is-current,body .nav-links a:hover{color:var(--gold2)}
+body .nav-cta{padding:12px 24px;border:1px solid rgba(239,229,208,.8);background:transparent;color:var(--cream);font:500 17px var(--display);letter-spacing:.01em}
+body .eyebrow{font:600 12px var(--mono);letter-spacing:.26em;color:var(--gold)}
+body .concept-notice h2,body .g-hero h1,body .g-cat-head h3{font-family:var(--display);font-weight:500;text-transform:none;line-height:1.02;letter-spacing:-.012em}
+body .concept-notice h2 span,body .g-hero h1 span{font-style:italic;background:linear-gradient(100deg,#a98131,#d9b866 48%,#b8923f);-webkit-background-clip:text;background-clip:text;color:transparent}
+body .g-card,body .featured,body .slot{border-radius:18px}
+body .g-chips a{font:600 12px var(--mono);letter-spacing:.1em}
