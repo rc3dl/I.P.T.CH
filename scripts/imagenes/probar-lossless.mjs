@@ -5,10 +5,20 @@ import path from "node:path";
 const ROOT = process.cwd();
 const OUTPUT_DIR = path.join(ROOT, "conversion-salida", "prueba-lossless");
 const TARGETS = [
-  "assets/modelos_varsity.png",
-  "assets/modelos_polo.png",
-  "assets/modelos_hoodie.png",
-  "assets/material-lab/05-chenille-green-gold-cream.png",
+  // Originales de los cuatro recursos ya integrados como WebP.
+  "docs/referencias/imagenes-originales/modelos_varsity.png",
+  "docs/referencias/imagenes-originales/modelos_polo.png",
+  "docs/referencias/imagenes-originales/modelos_hoodie.png",
+  "docs/referencias/imagenes-originales/05-chenille-green-gold-cream.png",
+
+  // Cinco PNG de la carpeta de referencias de chaquetas.
+  "Chaquetas universitarias promoción 2027/Chaquetas universitarias promoción 2027.png",
+  "Chaquetas universitarias promoción 2027/Promoción IPTCH 2027 en el campus.png",
+  "Chaquetas universitarias promoción 2027/Retrato escolar con sudaderas IPTCH.png",
+  "Chaquetas universitarias promoción 2027/Retrato escolar con uniformes de jaguar.png",
+  "Chaquetas universitarias promoción 2027/Retrato escolar de promoción 2027.png",
+
+  // JPG del laboratorio: se comprueba si WebP lossless ahorra espacio.
   "assets/material-lab/06-tackle-twill.jpg",
   "assets/material-lab/07-rib-green-cream-gold.jpg",
   "assets/material-lab/08-single-jersey-ochre.jpg"
@@ -54,6 +64,12 @@ for (const relativePath of TARGETS) {
 
     const pixelsIdentical =
       sameDimensions && sourcePixels.data.equals(outputPixels.data);
+    const savingsPercent = Number(((1 - after.size / before.size) * 100).toFixed(2));
+
+    let status = "ERROR";
+    if (!pixelsIdentical) status = "NO_INTEGRAR";
+    else if (after.size < before.size) status = "OK_PIXEL_EXACTO_Y_MENOR";
+    else status = "PIXEL_EXACTO_SIN_AHORRO";
 
     rows.push({
       source: relativePath,
@@ -62,9 +78,9 @@ for (const relativePath of TARGETS) {
       height: metadata.height,
       sourceBytes: before.size,
       outputBytes: after.size,
-      savingsPercent: Number(((1 - after.size / before.size) * 100).toFixed(2)),
+      savingsPercent,
       pixelsIdentical,
-      status: pixelsIdentical ? "OK_PIXEL_EXACTO" : "NO_INTEGRAR"
+      status
     });
 
     if (!pixelsIdentical) errors++;
@@ -81,7 +97,8 @@ for (const relativePath of TARGETS) {
 const lines = [
   "PRUEBA DE CONVERSION WEBP LOSSLESS",
   "No se modifican los originales.",
-  "Integrar un resultado solo si status = OK_PIXEL_EXACTO.",
+  "Integrar únicamente resultados con estado OK_PIXEL_EXACTO_Y_MENOR.",
+  "PIXEL_EXACTO_SIN_AHORRO conserva calidad, pero no reduce el peso.",
   "",
   "ORIGEN | SALIDA | DIMENSIONES | KB ORIGEN | KB WEBP | AHORRO % | PIXELES IDENTICOS | ESTADO",
   ...rows.map(row => [
@@ -96,7 +113,9 @@ const lines = [
   ].join(" | ")),
   "",
   `Archivos procesados: ${rows.length}`,
-  `Errores o diferencias de píxeles: ${errors}`
+  `Errores o diferencias de píxeles: ${errors}`,
+  `Conversiones exactas con ahorro: ${rows.filter(row => row.status === "OK_PIXEL_EXACTO_Y_MENOR").length}`,
+  `Conversiones exactas sin ahorro: ${rows.filter(row => row.status === "PIXEL_EXACTO_SIN_AHORRO").length}`
 ];
 
 const reportPath = path.join(OUTPUT_DIR, "informe-lossless.txt");
