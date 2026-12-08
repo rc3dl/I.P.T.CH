@@ -68,7 +68,7 @@
   pointer-events: none; background: linear-gradient(180deg, transparent, rgba(239, 231, 210, .13));
 }
 .home-hero-inner {
-  position: relative; z-index: 1; width: min(1440px, 100%); margin: auto;
+  position: relative; z-index: 1; width: min(1416px, 100%); margin: auto;
   display: grid; grid-template-columns: minmax(340px, .78fr) minmax(0, 1.22fr);
   align-items: center; gap: clamp(24px, 3.8vw, 66px); min-height: 610px;
 }
@@ -582,13 +582,17 @@
   background-size: 582% auto;
   background-position: 5% 3%;
 }
-.home-hero-photo { width: min(66%, 1040px); }
+.home-hero-photo {
+  top: 100px;
+  bottom: 37px;
+  width: min(66%, 1040px);
+}
 .home-hero-photo-crop {
   position: absolute;
   inset: 0;
   background-repeat: no-repeat;
-  background-size: auto 140%;
-  background-position: 100% 35%;
+  background-size: 151% auto;
+  background-position: 100% 30%;
 }
 .home-hero-photo::after { display: none; }
 .home-feature-card {
@@ -626,11 +630,11 @@
     right: -8%;
     bottom: 0;
     width: 116%;
-    height: 360px;
+    height: 305px;
   }
   .home-hero-photo-crop {
-    background-size: auto 140%;
-    background-position: 100% 35%;
+    background-size: 151% auto;
+    background-position: 100% 30%;
   }
   .home-feature-card {
     aspect-ratio: 2.2;
