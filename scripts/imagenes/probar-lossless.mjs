@@ -5,11 +5,9 @@ import path from "node:path";
 const ROOT = process.cwd();
 const OUTPUT_DIR = path.join(ROOT, "conversion-salida", "prueba-lossless");
 const TARGETS = [
-  // Originales de los cuatro recursos ya integrados como WebP.
-  "docs/referencias/imagenes-originales/modelos_varsity.png",
-  "docs/referencias/imagenes-originales/modelos_polo.png",
-  "docs/referencias/imagenes-originales/modelos_hoodie.png",
-  "docs/referencias/imagenes-originales/05-chenille-green-gold-cream.png",
+  // Los originales ya integrados como WebP fueron eliminados del repositorio.
+  // Se conservan sus versiones optimizadas en assets/ y no se vuelven a probar
+  // rutas de origen que ya no forman parte del proyecto.
 
   // Cinco PNG de la carpeta de referencias de chaquetas.
   "Chaquetas universitarias promoción 2027/Chaquetas universitarias promoción 2027.png",
