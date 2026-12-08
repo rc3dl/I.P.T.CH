@@ -1,0 +1,17 @@
+[1mdiff --git a/package.json b/package.json[m
+[1mindex 9163af1..a62bb13 100644[m
+[1m--- a/package.json[m
+[1m+++ b/package.json[m
+[36m@@ -39,9 +39,10 @@[m
+     "@types/react-dom": "19.1.7",[m
+     "@vitejs/plugin-react": "4.4.1",[m
+     "jsdom": "26.1.0",[m
+[32m+[m[32m    "sharp": "^0.35.6",[m
+     "tailwindcss": "4.3.5",[m
+     "typescript": "5.8.3",[m
+     "vite": "6.4.6",[m
+     "vitest": "5.1.2"[m
+   }[m
+[31m-}[m
+\ No newline at end of file[m
+[32m+[m[32m}[m
