@@ -470,10 +470,14 @@
 .home-feature-copy {
   position: relative;
   z-index: 1;
+  display: block;
   max-width: calc(100% - 40px);
+  padding: 0;
+  gap: 0;
 }
 
-.home-feature-kicker {
+.home-feature-kicker,
+.home-feature-copy > .home-feature-kicker {
   display: block;
   margin-bottom: 8px;
   color: #e0c27b;
