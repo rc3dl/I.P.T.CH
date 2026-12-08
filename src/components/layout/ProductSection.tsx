@@ -28,7 +28,7 @@ export function ProductDetail({product}:{product:Product}) {
  return <motion.article className={"product-editorial product-"+product.id} id={product.id} data-product-story={product.id} layout initial={{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.08}} transition={{duration:.55}}>
   <div className="product-index-line"><span className="mono">MODEL {product.number}</span><span className="product-category">{product.englishName}</span></div>
   <div className="product-editorial-grid">
-   <div className="product-copy"><p className="eyebrow">{product.material}</p><h2>{product.name.split(" ")[0]}<br/><em>{product.id==="varsity"?"Chaqueta":product.id==="hoodie"?"Sudadera":"Jaguar"}</em></h2><h3>{product.tagline}</h3><p className="product-description">{product.summary}</p>
+   <div className="product-copy"><p className="eyebrow">{product.material}</p><h2>{product.name.split(" ")[0]}<br/><em>{product.id==="varsity"?"CHAQUETA":product.id==="hoodie"?"SUDADERA":"POLO"}</em></h2><h3>{product.tagline}</h3><p className="product-description">{product.summary}</p>
     <div className="product-use-note"><span>USO PREVISTO</span><p>{product.intendedUse}</p></div>
     <div className="spec-strip">{product.specifications.map(sp=><div className="spec-item" key={sp.label}><span>{sp.label}</span><strong>{sp.value}</strong>{sp.note&&<small>{sp.note}</small>}</div>)}</div>
     <Accordion.Root type="single" collapsible className="spec-accordion"><Accordion.Item value="tech"><Accordion.Header><Accordion.Trigger className="accordion-trigger">FICHA TÉCNICA <ChevronDown size={16}/></Accordion.Trigger></Accordion.Header><Accordion.Content className="accordion-content">

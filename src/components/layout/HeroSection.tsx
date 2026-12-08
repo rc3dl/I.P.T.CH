@@ -1,47 +1,49 @@
-import { useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
 import { assetUrl } from "../../data/products";
 
-/**
- * Imagen opcional: mientras el archivo no exista se muestra el espacio vacío elegante.
- * Para activar una foto basta con copiarla en /assets/hero/ con el nombre indicado.
- */
-function Slot({ file, alt, empty }: { file: string; alt: string; empty: React.ReactNode }) {
-  const [ready, setReady] = useState(false);
-  return <>
-    {!ready && empty}
-    <img src={assetUrl(file)} alt={ready ? alt : ""} style={{ opacity: ready ? 1 : 0 }} onLoad={() => setReady(true)} onError={() => setReady(false)} decoding="async" />
-  </>;
-}
-
-const cards = [
-  { href: "materiales.html", title: "Material Lab", text: "Explora nuestras 9 referencias textiles", file: "hero/card-material-lab.webp", alt: "Textil verde bosque en detalle" },
-  { href: "parches.html", title: "Parches", text: "Personaliza tu estilo", file: "hero/card-parches.webp", alt: "Parche bordado con laurel dorado" },
-  { href: "configurador.html", title: "Configurador", text: "Diseña tu Varsity", file: "hero/card-configurador.webp", alt: "Puño de chaqueta Varsity con franjas" }
-];
-
 export function HeroSection() {
-  return <section className="ed-hero" id="inicio">
-    <div className="ed-photo">
-      <Slot file="hero/hero-promocion-2027.webp" alt="Estudiantes de la Promoción 2027 con polo, Varsity y hoodie IPTCH"
-        empty={<div className="ed-photo-empty"><span>Fotografía principal de la promoción · 2400 × 1600 · assets/hero/hero-promocion-2027.webp</span></div>} />
-    </div>
-    <div className="ed-copy ed-load">
-      <p className="eyebrow">Promoción 2027</p>
-      <h1><span>Más que</span><span>una generación.</span><em>Una identidad.</em></h1>
-      <p className="ed-sub">Diseño. Calidad. Legado.</p>
-      <div className="ed-actions">
-        <a className="button-gold" href="coleccion.html">Explorar Colección <ArrowRight size={19}/></a>
-        <a className="button-ghost" href="materiales.html">Conocer Materiales</a>
+  const reduced = useReducedMotion();
+
+  return (
+    <section className="home-hero" id="inicio" aria-labelledby="home-hero-title">
+      <div className="home-hero-photo" aria-hidden="true">
+        <div className="home-hero-photo-crop" style={{ backgroundImage: `url(${assetUrl("homepage-reference.webp")})` }} />
       </div>
-    </div>
-    <a className="ed-cue" href="coleccion.html"><i aria-hidden="true"/>Descubre más <b aria-hidden="true"/><ArrowRight size={17} style={{ transform: "rotate(90deg)" }}/></a>
-    <nav className="ed-cards" aria-label="Explorar la colección">
-      {cards.map(c => <a className="ed-card" href={c.href} key={c.href}>
-        <Slot file={c.file} alt={c.alt} empty={<span className="ed-card-empty" aria-hidden="true"/>} />
-        <span className="ed-card-copy"><strong>{c.title}</strong><span>{c.text}</span></span>
-        <span className="ed-card-go" aria-hidden="true"><ArrowRight size={21}/></span>
-      </a>)}
-    </nav>
-  </section>;
+
+      <div className="home-hero-inner">
+        <motion.div
+          className="home-hero-copy"
+          initial={reduced ? false : { opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0, 1] }}
+        >
+          <p className="home-hero-eyebrow">Promoción 2027</p>
+
+          <h1 className="home-hero-title" id="home-hero-title">
+            Más que
+            <br />
+            una generación.
+            <em>Una identidad.</em>
+          </h1>
+
+          <p className="home-hero-tagline">Diseño. Calidad. Legado.</p>
+
+          <div className="home-hero-actions">
+            <a className="home-hero-button" href="coleccion.html">
+              Explorar Colección <ArrowRight size={17} />
+            </a>
+            <a className="home-hero-button home-hero-button--outline" href="materiales.html">
+              Conocer Materiales
+            </a>
+          </div>
+
+          <a className="home-discover" href="#home-highlights">
+            <span className="home-discover-mark" aria-hidden="true">⌁</span>
+            Descubre más <ArrowDown size={16} />
+          </a>
+        </motion.div>
+      </div>
+    </section>
+  );
 }

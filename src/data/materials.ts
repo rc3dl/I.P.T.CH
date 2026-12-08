@@ -93,7 +93,7 @@ export const materials: MaterialReference[] = [
     application: "Referencia de técnica Chenille; la imagen contiene una letra S, no es el arte final de la I gótica",
     target: "Altura de pelo, densidad y borde por aprobar",
     composition: "Hilos, respaldo y entretela por especificar.",
-    image: "material-lab/05-chenille-green-gold-cream.png",
+    image: "material-lab/05-chenille-green-gold-cream.webp",
     imageFit: "contain",
     sourceName: "05.png · referencia aportada",
     construction: "Aplicación de chenille de superficie elevada, con contorno bordado. Técnica decorativa distinta de Tackle Twill.",
