@@ -11,7 +11,6 @@ const homeLinks = [
   ["Galería", "galerias.html"],
   ["Proceso", "proceso.html"],
   ["Identidad", "identidad.html"],
-  ["Comunidad", "comunidad.html"]
 ] as const;
 
 const allMobileLinks = [
