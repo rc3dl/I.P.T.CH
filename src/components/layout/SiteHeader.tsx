@@ -40,6 +40,27 @@ const legacyLinks = [
   ["Comunidad", "comunidad.html"]
 ] as const;
 
+function LaurelMark() {
+  return (
+    <svg className="home-brand-emblem" viewBox="0 0 72 72" aria-hidden="true" focusable="false">
+      <g fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M35 61 C22 54 14 40 14 23" />
+        <path d="M37 61 C50 54 58 40 58 23" />
+        <path d="M17 29 C10 27 8 22 9 17 C15 18 19 21 20 27" />
+        <path d="M20 39 C12 39 8 35 7 30 C14 29 19 32 22 37" />
+        <path d="M26 49 C18 51 13 48 11 43 C18 40 24 43 28 47" />
+        <path d="M31 57 C24 61 19 60 15 56 C21 51 27 52 33 55" />
+        <path d="M55 29 C62 27 64 22 63 17 C57 18 53 21 52 27" />
+        <path d="M52 39 C60 39 64 35 65 30 C58 29 53 32 50 37" />
+        <path d="M46 49 C54 51 59 48 61 43 C54 40 48 43 44 47" />
+        <path d="M41 57 C48 61 53 60 57 56 C51 51 45 52 39 55" />
+        <path d="M36 59 L36 14" />
+        <path d="M30 17 L36 10 L42 17" />
+      </g>
+    </svg>
+  );
+}
+
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const current = window.location.pathname.split("/").pop() || "index.html";
@@ -54,12 +75,11 @@ export function SiteHeader() {
           <a className="brand-lockup" href="index.html" aria-label="IPTCH Promoción 2027, inicio">
             {isHome ? (
               <>
-                <span
-                  className="home-brand-wordmark"
-                  role="img"
-                  aria-label="IPTCH · Promoción 2027"
-                  style={{ backgroundImage: `url(${assetUrl("homepage-reference.webp")})` }}
-                />
+                <LaurelMark />
+                <span className="home-brand-type">
+                  <strong>IPTCH</strong>
+                  <small>PROMOCIÓN 2027</small>
+                </span>
               </>
             ) : (
               <>
