@@ -7,10 +7,6 @@ export function HeroSection() {
 
   return (
     <section className="home-hero" id="inicio" aria-labelledby="home-hero-title">
-      <div className="home-hero-photo" aria-hidden="true">
-        <div className="home-hero-photo-crop" style={{ backgroundImage: `url(${assetUrl("homepage-reference.webp")})` }} />
-      </div>
-
       <div className="home-hero-inner">
         <motion.div
           className="home-hero-copy"
@@ -43,6 +39,33 @@ export function HeroSection() {
             Descubre más <ArrowDown size={16} />
           </a>
         </motion.div>
+
+        <div className="home-hero-models" aria-label="Colección de prendas de la promoción 2027">
+          <figure className="home-model home-model--polo">
+            <img
+              src={assetUrl("modelos_polo.webp")}
+              alt="Modelo con el polo verde de la promoción 2027"
+              fetchPriority="high"
+            />
+            <figcaption>Polo</figcaption>
+          </figure>
+          <figure className="home-model home-model--varsity">
+            <img
+              src={assetUrl("modelos_varsity.webp")}
+              alt="Modelo con la chaqueta Varsity de la promoción 2027"
+              fetchPriority="high"
+            />
+            <figcaption>Varsity</figcaption>
+          </figure>
+          <figure className="home-model home-model--hoodie">
+            <img
+              src={assetUrl("modelos_hoodie.webp")}
+              alt="Modelo con el hoodie de la promoción 2027"
+              fetchPriority="high"
+            />
+            <figcaption>Hoodie</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
   );
