@@ -190,21 +190,20 @@ Cuando los valores no estén confirmados, rellena los apartados con estimaciones
 
 La sección del fabricante puede ampliarse con información útil sobre empresa, capacidades, materiales, procesos, MOQ, muestras, plazos, condiciones y verificaciones. Mantén la distinción entre declaraciones del proveedor y hechos comprobados.
 
-## 2.3. Límites que siguen vigentes
+## 2.3. Límites de responsabilidad
 
-- No migrar nuevamente a una arquitectura estática.
-- No cambiar de framework o plataforma sin una razón técnica clara y una evaluación de impacto; sí puedes añadir o sustituir librerías, herramientas y dependencias especializadas cuando aporten una mejora real.
-- No crear infraestructura externa, una base de datos o un backend solo para simular una función. Si la Comunidad necesita publicación real de propuestas, investiga primero si existe una solución aprobada y qué implica para privacidad, moderación, almacenamiento y protección de estudiantes. No crees proyectos externos ni incurras en costes sin autorización; mientras tanto, desarrolla una experiencia de galería honesta y distingue la vista previa local de una publicación efectiva.
-- No crear un ecommerce ni integrar checkout, pagos o pasarelas.
-- No poner formularios que reciban nombres, identificaciones, teléfonos o tallas de estudiantes en un endpoint no aprobado.
-- No inventar nombres oficiales de bachilleratos, fechas de entrega, medidas de tallas, certificaciones o aprobaciones de muestras.
-- No insertar fotografías descargadas de otros fabricantes o tiendas como si fueran muestras del proyecto.
-- No mostrar logos de certificaciones de Selmond como certificaciones verificadas.
-- No fingir un modelo 3D con rotación, volteo o deformación de una fotografía.
-- No añadas dependencias redundantes sin motivo, pero puedes instalar o sustituir librerías cuando una alternativa aporte una mejora demostrable. La lista actual no limita tus opciones; consulta el README raíz para la autonomía de selección tecnológica.
-- **Restricción visual anterior supersedida:** Claude puede replantear la dirección visual de forma integral y desarrollar una identidad original. Debe conservar o mejorar las funcionalidades útiles y comprobar que los cambios no introduzcan regresiones.
+Claude tiene libertad para modificar la implementación. Estos límites protegen el concepto, la seguridad y la veracidad; no congelan la tecnología ni la estructura.
 
----
+- El producto no es una tienda ni un sistema de pedidos. No añadir checkout, carrito, cobros o pedidos comerciales.
+- No publicar datos personales de estudiantes ni enviar formularios a endpoints no autorizados. Cualquier sistema real de aportaciones de Comunidad debe evaluar privacidad, permisos, moderación y almacenamiento.
+- Claude puede desarrollar servicios o infraestructura si el producto lo necesita; antes de crear servicios externos con coste, suscripciones o compromisos comerciales debe consultar.
+- No inventar nombres académicos oficiales, fechas, medidas de tallas, certificaciones, acuerdos comerciales, cotizaciones o aprobaciones.
+- No presentar fotografías de referencia, renders o imágenes generadas como muestras físicas o fotografías de producción.
+- No presentar declaraciones comerciales del fabricante como auditorías independientes ni logos como certificaciones verificadas.
+- No utilizar recursos de terceros sin revisar derechos, procedencia y contexto.
+- Proteger el repositorio, los datos fuente, los secretos y el trabajo ajeno. Revisa el impacto antes de operaciones destructivas y nunca uses force-push.
+
+Ninguna de estas reglas obliga a conservar React, Vite, GitHub Pages, el sitemap, los componentes, las librerías, los stores, los estilos o la estructura actuales.
 
 # 3. DIRECCIÓN VISUAL Y EXPERIENCIA
 
@@ -246,7 +245,7 @@ No copies literalmente esas páginas. Traduce sus principios al lenguaje visual 
 
 ## 3.2. Paleta
 
-Mantén el sistema de colores ya establecido en el proyecto y ajústalo de manera coherente a la colección:
+La paleta actual es una referencia del diseño existente, no un sistema bloqueado. Puedes mantenerla, ampliarla o sustituirla por una dirección cromática más convincente si ayuda a expresar el concepto IPTCH · Promoción 2027.
 
 - Verde bosque oscuro: color visual principal de las prendas.
 - Dorado antiguo: acento institucional y de detalles.
@@ -256,15 +255,11 @@ Mantén el sistema de colores ya establecido en el proyecto y ajústalo de maner
 
 No uses el color CSS como promesa de color físico. El tono del tejido se confirma mediante **lab dip** aprobado por el instituto. La web debe llamarlo «verde institucional (tono por confirmar con lab dip)» hasta recibir esa aprobación.
 
-No cambies todos los valores hexadecimales de golpe. Primero identifica los tokens globales existentes y modifica el sistema central de variables, evitando reglas sueltas por componente.
+Puedes rehacer por completo los tokens, temas y variables visuales. Elige una arquitectura consistente y verifica contraste, estados y legibilidad en toda la web.
 
 ## 3.3. Tipografía
 
-Mantén la dirección tipográfica aprobada:
-
-- **Barlow Condensed:** titulares, números grandes, nombres de colección y titulares de campaña.
-- **Manrope:** párrafos, controles, descripciones y texto funcional.
-- **DM Mono:** medidas, etiquetas técnicas, códigos y datos breves.
+La tipografía actual no está aprobada como sistema inmutable. Claude puede conservarla, combinarla o sustituirla por una identidad tipográfica más expresiva y legible. Evalúa jerarquía, personalidad, lectura en móvil y consistencia editorial.
 
 No uses DM Mono en párrafos largos. No conviertas todas las etiquetas en mayúsculas pequeñas; los datos deben ser legibles.
 
@@ -304,86 +299,11 @@ Tienes libertad para replantear la arquitectura de información y la navegación
 
 Conserva compatibilidad con el despliegue y los enlaces que sigan teniendo valor, o prepara redirecciones/equivalencias cuando cambies rutas. No crees páginas vacías ni módulos repetitivos. Cada sección debe responder a una necesidad concreta del visitante y contener información útil.
 
-## 4.2. Organización recomendada
+## 4.2. Organización del código
 
-Adapta esta organización a las carpetas que ya existen. No muevas todos los archivos por estética si los imports actuales están funcionando.
+La organización interna es una decisión técnica abierta. Claude puede elegir otra estructura, fusionar carpetas, reorganizar responsabilidades o sustituir la arquitectura cuando mejore la claridad y la evolución del proyecto.
 
-```text
-src/
-  app/
-    App.tsx
-    app.css
-    providers/
-  components/
-    layout/
-      SiteHeader.tsx
-      SiteFooter.tsx
-      SectionHeading.tsx
-    ui/
-      StatusBadge.tsx
-      IconButton.tsx
-      ImageFrame.tsx
-      SectionReveal.tsx
-  sections/
-    HeroSection.tsx
-    ProductSection.tsx
-    IdentitySection.tsx
-    ProcessSection.tsx
-    ManufacturerSection.tsx
-  features/
-    product-viewer/
-      ProductViewer.tsx
-      ProductGallery.tsx
-    material-lab/
-      MaterialLab.tsx
-      MaterialCard.tsx
-      MaterialSwatchRail.tsx
-      materialLab.types.ts
-    varsity-configurator/
-      VarsityConfigurator.tsx
-      VarsityTechnicalView.tsx
-      PatchGallery.tsx
-      PatchPreview.tsx
-      varsity.types.ts
-    collection-kit/
-      CollectionKit.tsx
-      SizeGuide.tsx
-    timeline/
-      ProductionTimeline.tsx
-  data/
-    products.ts
-    materials.ts
-    techniques.ts
-    supplier.ts
-    patches.ts
-    gallery.ts
-    projectStatus.ts
-    sources.ts
-  hooks/
-    useReducedMotionPreference.ts
-    useEmblaControls.ts
-  store/
-    useCollectionStore.ts
-  utils/
-    assetUrl.ts
-    imageSources.ts
-    formatters.ts
-  styles/
-    tokens.css
-    globals.css
-    motion.css
-  test/
-    setup.ts
-
-assets/
-  material-lab/
-  models/
-  patches/
-  identity/
-  gallery/
-```
-
-Esta estructura es una guía, no una orden para duplicar archivos. Si el proyecto ya tiene `src/components/sections`, `src/components/features` o una estructura equivalente, sigue el patrón actual.
+No crear ni mantener módulos, carpetas, rutas o componentes exclusivos de «Personalizar tu Varsity», función retirada.
 
 ## 4.3. Una sola fuente de verdad
 
@@ -410,28 +330,24 @@ La interfaz puede reorganizar estos datos, pero no puede cambiarlos silenciosame
 
 # 5. LIBRERÍAS E IMPORTS
 
-## 5.1. Regla general
+## 5.1. Selección libre de herramientas
 
-Antes de elegir herramientas, inspecciona el stack actual para conocer el punto de partida. No estás obligado a reutilizarlo: puedes incorporar, sustituir o retirar dependencias si el cambio mejora la experiencia, la mantenibilidad, la accesibilidad o el rendimiento.
+El stack actual es solo un punto de partida. Claude puede conservar, reemplazar, combinar o retirar herramientas y dependencias, e incorporar otras nuevas cuando aporten una mejora real. Evalúa compatibilidad, mantenimiento, licencia, seguridad, accesibilidad, rendimiento y complejidad. No agregues paquetes por moda ni servicios externos con coste sin autorización.
 
-### Librerías que se deben reutilizar
+La tabla siguiente es un inventario de herramientas observadas en una versión anterior; no son dependencias obligatorias ni recomendaciones que deban seguirse si otra solución funciona mejor.
 
-| Necesidad | Librería existente | Uso recomendado |
-|---|---|---|
-| Componentes y renderizado | `react`, `react-dom` | Componentes funcionales y composición |
-| Tipado | `typescript` | Tipos para prendas, muestras, estados y configuración |
-| Compilación | `vite` | Mantener entradas multipágina y build actual |
-| CSS | `tailwindcss` 4 + plugin Vite | Utilidades y tokens de marca centralizados |
-| Transiciones de componentes | `motion` / Motion for React | Entrada/salida, cambios de estado y microinteracciones |
-| Secuencias de scroll | `gsap` + `ScrollTrigger` | Hero editorial, narrativa y revelaciones de sección |
-| Estado compartido | `zustand` | Selección del configurador y estado común |
-| Persistencia existente | `zustand/middleware` | Solo preferencias no sensibles, si el proyecto ya lo usa |
-| Carruseles | `embla-carousel-react` | Lookbook, parches y muestras horizontales |
-| Componentes accesibles | Radix UI | Dialog, Tabs, Accordion, Select, Popover y Tooltip |
-| Iconos | `lucide-react` | Iconos funcionales, pequeños y consistentes |
-| Tests unitarios | `vitest` | Lógica de datos, estados y funciones |
-| Tests de React | `@testing-library/react` | Interacción real de componentes |
-| Tests e2e | `playwright` | Navegación, responsive y flujos completos |
+### Inventario histórico de librerías
+
+| Área | Herramientas observadas |
+|---|---|
+| UI y tipado | React, React DOM, TypeScript |
+| Build y estilos | Vite, Tailwind CSS |
+| Animación | Motion, GSAP, ScrollTrigger |
+| Estado | Zustand |
+| Carruseles | Embla |
+| Accesibilidad UI | Radix UI |
+| Iconos | Lucide |
+| Pruebas | Vitest, Testing Library, Playwright |
 
 ## 5.2. Imports recomendados
 
@@ -653,10 +569,10 @@ export const products: Record<ProductId, ProductSpec> = {
 
 ## 6.4. Reglas para mantener la única fuente de verdad
 
-- La ficha, Hero, configurador, Material Lab y FAQ deben leer el mismo registro de producto.
+- Las secciones que describen el mismo producto deben basarse en información coherente y no contradecirse.
 - Los contadores de galerías deben derivarse del array de imágenes, no escribirse manualmente.
 - La leyenda de estados debe proceder de la misma colección de estados que los badges.
-- Las posiciones de parches deben salir de una configuración central, no de texto repetido en varios componentes.
+- La información que se repite en varias secciones debe tener una fuente coherente, sin mantener datos duplicados o contradictorios.
 - Las fuentes del fabricante deben almacenarse como registros con URL y fecha de consulta.
 - Los textos visibles de «Por confirmar» deben explicar el pendiente de verdad. No utilices un placeholder vacío como si fuera una respuesta.
 
@@ -874,13 +790,7 @@ La sección Parches debe poder mantenerse y evolucionar con independencia de la 
 
 ## 11.1. Hero
 
-Conserva la estructura editorial actual y mejora:
-
-- la entrada del año 2027;
-- la aparición escalonada de las letras IPTCH;
-- la revelación del render de prenda;
-- el contraste entre el mensaje y la imagen;
-- la continuidad hacia la sección de colección.
+Reimagina libremente el Hero. Puede conservar, transformar o sustituir por completo la composición actual. Debe comunicar con claridad qué es IPTCH · Promoción 2027, presentar el proyecto y conducir a explorar la colección propia.
 
 No conviertas el Hero en una secuencia de efectos que impida entender qué promoción presenta.
 
@@ -894,15 +804,9 @@ La etiqueta debe ser legible y no debe tapar la prenda.
 
 Las tres prendas deben aparecer juntas en la navegación principal de la colección. La composición puede alternar tamaños y posiciones para evitar que parezca una cuadrícula genérica.
 
-Cada tarjeta necesita:
+Cada tarjeta debe ayudar al visitante a entender la prenda. Claude decide su estructura, contenido, imagen, disposición y acción según el diseño elegido. Puede incluir nombre, imagen, descripción, estado de la representación y un acceso al detalle, pero no tiene que conservar este formato.
 
-- nombre de la prenda;
-- imagen completa sin cortes importantes;
-- una frase corta;
-- estado de visualización IA;
-- enlace o acción para revisar detalles.
-
-Usa `object-fit: contain` cuando la imagen sea un render aislado de la prenda sobre fondo limpio. Utiliza `cover` solo para fotografía editorial o lifestyle donde el recorte sea intencional.
+Elige `object-fit`, relación de aspecto, encuadre y punto focal según cada imagen. Nunca estires ni aplastes una imagen; permite recortes editoriales cuando sean intencionales y no oculten información esencial.
 
 ## 11.3. Ficha de producto
 
@@ -916,7 +820,7 @@ Cada ficha debe mostrar:
 6. componentes y técnicas en un panel expandible;
 7. etiquetas de estado para materiales y acabados;
 8. aviso visible de visualización IA;
-9. vínculo al Material Lab o a la parte del configurador que explica el elemento.
+9. vínculo a la sección o página que explique el detalle, material o proceso correspondiente.
 
 No muestres tabs de frontal, espalda y detalle si en realidad todas usan la misma imagen o si el recurso de detalle es una composición que no muestra el elemento indicado. Oculta la pestaña o explica que se trata de un collage de referencia.
 
@@ -1079,10 +983,10 @@ No elimines imágenes por nombre parecido: dos renders pueden tener variaciones 
 
 La auditoría identificó enlaces de imágenes alojados en webs ajenas, incluyendo páginas de tiendas, fábricas y bordadores. No deben seguir incrustados como imágenes del proyecto.
 
-- Sustituye los hotlinks por recursos propios del repositorio, cuando existan.
-- Si no hay recurso propio adecuado, muestra un placeholder honesto y el estado «Swatch pendiente».
-- Puedes enlazar la fuente como referencia, pero no copiar su imagen y presentarla como muestra propia.
-- No descargues imágenes adicionales de fabricantes para llenar huecos del sitio.
+- Sustituye hotlinks inseguros o imágenes sin procedencia clara.
+- Si no existe una imagen exacta, selecciona una fotografía alternativa, una imagen relacionada o un recurso visual de buena calidad que funcione en el contexto. No dejes un hueco vacío solo por no encontrar la imagen exacta.
+- No presentes una imagen de un tercero como si fuera una muestra propia o una fotografía del fabricante.
+- Puedes buscar, incorporar y optimizar nuevas imágenes con derechos de uso adecuados. No limites la creatividad a los assets que ya están en el repositorio.
 
 ## 13.5. Etiquetado de imágenes
 
@@ -1092,7 +996,7 @@ Cada imagen debe tener una categoría de uso:
 - `material-reference`: referencia visual de tejido/técnica;
 - `official-emblem`: insignia institucional facilitada/validada;
 - `physical-sample`: muestra física recibida;
-- `technical-illustration`: ilustración vectorial de posiciones;
+- `concept-visual`: recurso visual conceptual que no representa una muestra aprobada;
 - `archive`: recurso histórico.
 
 El atributo `alt` debe describir lo que se ve, no repetir «imagen de». No utilices texto alternativo como «entregada por el usuario» ni lenguaje interno del proceso de trabajo.
@@ -1595,49 +1499,11 @@ No escribas «mejoras generales» sin especificar qué cambió.
 
 ## 25.2. `INCOHERENCIAS-RESUELTAS.md`
 
-Incluye los problemas de la auditoría y el lugar del código donde se corrigieron:
-
-1. descripción del Polo y compatibilidad de sublimación;
-2. muestra equivocada presentada como piqué;
-3. ambigüedad sobre mangas Varsity;
-4. inconsistencias de texto en técnicas de Hoodie;
-5. insignia no oficial;
-6. letra gótica que se lee como E;
-7. textos incorrectos de relleno;
-8. parches extra no aprobados;
-9. galería con total/categorías/numeración incoherentes;
-10. fotos de terceros usadas como propias;
-11. lenguaje interno expuesto al público;
-12. nombre y lema institucional sin jerarquía;
-13. nombre alternativo de Polo/Suéter;
-14. tono digital confundido con color aprobado de tela;
-15. configurador con capas provisionales que parecían finales.
-
-Para cada registro incluye: evidencia, decisión, archivo afectado y estado final.
+Registra las incoherencias reales que se hayan comprobado durante una evolución concreta. Incluye evidencia, decisión, archivos y resultado. Los registros sobre vectores, letra gótica y configurador pertenecen a iteraciones anteriores; deben quedar marcados como históricos, no como encargos de trabajo.
 
 ## 25.3. `PENDIENTES.md`
 
-Incluye únicamente asuntos que necesitan confirmación externa:
-
-- lista oficial de bachilleratos;
-- aprobación final de parches personales;
-- sigla oficial y jerarquía de lemas;
-- arte vectorial definitivo de la letra I;
-- ubicación final de insignia y parches;
-- tono de verde y dorado por lab dip;
-- composición y gramaje definitivos de tejidos;
-- aclaración de gramaje/unidad del Melton;
-- muestra física de Varsity, Hoodie y Polo;
-- tamaño y técnica final de bordados y aplicaciones;
-- ficha graduada de tallas;
-- certificados con número y vigencia;
-- verificación de razón social y planta;
-- capacidad por escrito para Hoodie y Polo;
-- referencias comerciales verificables;
-- condiciones de pago y envío acordadas;
-- cualquier otro dato que el repositorio marque como pendiente.
-
-No inventes responsables ni fechas límite. Puedes indicar «Instituto», «Selmond» o «equipo de promoción» cuando ese responsable se desprenda claramente del pendiente.
+Registra prioridades actuales de evolución, verificaciones relevantes y confirmaciones externas. No mantener tareas de generación o reparación de vectores, construcción de insignias, letra gótica ni desarrollo del configurador Varsity. «Personalizar tu Varsity» está retirada; Parches permanece como galería independiente.
 
 ## 25.4. `README.md`
 
@@ -1659,7 +1525,7 @@ Debe incluir:
 
 ## 25.6. Evidencia visual
 
-Genera capturas reales del navegador para Hero, colección, Material Lab, configurador, identidad, proceso y versión móvil. Si una captura no pudo producirse, dilo claramente.
+Genera capturas reales del navegador para los recorridos más relevantes de la nueva experiencia, incluyendo escritorio, tablet y móvil. No incluir capturas de «Personalizar tu Varsity», que está retirada.
 
 ---
 
@@ -1824,54 +1690,11 @@ export function AppRouter() {
 
 Este fragmento es una guía, no una orden para reemplazar sin revisar el router existente. Si el proyecto usa ya `createBrowserRouter`, layouts anidados o rutas tipadas, mantener esa arquitectura y aplicar la carga diferida equivalente.
 
-## 30.5. Estructura de carpetas sugerida
+## 30.5. Organización del código
 
-Ajustar al árbol real del repositorio. Evitar mover masivamente componentes estables si no hace falta.
+La organización interna es una decisión técnica abierta. Claude puede elegir otra estructura, fusionar carpetas, reorganizar responsabilidades o sustituir la arquitectura cuando mejore la claridad y la evolución del proyecto.
 
-```text
-src/
-  app/
-    App.tsx
-    router.tsx
-  layouts/
-    SiteLayout.tsx
-  pages/
-    HomePage.tsx
-    CollectionPage.tsx
-    MaterialsPage.tsx
-    GalleryPage.tsx
-    PatchesPage.tsx
-    ProcessPage.tsx
-    IdentityPage.tsx
-    NotFoundPage.tsx
-    products/
-      PoloPage.tsx
-      VarsityPage.tsx
-      HoodiePage.tsx
-    configurator/
-      VarsityConfiguratorPage.tsx
-  components/
-    navigation/
-      SiteHeader.tsx
-      MobileNavigation.tsx
-      SiteFooter.tsx
-      Breadcrumbs.tsx
-    home/
-    collection/
-    products/
-    gallery/
-    materials/
-    patches/
-    process/
-    configurator/
-  data/
-    products.ts
-    materials.ts
-    academicPrograms.ts
-    patches.ts
-```
-
-No crear componentes duplicados con nombres diferentes para hacer lo mismo. Compartir los elementos de UI que realmente se repiten y mantener las composiciones de página separadas.
+No crear ni mantener módulos, carpetas, rutas o componentes exclusivos de «Personalizar tu Varsity», función retirada.
 
 ## 30.6. Rendimiento y carga por página
 
@@ -1886,29 +1709,11 @@ No crear componentes duplicados con nombres diferentes para hacer lo mismo. Comp
 - No cargar todas las imágenes de la Galería al abrir Inicio.
 - Medir el bundle antes y después; reportar chunks iniciales, chunks diferidos y recursos más pesados. No declarar una mejora sin medición.
 
-## 30.7. La página de Inicio: qué debe quedarse y qué debe salir
+## 30.7. Inicio y arquitectura de información
 
-**Debe quedarse:**
+La portada debe presentar el proyecto propio de forma clara y atractiva, pero no está limitada a un esquema fijo ni a un número máximo de secciones. Claude decide qué información debe aparecer en Inicio y qué conviene explorar en páginas independientes. Prioriza la comprensión del proyecto, la presentación de la colección y el acceso natural a Comunidad, Parches y el resto de contenidos que se creen.
 
-1. Hero con identidad de Promoción 2027.
-2. Presentación breve de la colección.
-3. Tres tarjetas visuales de Polo, Varsity y Hoodie.
-4. Un teaser pequeño de Materiales y otro de Galería.
-5. Acceso claro a Parches y Comunidad.
-6. Footer y navegación.
-
-**Debe moverse a páginas propias:**
-
-- El detalle técnico extenso de cada prenda.
-- El catálogo completo de textiles.
-- Las nueve referencias de Material Lab y sus fichas.
-- La Galería completa y todos sus filtros.
-- Las galerías completas de parches.
-- Herramientas de planificación y control que sigan teniendo valor independiente.
-- Las explicaciones largas del proceso.
-- La descripción detallada de cada símbolo de identidad.
-
-La página principal debe ser visual y rápida. No convertirla en un catálogo técnico interminable.
+No hagas una página interminable por acumular módulos, pero tampoco reduzcas Inicio a una portada vacía por seguir una instrucción histórica. Decide la mejor narrativa y navegación para el resultado.
 
 ## 30.8. Transiciones entre páginas
 
@@ -2084,11 +1889,11 @@ Los Peritos de Fontanería, Soldadura, Ebanistería y Chapistería son modalidad
 
 La página `/parches` debe organizar los diseños por bachillerato y mostrar el nombre completo del bachiller junto al parche correspondiente. El visitante debe poder reconocer de inmediato qué parche identifica cada especialidad.
 
-En la galería y en el configurador de Varsity:
+En la galería independiente de Parches:
 
 - Cada parche académico debe estar asociado a un `programId` estable.
 - El nombre oficial del bachiller debe aparecer debajo o al lado del parche, no solo en una tooltip.
-- El parche debe aparecer en la sección `ACADEMIC` / `BACHILLERATO`, nunca mezclado con parches personales.
+- La propuesta académica debe aparecer en su propia categoría y no mezclarse con propuestas personales.
 - La tarjeta debe explicar a qué programa corresponde; no requiere selección ni vista previa sobre una prenda.
 - El texto debe ser legible en móvil y desktop.
 - Si un bachiller no tiene arte final aprobado, mostrar una tarjeta de diseño conceptual con la etiqueta `DISEÑO DEL PARCHE PENDIENTE`, conservando el nombre correcto del bachiller.
@@ -2178,7 +1983,7 @@ No añadir los programas históricos como visibles sin confirmación. Si se deci
 
 ## 32.5. Estructura de datos de los parches
 
-Separar el programa académico de la ilustración del parche. Un bachiller puede existir aunque todavía no tenga un diseño gráfico aprobado.
+Separar el programa académico de cada propuesta visual. Un bachiller puede estar representado en la galería aunque todavía no exista un diseño aprobado.
 
 ```ts
 export interface AcademicPatch {
@@ -2187,7 +1992,6 @@ export interface AcademicPatch {
   title: string;
   image?: string;
   thumbnail?: string;
-  placement: 'academic-sleeve' | 'academic-chest' | 'academic-back';
   status: 'concept' | 'pending' | 'approved';
   alt: string;
 }
