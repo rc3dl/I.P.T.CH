@@ -1,56 +1,46 @@
-# Protocolo operativo de sesiones — Claude Code
+# Protocolo de sesiones — Claude Web
 ## I.P.T.CH · Promoción 2027
 
+Este procedimiento complementa [CLAUDE-WEB.md](../../CLAUDE-WEB.md). Los pasos deben ejecutarse manualmente mediante las herramientas disponibles; no depende de comandos slash, hooks ni automatizaciones locales.
+
 ## Inicio
-1. Confirmar repositorio rc3dl/I.P.T.CH.
-2. Comprobar rama, HEAD, remoto y estado de Git.
-3. Proteger cambios ajenos y locales antes de editar.
-4. Leer ESTADO-TRABAJO.md y verificarlo.
-5. Leer CLAUDE.md, .claude/README.md y reglas pertinentes.
-6. Ejecutar /auditoria-inicial en entornos nuevos o modificados.
-7. Identificar la petición y escoger la mejora de mayor valor.
 
-No es necesaria una auditoría completa en cada sesión. Repetirla solo cuando cambie el entorno o la auditoría anterior quede obsoleta.
+1. Abrir y leer `CLAUDE-WEB.md` en la rama actual.
+2. Confirmar repositorio, rama predeterminada, HEAD y permisos.
+3. Leer `docs/gestion/ESTADO-TRABAJO.md` y contrastarlo con GitHub.
+4. Revisar ramas, PR abiertos y cambios recientes.
+5. Leer `docs/claude-web/README.md` y las reglas pertinentes.
+6. En entornos nuevos o cuando cambien permisos/herramientas, seguir el [procedimiento de auditoría inicial](../claude-web/procedimientos/AUDITORIA-INICIAL.md).
+7. Identificar el alcance solicitado y elegir la mejora de mayor valor que corresponda a esa petición.
 
-## Autonomía operativa
+## Autonomía y protección
 
 | Acción | Regla |
 |---|---|
-| Leer e inspeccionar | Autónoma. |
-| Cambiar componentes, páginas, estilos, tests y documentos | Autónoma, protegiendo cambios existentes. |
-| Crear o retirar funciones coherentes con el producto | Autónoma, sin destruir datos. |
-| Instalar dependencias normales | Autónoma tras evaluar mantenimiento, licencia, seguridad, compatibilidad, tamaño y rendimiento. |
-| Planear migraciones | Autónomo; documentar alcance, alternativas, riesgos y conservación de comportamiento. |
-| Ejecutar migraciones | Permitido con secuencia segura; autorización si afecta datos, servicios, seguridad o infraestructura crítica. |
-| Crear ramas/PR | No hacerlo por rutina; trabajar directamente sobre main. |
-| Commit local | Permitido tras revisar diff y pruebas. |
-| Push remoto a main | Requiere aprobación explícita del usuario mediante permisos. |
-| Force-push, reset hard y git clean destructivo | Bloqueados. No eludir controles. |
-| Borrar datos, archivos originales u objetos remotos | Requiere autorización y evaluación del impacto. |
-| Servicios de pago, suscripciones y costes | Requieren autorización. |
-| Secretos, credenciales, seguridad e infraestructura crítica | Requiere revisión y autorización. |
+| Leer e inspeccionar archivos | Autónoma cuando la integración lo permita. |
+| Editar código, páginas, estilos o documentos | Solo dentro del alcance solicitado y mediante operaciones reales de escritura. |
+| Crear una rama | Preferida para cambios sustanciales; confirmar el SHA de origen. |
+| Crear archivos o actualizar contenido | Permitido si la acción está disponible; comprobar resultado y releer. |
+| Crear commits | Permitido en rama de trabajo después de revisar el diff. |
+| Abrir Pull Request | Preferido para revisión; no fusionar sin autorización. |
+| Modificar `main` directamente | No hacerlo sin autorización expresa. |
+| Force-push o reescritura de historial | Prohibido. |
+| Borrar datos, archivos originales, ramas o PR ajenos | No hacerlo como limpieza rutinaria; requiere autorización y justificación. |
+| Costes externos o suscripciones | Requieren autorización. |
+| Cambios de datos, seguridad o infraestructura crítica | Requieren evaluación y autorización. |
 
-Los permisos y hooks ayudan, pero no cubren todos los wrappers, herramientas o MCP. Mantén el criterio de protección aunque una acción no pase por Bash.
+La lectura de GitHub no implica escritura. La escritura de archivos no implica commit. Un commit no implica PR. Confirma cada operación por separado.
 
-## Continuidad
-ESTADO-TRABAJO.md es un resumen verificable, no una copia del chat. Se actualiza tras trabajo sustancial. El inventario de Skills refleja solo disponibilidad comprobada; repite la auditoría si cambia el entorno.
+## Skills y herramientas
 
-## Skills y subagents
-Invoca skills pertinentes y lee instrucciones completas. Distingue skills referenciadas, detectadas, leídas, invocables y aplicadas. Los revisores son de solo lectura; el agente principal integra hallazgos e implementa.
+Comprueba capacidades reales de la sesión. Distingue Skill referenciada, detectada, leída, invocable y aplicada. Los Skills documentados son opcionales; si no están disponibles, continúa sin simularlos. No asumas agentes independientes, terminal o navegador interactivo.
 
 ## Verificación
-Adapta pruebas al alcance:
-- unitarias/integración: scripts reales de package.json;
-- build: compilación de producción;
-- E2E: Playwright si dependencias y navegadores están disponibles;
-- visual: navegador, rutas, interacciones y capturas;
-- responsive: móvil y escritorio;
-- accesibilidad: teclado, foco, semántica, labels, contraste, alt y reduced motion;
-- rendimiento: imágenes, CLS, animaciones, bundle y carga;
-- seguridad: secretos, permisos, inputs, dependencias y acciones externas;
-- Git: diff, archivos no rastreados y cambios accidentales.
 
-Separa resultados locales, CI y deployment. Si algo no pudo comprobarse, identifícalo como pendiente.
+Adapta la comprobación al alcance: pruebas y build mediante entorno real; E2E con Playwright solo si existe ejecutor y navegador; CI con Actions y SHA asociado; publicación con deployment y URL observables; revisión visual con navegador y viewports comprobados; accesibilidad, movimiento reducido, imágenes, rendimiento y seguridad según las reglas portables.
+
+Separa resultados locales, CI y publicación. Si no se puede ejecutar algo, indica «No verificado» y por qué.
 
 ## Cierre
-Ejecuta /cierre-sesion. Actualiza ESTADO-TRABAJO.md y CAMBIOS.md solo cuando proceda. Especifica la próxima acción concreta.
+
+Sigue el [procedimiento de cierre de trabajo](../claude-web/procedimientos/CIERRE-SESION.md). Actualiza estado e historial solo con hechos confirmados. No registres como completado algo que únicamente se analizó.

@@ -1,6 +1,6 @@
 # Incoherencias auditadas y tratamiento en código
 
-> **REGISTRO HISTÓRICO, NO LISTA DE TRABAJO ACTIVA.** Este archivo documenta decisiones de iteraciones anteriores. No convierte sus soluciones, vectores, componentes o pantallas en elementos que deban conservarse o terminarse. La autoridad actual es el [README raíz](../../README.md) y la [especificación vigente](../especificaciones/ESPECIFICACION_TECNICA_MAESTRA_IPTCH_PROMOCION_2027%20%281%29.md). El usuario autorizó rediseñar y modificar libremente el código; «Personalizar tu Varsity» está retirado y Parches permanece independiente.
+> **REGISTRO HISTÓRICO, NO LISTA DE TRABAJO ACTIVA.** Este archivo documenta decisiones de iteraciones anteriores. No convierte sus soluciones, vectores, componentes o pantallas en elementos que deban conservarse o terminarse. La autoridad operativa actual es [CLAUDE-WEB.md](../../CLAUDE-WEB.md); el [README raíz](../../README.md) y la [especificación vigente](../especificaciones/ESPECIFICACION_TECNICA_MAESTRA_IPTCH_PROMOCION_2027%20%281%29.md) aportan contexto de proyecto. El usuario autorizó rediseñar y modificar libremente el código; «Personalizar tu Varsity» está retirado y Parches permanece independiente.
 
 | N.º | Evidencia / problema | Decisión aplicada | Archivos | Estado |
 |---:|---|---|---|---|

@@ -1,41 +1,43 @@
 # Índice documental — I.P.T.CH · Promoción 2027
 
-## Sistema operativo de Claude
-1. CLAUDE.md: punto de entrada y autoridad operativa.
-2. .claude/README.md: selección de capacidades, hooks, permisos y revisores.
-3. .claude/rules/: identidad, visual, imágenes, animación, ingeniería, calidad e idioma.
-4. docs/gestion/ESTADO-TRABAJO.md: continuidad verificable entre sesiones.
-5. docs/gestion/INVENTARIO-SKILLS.md: disponibilidad real por entorno.
-6. docs/gestion/PROTOCOLO-SESIONES-CLAUDE.md: inicio, permisos, verificación y cierre.
+## Sistema de trabajo de Claude Web
 
-El README raíz es la presentación del proyecto, no un manual técnico. Las instrucciones operativas viven en CLAUDE.md y .claude/rules/. Evita duplicar reglas o convertir documentos históricos en obligaciones.
+1. [CLAUDE-WEB.md](../CLAUDE-WEB.md): punto de entrada operativo único. Debe abrirse manualmente al comenzar una sesión.
+2. [Índice portable de reglas y procedimientos](claude-web/README.md): reglas temáticas, auditoría inicial y cierre.
+3. [Capacidades y límites](claude-web/CAPACIDADES-Y-LIMITES.md): cómo comprobar GitHub, Skills, Actions y Pages en cada sesión.
+4. [Estado de trabajo](gestion/ESTADO-TRABAJO.md): continuidad verificada.
+5. [Inventario de Skills](gestion/INVENTARIO-SKILLS.md): referencias frente a disponibilidad real.
+6. [Protocolo de sesiones](gestion/PROTOCOLO-SESIONES-CLAUDE.md): inicio, autonomía, GitHub y cierre.
+
+Claude Web no carga automáticamente `CLAUDE-WEB.md` ni las reglas por estar en el repositorio. Debe abrir los documentos pertinentes desde GitHub. No se presuponen hooks, settings, comandos slash, subagentes ni terminal de Claude Code.
 
 ## Documentos activos
-- Especificación de producto y contexto: docs/especificaciones/ESPECIFICACION_TECNICA_MAESTRA_IPTCH_PROMOCION_2027 (1).md. Sus ejemplos técnicos históricos no fijan la arquitectura.
-- Hoja de ruta: docs/gestion/PENDIENTES.md. Orienta oportunidades, no limita autonomía.
-- Imágenes pendientes: docs/gestion/IMAGENES-PENDIENTES.md.
-- Historial de cambios: docs/gestion/CAMBIOS.md.
-- Incoherencias resueltas: docs/gestion/INCOHERENCIAS-RESUELTAS.md.
-- Informe histórico de imágenes: docs/tecnico/INFORME-IMAGENES-RENDIMIENTO.md.
-- Procedencia de Material Lab: assets/material-lab/PROVENANCE.md.
-- Contexto histórico: docs/gestion/CLAUDE-HISTORICO.md.
-- Distribución histórica Varsity: docs/varsity-placement.md; solo registro de función retirada.
 
-## Referencias visuales
-- Dirección visual: docs/referencias/direccion-visual-promocion-2027.webp.
-- ZIP con imágenes del IPTCH: referencias_imagens.zip.
-- Procedencia de Material Lab: assets/material-lab/PROVENANCE.md.
+- Especificación de producto y contexto: [especificación técnica maestra](especificaciones/ESPECIFICACION_TECNICA_MAESTRA_IPTCH_PROMOCION_2027%20%281%29.md). Los ejemplos técnicos históricos no fijan la arquitectura actual.
+- [Hoja de ruta](gestion/PENDIENTES.md): oportunidades, no límites creativos.
+- [Imágenes pendientes](gestion/IMAGENES-PENDIENTES.md).
+- [Historial de cambios](gestion/CAMBIOS.md).
+- [Incoherencias resueltas](gestion/INCOHERENCIAS-RESUELTAS.md).
 
-Las referencias deben comprenderse y reinterpretarse, no copiarse literalmente. No justifican declarar oficiales elementos no verificados.
+## Referencias visuales y técnicas
+
+- Dirección visual: [referencia de Promoción 2027](referencias/direccion-visual-promocion-2027.webp).
+- ZIP con imágenes del IPTCH: [referencias_imagens.zip](../referencias_imagens.zip).
+- Procedencia de Material Lab: `assets/material-lab/PROVENANCE.md`.
+- Informe de rendimiento: [mediciones históricas de imágenes](tecnico/INFORME-IMAGENES-RENDIMIENTO.md).
+
+Las referencias deben comprenderse y reinterpretarse; no prueban que un elemento sea oficial o esté aprobado.
 
 ## Decisiones vigentes
+
 - La colección propia es el centro.
-- Comunidad es independiente; grado 12° fijo y grupo/sección texto libre.
+- Comunidad es independiente; grado 12° fijo y grupo/sección en texto libre.
 - Parches es galería independiente.
 - «Personalizar tu Varsity» está retirada.
 - No hay encargos activos de vectores, insignias, monogramas o SVG.
 - Verde bosque, dorado/oro antiguo, marfil y crema son una preferencia opcional y descartable.
-- La falta de fotografías definitivas no bloquea el desarrollo; los recursos provisionales deben documentarse en español.
+- La falta de fotografías definitivas no bloquea el desarrollo; los recursos provisionales se documentan en español.
 
 ## Mantenimiento
-Mantén una sola fuente de verdad. Actualiza estado, inventario, pendientes, imágenes y cambios con información comprobada. Repara enlaces relativos y evita instrucciones duplicadas o contradictorias.
+
+Mantén una fuente de verdad por decisión. Actualiza estado, inventario, pendientes, imágenes y cambios con información comprobada. Repara enlaces relativos y evita instrucciones duplicadas o contradictorias.

@@ -1,71 +1,76 @@
-# Inventario verificable de Skills — I.P.T.CH · Promoción 2027
+# Inventario de Skills y capacidades externas — I.P.T.CH · Promoción 2027
 
-> Pendiente de auditoría en la instalación local de Claude Code. Los nombres de este archivo son candidatos documentados; no demuestran instalación, acceso o invocabilidad.
+> **Para Claude Web:** este documento es un inventario de nombres referenciados históricamente, no una prueba de instalación. La disponibilidad depende de la cuenta y de cada sesión. Antes de aplicar una Skill, comprueba que aparece disponible, abre sus instrucciones y úsala de verdad.
 
-## Estados
-- **Referenciada:** solo aparece en documentación.
-- **Detectada:** aparece en inventario real de sesión o ubicación confirmada.
-- **Leída:** se consultaron instrucciones completas.
-- **Invocable:** Claude Code permite activarla en esa sesión.
-- **Aplicada:** fue invocada y sus criterios se usaron en una tarea.
-- **No disponible:** se buscó en fuentes accesibles y no se encontró.
-- **No comprobada:** aún no se ejecutó auditoría.
+## Estados de verificación
 
-No avances de estado sin evidencia. Registra fecha, fuente, ruta/identificador y observación. No guardes credenciales ni rutas privadas del equipo.
+- **Referenciada:** aparece en esta documentación; no demuestra que exista.
+- **Detectada:** se encontró en una herramienta o catálogo real de la sesión.
+- **Leída:** se abrieron sus instrucciones pertinentes.
+- **Invocable:** la sesión permite llamarla.
+- **Aplicada:** se invocó y sus criterios influyeron en el trabajo.
+- **No disponible:** se buscó en las fuentes accesibles y no se encontró.
+- **No comprobada:** aún no se verificó.
 
-## Skills propias del repositorio
+Nunca avances un estado por haber mencionado una Skill en un plan. Registra fecha, fuente y evidencia. No guardes credenciales ni rutas privadas.
 
-| Skill | Ruta | Estado |
+## Referencias visuales y de interfaz
+
+| Nombre documentado | Área | Estado |
 |---|---|---|
-| auditoria-inicial | .claude/skills/auditoria-inicial/SKILL.md | Incluida; comprobar carga e invocabilidad |
-| cierre-sesion | .claude/skills/cierre-sesion/SKILL.md | Incluida; comprobar carga e invocabilidad |
+| Impeccable | Revisión visual y pulido integral | Referenciada; no comprobada en Claude Web |
+| design-taste-frontend | Criterio de frontend visual | Referenciada; no comprobada |
+| Learn taste | Criterio y evaluación visual | Referenciada; no comprobada |
+| Break ui | Exploración crítica de interfaces | Referenciada; no comprobada |
+| Emil design eng | Diseño e implementación frontend | Referenciada; no comprobada |
+| Ask emil | Consulta de diseño/ingeniería | Referenciada; no comprobada |
+| Prototype | Prototipado de conceptos e interacciones | Referenciada; no comprobada |
+| Pick ui library | Evaluación de librerías UI | Referenciada; no comprobada |
+| Apple design | Referencia de claridad e interacción | Referenciada; no comprobada |
 
-## Skills externas documentadas
+## Referencias de animación y movimiento
 
-| Nombre | Área | Estado inicial |
+| Nombre documentado | Estado |
+|---|---|
+| Find animation opportunities | Referenciada; no comprobada |
+| Animation vocabulary | Referenciada; no comprobada |
+| Choreograph | Referenciada; no comprobada |
+| Improve animations | Referenciada; no comprobada |
+| Review animations | Referenciada; no comprobada |
+| Animation performance | Referenciada; no comprobada |
+| Fix layout shift | Referenciada; no comprobada |
+| Gestures | Referenciada; no comprobada |
+| Remove animations | Referenciada; no comprobada |
+| Ask sonner | Referenciada; no comprobada |
+| Animate Expo | Referenciada; no comprobada; solo si la tecnología corresponde |
+
+## Referencias técnicas y especializadas
+
+| Nombre documentado | Área | Estado |
 |---|---|---|
-| Impeccable | Pulido integral de interfaz | Referenciada; no comprobada |
-| design-taste-frontend | Diseño frontend | Referenciada; no comprobada |
-| Learn taste | Criterio visual | Referenciada; no comprobada |
-| Break ui | Exploración de interfaces | Referenciada; no comprobada |
-| Emil design eng | Diseño e ingeniería | Referenciada; no comprobada |
-| Ask emil | Consulta diseño/ingeniería | Referenciada; no comprobada |
-| Prototype | Prototipado | Referenciada; no comprobada |
-| Pick ui library | Selección de librerías UI | Referenciada; no comprobada |
-| Apple design | Diseño e interacción | Referenciada; no comprobada |
-| Find animation opportunities | Animación | Referenciada; no comprobada |
-| Animation vocabulary | Animación | Referenciada; no comprobada |
-| Choreograph | Coreografía de movimiento | Referenciada; no comprobada |
-| Improve animations | Animación | Referenciada; no comprobada |
-| Review animations | Revisión de animación | Referenciada; no comprobada |
-| Animation performance | Rendimiento de animación | Referenciada; no comprobada |
-| Fix layout shift | CLS y estabilidad visual | Referenciada; no comprobada |
-| Gestures | Interacción gestual | Referenciada; no comprobada |
-| Remove animations | Reducción de movimiento | Referenciada; no comprobada |
-| Ask sonner | Notificaciones/toasts | Referenciada; no comprobada |
-| Animate Expo | Expo | Referenciada; no comprobada; solo si corresponde |
 | Mobile native | Ergonomía móvil | Referenciada; no comprobada |
 | Supabase | Backend/base de datos | Referenciada; no comprobada |
-| Write Swift | Swift | Referenciada; no comprobada |
+| Write Swift | Desarrollo Swift | Referenciada; no comprobada |
 | Google Workspace | Servicios Google | Referenciada; no comprobada |
 | Import memory | Importación de memoria | Referenciada; no comprobada |
 | Morning | Flujo auxiliar | Referenciada; no comprobada |
-| Skill creator | Creación de skills | Referenciada; no comprobada |
+| Skill creator | Creación de Skills | Referenciada; no comprobada |
 
-## Auditoría del entorno
+## Criterios de uso en Claude Web
 
-| Dato | Resultado |
-|---|---|
-| Fecha y versión de Claude Code | Pendiente |
-| Fuentes consultadas | Pendiente |
-| Skills detectadas | Pendiente |
-| Instrucciones leídas | Pendiente |
-| Skills invocables | Pendiente |
-| Skills aplicadas en una tarea | Pendiente |
-| Skills no disponibles | Pendiente |
-| Hooks, permisos y subagents cargados | Pendiente |
-| Limitaciones del entorno | Pendiente |
+1. Comprueba disponibilidad en las herramientas o Skills visibles en esa sesión concreta.
+2. Lee las instrucciones completas antes de aplicarlas.
+3. Selecciona solo las pertinentes a la tarea; no pruebes el catálogo indiscriminadamente.
+4. Impeccable puede ser prioritario en revisiones visuales importantes si está disponible, pero nunca debe bloquear el trabajo.
+5. Si no está disponible, continúa con criterio propio y herramientas comprobadas.
+6. No uses rutas `.claude/skills/` como evidencia de instalación. Los Skills propios de esa carpeta pertenecían a Claude Code; sus procedimientos se trasladaron a Markdown portable.
+7. No describas comandos slash, hooks, subagentes ni automatizaciones como Skills utilizables en Claude Web sin verificación explícita.
 
-## Mantenimiento
+## Auditoría de la migración
 
-Actualizar al ejecutar /auditoria-inicial o cuando cambie el conjunto de skills/plugins. No repetir si el entorno permanece igual. Una skill instalada podría no estar habilitada o ser invocable en todas las sesiones.
+- **Fecha:** 9 de diciembre de 2026.
+- **Repositorio:** `rc3dl/I.P.T.CH`.
+- **Skills externas aplicadas:** ninguna.
+- **Nombres externos:** conservados como referencias pendientes; no se afirmó instalación, lectura ni invocabilidad.
+- **Procedimientos internos:** auditoría inicial y cierre migrados a documentos Markdown ordinarios; no son Skills instaladas.
+- **Limitación:** este inventario no acredita el catálogo disponible en otra sesión de Claude Web.

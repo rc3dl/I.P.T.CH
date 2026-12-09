@@ -1,12 +1,12 @@
-> **CONTEXTO DE PRODUCTO, NO CONTRATO DE IMPLEMENTACIÓN.** Este documento conserva información y decisiones del proyecto. Para trabajar con Claude, la autoridad es [CLAUDE.md](../../CLAUDE.md) y sus [reglas y skills](../../.claude/README.md). Los ejemplos técnicos, layouts, rutas, componentes, librerías, modelos de datos y secuencias de implementación que aparezcan aquí pueden estar desactualizados y no obligan a conservar la arquitectura actual. La web es una base para evolucionar; Claude puede reconstruirla si una solución mejor sirve al propósito.
+> **CONTEXTO DE PRODUCTO, NO CONTRATO DE IMPLEMENTACIÓN.** Este documento conserva información y decisiones del proyecto. La autoridad operativa para Claude Web es [CLAUDE-WEB.md](../../CLAUDE-WEB.md) y sus [reglas portables](../claude-web/README.md). Los ejemplos técnicos, layouts, rutas, componentes, librerías, modelos de datos y secuencias de implementación pueden estar desactualizados; no obligan a conservar la arquitectura actual.
 >
-> **Imágenes:** las fotografías definitivas serán proporcionadas posteriormente por el usuario. Su ausencia no bloquea el diseño, el código, el responsive, las animaciones ni las transiciones. Utiliza recursos provisionales cuando sean necesarios, deja comentarios en español sobre la imagen que deberá sustituirse y registra cada caso en [IMAGENES-PENDIENTES.md](../gestion/IMAGENES-PENDIENTES.md).
+> **Imágenes:** las fotografías definitivas serán proporcionadas posteriormente por el usuario. Su ausencia no bloquea diseño, código, responsive, animaciones ni transiciones. Utiliza recursos provisionales cuando sean necesarios, añade comentarios en español y registra cada caso en [IMAGENES-PENDIENTES.md](../gestion/IMAGENES-PENDIENTES.md).
 >
-> **Dirección cromática vigente:** verde bosque, dorado/oro antiguo, blanco marfil y crema. La aplicación visual puede evolucionar libremente mientras conserve este ADN reconocible.
+> **Dirección cromática:** verde bosque, dorado/oro antiguo, marfil y crema son preferencias orientativas, no una paleta obligatoria ni identidad inmutable. Se pueden reinterpretar o descartar si otra dirección mejora la experiencia.
 >
 > **Idioma:** toda documentación y comentario nuevo debe estar en español.
 
-> **Directriz vigente para Claude:** la autoridad creativa es el [README raíz](../../README.md). Existe libertad profesional para evolucionar la identidad visual y la experiencia digital de I.P.T.CH · Promoción 2027. Las restricciones visuales anteriores no impiden replantear la dirección de arte o sustituir soluciones débiles. Se mantienen requisitos funcionales, datos de producto, privacidad, seguridad, accesibilidad y veracidad.
+> **Directriz vigente para Claude Web:** la autoridad operativa es [CLAUDE-WEB.md](../../CLAUDE-WEB.md); el README raíz presenta el proyecto. Existe libertad profesional para evolucionar la identidad visual y la experiencia digital de I.P.T.CH · Promoción 2027. Las restricciones visuales anteriores no impiden replantear la dirección de arte o sustituir soluciones débiles. Se mantienen requisitos funcionales, datos de producto, privacidad, seguridad, accesibilidad y veracidad.
 >
 > Referencias: [imagen principal](../referencias/direccion-visual-promocion-2027.webp) · [ZIP de 18 imágenes](../../referencias_imagens.zip) · [índice documental](../README.md).
 

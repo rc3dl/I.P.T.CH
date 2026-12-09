@@ -1,6 +1,6 @@
 # Registro de cambios · IPTCH Promoción 2027
 
-> **Registro histórico:** cada entrada describe lo ocurrido en su momento y no necesariamente el estado actual. La directriz vigente para Claude está en [CLAUDE.md](../../CLAUDE.md). Consulta el [índice documental](../README.md), los [pendientes](PENDIENTES.md) y la [especificación maestra](../especificaciones/ESPECIFICACION_TECNICA_MAESTRA_IPTCH_PROMOCION_2027%20%281%29.md).
+> **Registro histórico:** cada entrada describe lo ocurrido en su momento y no necesariamente el estado actual. La directriz vigente para Claude Web está en [CLAUDE-WEB.md](../../CLAUDE-WEB.md). Consulta el [índice documental](../README.md), los [pendientes](PENDIENTES.md) y la [especificación maestra](../especificaciones/ESPECIFICACION_TECNICA_MAESTRA_IPTCH_PROMOCION_2027%20%281%29.md).
 >
 > Las entradas sobre el antiguo configurador Varsity, la distribución de insignias, SVG y arquitectura multipágina documentan decisiones pasadas. No son órdenes para restaurar funciones o recursos. «Personalizar tu Varsity» está retirada; Parches permanece independiente.
 
@@ -174,3 +174,16 @@
 - **Verificación:** se formalizan viewport móvil y escritorio, Playwright cuando esté disponible, evidencia visual y separación entre pruebas locales, CI y deployment.
 - **Dirección visual:** se corrigen referencias activas para que la paleta verde/dorado/marfil/crema sea opcional y pueda descartarse.
 - **Alcance:** esta actualización modifica instrucciones, configuración y documentación; no modifica componentes, estilos, assets ni funcionalidades de la web. La auditoría local de skills y herramientas sigue pendiente.
+
+
+## Migración del sistema documental a Claude Web · 9 de diciembre de 2026
+
+- **Punto de entrada:** se crea `CLAUDE-WEB.md` como guía operativa explícita. Debe abrirse manualmente desde GitHub al comenzar cada sesión; no se afirma carga automática.
+- **Reglas portables:** se trasladan las siete áreas de identidad/producto, dirección visual, imágenes provisionales, animación, ingeniería/GitHub, calidad/verificación e idioma a `docs/claude-web/reglas/`.
+- **Procedimientos:** auditoría inicial y cierre se convierten en procedimientos Markdown manuales; ya no se presentan como comandos slash o Skills instaladas.
+- **Capacidades:** se añade una guía para distinguir lectura, escritura, creación de ramas, commits, PR, Actions y Pages con evidencia de cada sesión.
+- **Skills:** se conserva el catálogo como referencias opcionales sujetas a disponibilidad real; Impeccable sigue siendo una opción prioritaria para revisión visual solo si está disponible.
+- **Retirada del flujo activo:** `CLAUDE.md`, `.claude/README.md`, reglas automáticas, settings, hooks, scripts de hooks, Skills locales y definiciones de agentes se retiran del flujo Claude Web. La guía anterior se conserva como documento histórico.
+- **Decisiones:** se preservan colección protagonista, Comunidad independiente, Parches independiente, configurador retirado, ausencia de ecommerce, veracidad de datos e imágenes provisionales sin bloqueo.
+- **Identidad cromática:** verde bosque/dorado/marfil/crema se mantiene como inspiración opcional, reinterpretables o descartables.
+- **Alcance:** migración documental y del flujo de trabajo. No se modifican páginas, componentes, estilos, assets, dependencias ni funcionalidades de la web.
