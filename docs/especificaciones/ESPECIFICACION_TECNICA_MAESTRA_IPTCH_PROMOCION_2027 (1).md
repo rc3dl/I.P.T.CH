@@ -125,7 +125,7 @@ Conserva los datos comprobados, las tres prendas, las referencias útiles y las 
 | Proceso de producción | Existe | Mantener sus etapas y hacer más narrativa la secuencia visual |
 | Zustand | Existe | Reutilizar el estado existente, no crear una segunda fuente de configuración |
 | Motion y GSAP | Existen | Asignar tareas claras a cada librería y respetar movimiento reducido |
-| Embla Carousel | Existe | Reutilizarlo en galerías y carruseles, no instalar otro carrusel |
+| Embla Carousel | Existe | Es la opción actual; mantenerlo si resuelve bien la experiencia o sustituirlo si otra herramienta ofrece una mejora justificada |
 | Radix UI | Existe | Reutilizar los componentes accesibles existentes |
 | Lucide React | Existe | Reutilizar los iconos instalados |
 | Vitest, Testing Library y Playwright | Existen | Ampliar las pruebas; no sustituir el sistema de testing |
@@ -517,17 +517,17 @@ import {
 
 Usa iconos para acciones comprensibles. No conviertas todos los títulos o etiquetas en iconos decorativos.
 
-## 5.3. Librerías que NO se deben instalar
+## 5.3. Selección abierta de librerías y tecnologías
 
-No instalar sin aprobación técnica y justificación:
+La lista de dependencias existentes y las alternativas mencionadas abajo son referencias para evaluar, no prohibiciones. El usuario autoriza investigar, instalar, configurar, sustituir y combinar nuevas librerías y dependencias cuando mejoren de forma apreciable la experiencia o la implementación.
 
-- Framer Motion adicional si ya existe Motion for React.
-- Swiper, Slick o Splide para reemplazar Embla.
-- Three.js, React Three Fiber o model-viewer para simular un 3D que no existe.
-- Bootstrap o Material UI para reemplazar Tailwind y Radix.
-- Un router nuevo si las rutas y entradas Vite actuales ya cumplen el propósito.
-- Una librería de gráficos si no existe una necesidad analítica aprobada.
-- Una librería de formularios para un flujo que no debe recibir datos personales.
+- Motion for React y GSAP son herramientas presentes, pero puedes incorporar otra solución de movimiento si ofrece una ventaja clara y evita conflictos.
+- Embla es el carrusel actual; puedes mantenerlo o adoptar otra alternativa si el rediseño requiere capacidades superiores.
+- Three.js, React Three Fiber o model-viewer pueden evaluarse para una experiencia 3D auténtica y útil. No los uses para fingir volumen mediante la rotación de una fotografía plana.
+- Tailwind y Radix son parte del stack actual, no obligaciones visuales. Puedes complementarlos o sustituir componentes cuando la calidad, accesibilidad y mantenimiento lo justifiquen.
+- Puedes incorporar routers, librerías de gráficos, formularios, visualización, edición de imágenes u otras herramientas si resuelven una necesidad real.
+
+Antes de incorporar una dependencia, evalúa compatibilidad con React/Vite, mantenimiento, licencia, accesibilidad, seguridad, coste de bundle, rendimiento móvil y complejidad. La decisión ordinaria de instalar una dependencia no requiere autorización del usuario; los costes de servicios externos, suscripciones o infraestructura sí deben consultarse.
 
 ---
 
@@ -1207,7 +1207,7 @@ No marques ninguno como verificado hasta que exista evidencia documental y una p
 
 ## 12.6. Contradicciones entre páginas del proveedor
 
-La auditoría detectó información cambiante entre páginas de Selmond sobre precios, complementos, peso del PU y flete. Como el presupuesto queda fuera del alcance de esta implementación, **no reproduzcas esas cifras en el sitio**.
+La auditoría detectó información cambiante entre páginas de Selmond sobre precios, complementos, peso del PU y flete. No presentes ninguna de esas cifras como una cotización válida o una condición acordada. Si resulta útil explicar costes, muestra rangos o escenarios provisionales claramente identificados, explica sus supuestos y señala que requieren una oferta escrita del proveedor.
 
 Sí debes conservar el criterio de transparencia: si una página futura del fabricante presenta condiciones distintas a otra, el dato se registra como contradicción pendiente y se exige una oferta escrita. No elijas automáticamente el valor más conveniente.
 
@@ -2050,7 +2050,7 @@ El trabajo no está terminado hasta que se cumpla todo lo siguiente:
 | Responsive | Sin scroll horizontal involuntario a 360, 390, 768 y 1440 px |
 | Accesibilidad | Teclado, foco, etiquetas, contraste y movimiento reducido revisados |
 | Pruebas | Vitest, Testing Library y Playwright ejecutados según corresponda |
-| Presupuesto | No se crea ni duplica ninguna calculadora o módulo de presupuesto |
+| Costes y planificación | Si se incluyen, distinguir estimaciones ilustrativas de cotizaciones y valores confirmados; documentar supuestos y unidades |
 | Documentación | `CAMBIOS.md`, `INCOHERENCIAS-RESUELTAS.md`, `PENDIENTES.md` y README actualizados |
 | Evidencia | Se entregan capturas reales y registro de pruebas |
 
@@ -2164,7 +2164,7 @@ No se trata de eliminar contenido ni de esconder información importante: se tra
 
 ## 30.2. Mapa de páginas recomendado
 
-La siguiente tabla es un mapa de posibilidades basado en la estructura de una iteración anterior, no un sitemap obligatorio ni un límite. Úsala para evaluar el contenido necesario. Puedes añadir otras secciones relevantes, cambiar nombres, fusionar rutas, dividir páginas o proponer una arquitectura superior. Antes de crear rutas, inspecciona las actuales y evita duplicaciones.
+La siguiente tabla es un mapa de posibilidades basado en la estructura de una iteración anterior, no un sitemap obligatorio ni un límite. Úsala para evaluar el contenido necesario. Puedes añadir otras secciones relevantes, cambiar nombres, fusionar rutas, dividir páginas o proponer una arquitectura superior. Antes de crear rutas, inspecciona las actuales y evita duplicaciones. La página de Comunidad debe añadirse o conservarse como destino independiente para explorar propuestas de compañeros; no es una subsección de la colección propia.
 
 | Ruta propuesta | Nombre visible | Propósito | Contenido principal |
 |---|---|---|---|
@@ -2201,7 +2201,7 @@ No añadir una barra de navegación con demasiadas opciones. En móvil, usar men
 
 ## 30.4. Implementación de rutas en React
 
-Primero inspeccionar `package.json`, el punto de entrada, la estructura `src/`, el router existente y los aliases de TypeScript. No instalar otra librería si el proyecto ya tiene una solución de routing funcional.
+Primero inspeccionar `package.json`, el punto de entrada, la estructura `src/`, el router existente y los aliases de TypeScript. Mantén la solución actual si es adecuada; si una librería o arquitectura de routing diferente ofrece una ventaja sustancial, puedes adoptarla tras evaluar compatibilidad, impacto y rutas del despliegue.
 
 Si no hay router, usar React Router (preferiblemente la versión compatible con React 19 que el proyecto pueda instalar sin conflictos). Ejemplo orientativo con `react-router-dom`; adaptar imports y APIs a la versión realmente instalada:
 
@@ -2735,7 +2735,9 @@ F. APLICAR LAS TRES REFERENCIAS WEB
 Usa Atelier Nord para escala editorial, macrotexturas, swatches, cross-fade y zoom-parallax; OUTFIT para la composición image-first, continuidad y copy mínimo; Salsa Apparel para el flujo de configurador y vistas Front/Back. La adaptación concreta, los elementos que sí se toman y los que se excluyen están detallados en la sección 3.1. No copies sus marcas, fotografías ni código. IPTCH no tendrá giro 3D, carrito, checkout, cotización ni envío de pedidos. Las tres referencias deben verse reflejadas en las decisiones de interfaz y en las pruebas de aceptación, no limitarse a aparecer como enlaces en la documentación.
 ```
 
-## 33.4. Criterios de aceptación adicionales
+## 33.4. Criterios de aceptación históricos y adaptables
+
+Los puntos siguientes pertenecen al mapa de trabajo de una etapa anterior. Úsalos como comprobaciones útiles, no como obligación de conservar exactamente aquel sitemap. La nueva arquitectura debe evaluarse frente al objetivo principal de presentar la colección propia y la sección secundaria Comunidad.
 
 - [ ] La página Inicio es una portada breve y no contiene todos los módulos.
 - [ ] Las páginas de Polo, Varsity y Hoodie tienen URL propia.
@@ -2753,7 +2755,7 @@ Usa Atelier Nord para escala editorial, macrotexturas, swatches, cross-fade y zo
 - [ ] El configurador asocia el parche mediante `programId`, no por índices frágiles de arrays.
 - [ ] Los parches sin arte aprobado están etiquetados como conceptuales o pendientes.
 - [ ] El parche académico no se confunde ni se solapa con el parche personal.
-- [ ] No se crean módulos de presupuesto nuevos ni se duplican los existentes.
+- [ ] Si se añaden campos o herramientas de costes, sus valores provisionales están identificados y no se presentan como cotizaciones confirmadas.
 - [ ] Las pruebas y el build pasan después de la separación de páginas.
 
 ## 33.5. Fuentes consultadas y límites de verificación
