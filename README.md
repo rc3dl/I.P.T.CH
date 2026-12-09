@@ -111,6 +111,46 @@ Evita el aspecto genérico de una web generada por IA: tarjetas repetitivas, deg
 
 Puedes evolucionar profundamente la composición, tipografía, fotografía, ilustración, paleta, componentes y layouts. Mantén coherencia, pero no conserves una solución visual solo porque ya exista. Si el sistema completo necesita una dirección superior, desarróllala y aplícala.
 
+## 6. CALIDAD VISUAL, IMÁGENES, ANIMACIONES Y RESPONSIVE
+
+La calidad visual debe ir acompañada de criterio práctico. Sé creativo, pero no fuerces la creatividad ni compliques la interfaz para demostrarla. La prioridad es que el resultado sea coherente con la identidad del IPTCH, claro, atractivo, rápido y fácil de utilizar.
+
+### Imágenes y recursos visuales
+
+- Utiliza imágenes cuando ayuden a comunicar, contextualizar o mejorar una sección. No dejes espacios vacíos solo porque no encontraste una fotografía exacta.
+- **Si no existe o no está disponible la imagen específica que encajaría perfectamente, selecciona otra imagen que pueda funcionar bien en ese contexto.** Puede ser una fotografía alternativa, un recurso visual relacionado o una imagen de referencia adecuada. Debe mantener coherencia con la sección, la identidad del proyecto y el contenido que acompaña.
+- No intentes compensar la ausencia de una imagen concreta creando composiciones extravagantes, efectos innecesarios o ilustraciones artificiales que distraigan. Tampoco inventes imágenes que aparenten mostrar un uniforme, insignia, persona, lugar o producto real cuando no hay evidencia.
+- No es obligatorio encontrar una imagen idéntica a la referencia. Es preferible una alternativa visualmente adecuada y de buena calidad a una imagen exacta que no esté disponible o que tenga una calidad deficiente.
+- No utilices imágenes pequeñas ampliadas, borrosas, pixeladas, con artefactos de compresión o de resolución insuficiente para su tamaño de presentación. Prioriza recursos nítidos y de calidad suficiente para escritorio y pantallas de alta densidad.
+- Conserva las proporciones originales. Nunca estires ni aplastes imágenes para llenar un contenedor. Utiliza `object-fit`, `object-position`, relaciones de aspecto y puntos focales apropiados. Revisa los recortes para evitar cortar rostros, textos, insignias o detalles importantes.
+- Escoge imágenes con una composición y una iluminación compatibles con el diseño. Evita fotografías genéricas que solo estén rellenando espacio.
+- Optimiza el peso con formatos modernos como AVIF o WebP cuando corresponda, pero sin degradar visiblemente la imagen. Define dimensiones o proporciones para evitar saltos de diseño y utiliza carga diferida cuando sea apropiado.
+- Comprueba que los archivos existan, que las rutas funcionen y que las imágenes se vean correctamente en móvil y escritorio.
+- No declares que un símbolo, escudo, uniforme o recurso es oficial si su autenticidad no está verificada.
+
+### Animaciones profesionales, con moderación
+
+Utiliza animaciones para mejorar la percepción de calidad, orientar al usuario y hacer las interacciones más naturales. Pueden incluir transiciones entre secciones, entradas discretas, microinteracciones, navegación, galerías y detalles de movimiento.
+
+- Busca movimientos fluidos, intencionales y bien sincronizados; no efectos añadidos por decoración.
+- No animes todos los elementos ni conviertas cada sección en una demostración de efectos. Evita movimientos excesivos, parallax constante, rebotes, brillos y transiciones que retrasen el acceso al contenido.
+- Mantén la lectura, la navegación y las acciones principales como prioridad.
+- Evita saltos de layout y prioriza propiedades eficientes como `transform` y `opacity` cuando sea posible.
+- Respeta `prefers-reduced-motion` y comprueba el rendimiento en dispositivos modestos.
+- Reutiliza las herramientas de animación ya instaladas en el proyecto; no añadas dependencias solo para producir un efecto pequeño.
+
+### Experiencia práctica en teléfonos y ordenadores
+
+La web debe ser agradable y funcional en ambos entornos. No diseñes únicamente para escritorio y reduzcas después sus elementos para que quepan en móvil.
+
+- En teléfonos: textos legibles, controles cómodos al tacto, navegación sencilla, imágenes bien encuadradas, espaciado equilibrado, sin desbordamientos horizontales ni elementos superpuestos.
+- En escritorio: aprovecha el espacio sin estirar excesivamente los contenidos, mantén jerarquía visual clara y evita bloques de texto o columnas demasiado anchos.
+- Adapta composición, tamaños, navegación e interacciones al espacio y al uso de cada dispositivo. Responsive no significa que ambas versiones tengan que ser idénticas.
+- Comprueba varios anchos de pantalla, orientación cuando sea relevante, estados interactivos y comportamiento real con Playwright.
+- La estética nunca debe perjudicar la legibilidad, la accesibilidad, la velocidad o la facilidad de uso.
+
+**Criterio de decisión:** cuando tengas que elegir entre un efecto creativo llamativo y una solución más sencilla, clara, consistente y cómoda de usar, elige la que resuelva mejor la necesidad del usuario. La creatividad debe mejorar el proyecto, no complicarlo.
+
 ## 6. RESPONSABILIDAD TÉCNICA Y PRESERVACIÓN
 
 El proyecto actual utiliza React 19, TypeScript, Vite 6, Tailwind CSS 4, Motion for React, GSAP + ScrollTrigger, Zustand, Embla Carousel, Radix UI, Lucide React, Vitest, Testing Library y Playwright.
