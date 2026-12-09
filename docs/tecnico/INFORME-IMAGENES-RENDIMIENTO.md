@@ -1,6 +1,8 @@
 # Informe de imágenes y rendimiento
 
 > **Informe de mediciones históricas.** Las cifras pertenecen a workflows concretos y no son métricas actuales garantizadas. Consulta el [README raíz](../../README.md), el [índice documental](../README.md) y el [historial](../gestion/CAMBIOS.md). Actualiza este informe solo con mediciones nuevas y reproducibles del build vigente.
+>
+> Este informe es evidencia de una implementación anterior, no una orden de preservar sus páginas, módulos, chunks o dependencias. Los datos de VarsityConfigurator/personalization-store son históricos: «Personalizar tu Varsity» está retirado y no debe reconstruirse. No hay encargos activos para crear o reparar vectores.
 
 ## Evidencia de build más reciente
 
