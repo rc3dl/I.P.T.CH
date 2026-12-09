@@ -1,13 +1,14 @@
 # Matriz de selección de Skills — I.P.T.CH · Promoción 2027
 
-> Documento operativo de decisión. Claude debe consultarlo antes de iniciar cualquier trabajo de diseño, producto, frontend, ingeniería, animación, prototipado, accesibilidad o depuración. La selección es obligatoria; invocar Skills indiscriminadamente no lo es.
+> Documento operativo de decisión. Claude debe consultarlo antes de iniciar cualquier trabajo de diseño, producto, frontend, ingeniería, animación, prototipado, accesibilidad o depuración. La selección proporcional es obligatoria; acumular Skills no lo es.
 
-Esta matriz selecciona entre Skills y capacidades que aparecen documentadas en el inventario. Los nombres no prueban instalación. La disponibilidad y la invocabilidad se comprueban en cada sesión mediante el protocolo de uso.
+Esta matriz es un **mapa de candidatas**, no un paquete de Skills que deba ejecutarse completo. Los nombres no prueban instalación. La disponibilidad y la invocabilidad se comprueban en cada sesión mediante el protocolo de uso. Las listas de una misma celda muestran alternativas y posibles complementos; no implican que todos deban seleccionarse.
 
 ## Cómo interpretar la matriz
 
-- **Principal:** Skill que cubre el núcleo de la actividad. Selecciónala primero si está realmente disponible.
-- **Complementaria:** se añade cuando el alcance contiene esa especialidad adicional; no se ejecuta por rutina.
+- **Principal:** elige normalmente una sola Skill que cubra el núcleo de la actividad y que esté realmente disponible. Si aparecen varios nombres como principales, son alternativas según el enfoque concreto, no una lista acumulativa.
+- **Complementaria:** añádela solo si cubre una necesidad diferenciada que forma parte real del alcance; no se ejecuta por rutina.
+- **Conjunto mínimo suficiente:** empieza con ninguna y añade únicamente la Skill cuya contribución concreta puedas explicar. No elijas una Skill por cada fila o palabra clave relacionada.
 - **Condición:** explica cuándo corresponde la Skill y cuándo no.
 - Si no hay una Skill específica para la especialidad, no inventes un nombre ni simules su uso: aplica las reglas técnicas del repositorio y continúa con criterio profesional.
 - Una tarea multidisciplinaria activa varias filas. Combina las Skills necesarias y elimina las redundantes.
@@ -41,8 +42,8 @@ Esta matriz selecciona entre Skills y capacidades que aparecen documentadas en e
 
 ## Reglas para combinar Skills
 
-1. **Una especialidad dominante:** selecciona una Skill principal y solo las complementarias que cubran necesidades concretas. No hay cuota fija ni obligación de llegar a un número.
-2. **Dos o más especialidades reales:** selecciona una Skill principal por cada especialidad relevante. Ejemplo: interfaz móvil animada = diseño UI/UX + Mobile native + Skills de animación; añade rendimiento solo si se optimiza o se observa un problema.
+1. **Una especialidad dominante:** normalmente basta una Skill principal. Añade una complementaria solo si cubre una necesidad concreta que la principal no atiende.
+2. **Dos o más especialidades reales:** combina Skills solo para líneas de trabajo diferenciadas que influyan materialmente en el entregable. Ejemplo: si se diseña e implementa una interfaz móvil con animación, puede corresponder una Skill de diseño, Mobile native y una Skill de animación; selecciona cada una solo si esas tres actividades son parte sustantiva del trabajo. Añade rendimiento únicamente si también se optimiza o diagnostica.
 3. **Diseño más implementación:** combina criterio visual (Impeccable/design-taste-frontend) con Emil design eng cuando la misma tarea también construya frontend.
 4. **Creación más optimización:** Find animation opportunities/Choreograph/Improve animations sirven para crear o diseñar movimiento; Animation performance/Fix layout shift se añaden cuando el objetivo incluye optimización.
 5. **Accesibilidad transversal:** se revisa en toda interfaz, aunque no exista una Skill dedicada. No la sustituyas por una Skill visual ni la omitas por no encontrar una Skill especializada.
