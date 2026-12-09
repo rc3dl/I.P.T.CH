@@ -97,15 +97,44 @@ Claude Web no debe asumir terminal, Git local, Bash, PowerShell, hooks, permisos
 
 Si la herramienta no permite escribir directamente en `main`, no cambies a otra rama ni crees un PR como sustituto: informa el bloqueo y solicita habilitar la operación de escritura en `main`. Nunca afirmes que un cambio está guardado sin releerlo desde `main`.
 
-## 8. Skills y herramientas externas
+## 8. Selección y aplicación obligatoria de Skills
 
-Los nombres documentados no prueban instalación ni disponibilidad. Antes de usar una Skill, comprueba que aparece en esta sesión, abre sus instrucciones y úsala solo si es pertinente. Registra nombre y aporte solo si realmente se aplicó.
+**Antes de comenzar toda tarea de diseño, producto, frontend, ingeniería, animación, prototipado, accesibilidad, depuración o documentación técnica, identifica sus especialidades y ejecuta el procedimiento de selección.** No lo dejes como una recomendación opcional ni esperes a que el usuario nombre las Skills.
 
-**Impeccable** es una referencia opcional prioritaria para revisiones visuales importantes si está disponible. Otras Skills de diseño, animación, prototipado o especialidades son complementos, no dependencias. Si no existen, continúa con criterio propio.
+Sigue siempre este flujo, en este orden:
+
+1. Analiza el resultado y el alcance real de la solicitud.
+2. Identifica todas las especialidades involucradas, incluidas las que se cruzan.
+3. Consulta la [Matriz de selección de Skills](docs/gestion/MATRIZ-SELECCION-SKILLS.md).
+4. Selecciona las Skills principales y complementarias pertinentes; puede ser ninguna en una tarea trivial.
+5. Comprueba en el catálogo/herramientas de esta sesión que cada Skill existe y es realmente accesible e invocable.
+6. Lee las instrucciones completas de las Skills que vayas a aplicar.
+7. Invócalas y aplica sus criterios durante el desarrollo cuando exista un mecanismo real.
+8. Revisa el resultado con la regla 06 y los criterios de la Skill.
+9. Registra cuáles fueron seleccionadas, detectadas, leídas, invocadas y aplicadas; explica las ausencias y el aporte real.
+
+El procedimiento detallado y obligatorio es [PROTOCOLO-USO-SKILLS.md](docs/gestion/PROTOCOLO-USO-SKILLS.md). El catálogo y sus estados se mantienen en [INVENTARIO-SKILLS.md](docs/gestion/INVENTARIO-SKILLS.md). Integra este paso en el ciclo normal definido en [PROTOCOLO-SESIONES-CLAUDE.md](docs/gestion/PROTOCOLO-SESIONES-CLAUDE.md).
+
+### Reglas de aplicación
+
+- En diseño de interfaces consulta primero las Skills UI/UX y dirección visual; en frontend, las de diseño/implementación; en animación, las de movimiento y coreografía; en optimización de animación, añade las de rendimiento; en prototipado, la Skill de prototipos.
+- Para responsive y móvil, selecciona ergonomía móvil y diseño de interfaces. Para accesibilidad, aplica siempre la regla 06 y busca una Skill especializada solo si aparece de verdad en el catálogo actual.
+- Para depuración, identifica primero la capa del defecto y selecciona Skills técnicas relacionadas; no uses una Skill genérica o visual por el mero hecho de que exista un error.
+- Si la tarea mezcla especialidades, combina las Skills necesarias y elimina duplicidades. No reduzcas artificialmente una tarea multidisciplinaria a una sola Skill.
+- Selecciona solo las Skills que aporten valor al trabajo. No ejecutes todo el inventario ni impongas un número artificial.
+- Los nombres del inventario son referencias, no prueba de instalación. Nunca declares una Skill detectada, leída, invocable o aplicada sin la evidencia correspondiente.
+- Si no está disponible, no es compatible o no puede leerse/invocarse, continúa con tus capacidades normales y las reglas 05/06. No inventes Skill ni simules su uso.
+- Los archivos Markdown no instalan, cargan ni ejecutan Skills automáticamente. Este sistema hace obligatoria la decisión y el procedimiento en cada tarea; no es un hook ni una automatización en segundo plano.
+
+**Impeccable** puede ser una referencia principal en rediseños y revisiones visuales importantes solo si está realmente disponible, se pueden leer sus instrucciones y se aplica de verdad. No tiene prioridad automática para tareas que no sean visuales.
+
+## 9. Habilidades y herramientas externas
+
+Los nombres documentados no prueban instalación ni disponibilidad. Comprueba que aparecen en esta sesión, abre sus instrucciones y úsalos solo si son pertinentes. Registra el nombre y aporte solo si realmente se aplicó.
 
 No atribuyas a Claude Web hooks, reglas automáticas por rutas, comandos slash, agentes, Cowork ni Skills que no estén comprobados. No simules mecanismos de Claude Code.
 
-## 9. Pruebas, Actions y Pages
+## 10. Pruebas, Actions y Pages
 
 Distingue leer un test, ejecutarlo, observar CI y comprobar la publicación:
 - No afirmes ejecuciones de npm, Vitest, build o Playwright sin entorno/herramienta real y resultado.
@@ -115,7 +144,7 @@ Distingue leer un test, ejecutarlo, observar CI y comprobar la publicación:
 - Abrir la web no equivale a probar todos los viewports, dispositivos o interacciones.
 - Aplica la lista de arquitectura, accesibilidad y rendimiento de `reglas/06-calidad-y-verificacion.md`.
 
-## 10. Informe final obligatorio
+## 11. Informe final obligatorio
 
 Para tareas relevantes informa por separado: archivos leídos; archivos creados/modificados/retirados; cambios guardados directamente en `main`; commit y HEAD resultantes; pruebas ejecutadas y resultados; workflow de Actions; revisión visual y su alcance; elementos no verificados y motivo.
 
