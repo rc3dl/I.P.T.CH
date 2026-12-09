@@ -31,9 +31,16 @@ Este procedimiento complementa [CLAUDE-WEB.md](../../CLAUDE-WEB.md). Los pasos d
 
 La lectura de GitHub no implica escritura. La escritura debe confirmarse con su resultado; un commit debe verificarse por su SHA y por el nuevo HEAD de `main`. No uses ramas ni PR como alternativa si una operación de escritura no está disponible: informa el bloqueo.
 
-## Skills y herramientas
+## Selección y aplicación de Skills
 
-Comprueba capacidades reales de la sesión. Distingue Skill referenciada, detectada, leída, invocable y aplicada. Los Skills documentados son opcionales; si no están disponibles, continúa sin simularlos. No asumas agentes independientes, terminal o navegador interactivo.
+Antes de empezar cada tarea pertinente, sigue el [Protocolo obligatorio de uso de Skills](PROTOCOLO-USO-SKILLS.md). No basta con mencionar una Skill en el plan.
+
+1. Analiza la solicitud e identifica todas las especialidades.
+2. Consulta la [Matriz de selección](MATRIZ-SELECCION-SKILLS.md) y selecciona Skills principales/complementarias.
+3. Comprueba disponibilidad, lee instrucciones y aplica solo las Skills reales y pertinentes.
+4. Revisa el resultado y registra las Skills efectivamente aplicadas, las que no estaban disponibles y la alternativa utilizada.
+
+El [Inventario de Skills](INVENTARIO-SKILLS.md) conserva nombres y estados verificables. Para tareas simples puede corresponder «Ninguna necesaria»; para tareas multidisciplinarias combina las especialidades requeridas. No preguntes al usuario qué Skills elegir: toma esa decisión según la matriz. Si una Skill falta, continúa con capacidades normales y la regla 06. Nunca simules su uso.
 
 ## Verificación
 
