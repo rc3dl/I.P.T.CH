@@ -353,14 +353,9 @@ Cuando el usuario aporte una captura, imagen de referencia o nuevo brief visual:
 
 ## 13. Cómo utilizar este manual hoy
 
-Al iniciar una sesión de trabajo en este repositorio, el agente debe:
+Este archivo es contexto técnico heredado y complementario. La directriz vigente de autonomía, libertad creativa y herramientas está en el [README raíz](../../README.md). Claude debe seguir el README para la forma de trabajar y utilizar este manual para comprender la arquitectura y las decisiones técnicas que sigan vigentes.
 
-1. Leer este archivo completo.
-2. Leer el README, la especificación maestra, `docs/gestion/PENDIENTES.md` y `docs/gestion/CAMBIOS.md`.
-3. Revisar el estado real de la rama y del código antes de hacer cambios.
-4. Responder al usuario confirmando explícitamente: **«He leído y completado la revisión de CHATGPT_INSTRUCTIONS.md y he identificado la arquitectura, reglas técnicas y especificaciones del proyecto.»**
-5. Si alguna sección no pudo revisarse, indicarlo; no afirmar que la lectura fue completa.
-6. Después, continuar la tarea solicitada. La confirmación no sustituye el trabajo ni las pruebas.
+No es obligatorio repetir una frase de confirmación predeterminada. Lee los documentos pertinentes, informa de cualquier limitación real de acceso y continúa con la tarea solicitada.
 
 ---
 
@@ -368,8 +363,8 @@ Al iniciar una sesión de trabajo en este repositorio, el agente debe:
 **Nota:** este manual describe la implementación observada en el repositorio al momento de su actualización. Si el código evoluciona, actualiza las secciones afectadas y conserva la trazabilidad en `docs/gestion/CAMBIOS.md`.
 
 
-## 12. Dirección visual aprobada como referencia de evolución
-La referencia visual vigente está archivada en `docs/referencias/direccion-visual-promocion-2027.webp`. Su lenguaje guía es: verde bosque profundo, oro antiguo, marfil cálido, tipografía editorial serif de alto contraste, fotografía de prendas y estudiantes como protagonista, composición amplia y limpia, tarjetas fotográficas con esquinas suaves y microinteracciones discretas. Evolucionar todas las páginas hacia ese sistema sin borrar contenido, navegación, funciones, estructura multi-page ni advertencias de estado del proyecto. No convertir la referencia en una plantilla literal ni sustituir fotografías existentes por una captura de la referencia. Mantener contraste, responsive y reduced motion.
+## 12. Referencia visual histórica y continuidad
+La libertad para evolucionar la identidad y replantear la dirección de arte está establecida en el [README raíz](../../README.md). La siguiente descripción conserva el contexto visual de esta etapa, pero no limita las propuestas creativas actuales. La referencia visual está archivada en `docs/referencias/direccion-visual-promocion-2027.webp`. Su lenguaje guía es: verde bosque profundo, oro antiguo, marfil cálido, tipografía editorial serif de alto contraste, fotografía de prendas y estudiantes como protagonista, composición amplia y limpia, tarjetas fotográficas con esquinas suaves y microinteracciones discretas. Evolucionar todas las páginas hacia ese sistema sin borrar contenido, navegación, funciones, estructura multi-page ni advertencias de estado del proyecto. No convertir la referencia en una plantilla literal ni sustituir fotografías existentes por una captura de la referencia. Mantener contraste, responsive y reduced motion.
 
 
 ## Enlaces directos
