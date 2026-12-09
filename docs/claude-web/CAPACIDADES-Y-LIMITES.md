@@ -39,10 +39,10 @@ No simules una operación que no existe. No afirmes que ejecutaste terminal, npm
 | Lectura de Markdown | Comprobada | Se abrieron README, guía previa, reglas, hooks, settings, Skills propias, agentes y gestión. |
 | Estructura | Comprobada | Se listaron raíz, `.claude/`, sus subcarpetas, `docs/`, gestión y workflow. No se declara auditoría exhaustiva de todos los binarios/assets. |
 | Crear rama | Comprobada | Se creó `docs/claude-web-migration` desde el HEAD auditado de `main`. |
-| Editar/crear archivos | Disponible, no probada | La integración expone operaciones de creación/actualización; la escritura de esta migración debe verificarse con el guardado. |
-| Guardado persistente | Disponible, no probada | Requiere releer contenido desde la rama. |
-| Crear commits | Disponible, no probada | Hay operaciones Git de creación de blobs/árbol/commit/ref. |
-| Abrir Pull Requests | Disponible, no probada | Existe operación para abrir PR. |
+| Editar/crear archivos | Comprobada | Se crearon 13 documentos y se actualizaron 10 archivos mediante operaciones reales de GitHub. |
+| Guardado persistente | Comprobada | La actualización de la referencia fue confirmada y los documentos clave se releyeron desde la rama. |
+| Crear commits | Comprobada | Commit [880f6a1](https://github.com/rc3dl/I.P.T.CH/commit/880f6a122eeade1c1c444227e4103880008be8a4) creado en la rama de migración. |
+| Abrir Pull Requests | Comprobada | PR [#10](https://github.com/rc3dl/I.P.T.CH/pull/10) abierto hacia `main`; sigue abierto y sin fusionar. |
 | Consultar Actions | Comprobada | Run #226 de `pages.yml`, SHA `a367315f670894194a989237992702c90dd5a03a`: `completed / success`. |
 | Revisar workflow Pages | Comprobada | Ejecuta `npm ci`, `npm test`, script de imágenes, `npm run build` y Deploy to Pages. El YAML aplaza Playwright. |
 | Abrir deployment/Pages | Desconocida | No se declara validación visual de la web publicada en este registro. |
