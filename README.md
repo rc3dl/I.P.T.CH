@@ -238,8 +238,9 @@ Ejecuta solo los que correspondan y comunica los resultados reales. No declares 
 
 ## 10. LÍMITES DE RESPONSABILIDAD Y SEGURIDAD
 
-- Trabaja normalmente sobre `main`; no crees ramas, PR, commits, pushes ni despliegues salvo que el usuario lo pida o lo autorice para esa tarea.
-- No reviertas commits ni borres archivos, recursos, referencias o historial sin autorización explícita.
+- Trabaja directamente sobre `main` y utiliza GitHub para mantener el proyecto real. Cuando una tarea de implementación esté lista y verificada, puedes registrar el trabajo en commits y actualizar el repositorio como parte de la ejecución autónoma. No crees ramas o PR por rutina.
+- No hagas force-push, no sobrescribas cambios ajenos, no reviertas commits ni elimines archivos, recursos, referencias o historial sin una justificación sólida y autorización cuando la acción sea destructiva.
+- Ejecuta el workflow de publicación existente cuando el objetivo incluya publicar o actualizar el sitio; comprueba Actions y Pages antes de declarar que está desplegado.
 - No modifiques otros documentos cuando el alcance sea exclusivamente `README.md`.
 - No añadas funciones, servicios, dependencias o módulos sin necesidad real. La libertad creativa no justifica infraestructura innecesaria ni sistemas comerciales.
 - No uses referencias visuales para afirmar datos oficiales que no demuestran.
