@@ -14,15 +14,18 @@ La autonomía no amplía el alcance de una tarea: una migración documental no a
 
 ## Operaciones reales en GitHub
 
-- Confirma repositorio, rama, SHA base y permisos.
-- Crea una rama de trabajo desde el HEAD comprobado de `main` para cambios sustanciales, cuando la integración lo permita.
-- Usa únicamente operaciones que aparezcan disponibles: lectura, listado, crear/actualizar archivos, crear commit y abrir PR.
-- Respeta los SHA y resultados que exija la API. No sobreescribas un archivo si su contenido o versión cambió desde la lectura.
-- Relee los archivos desde la rama para verificar persistencia y coherencia de enlaces.
-- Crea commits descriptivos y un PR hacia `main` cuando la operación esté disponible.
-- No edites `main` directamente, no fusiones PR ni reescribas historial sin autorización expresa.
-- Nunca uses force-push. No cierres PR, borres ramas ni elimines archivos ajenos como limpieza rutinaria.
-- Si no puedes crear rama, no escribas directamente a `main` sin autorización. Informa la capacidad que falta.
+**Política obligatoria del repositorio: trabajar exclusivamente en `main`.** No se crean ramas de trabajo ni Pull Requests. Todas las lecturas, ediciones, guardados y commits se realizan directamente en `main`.
+
+1. Confirma repositorio `rc3dl/I.P.T.CH`, rama predeterminada `main`, HEAD actual y permisos.
+2. Lee y modifica los archivos desde `main`. No uses ramas alternativas como fuente ni como destino de escritura.
+3. Usa únicamente operaciones reales que permitan consultar y actualizar archivos en `main`. Cuando la herramienta acepte un parámetro de rama, indica explícitamente `main`.
+4. Respeta los SHA y versiones que exija la API. Si el archivo cambió desde la lectura, vuelve a leerlo y reconcilia el contenido antes de actualizarlo.
+5. Después de guardar, relee los archivos desde `main`, verifica enlaces y confirma el commit y HEAD resultantes.
+6. Los commits se guardan directamente en `main`. No abras Pull Requests ni solicites autorización para elegir otro flujo: esta política ya está decidida.
+7. No hagas force-push ni reescribas historial. No borres ramas, PR, archivos ni cambios ajenos como limpieza rutinaria.
+8. Si la integración no permite escribir en `main`, detente e informa el permiso u operación que falta. No crees una rama ni un PR como alternativa.
+
+Las ramas o PR que existan por trabajos anteriores son solo antecedentes. No cambian el procedimiento vigente ni deben revisarse en cada sesión, salvo que el usuario lo solicite o una incidencia concreta lo requiera.
 
 ## Límites de herramientas
 
