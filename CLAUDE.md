@@ -27,18 +27,15 @@ No es una tienda ni un ecommerce. No añadas carrito, checkout, pagos ni pedidos
 - **Parches:** galería independiente que debe permanecer; no conectarla a un configurador de prendas.
 - **«Personalizar tu Varsity»:** función retirada. No reconstruirla; elimina sus accesos y código exclusivo cuando corresponda.
 
-## 3. Dirección visual que debe reconocerse
+## 3. Referencia estética, no obligación visual
 
-La identidad visual debe conservar un ADN reconocible, pero puede reinterpretarse profundamente:
+El usuario ha expresado que le gusta como punto de partida la combinación de verde bosque, dorado/oro antiguo, blanco marfil y crema. **Es una opinión y preferencia orientativa, no una instrucción obligatoria ni una paleta oficial o inmutable.**
 
-- **Verde bosque / verde profundo:** color principal y estructura visual.
-- **Dorado / oro antiguo:** acento distintivo para detalles, líneas, insignias y énfasis; úsalo con moderación.
-- **Marfil y crema:** superficies, fondos, tipografía y contraste cálido.
-- **Negros y tonos muy oscuros:** apoyo, profundidad y contraste cuando convenga.
+Puedes conservar esa combinación si encaja con la dirección creativa que desarrolles, modificar sus tonos y proporciones, combinarla con otros colores o proponer una paleta completamente distinta si mejora el concepto, la personalidad o la calidad de la experiencia. También puedes cambiar libremente tipografías, composición, lenguaje gráfico, fotografía, iluminación, texturas y estilo general.
 
-La relación entre verde, dorado, marfil y crema es el hilo visual principal. No significa que debas copiar los layouts, componentes, tipografías o tokens actuales. Puedes crear una dirección de arte más refinada, contemporánea y coherente. Distingue siempre la paleta creativa de Promoción 2027 de los colores institucionales oficiales que no estén verificados.
+No fuerces esos colores en cada pantalla ni sacrifiques una buena idea para cumplir una paleta que el usuario no estableció como obligatoria. La dirección visual actual puede evolucionar y se podrá revisar posteriormente con el usuario.
 
-Busca una estética collegiate/heritage editorial, con carácter y ejecución actual. Evita plantillas genéricas, tarjetas repetitivas, exceso de efectos, gradientes sin propósito y aspecto artificial.
+Busca una identidad con carácter, coherencia y calidad editorial. Evita plantillas genéricas, tarjetas repetitivas, exceso de efectos, gradientes sin propósito y aspecto artificial.
 
 ## 4. Libertad de implementación
 
