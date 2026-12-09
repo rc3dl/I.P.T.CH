@@ -6,37 +6,38 @@ La web es una base en evolución. Su objetivo es contar el concepto, explorar la
 
 ## Dirección visual
 
-Como referencia inicial, al usuario le agrada la combinación de verde bosque, dorado/oro antiguo y blanco marfil/crema. Es una preferencia orientativa, no una paleta obligatoria: Claude puede reinterpretarla o proponer otra dirección cromática si mejora el resultado.
+Verde bosque, dorado/oro antiguo y blanco marfil/crema son una preferencia estética orientativa, no una paleta obligatoria ni identidad institucional inmutable. Claude puede reinterpretarla o proponer otra dirección si mejora el resultado.
 
 ## Guía para trabajar con Claude
 
-El sistema de instrucciones está separado del README para mantenerlo claro y fácil de ampliar:
+1. **CLAUDE.md:** punto de entrada obligatorio para Claude Code: misión, autonomía, decisiones y forma de trabajar.
+2. **.claude/README.md:** sistema de reglas, matriz de skills, hooks y revisores especializados.
+3. **.claude/rules/:** identidad, dirección visual, imágenes, animación, ingeniería, calidad e idioma.
+4. **docs/gestion/ESTADO-TRABAJO.md:** continuidad verificable entre sesiones.
+5. **docs/gestion/INVENTARIO-SKILLS.md:** disponibilidad real comprobada en el entorno.
+6. **docs/gestion/PROTOCOLO-SESIONES-CLAUDE.md:** inicio, autonomía, protecciones y cierre.
+7. **docs/gestion/PENDIENTES.md:** oportunidades de evolución.
+8. **docs/gestion/IMAGENES-PENDIENTES.md:** fotografías definitivas que el usuario proporcionará después.
 
-1. **[CLAUDE.md](CLAUDE.md)** — punto de entrada obligatorio para Claude Code: misión, autonomía, decisiones y forma de trabajar.
-2. **[Sistema de reglas y skills](.claude/README.md)** — índice de reglas modulares y selección de skills.
-3. **[Reglas del proyecto](.claude/rules/)** — identidad, dirección visual, imágenes provisionales, animación, ingeniería, calidad e idioma.
-4. **[Hoja de ruta](docs/gestion/PENDIENTES.md)** — oportunidades y trabajo por desarrollar.
-5. **[Registro de imágenes pendientes](docs/gestion/IMAGENES-PENDIENTES.md)** — fotografías definitivas que el usuario proporcionará después.
+Claude puede reconstruir o reemplazar la implementación si encuentra una solución mejor. La web existente es referencia, no obligación. La ausencia de fotografías definitivas no debe detener el trabajo: se permiten recursos provisionales documentados en español.
 
-Claude tiene libertad para reconstruir o reemplazar la implementación si detecta una solución mejor. La web existente es referencia, no obligación. La ausencia de fotografías definitivas no debe detener el trabajo: se permiten recursos provisionales documentados en español, mientras se desarrollan las composiciones, animaciones y transiciones.
-
-## Secciones y decisiones del producto
+## Secciones y decisiones
 
 - **Colección:** centro de la presentación.
-- **Comunidad:** espacio independiente para propuestas de compañeros; grado fijo 12° y grupo/sección en texto libre.
-- **Parches:** galería independiente que permanece en el proyecto.
+- **Comunidad:** espacio independiente; grado fijo 12° y grupo/sección en texto libre.
+- **Parches:** galería independiente.
 - **«Personalizar tu Varsity»:** función retirada; no reconstruir.
 
 El sitio no es una tienda ni un sistema de pedidos.
 
 ## Documentación
 
-- [Índice documental](docs/README.md)
-- [Especificación de producto y contexto](docs/especificaciones/ESPECIFICACION_TECNICA_MAESTRA_IPTCH_PROMOCION_2027%20%281%29.md)
-- [Historial de cambios](docs/gestion/CAMBIOS.md)
-- [Pendientes](docs/gestion/PENDIENTES.md)
-- [Imágenes pendientes](docs/gestion/IMAGENES-PENDIENTES.md)
+Índice documental: docs/README.md  
+Especificación de producto: docs/especificaciones/  
+Historial de cambios: docs/gestion/CAMBIOS.md  
+Pendientes: docs/gestion/PENDIENTES.md  
+Imágenes pendientes: docs/gestion/IMAGENES-PENDIENTES.md
 
 ## Desarrollo
 
-Los comandos dependen de la implementación vigente. Antes de ejecutar instrucciones, consulta el `package.json` y la configuración real del repositorio; no asumas que el stack o los scripts antiguos siguen vigentes.
+Los comandos dependen de la implementación vigente. Consulta package.json y la configuración real antes de ejecutar instrucciones.

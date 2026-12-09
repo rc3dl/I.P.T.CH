@@ -1,3 +1,13 @@
+---
+paths:
+  - "src/**/*"
+  - "tests/**/*"
+  - "scripts/**/*"
+  - "*.config.*"
+  - "package.json"
+  - "package-lock.json"
+  - ".github/workflows/**/*"
+---
 # Calidad y verificación
 
 Antes de cerrar una tarea de código o interfaz:

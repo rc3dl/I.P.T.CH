@@ -1,3 +1,12 @@
+---
+paths:
+  - "src/**/*.tsx"
+  - "src/**/*.ts"
+  - "src/**/*.jsx"
+  - "src/**/*.js"
+  - "src/**/*.css"
+  - "src/**/*.scss"
+---
 # Animación, transiciones y movimiento
 
 La falta de fotografías definitivas no impide desarrollar animación. Construye el movimiento con tipografía, contenedores, líneas, máscaras, geometría, fondos, texturas CSS, estados y elementos reales de interfaz.

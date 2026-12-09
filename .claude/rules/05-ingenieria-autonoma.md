@@ -1,3 +1,13 @@
+---
+paths:
+  - "src/**/*"
+  - "tests/**/*"
+  - "scripts/**/*"
+  - "*.config.*"
+  - "package.json"
+  - "package-lock.json"
+  - ".github/workflows/**/*"
+---
 # Ingeniería autónoma y reconstrucción
 
 La implementación actual puede ser deficiente, frágil, redundante o inadecuada para el producto futuro. No la protejas por costumbre.

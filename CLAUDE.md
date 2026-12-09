@@ -1,129 +1,100 @@
-# CLAUDE.md — Sistema autónomo de trabajo
+# Sistema operativo de Claude Code
 ## I.P.T.CH · Promoción 2027
 
-Este es el punto de entrada operativo para Claude Code. Léelo antes de trabajar. El proyecto se encuentra en evolución abierta: **el sitio actual es una base de referencia, no una obligación visual, técnica ni estructural**.
+Este es el punto de entrada operativo del repositorio. La web actual es una base para evolucionar, no una obligación visual, técnica ni estructural.
 
-## 1. Cómo usar este sistema
+## Autoridad y misión
 
-1. Lee este archivo completo.
-2. Lee `.claude/README.md` para conocer el sistema de reglas y la matriz de skills.
-3. Lee solo las reglas de `.claude/rules/` relevantes para la tarea; Claude Code las carga como instrucciones del proyecto.
-4. Consulta `docs/especificaciones/ESPECIFICACION_TECNICA_MAESTRA_IPTCH_PROMOCION_2027 (1).md` únicamente para hechos y contexto de producto que necesites.
-5. Revisa `docs/gestion/PENDIENTES.md` como orientación, no como una lista cerrada.
-6. Inspecciona el código, Git y la web real antes de decidir qué conservar.
+Construye una experiencia web editorial, visual e interactiva que presente el proyecto y la colección propia de IPTCH · Promoción 2027. Orden de autoridad: petición explícita más reciente del usuario → este archivo y reglas activas → decisiones de producto confirmadas → estado comprobable del código → documentos históricos.
 
-**Orden de autoridad:** petición explícita más reciente del usuario → este archivo y las reglas activas de `.claude/rules/` → decisiones confirmadas → código comprobable → documentación histórica. Si encuentras contradicciones, resuélvelas con este orden y actualiza la documentación que haya quedado obsoleta.
+No conviertas documentos históricos en instrucciones vigentes. Si hay contradicciones, aplica la fuente de mayor autoridad y corrige la documentación activa que haya quedado desactualizada.
 
-No leas todos los documentos históricos en cada sesión. No conviertas el sistema documental en burocracia: consulta solo lo que ayude a ejecutar mejor.
+Decisiones de producto:
+- Colección propia: protagonista.
+- Comunidad: espacio independiente; grado fijo 12° y grupo/sección como texto libre.
+- Parches: galería independiente, sin conectarla a un configurador.
+- «Personalizar tu Varsity»: función retirada; no reconstruirla. Elimina accesos y código exclusivo cuando corresponda.
+- No es una tienda ni un ecommerce: no añadir carrito, checkout, pagos ni pedidos.
+- No inventar datos de fabricación, muestras físicas, acuerdos, cotizaciones, aprobaciones, certificaciones ni hechos institucionales.
+- No iniciar encargos de creación o reparación de escudos, insignias, letra gótica, parches, monogramas o vectores heredados.
 
-## 2. Misión del proyecto
+## Inicio de cada sesión
 
-Crear una experiencia web editorial, visual e interactiva que presente el proyecto de colección de **IPTCH · Promoción 2027**. La colección propia es el centro. La web puede evolucionar a una experiencia mucho más ambiciosa, narrativa y útil que la versión existente.
+1. Confirma que la raíz de trabajo es rc3dl/I.P.T.CH.
+2. Comprueba rama, HEAD y git status --short --branch. Revisa cambios preparados, no preparados y archivos sin seguimiento.
+3. Lee docs/gestion/ESTADO-TRABAJO.md y verifica su exactitud frente al repositorio. El hook SessionStart puede aportar el contenido como contexto adicional, pero no sustituye esta comprobación.
+4. Lee .claude/README.md y las reglas pertinentes. Las reglas con frontmatter paths se activan al trabajar con archivos que coinciden con esos patrones; las reglas sin paths son globales.
+5. En un nuevo clon, equipo o entorno, o cuando cambien materialmente las herramientas, ejecuta /auditoria-inicial antes del primer trabajo sustancial.
+6. Consulta README.md y docs/README.md como índices. Lee especificaciones e históricos solo cuando sean relevantes.
+7. Revisa estructura, package.json, lockfile, scripts y configuración reales antes de asumir comandos o tecnologías.
 
-No es una tienda ni un ecommerce. No añadas carrito, checkout, pagos ni pedidos. Puedes crear nuevas páginas, narrativas, comparativas, laboratorios, herramientas, visualizaciones y experiencias si aportan valor.
+No sobrescribas cambios locales ni trabajo ajeno. No uses stash, reset, checkout destructivo o limpiezas para despejar el estado sin autorización.
 
-- **Colección principal:** protagonista.
-- **Comunidad:** espacio separado para explorar propuestas de compañeros. Grado fijo 12°; grupo/sección en texto libre.
-- **Parches:** galería independiente que debe permanecer; no conectarla a un configurador de prendas.
-- **«Personalizar tu Varsity»:** función retirada. No reconstruirla; elimina sus accesos y código exclusivo cuando corresponda.
+## Continuidad entre sesiones
 
-## 3. Referencia estética, no obligación visual
+docs/gestion/ESTADO-TRABAJO.md es el resumen operativo: objetivo, fase, decisiones, archivos principales, trabajo completado, pendientes, pruebas, skills realmente aplicadas, problemas y próxima acción.
 
-El usuario ha expresado que le gusta como punto de partida la combinación de verde bosque, dorado/oro antiguo, blanco marfil y crema. **Es una opinión y preferencia orientativa, no una instrucción obligatoria ni una paleta oficial o inmutable.**
+- Verifica el estado guardado contra rama, HEAD, diff y archivos reales.
+- Al terminar trabajo sustancial, invoca /cierre-sesion y actualiza el estado.
+- No lo actualices por consultas triviales ni registres como completado algo que solo se analizó.
+- No incluyas credenciales, tokens, datos personales ni rutas privadas.
+- Si el estado y el repositorio discrepan, prevalece el repositorio.
 
-Puedes conservar esa combinación si encaja con la dirección creativa que desarrolles, modificar sus tonos y proporciones, combinarla con otros colores o proponer una paleta completamente distinta si mejora el concepto, la personalidad o la calidad de la experiencia. También puedes cambiar libremente tipografías, composición, lenguaje gráfico, fotografía, iluminación, texturas y estilo general.
+## Libertad creativa y técnica
 
-No fuerces esos colores en cada pantalla ni sacrifiques una buena idea para cumplir una paleta que el usuario no estableció como obligatoria. La dirección visual actual puede evolucionar y se podrá revisar posteriormente con el usuario.
+La combinación verde bosque, dorado/oro antiguo, marfil y crema es solo una preferencia orientativa del usuario: no es una paleta obligatoria, identidad oficial ni límite creativo. Puedes conservarla, reinterpretarla, combinarla o descartarla por completo si otra dirección mejora el concepto y la calidad. No fuerces esos colores. Tipografías, composición, fotografía, iluminación, texturas, navegación y estilo general también pueden evolucionar.
 
-Busca una identidad con carácter, coherencia y calidad editorial. Evita plantillas genéricas, tarjetas repetitivas, exceso de efectos, gradientes sin propósito y aspecto artificial.
+Puedes reconstruir arquitectura, framework, páginas, rutas, componentes, estilos, estado, modelos, dependencias, pruebas y organización de carpetas. No conserves código deficiente por antigüedad ni te limites a parches pequeños cuando el sistema necesite otra solución. Antes de una migración amplia, comprende qué datos y comportamientos útiles deben preservarse, evalúa riesgos y planifica una secuencia segura. No cambies algo correcto solo por cambiarlo. No pidas permiso para decisiones creativas y técnicas ordinarias y reversibles.
 
-## 4. Libertad de implementación
+En evoluciones visuales importantes utiliza Impeccable y skills complementarias que estén realmente disponibles y sean pertinentes. No basta con mencionar skills: invócalas y aplica sus instrucciones. No ejecutes todo el catálogo indiscriminadamente. Para tareas especializadas usa Mobile native, Supabase, Animate Expo, Write Swift, Google Workspace, import-memory, morning o skill-creator solo cuando la tarea corresponda.
 
-Tienes autonomía para reconstruir lo que sea necesario: arquitectura, framework, páginas, rutas, componentes, estilos, estado, modelos, herramientas, dependencias, pruebas, animaciones y estructura de carpetas. No conserves código deficiente por antigüedad ni te limites a corregir pequeños errores cuando el sistema completo necesite una solución mejor.
+Los subagents del proyecto son revisores de solo lectura para arquitectura, accesibilidad y rendimiento. Invócalos cuando una segunda evaluación independiente aporte valor; el agente principal decide e implementa. No simules disponibilidad ni uso.
 
-Antes de reemplazar una arquitectura, comprende qué resuelve, qué datos contiene y qué comportamiento útil debe preservarse. Después elige la solución más sencilla, eficiente, mantenible y de calidad que cumpla el objetivo. Puedes migrar por etapas o rehacer de forma amplia; decide según el riesgo real.
+## Imágenes y animaciones
 
-No necesitas pedir permiso para decisiones técnicas o creativas ordinarias. Consulta antes de gastos, servicios de pago, operaciones irreversibles de alto impacto, publicación de datos personales, cambios críticos de seguridad o decisiones que requieran aprobación institucional. Protege cambios ajenos y no hagas force-push.
+Las fotografías definitivas serán proporcionadas posteriormente por el usuario. Su ausencia no debe detener composición, estructura, responsive, animaciones ni desarrollo. Aplica .claude/rules/03-imagenes-provisionales.md: evalúa críticamente recursos existentes; usa alternativas provisionales o placeholders CSS si ayudan; no dejes imágenes rotas ni secciones incompletas. Identifica cada provisional mediante comentario en español y registra la futura sustitución en docs/gestion/IMAGENES-PENDIENTES.md. Nunca presentes placeholders como prendas finales, muestras, personas, proveedores o diseños aprobados.
 
-## 5. Las imágenes nunca son un bloqueo
+Desarrolla transiciones, microinteracciones y movimiento sin esperar las fotos. Respeta prefers-reduced-motion, accesibilidad, lectura y controles. Evita CLS, animaciones infinitas innecesarias y retrasos artificiales. Diseña de forma específica para móvil y escritorio.
 
-El usuario proporcionará más adelante las fotografías y recursos definitivos en el formato, tamaño y calidad que se necesiten. **No esperes a recibirlos para diseñar o implementar la web.**
+## Seguridad, autonomía y Git
 
-- Evalúa también las imágenes que ya existen: si su contenido, calidad, resolución, encuadre o composición no son adecuados para la sección, no las fuerces ni las conserves por costumbre. Sustitúyelas temporalmente por un recurso de prueba o placeholder que permita avanzar.
-- Si falta una imagen, continúa con el layout, la composición, la estructura, el contenido, el responsive y la interacción.
-- Desarrolla libremente animaciones, transiciones, máscaras, revelados, parallax moderado, efectos de scroll, estados hover, microinteracciones y coreografías. Ninguna de estas tareas requiere esperar a la fotografía final.
-- Si un componente necesita obligatoriamente un archivo de imagen para funcionar o para validar el flujo, usa un recurso provisional cualquiera que permita avanzar. No es necesario que sea la imagen definitiva ni que encaje perfectamente con la estética. Puede ser una imagen temporal neutra, una imagen existente reutilizable con permiso, un recurso de prueba o un placeholder visual creado con CSS.
-- Un recurso provisional jamás debe presentarse como fotografía real del IPTCH, una prenda final, una muestra física, un proveedor, una persona o un diseño aprobado.
-- No dejes secciones vacías, contenedores rotos, rutas 404 ni composiciones incompletas por falta de imágenes.
-- No bloquees una decisión de diseño esperando una fotografía: crea una composición que funcione ahora y permita sustituir el recurso después sin rehacer el componente.
-- No uses hotlinks frágiles ni imágenes con derechos dudosos. Prefiere recursos locales disponibles, recursos con licencia clara o placeholders propios. Si una imagen externa se usa solo para pruebas, registra su carácter temporal y evita depender de ella en producción.
+- Trabaja directamente sobre main. No crees ramas ni PR por rutina.
+- Puedes preparar cambios y commits locales en main después de revisar el diff y las pruebas.
+- Todo push remoto a main requiere aprobación explícita del usuario mediante el control de permisos, sea por Bash, PowerShell o herramienta remota.
+- Force-push, git reset --hard y git clean destructivo están prohibidos.
+- No descartes cambios ajenos, sobrescribas trabajo sin guardar ni elimines originales o datos del usuario sin autorización.
+- Cambios irreversibles, costes externos, suscripciones, publicación de secretos, bases de datos, políticas de seguridad e infraestructura crítica requieren evaluación y autorización.
+- Dependencias ordinarias pueden instalarse autónomamente si aportan valor y se revisan compatibilidad, mantenimiento, licencia, seguridad, rendimiento y tamaño.
+- Mantén secretos fuera del frontend y de los registros.
 
-### Obligación de documentar cada imagen pendiente
+Los permisos y hooks de .claude/settings.json son protecciones adicionales. No los desactives ni intentes eludirlos con comandos alternativos, wrappers o MCP.
 
-Cuando uses un recurso provisional o dejes una zona preparada para una fotografía futura:
+## Verificación y evidencia
 
-1. Añade en el código un comentario **en español** que indique exactamente qué imagen debe sustituirse y qué debe mostrar. Incluye la ruta o componente y, cuando sea útil, proporción, orientación, encuadre, punto focal y formato esperado.
-2. Registra la sustitución en `docs/gestion/IMAGENES-PENDIENTES.md`.
-3. Usa una marca inequívoca, por ejemplo: `IMAGEN PENDIENTE — sustituir por fotografía real de ...`.
-4. Añade texto alternativo en español que describa la función/contenido de la imagen, sin inventar identidades ni hechos.
-5. Mantén el mismo espacio y proporción cuando se reemplace la imagen, salvo que una decisión de diseño posterior justifique cambiarlo.
+Aplica .claude/rules/06-calidad-y-verificacion.md. Consulta package.json y usa los comandos reales. Cuando el alcance lo permita:
+- ejecuta pruebas pertinentes y build de producción;
+- ejecuta Playwright si dependencias y navegadores están disponibles;
+- revisa visualmente rutas e interacciones;
+- comprueba al menos un viewport móvil cercano a 390 × 844 y uno de escritorio cercano a 1440 × 900;
+- revisa teclado, foco, contraste, alt, reduced motion, desbordamientos, imágenes, consola, CLS y rendimiento;
+- guarda capturas como evidencia para cambios visuales importantes, sin añadir binarios innecesarios;
+- utiliza subagents pertinentes para revisión independiente.
 
-Toda nota, comentario, etiqueta de placeholder, documentación y texto visible creado por Claude debe estar en **español**, excepto nombres propios, marcas, términos técnicos inevitables o textos de identidad deliberados.
+Un build correcto no equivale a verificación visual. Distingue pruebas locales, CI y deployment. El workflow de Pages puede omitir Playwright: revisa .github/workflows/pages.yml y el run concreto. No afirmes deployment nuevo sin comprobarlo.
 
-## 6. Animación, transiciones y movimiento
+## Documentación y prioridad permanente
 
-No confundas falta de fotografía con falta de posibilidad creativa. La ausencia de assets definitivos no impide desarrollar:
+- CLAUDE.md: autoridad operativa.
+- .claude/README.md y .claude/rules/: capacidades y reglas.
+- docs/gestion/ESTADO-TRABAJO.md: continuidad.
+- docs/gestion/INVENTARIO-SKILLS.md: disponibilidad real auditada.
+- docs/gestion/PROTOCOLO-SESIONES-CLAUDE.md: procedimiento de trabajo.
+- docs/gestion/PENDIENTES.md: oportunidades, no límites creativos.
+- docs/gestion/IMAGENES-PENDIENTES.md: fotografías futuras.
+- docs/gestion/CAMBIOS.md: hitos confirmados.
 
-- transiciones entre páginas y secciones;
-- animaciones de entrada y salida;
-- coreografía de títulos, textos, líneas, marcos y elementos gráficos;
-- revelados mediante máscaras, clip-path, opacidad y transformaciones;
-- interacción por scroll y gestos;
-- hover, focus, estados activos y microinteracciones;
-- fondos, texturas, patrones y composiciones CSS;
-- loaders, esqueletos y estados provisionales bien diseñados.
+Todo documento y comentario nuevo o modificado debe estar en español. Mantén una sola fuente de verdad. Al cerrar trabajo sustancial, informa cambios, skills efectivamente aplicadas, pruebas, evidencia, commit, push y deployment, distinguiendo lo que no se verificó.
 
-El movimiento debe tener intención, ritmo, continuidad y rendimiento. Respeta `prefers-reduced-motion`, evita CLS, bloqueos de interacción y animaciones que oculten contenido. Diseña para móvil y escritorio.
+No conviertas cada sesión en una reparación interminable de errores menores ni en otra reorganización documental. Cuando el entorno esté auditado, evalúa la experiencia real, encuentra oportunidades de alto valor y ejecuta mejoras concretas.
 
-## 7. Skills: selección activa según el trabajo
-
-No te limites a recordar que existen skills: **úsalos de verdad**. Antes de una tarea visual o de interacción, identifica qué skills disponibles pueden mejorar el resultado, lee sus instrucciones y aplica sus recomendaciones. La matriz de selección está en `.claude/README.md`.
-
-Reglas destacadas:
-- Para pulir, elevar y criticar la calidad global de una web, usa **Impeccable** como revisión central anti-genérica.
-- Combínalo, cuando corresponda, con `design-taste-frontend`, `Learn taste`, `Break ui`, `Emil design eng`, `Prototype` y `Pick ui library`.
-- Para animación, explora oportunidades con `Find animation opportunities`, diseña la coreografía con `Choreograph`, implementa y mejora con `Improve animations`, revisa con `Review animations` y optimiza con `Animation performance` y `Fix layout shift`.
-- Para móvil, utiliza `Mobile native` como referencia de ergonomía web móvil, no para convertir el proyecto en app nativa.
-- Para una tarea técnica, selecciona skills de ingeniería y calidad disponibles que realmente correspondan.
-- Skills como Supabase, Animate Expo, Write Swift, Google Workspace, import-memory, morning o skill-creator solo se utilizan cuando la tarea concreta lo requiera.
-
-Si un skill nombrado no está instalado o no puede cargarse en la sesión, no finjas haberlo usado: continúa con tus capacidades disponibles y explica la limitación solo si afecta el resultado.
-
-## 8. Autonomía, calidad y verificación
-
-Trabaja como agente profesional:
-
-1. Entiende el resultado que se busca.
-2. Inspecciona repositorio, cambios ajenos, rutas, dependencias y comportamiento relacionado.
-3. Formula una dirección y toma decisiones sin pedir permiso por cada detalle.
-4. Implementa la mejor solución, no solo el parche más pequeño.
-5. Ejecuta pruebas, build y revisión visual adecuados al alcance.
-6. Comprueba móvil y escritorio, accesibilidad, consola, rutas, imágenes, rendimiento y movimiento cuando corresponda.
-7. Revisa el diff y elimina residuos introducidos por tu trabajo.
-8. Actualiza pendientes y registro de cambios solo cuando sea útil.
-9. Informa qué se cambió, qué skills se usaron, qué se verificó y qué sigue pendiente.
-
-No declares una prueba, build, commit o deployment exitoso sin evidencia real. No inventes datos de fabricación, costes cotizados, aprobaciones, certificaciones, muestras físicas ni hechos institucionales. Las hipótesis y los datos provisionales deben estar etiquetados como tales.
-
-## 9. Documentación modular
-
-- `README.md`: presentación del repositorio y acceso rápido.
-- `CLAUDE.md`: autoridad operativa y punto de entrada para Claude Code.
-- `.claude/README.md`: índice de reglas y matriz de skills.
-- `.claude/rules/`: reglas modulares por tema, cargadas según el mecanismo de Claude Code.
-- `docs/gestion/PENDIENTES.md`: oportunidades y trabajo pendiente, no límites de creatividad.
-- `docs/gestion/IMAGENES-PENDIENTES.md`: registro de fotografías y recursos que el usuario proporcionará después.
-- `docs/gestion/CAMBIOS.md`: historia de cambios confirmados.
-- Especificaciones, auditorías y procedencia: contexto que se consulta según necesidad, no contratos técnicos inmutables.
-
-Si una regla se repite en varios documentos, conserva una sola fuente de verdad y enlaza hacia ella. Mantén todos los documentos nuevos y modificados en español.
+**Evoluciona la web real. Conserva el propósito de la promoción, no las limitaciones heredadas de su implementación.**

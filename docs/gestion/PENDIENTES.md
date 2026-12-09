@@ -8,7 +8,7 @@
 - [ ] Presentar primero el proyecto creativo y la colección propia del usuario: concepto, identidad, prendas, decisiones de diseño, materiales, acabados, personalización prevista y evolución hacia producción.
 - [ ] Rediseñar libremente la arquitectura de información, navegación, páginas, composición, tipografía, fotografía, animaciones, interacciones y sistema visual. Crear, fusionar, separar o retirar secciones según aporten valor al propósito.
 - [ ] Idear nuevas secciones, herramientas, comparativas, explicaciones y visualizaciones que ayuden a comprender el proyecto.
-- [ ] Mantener reconocible la dirección cromática verde bosque + dorado/oro antiguo + blanco marfil/crema, con libertad para evolucionar su aplicación.
+- [ ] Explorar una dirección cromática adecuada al concepto. Verde bosque, dorado/oro antiguo, marfil y crema son solo una preferencia orientativa: pueden reinterpretarse o descartarse si otra propuesta es superior.
 - [ ] Crear una experiencia profesional y agradable tanto en móvil como en escritorio.
 - [ ] Utilizar el skill Impeccable y skills complementarios de diseño para pulir las experiencias visuales; consultar la matriz en [reglas y skills](../../.claude/README.md).
 - [ ] Desarrollar animaciones y transiciones aunque todavía no existan las fotografías definitivas.

@@ -1,6 +1,6 @@
 # Registro de cambios · IPTCH Promoción 2027
 
-> **Registro histórico:** cada entrada describe lo ocurrido en su momento y no necesariamente el estado actual. La directriz vigente para Claude está en el [README raíz](../../README.md). Consulta el [índice documental](../README.md), los [pendientes](PENDIENTES.md) y la [especificación maestra](../especificaciones/ESPECIFICACION_TECNICA_MAESTRA_IPTCH_PROMOCION_2027%20%281%29.md).
+> **Registro histórico:** cada entrada describe lo ocurrido en su momento y no necesariamente el estado actual. La directriz vigente para Claude está en [CLAUDE.md](../../CLAUDE.md). Consulta el [índice documental](../README.md), los [pendientes](PENDIENTES.md) y la [especificación maestra](../especificaciones/ESPECIFICACION_TECNICA_MAESTRA_IPTCH_PROMOCION_2027%20%281%29.md).
 >
 > Las entradas sobre el antiguo configurador Varsity, la distribución de insignias, SVG y arquitectura multipágina documentan decisiones pasadas. No son órdenes para restaurar funciones o recursos. «Personalizar tu Varsity» está retirada; Parches permanece independiente.
 
@@ -159,3 +159,18 @@
 - **Identidad:** se reafirma verde bosque, dorado/oro antiguo, blanco marfil y crema como ADN cromático reconocible.
 - **Documentación anterior:** el manual de ChatGPT se sustituye por un registro histórico con nombre Claude; ya no funciona como directriz activa.
 - **Alcance:** cambios documentales y de organización de instrucciones. No se modificó el código de la aplicación ni se retiró todavía la función del configurador.
+
+
+## Entorno autónomo, continuidad y protecciones · 8 de diciembre de 2026
+
+- **Continuidad:** se crea docs/gestion/ESTADO-TRABAJO.md como resumen operativo verificable entre sesiones.
+- **Inicio:** se incorpora la skill auditoria-inicial para revisar repositorio, Git, instrucciones, entorno Claude Code, skills, plugins, dependencias, Playwright y herramientas en entornos nuevos o modificados.
+- **Cierre:** se incorpora la skill cierre-sesion para verificar cambios, pruebas y estado y actualizar continuidad sin inventar resultados.
+- **Skills:** se añade docs/gestion/INVENTARIO-SKILLS.md para distinguir skills referenciadas, detectadas, leídas, invocables y realmente aplicadas.
+- **Reglas:** se incorporan frontmatter paths a las reglas especializadas; identidad y documentación/idioma permanecen globales.
+- **Hooks:** SessionStart aporta el estado al contexto; PreToolUse revisa comandos Git destructivos antes de ejecutarlos.
+- **Permisos:** se solicita aprobación antes del push remoto y se bloquean force-push, reset hard y git clean.
+- **Subagents:** se añaden revisores de solo lectura para arquitectura, accesibilidad y rendimiento.
+- **Verificación:** se formalizan viewport móvil y escritorio, Playwright cuando esté disponible, evidencia visual y separación entre pruebas locales, CI y deployment.
+- **Dirección visual:** se corrigen referencias activas para que la paleta verde/dorado/marfil/crema sea opcional y pueda descartarse.
+- **Alcance:** esta actualización modifica instrucciones, configuración y documentación; no modifica componentes, estilos, assets ni funcionalidades de la web. La auditoría local de skills y herramientas sigue pendiente.

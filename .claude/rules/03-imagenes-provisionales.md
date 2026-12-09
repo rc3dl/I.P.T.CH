@@ -1,3 +1,17 @@
+---
+paths:
+  - "src/**/*.tsx"
+  - "src/**/*.ts"
+  - "src/**/*.jsx"
+  - "src/**/*.js"
+  - "src/**/*.css"
+  - "src/**/*.scss"
+  - "assets/**/*"
+  - "public/**/*"
+  - "*.html"
+  - "**/*.html"
+  - "docs/gestion/IMAGENES-PENDIENTES.md"
+---
 # Imágenes provisionales y recursos pendientes
 
 ## Regla principal

@@ -1,0 +1,55 @@
+{
+  "permissions": {
+    "ask": [
+      "Bash(git push *)",
+      "Bash(git * push *)",
+      "PowerShell(git push *)",
+      "PowerShell(git * push *)",
+      "Bash(git branch -D *)",
+      "PowerShell(git branch -D *)",
+      "Bash(npm publish *)",
+      "PowerShell(npm publish *)",
+      "Bash(gh workflow run *)",
+      "PowerShell(gh workflow run *)"
+    ],
+    "deny": [
+      "Bash(git push --force *)",
+      "Bash(git push * --force *)",
+      "Bash(git * push * --force *)",
+      "PowerShell(git push --force *)",
+      "PowerShell(git push * --force *)",
+      "PowerShell(git * push * --force *)",
+      "Bash(git reset --hard *)",
+      "PowerShell(git reset --hard *)",
+      "Bash(git clean *)",
+      "PowerShell(git clean *)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [".claude/hooks/load-work-state.mjs"],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [".claude/hooks/protect-destructive-git.mjs"],
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

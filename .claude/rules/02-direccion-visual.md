@@ -1,3 +1,14 @@
+---
+paths:
+  - "src/**/*.tsx"
+  - "src/**/*.ts"
+  - "src/**/*.jsx"
+  - "src/**/*.js"
+  - "src/**/*.css"
+  - "src/**/*.scss"
+  - "*.html"
+  - "**/*.html"
+---
 # Dirección visual
 
 ## Referencia cromática orientativa
