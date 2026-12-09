@@ -26,23 +26,23 @@ El objetivo no es solamente corregir textos o cambiar colores. Hay que terminar 
 
 ## 0.1. Orden de autoridad de la información
 
-Cuando dos fuentes se contradigan, utiliza este orden:
+Aplica las siguientes fuentes según el tipo de decisión:
 
-1. **Especificación maestra de este documento**, que integra las decisiones de diseño más recientes de la auditoría de producto.
-2. **Auditoría real del fabricante Selmond**, incluyendo la Parte II (Adenda de coherencia), la Parte III (prompt de trabajo) y la Parte IV (decisiones provisionales autorizadas). La Parte II prevalece sobre la Parte I y la Parte IV define las decisiones provisionales expresamente autorizadas.
-3. **Código actual del repositorio**, para conocer cómo está implementada cada función y evitar duplicarla o romperla.
-4. **README actual del repositorio**, para confirmar el stack técnico y el comportamiento multipágina.
-5. **Páginas públicas actuales de Selmond**, únicamente para registrar lo que el proveedor declara. Sus declaraciones no son certificaciones ni pruebas independientes.
-6. Referencias visuales aportadas por la promoción. Estas sirven como orientación estética, no como prueba de que el producto físico ya existe.
+1. **Instrucción más reciente y explícita del usuario.**
+2. **README raíz:** autoridad vigente sobre autonomía de Claude, libertad creativa, dirección de arte, uso de skills, conectores, rama de trabajo y criterios de ejecución.
+3. **Código y configuración actuales:** fuente para el comportamiento implementado, arquitectura real, dependencias, rutas y pruebas.
+4. **Esta especificación técnica maestra:** fuente principal para requisitos de producto, prendas, materiales, datos, privacidad, seguridad, accesibilidad y límites de fabricación.
+5. **Auditoría del fabricante Selmond:** fuente para registrar las declaraciones atribuidas al proveedor, sin tratarlas como validaciones independientes.
+6. **Historiales y referencias visuales:** contexto y evidencia que debe interpretarse según fecha y procedencia.
 
-No inventes una solución cuando un dato siga abierto. En ese caso, conserva el estado **Por confirmar**, identifica el responsable y continúa con las partes que sí pueden implementarse.
+La libertad creativa del README prevalece sobre las restricciones visuales antiguas de esta especificación. No inventes una solución cuando un dato de producto o fabricación siga abierto: conserva el estado **Por confirmar**, identifica al responsable y continúa con las partes que sí pueden implementarse.
 
 ## 0.2. Regla de no regresión
 
 Antes de editar:
 
 - Revisa `git status`, la rama actual, el último commit y el workflow más reciente.
-- Crea una rama de trabajo o utiliza la estrategia de ramas ya establecida por el equipo.
+- Sigue la directriz vigente del [README raíz](../../README.md) para trabajar en main. No crees ramas automáticamente; respeta cambios ajenos y consulta antes de operaciones destructivas.
 - Lee `package.json`, `vite.config.*`, `tsconfig*.json`, los estilos globales, el README y los componentes existentes.
 - Identifica qué componentes ya resuelven cada apartado.
 - No reemplaces un componente funcional por otro equivalente solo para reorganizar el código.
