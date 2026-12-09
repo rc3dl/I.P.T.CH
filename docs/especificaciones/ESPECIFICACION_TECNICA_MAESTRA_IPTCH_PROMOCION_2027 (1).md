@@ -178,7 +178,7 @@ La siguiente lista conserva el stack que se documentó en una revisión previa d
 
 La implementación multipágina y las rutas observadas son contexto histórico, no compromisos. Claude puede simplificar, unificar o reorganizar la navegación y la arquitectura. La antigua vista técnica del configurador pertenece a una función retirada y no requiere continuidad ni reemplazo.
 
-Fuentes de comprobación del stack actual: [`package.json`](../../package.json), [`package-lock.json`](../../package-lock.json), [`vite.config.ts`](../../vite.config.ts) y las configuraciones/código vigentes de la rama de trabajo.
+Fuentes de comprobación del stack actual: [`package.json`](../../package.json), [`package-lock.json`](../../package-lock.json), [`vite.config.ts`](../../vite.config.ts) y las configuraciones/código vigentes de `main`.
 
 ---
 
