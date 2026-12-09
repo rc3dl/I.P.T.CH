@@ -134,3 +134,14 @@
 - **Ampliación de contenido:** se autoriza añadir información de empresa/fabricante, materiales, costes y planificación, con estimaciones y datos provisionales claramente etiquetados y sin hacerlos pasar por cotizaciones o hechos confirmados.
 - **Libertad estructural y técnica:** la web y su sitemap actuales son una base, no el modelo definitivo. Se pueden replantear secciones, formularios, arquitectura, librerías y dependencias cuando exista una mejora justificada.
 - **Documentación alineada:** README, especificación maestra y pendientes actualizados para que las instrucciones nuevas prevalezcan sobre las restricciones históricas incompatibles. No se modificó código de la aplicación en esta actualización.
+
+
+## Nueva dirección de producto y autonomía de implementación · 9 de diciembre de 2026
+
+- **Objetivo actualizado:** la web debe presentar y explicar el proyecto y la colección propia de Promoción 2027. La colección principal es protagonista; Comunidad es el espacio independiente para propuestas de compañeros; Parches permanece como galería separada.
+- **Autonomía de código:** Claude puede modificar, reescribir, sustituir, migrar o retirar cualquier parte del código, componentes, páginas, rutas, estilos, estado, dependencias, framework y arquitectura cuando mejore la experiencia. La implementación actual es una base, no una estructura protegida.
+- **Función retirada:** «Personalizar tu Varsity» queda fuera del producto. La futura evolución debe retirar sus CTA, enlaces, rutas, controles, vistas, stores y código exclusivo. No reconstruir el configurador.
+- **Parches preservado:** Parches sigue siendo una sección independiente de exploración; no se elimina ni se conecta a una previsualización de Varsity.
+- **Sin encargos vectoriales heredados:** no se solicita crear, redibujar, vectorizar o reparar escudos, insignias, letra gótica, parches o ilustraciones SVG. Los pendientes antiguos de este tipo quedan archivados, no activos.
+- **Hoja de ruta:** se reemplazó el foco de la lista de pendientes: ya no prioriza reparar vectores ni completar el configurador; prioriza evolución creativa, presentación de la colección, nuevas secciones útiles, Comunidad, Parches y calidad global.
+- **Alcance de este cambio documental:** se actualizaron README, especificación maestra, PENDIENTES, índice documental, manual heredado, auditoría de incoherencias y documentos de distribución histórica. No se modificó el código de la aplicación en esta actualización.
