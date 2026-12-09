@@ -97,44 +97,39 @@ Claude Web no debe asumir terminal, Git local, Bash, PowerShell, hooks, permisos
 
 Si la herramienta no permite escribir directamente en `main`, no cambies a otra rama ni crees un PR como sustituto: informa el bloqueo y solicita habilitar la operación de escritura en `main`. Nunca afirmes que un cambio está guardado sin releerlo desde `main`.
 
-## 8. Selección y aplicación obligatoria de Skills
+## 8. Selección y uso proporcional de Skills
 
-**Antes de comenzar toda tarea de diseño, producto, frontend, ingeniería, animación, prototipado, accesibilidad, depuración o documentación técnica, identifica sus especialidades y ejecuta el procedimiento de selección.** No lo dejes como una recomendación opcional ni esperes a que el usuario nombre las Skills.
+**La selección es obligatoria cuando una Skill pueda aportar valor; acumular Skills no lo es.** Antes de implementar una tarea pertinente, analiza el trabajo real y decide cuál es el conjunto mínimo de Skills que cubre las necesidades especializadas. Las tareas triviales pueden concluir con «Ninguna necesaria».
 
-Sigue siempre este flujo, en este orden:
+Sigue este procedimiento:
 
-1. Analiza el resultado y el alcance real de la solicitud.
-2. Identifica todas las especialidades involucradas, incluidas las que se cruzan.
-3. Consulta la [Matriz de selección de Skills](docs/gestion/MATRIZ-SELECCION-SKILLS.md).
-4. Selecciona las Skills principales y complementarias pertinentes; puede ser ninguna en una tarea trivial.
-5. Comprueba en el catálogo/herramientas de esta sesión que cada Skill existe y es realmente accesible e invocable.
-6. Lee las instrucciones completas de las Skills que vayas a aplicar.
-7. Invócalas y aplica sus criterios durante el desarrollo cuando exista un mecanismo real.
-8. Revisa el resultado con la regla 06 y los criterios de la Skill.
-9. Registra cuáles fueron seleccionadas, detectadas, leídas, invocadas y aplicadas; explica las ausencias y el aporte real.
+1. Analiza el resultado esperado, el alcance, las restricciones y los criterios de aceptación.
+2. Identifica las especialidades que realmente forman parte del trabajo. No conviertas aspectos secundarios o tecnologías cercanas en especialidades adicionales si no afectan al entregable.
+3. Consulta la [Matriz de selección de Skills](docs/gestion/MATRIZ-SELECCION-SKILLS.md) y el [Inventario de Skills](docs/gestion/INVENTARIO-SKILLS.md).
+4. Selecciona el conjunto mínimo suficiente:
+   - Una especialidad dominante: normalmente una Skill principal, la más adecuada.
+   - Una tarea simple, administrativa o sin necesidad especializada: ninguna Skill, con una razón breve.
+   - Una especialidad compleja: añade una complementaria solo si cubre una subtarea o criterio distinto que realmente forma parte del alcance.
+   - Varias especialidades significativas: combina únicamente las Skills necesarias para esas líneas de trabajo reales; no una Skill por cada categoría que la tarea roce.
+   - Cuando haya varias candidatas en una misma fila de la matriz, trátalas como alternativas. No selecciones todas por aparecer juntas.
+5. Comprueba que cada Skill elegida existe en el catálogo/herramientas de esta sesión, que puedes leer sus instrucciones y que hay un mecanismo real para invocarla o aplicarla.
+6. Lee las instrucciones completas y aplícalas durante el trabajo cuando exista un mecanismo real. Si solo puedes consultar sus instrucciones, no afirmes que fue invocada ni aplicada.
+7. Revisa el resultado con la regla 06 y registra selección, disponibilidad, lectura, invocación, aplicación y aporte real. Explica las ausencias cuando sean relevantes.
 
-El procedimiento detallado y obligatorio es [PROTOCOLO-USO-SKILLS.md](docs/gestion/PROTOCOLO-USO-SKILLS.md). El catálogo y sus estados se mantienen en [INVENTARIO-SKILLS.md](docs/gestion/INVENTARIO-SKILLS.md). Integra este paso en el ciclo normal definido en [PROTOCOLO-SESIONES-CLAUDE.md](docs/gestion/PROTOCOLO-SESIONES-CLAUDE.md).
+**Criterio de proporcionalidad:** empieza por la necesidad concreta, no por el número de Skills. No ejecutes todo el inventario, no conviertas cada fila de la matriz en una obligación y no añadas cinco o seis Skills por rutina. Cada Skill adicional debe justificar qué contribución distinta aporta; si no puedes nombrarla, no la selecciones.
 
-### Reglas de aplicación
+El procedimiento detallado se encuentra en [PROTOCOLO-USO-SKILLS.md](docs/gestion/PROTOCOLO-USO-SKILLS.md). La matriz presenta candidatos por actividad y el inventario conserva nombres y estados verificables. No pidas al usuario que elija las Skills: toma la decisión de forma autónoma y proporcional.
 
-- En diseño de interfaces consulta primero las Skills UI/UX y dirección visual; en frontend, las de diseño/implementación; en animación, las de movimiento y coreografía; en optimización de animación, añade las de rendimiento; en prototipado, la Skill de prototipos.
-- Para responsive y móvil, selecciona ergonomía móvil y diseño de interfaces. Para accesibilidad, aplica siempre la regla 06 y busca una Skill especializada solo si aparece de verdad en el catálogo actual.
-- Para depuración, identifica primero la capa del defecto y selecciona Skills técnicas relacionadas; no uses una Skill genérica o visual por el mero hecho de que exista un error.
-- Si la tarea mezcla especialidades, combina las Skills necesarias y elimina duplicidades. No reduzcas artificialmente una tarea multidisciplinaria a una sola Skill.
-- Selecciona solo las Skills que aporten valor al trabajo. No ejecutes todo el inventario ni impongas un número artificial.
-- Los nombres del inventario son referencias, no prueba de instalación. Nunca declares una Skill detectada, leída, invocable o aplicada sin la evidencia correspondiente.
-- Si no está disponible, no es compatible o no puede leerse/invocarse, continúa con tus capacidades normales y las reglas 05/06. No inventes Skill ni simules su uso.
-- Los archivos Markdown no instalan, cargan ni ejecutan Skills automáticamente. Este sistema hace obligatoria la decisión y el procedimiento en cada tarea; no es un hook ni una automatización en segundo plano.
+**Impeccable** puede ser una candidata principal para rediseños o revisiones visuales importantes solo si está realmente disponible y aporta al objetivo. No tiene prioridad automática en tareas técnicas, documentales o no visuales.
 
-**Impeccable** puede ser una referencia principal en rediseños y revisiones visuales importantes solo si está realmente disponible, se pueden leer sus instrucciones y se aplica de verdad. No tiene prioridad automática para tareas que no sean visuales.
+### Disponibilidad y límites de Claude Web
 
-## 9. Habilidades y herramientas externas
+- Los nombres del inventario son referencias, no prueba de instalación. Distingue Referenciada, Detectada, Leída, Invocable, Aplicada, No disponible y No comprobada; nunca afirmes un estado sin evidencia.
+- Si una Skill no está disponible, no se puede leer, no es invocable o es incompatible con el stack, continúa con tus capacidades normales y las reglas 05/06. No inventes ni simules su uso.
+- Los archivos Markdown no instalan, cargan ni ejecutan Skills automáticamente. Este procedimiento obliga a decidir y documentar la selección; no es un hook ni una automatización en segundo plano.
+- No atribuyas a Claude Web hooks, reglas automáticas por rutas, comandos slash, agentes, Cowork ni capacidades de Claude Code que no estén realmente disponibles en la sesión. Usa únicamente herramientas comprobables.
 
-Los nombres documentados no prueban instalación ni disponibilidad. Comprueba que aparecen en esta sesión, abre sus instrucciones y úsalos solo si son pertinentes. Registra el nombre y aporte solo si realmente se aplicó.
-
-No atribuyas a Claude Web hooks, reglas automáticas por rutas, comandos slash, agentes, Cowork ni Skills que no estén comprobados. No simules mecanismos de Claude Code.
-
-## 10. Pruebas, Actions y Pages
+## 9. Pruebas, Actions y Pages
 
 Distingue leer un test, ejecutarlo, observar CI y comprobar la publicación:
 - No afirmes ejecuciones de npm, Vitest, build o Playwright sin entorno/herramienta real y resultado.
@@ -144,7 +139,7 @@ Distingue leer un test, ejecutarlo, observar CI y comprobar la publicación:
 - Abrir la web no equivale a probar todos los viewports, dispositivos o interacciones.
 - Aplica la lista de arquitectura, accesibilidad y rendimiento de `reglas/06-calidad-y-verificacion.md`.
 
-## 11. Informe final obligatorio
+## 10. Informe final obligatorio
 
 Para tareas relevantes informa por separado: archivos leídos; archivos creados/modificados/retirados; cambios guardados directamente en `main`; commit y HEAD resultantes; pruebas ejecutadas y resultados; workflow de Actions; revisión visual y su alcance; elementos no verificados y motivo.
 
