@@ -37,6 +37,17 @@ Aplica las siguientes fuentes según el tipo de decisión:
 
 La libertad creativa del README prevalece sobre las restricciones visuales antiguas de esta especificación. No inventes una solución cuando un dato de producto o fabricación siga abierto: conserva el estado **Por confirmar**, identifica al responsable y continúa con las partes que sí pueden implementarse.
 
+## 0.2. Dirección de producto y creatividad vigente · 8 de diciembre de 2026
+
+La web debe presentar y explicar primero la colección y el proyecto creativo propios del usuario. La Comunidad es una sección diferenciada para explorar propuestas de diseño de compañeros; no reemplaza ni desplaza la colección principal. El sitio actual es una base aprovechable, no el diseño, sitemap ni modelo funcional definitivo.
+
+Claude puede idear y construir secciones nuevas, reorganizar la arquitectura, ampliar fichas, rediseñar formularios y añadir campos de empresa, materiales, costes y planificación. Puede completar espacios con contenido provisional y estimaciones ilustrativas visibles para dar contexto y generar ideas. Debe marcar claramente lo no confirmado y nunca presentar una hipótesis como hecho, cotización, acuerdo comercial, aprobación institucional o dato de fabricación.
+
+En Comunidad el grado es siempre **12°**, sin selector de grado; el estudiante escribe su grupo/sección en un campo de texto libre. La sección debe priorizar la exploración de propuestas de compañeros y puede incluir un flujo para preparar o aportar diseños, rediseñando por completo la experiencia actual. No debe fingir que una vista previa local ya fue publicada en una galería.
+
+Esta directriz supersede cualquier instrucción antigua de esta especificación que prohíba ampliar el presupuesto, añadir campos informativos, instalar dependencias, rediseñar la Comunidad o modificar el mapa de páginas. La información de producto, privacidad, seguridad, veracidad y límites de fabricación sigue siendo obligatoria.
+
+
 ## 0.2. Regla de no regresión
 
 Antes de editar:
@@ -58,9 +69,31 @@ El último estado de despliegue confirmado en la revisión anterior fue el workf
 
 ## 1.1. Propósito
 
-El sitio corresponde a la colección de la **Promoción 2027 del Instituto Profesional y Técnico de La Chorrera (IPTCH), Panamá**. Su función es presentar la colección, explicar sus prendas, mostrar las decisiones de diseño y materiales, permitir visualizar opciones de personalización y comunicar con claridad qué elementos ya están decididos y cuáles dependen de confirmación institucional o de muestras del fabricante.
+El sitio corresponde al proyecto de colección que está desarrollando el usuario para la **Promoción 2027 del Instituto Profesional y Técnico de La Chorrera (IPTCH), Panamá**. Su objetivo principal es **presentar el trabajo propio del usuario y explicar su propuesta de colección**, no limitarse a mostrar una lista de prendas. La colección creada por el usuario debe ser el centro de la experiencia: el visitante debe comprender la idea, la identidad, las decisiones creativas, el propósito de cada prenda, sus detalles, materiales, acabados, personalizaciones y el estado real de desarrollo.
 
-El sitio debe funcionar como un **catálogo editorial y técnico**, no como una tienda electrónica. No debe procesar pagos, recopilar documentos de identidad, crear cuentas de compradores ni almacenar información personal sensible.
+La web debe contar y explicar el proyecto de manera atractiva, editorial, visual e interactiva. Debe ayudar a descubrir las prendas Varsity, Hoodie y Polo, entender qué las diferencia, explorar sus elementos gráficos y materiales, consultar datos técnicos, conocer las opciones de personalización y seguir el proceso desde el concepto hasta una posible producción. También puede incorporar información sobre empresa/fabricante, proveedores, cantidades, costes estimados, planificación, plazos, comparativas, cuidados y cualquier otro aspecto que ayude a comprender el proyecto.
+
+**No reduzcas el objetivo a un catálogo cerrado ni consideres que las secciones actuales son suficientes por definición.** Puedes proponer y desarrollar nuevas secciones, herramientas, comparativas, visualizaciones, fichas, recorridos y recursos interactivos que aporten claridad y valor. Usa criterio profesional para decidir qué necesita conocer el visitante y cómo presentarlo. La estructura actual es una base, no una arquitectura definitiva.
+
+El sitio es una presentación de proyecto y una experiencia editorial/técnica, no una tienda electrónica. No debe procesar pagos, incluir checkout o carrito de compras, ni recopilar documentos de identidad o información personal sensible.
+
+### Comunidad: un espacio independiente para las propuestas de compañeros
+
+La Comunidad tiene un propósito diferente a la colección principal: debe permitir **explorar y descubrir diseños y propuestas creados por otros compañeros de la Promoción 2027**. Debe sentirse como una galería/comunidad de ideas, con una experiencia atractiva para recorrer propuestas, ver sus imágenes, entender qué planteó cada estudiante y consultar los datos que haya decidido compartir.
+
+La Comunidad no sustituye ni se mezcla con la colección principal del usuario. Las propuestas de estudiantes deben identificarse como propuestas de la comunidad, nunca como prendas oficiales, diseños aprobados o parte confirmada de la colección principal.
+
+La página actual de Comunidad y su formulario son únicamente una primera base. Puedes rediseñar por completo su presentación, estructura, formulario, vista previa y galería. La exploración de propuestas debe ser el propósito central de la sección; la opción de preparar o enviar una propuesta puede acompañarla cuando el flujo esté técnicamente habilitado.
+
+En el formulario de propuestas, **el grado siempre es 12°**: no debe existir un selector de 10°, 11° o 12°. Muestra 12° como dato fijo y permite que el estudiante escriba su grupo/sección en un campo de texto libre (letra, número o código de grupo). Conserva la información útil que ya se solicita —por ejemplo, imagen, nombre o modo anónimo y descripción—, pero puedes rediseñarla y añadir campos opcionales pertinentes, como nombre de la propuesta, prenda/categoría, concepto, colores o materiales sugeridos.
+
+No confundas una vista previa local con una publicación real. No inventes propuestas reales, autores ni votos. Si todavía no hay aportaciones verificadas o un sistema de publicación habilitado, diseña un estado vacío cuidado y explica qué está disponible; los ejemplos visuales deben identificarse como demostraciones o conceptos.
+
+### Libertad para ampliar contenido y completar datos provisionales
+
+Puedes añadir campos y apartados relevantes que el sitio todavía no tenga, por ejemplo empresa/fabricante, materiales, composición, gramaje, acabados, coste de materiales, mano de obra, coste estimado por prenda, cantidades mínimas, logística, plazos, personalización, mantenimiento, estado de muestras y validaciones. Decide qué datos aportan valor y cómo organizarlos.
+
+Cuando falte información definitiva, **puedes completar los campos con contenido provisional, hipótesis razonables o estimaciones ilustrativas** para que la experiencia no quede vacía y también sirva como fuente de ideas para el usuario. Etiqueta cada dato claramente como «Provisional», «Estimación», «Ejemplo» o «Por confirmar». Explica supuestos, unidades y alcance cuando sea relevante. Una estimación propia nunca debe parecer una cotización real del fabricante, un precio acordado, una aprobación institucional o un dato verificado. Si no hay base suficiente para una cifra, utiliza «Por estimar» en lugar de inventar una precisión engañosa.
 
 ## 1.2. Los tres productos de la colección
 
@@ -72,9 +105,11 @@ La colección principal tiene tres prendas:
 
 No cambies los nombres de producto por sinónimos diferentes en cada sección. Utiliza siempre **Varsity**, **Hoodie** y **Polo**. La palabra «suéter» puede aparecer una sola vez como sinónimo local explicado en el texto del Polo, únicamente si se considera útil.
 
-## 1.3. Qué está implementado y qué debe preservarse
+## 1.3. Base actual y capacidades que pueden evolucionar
 
-La revisión anterior del repositorio actual encontró lo siguiente. Se utiliza como punto de partida; confirma cada elemento directamente en el código antes de editarlo:
+La versión actual de la web es una **base de trabajo**, no el modelo visual, estructural ni funcional definitivo. La siguiente tabla es un inventario orientativo de lo que ya existe, no una orden de conservar su apariencia o arquitectura. Confirma cada elemento directamente en el código antes de editarlo.
+
+Conserva los datos comprobados, las tres prendas, las referencias útiles y las funcionalidades que aportan valor. Sin embargo, puedes rediseñar la jerarquía, navegación, composición, páginas, formularios, componentes y recorridos completos. Puedes añadir, dividir, fusionar, reordenar o retirar secciones cuando la nueva propuesta explique mejor el proyecto. No empieces desde cero por rutina: utiliza lo que sirve y supera lo que limita el resultado.
 
 | Área | Estado conocido | Instrucción |
 |---|---|---|
@@ -144,26 +179,28 @@ Fuente de referencia del stack: [README de I.P.T.CH](https://github.com/rc3dl/I.
 10. Mejorar rendimiento, accesibilidad, responsive y pruebas automatizadas.
 11. Actualizar README y producir informes de los cambios y pendientes.
 
-## 2.2. Presupuesto: fuera de alcance
+## 2.2. Costes, empresa y planificación: alcance ampliable
 
-**No crear, duplicar, rediseñar ni ampliar un módulo de presupuesto en esta iteración.** No incorporar una calculadora de costes ni volver a publicar tablas de costes, estimaciones, aranceles, impuestos o valores por estudiante dentro de esta especificación técnica.
+La antigua exclusión absoluta de presupuesto queda **supersedida por la nueva dirección del usuario**. Claude puede crear, rediseñar o ampliar apartados informativos y herramientas de planificación económica cuando ayuden a explicar la colección y el proyecto.
 
-Si el repositorio ya contiene una sección o herramienta de presupuesto, déjala intacta. No la dupliques con otra página, otro estado global ni otro bloque de datos. Si una modificación de producto afecta accidentalmente a esa sección, conserva su comportamiento y documenta el efecto; no la conviertas en parte de este trabajo.
+Puede incorporar, según convenga, empresa/fabricante, desglose de materiales, costes por componente, estimación por prenda, cantidades mínimas, costes de muestra, mano de obra, transporte, impuestos, contingencia, presupuesto global, escenarios comparativos y valores por estudiante. No es obligatorio crear una calculadora compleja: decide qué nivel de detalle aporta utilidad real.
 
-Esta exclusión también significa que el apartado del fabricante no debe convertirse en una tabla de precios. Puede mostrar MOQ, plazos de muestra y producción, capacidades declaradas y condiciones generales de pago, porque son datos de evaluación del proveedor. No se deben reproducir precios unitarios ni cálculos de importación.
+Cuando los valores no estén confirmados, rellena los apartados con estimaciones ilustrativas razonables y claramente etiquetadas. Diferencia coste estimado, precio público, cotización del proveedor y gasto real. Expón supuestos, unidades, fecha o alcance de la estimación cuando proceda. No presentes cifras provisionales como ofertas, compromisos o precios negociados con Selmond. Si no existe base suficiente para estimar, señala el dato como «Por estimar».
 
-## 2.3. No hacer
+La sección del fabricante puede ampliarse con información útil sobre empresa, capacidades, materiales, procesos, MOQ, muestras, plazos, condiciones y verificaciones. Mantén la distinción entre declaraciones del proveedor y hechos comprobados.
+
+## 2.3. Límites que siguen vigentes
 
 - No migrar nuevamente a una arquitectura estática.
-- No instalar otro framework frontend.
-- No añadir un servidor, base de datos o backend para este catálogo.
+- No cambiar de framework o plataforma sin una razón técnica clara y una evaluación de impacto; sí puedes añadir o sustituir librerías, herramientas y dependencias especializadas cuando aporten una mejora real.
+- No crear infraestructura externa, una base de datos o un backend solo para simular una función. Si la Comunidad necesita publicación real de propuestas, investiga primero si existe una solución aprobada y qué implica para privacidad, moderación, almacenamiento y protección de estudiantes. No crees proyectos externos ni incurras en costes sin autorización; mientras tanto, desarrolla una experiencia de galería honesta y distingue la vista previa local de una publicación efectiva.
 - No crear un ecommerce ni integrar checkout, pagos o pasarelas.
 - No poner formularios que reciban nombres, identificaciones, teléfonos o tallas de estudiantes en un endpoint no aprobado.
 - No inventar nombres oficiales de bachilleratos, fechas de entrega, medidas de tallas, certificaciones o aprobaciones de muestras.
 - No insertar fotografías descargadas de otros fabricantes o tiendas como si fueran muestras del proyecto.
 - No mostrar logos de certificaciones de Selmond como certificaciones verificadas.
 - No fingir un modelo 3D con rotación, volteo o deformación de una fotografía.
-- No usar librerías adicionales si Motion, GSAP, Embla, Radix o Lucide ya resuelven la necesidad.
+- No añadas dependencias redundantes sin motivo, pero puedes instalar o sustituir librerías cuando una alternativa aporte una mejora demostrable. La lista actual no limita tus opciones; consulta el README raíz para la autonomía de selección tecnológica.
 - **Restricción visual anterior supersedida:** Claude puede replantear la dirección visual de forma integral y desarrollar una identidad original. Debe conservar o mejorar las funcionalidades útiles y comprobar que los cambios no introduzcan regresiones.
 
 ---
@@ -267,16 +304,13 @@ Los datos completos y las advertencias se conservan; lo que cambia es cómo se p
 
 # 4. ARQUITECTURA DEL PROYECTO
 
-## 4.1. No reinventar el sistema multipágina
+## 4.1. Arquitectura actual como punto de partida
 
-El repositorio actual es una aplicación multipágina de Vite. Mantén:
+El repositorio utiliza una aplicación React/Vite y un despliegue en GitHub Pages. Esa base técnica debe inspeccionarse y aprovecharse, pero la organización actual de páginas, rutas y secciones **no es un modelo definitivo**.
 
-- `index.html` como entrada de la aplicación React principal.
-- `galerias.html` como segunda entrada histórica, salvo que la configuración actual pruebe una razón concreta para migrarla.
-- `base: '/I.P.T.CH/'` o el valor que realmente figure en `vite.config.*` y que corresponda al despliegue actual.
-- el workflow de GitHub Pages existente.
+Tienes libertad para replantear la arquitectura de información y la navegación: puedes crear, combinar, dividir, reordenar o retirar páginas y secciones si el nuevo mapa explica mejor el proyecto. Puedes elegir una experiencia multipágina, una portada editorial con páginas de detalle u otra estructura coherente con las capacidades reales del stack.
 
-No crees diez páginas HTML nuevas de manera automática. Primero comprueba si las secciones del catálogo deben seguir dentro de la página principal como anclas y paneles. Solo crea otra entrada de Vite si aporta una función real, tiene navegación clara y no duplica contenido.
+Conserva compatibilidad con el despliegue y los enlaces que sigan teniendo valor, o prepara redirecciones/equivalencias cuando cambies rutas. No crees páginas vacías ni módulos repetitivos. Cada sección debe responder a una necesidad concreta del visitante y contener información útil.
 
 ## 4.2. Organización recomendada
 
@@ -2024,7 +2058,7 @@ El trabajo no está terminado hasta que se cumpla todo lo siguiente:
 
 # 27. PROMPT DE EJECUCIÓN PARA EL AGENTE DE PROGRAMACIÓN
 
-El siguiente bloque puede copiarse directamente en el agente que vaya a modificar el repositorio. Debe recibir el repositorio actual y esta especificación como referencia.
+El siguiente bloque es un prompt histórico de una iteración anterior. **No lo copies ni lo trates como instrucción vigente**, porque sus exclusiones de presupuesto, límites de librerías y mapa fijo de páginas quedaron supersedidos por la dirección actual del usuario y por el README raíz. Consúltalo solo como registro histórico.
 
 ```text
 ROL
@@ -2108,9 +2142,9 @@ Se utiliza para mantener el sitio como catálogo estático, sin transacciones ni
 
 # 29. CIERRE Y REGLA DE ENTREGA
 
-La prioridad de esta implementación es **terminar correctamente lo que ya existe**, no reiniciar el proyecto ni añadir funciones duplicadas.
+La prioridad es **desarrollar la mejor presentación posible del proyecto**, aprovechando la base existente sin tratar su diseño o mapa de secciones como definitivo. El agente puede ampliar, reorganizar y rediseñar la experiencia para explicar mejor la colección propia, integrar la Comunidad como espacio independiente de propuestas de compañeros y añadir información útil —incluidas estimaciones provisionales— con estados transparentes.
 
-El agente debe trabajar con el repositorio real, respetar la arquitectura actual, convertir los datos de producto en una única fuente de verdad, mejorar visualmente las secciones que ya están creadas y dejar explícito qué sigue pendiente de muestra o aprobación.
+El agente debe trabajar sobre el repositorio real, mantener una fuente de verdad coherente para los datos de producto, conservar la trazabilidad de materiales y decisiones y distinguir lo conceptual de lo confirmado.
 
 Una prenda representada en pantalla no es una prenda fabricada. Un material de referencia no es una muestra aprobada. Un dato publicado por Selmond no es una auditoría independiente. Una decisión provisional no es una autorización institucional definitiva.
 
@@ -2119,7 +2153,7 @@ La versión final debe ser atractiva, fluida, fácil de usar y técnicamente ver
 
 ## 30.1. Decisión obligatoria de experiencia
 
-La web no debe seguir creciendo como una sola página interminable. La página principal debe funcionar como una portada editorial y un punto de entrada: presentar la Promoción 2027, mostrar brevemente las tres prendas principales y dirigir al visitante a páginas especializadas. No debe contener todos los detalles técnicos, todas las galerías, todas las opciones de parches, todo el proceso de fabricación ni cada explicación de materiales.
+La página de inicio debe presentar con claridad el proyecto del usuario y su colección, y conducir a una exploración profunda de sus prendas, decisiones y procesos. Puede ser una portada editorial, una experiencia narrativa más desarrollada o una combinación de ambas; Claude debe decidir la mejor estructura. Evita una página interminable, pero no conviertas la brevedad de Inicio en una regla que impida explicar lo importante. La jerarquía debe priorizar la colección propia; Comunidad es un espacio separado para explorar propuestas de otros compañeros.
 
 El objetivo es doble:
 
@@ -2130,7 +2164,7 @@ No se trata de eliminar contenido ni de esconder información importante: se tra
 
 ## 30.2. Mapa de páginas recomendado
 
-Implementar, como mínimo, esta arquitectura. Antes de crear rutas nuevas, revisar las rutas y componentes existentes y reutilizar lo que ya funciona. Si un nombre de ruta ya existe, conservarlo o redirigirlo; no duplicar páginas con el mismo propósito.
+La siguiente tabla es un mapa de posibilidades basado en la estructura de una iteración anterior, no un sitemap obligatorio ni un límite. Úsala para evaluar el contenido necesario. Puedes añadir otras secciones relevantes, cambiar nombres, fusionar rutas, dividir páginas o proponer una arquitectura superior. Antes de crear rutas, inspecciona las actuales y evita duplicaciones.
 
 | Ruta propuesta | Nombre visible | Propósito | Contenido principal |
 |---|---|---|---|
@@ -2673,9 +2707,9 @@ Antes de pulir animaciones o crear nuevos efectos, ejecutar:
 | 6 | Mejoras visuales y animaciones | Experiencia editorial y motion consistente |
 | 7 | Optimización y pruebas | Carga por rutas, accesibilidad y build estable |
 
-## 33.3. Bloque obligatorio para incorporar al prompt de ejecución
+## 33.3. Bloque histórico de ejecución — supersedido
 
-El agente debe tratar las siguientes instrucciones como parte del alcance principal, no como ideas opcionales:
+El bloque siguiente refleja instrucciones de una etapa anterior. No debe imponerse sobre la dirección vigente del README ni sobre la actualización del apartado 0.2. En particular, no son obligatorias su lista fija de páginas ni sus restricciones antiguas de presupuesto y dependencias. Puede consultarse como contexto, no como prompt vigente.
 
 ```text
 NUEVOS REQUISITOS OBLIGATORIOS
