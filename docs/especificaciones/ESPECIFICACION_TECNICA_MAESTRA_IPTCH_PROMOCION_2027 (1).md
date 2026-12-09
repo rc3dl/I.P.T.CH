@@ -381,9 +381,9 @@ Antes de incorporar una dependencia, evalúa compatibilidad con el stack que hay
 
 # 6. MODELO DE DATOS Y TIPOS
 
-## 6.1. Estados oficiales de la información
+## 6.1. Estados de la información · referencia
 
-Crea un único tipo compartido para que los badges, leyendas y filtros utilicen exactamente las mismas etiquetas.
+Cuando resulte útil, presenta los estados de diseño y fabricación de manera coherente y comprensible. La tabla siguiente es una referencia conceptual, no una nomenclatura obligatoria ni un requisito para implementar badges, filtros o un modelo de datos concreto. Claude puede simplificarla, ampliarla o sustituirla.
 
 | Estado | Significado | Presentación |
 |---|---|---|
@@ -397,9 +397,9 @@ Crea un único tipo compartido para que los badges, leyendas y filtros utilicen 
 
 No dependas solo del color para transmitir un estado. Cada badge debe tener texto legible.
 
-## 6.2. Tipos compartidos
+## 6.2. Modelo de datos ilustrativo
 
-Crea o adapta tipos equivalentes a estos:
+El siguiente código es un ejemplo histórico de cómo se modelaron productos y materiales en una etapa anterior. No es una interfaz, estructura de carpetas ni contrato de programación obligatorio. Claude puede crear otro modelo de datos, cambiar lenguaje o framework, simplificar o sustituir estas entidades según la experiencia nueva.
 
 ```ts
 export type ProductId = 'varsity' | 'hoodie' | 'polo';
@@ -505,7 +505,7 @@ export const products: Record<ProductId, ProductSpec> = {
 };
 ```
 
-**Importante:** las rutas del ejemplo son ilustrativas. Sustitúyelas por las rutas reales del repositorio y por el helper `assetUrl()` existente. No crees rutas nuevas que no existan.
+**Importante:** este objeto es solo ilustrativo. No prescribe los tipos, archivos, rutas, helpers o nombres de campos que Claude deba utilizar. Puede crear rutas y recursos nuevos, reorganizar los datos o usar otra estrategia si sirve mejor a la nueva implementación.
 
 ## 6.4. Reglas para mantener la única fuente de verdad
 
@@ -1664,27 +1664,20 @@ No se asignan tareas para crear vectores, reparar SVG ni reconstruir el configur
 
 Los prompts de implementación anteriores se retiran como instrucciones. No deben copiarse ni utilizarse para reconstruir un configurador Varsity, generar insignias/ilustraciones vectoriales, imponer un sitemap fijo o conservar componentes por obligación. El README raíz contiene la dirección vigente.
 
-## 33.4. Criterios de aceptación históricos y adaptables
+## 33.4. Criterios de calidad · referencia adaptable
 
-Los puntos siguientes pertenecen al mapa de trabajo de una etapa anterior. Úsalos como comprobaciones útiles, no como obligación de conservar exactamente aquel sitemap. La nueva arquitectura debe evaluarse frente al objetivo principal de presentar la colección propia y la sección secundaria Comunidad.
+Esta lista pertenece a una etapa anterior y sirve como recordatorio de calidad, no como sitemap ni conjunto fijo de requisitos técnicos. Evalúa la solución que Claude haya decidido crear en función de su propio diseño y arquitectura.
 
-- [ ] La página Inicio es una portada breve y no contiene todos los módulos.
-- [ ] Polo, Varsity y Hoodie se pueden explorar con una arquitectura que tenga sentido para el usuario.
-- [ ] Las secciones que se decidan conservar o crear tienen rutas y navegación coherentes.
-- [ ] Los enlaces funcionan al navegar, al abrir una URL directamente y al refrescar.
-- [ ] Las páginas pesadas se cargan bajo demanda.
-- [ ] La Galería muestra la aclaración de arte conceptual en la primera vista.
-- [ ] Cada imagen de Galería tiene un tipo y un estado de aprobación.
-- [ ] Los renders no se presentan como fotografías reales de producción.
-- [ ] Los cinco bachilleratos nombrados en la fuente reciente están registrados en los datos de la web.
-- [ ] La denominación Informática/Tecnología e Informática queda marcada para validación institucional.
-- [ ] Los programas históricos no confirmados no se publican como vigentes.
-- [ ] Los peritos no se mezclan con bachilleratos.
-- [ ] Cada tarjeta de parche muestra el nombre del bachiller asociado.
-- [ ] Parches funciona de forma independiente, muestra categorías y nombres correctos.
-- [ ] Las propuestas sin aprobación están etiquetadas como conceptuales o pendientes.
-- [ ] Si se añaden campos o herramientas de costes, sus valores provisionales están identificados y no se presentan como cotizaciones confirmadas.
-- [ ] Las pruebas y el build pasan después de la separación de páginas.
+- La colección propia del usuario se entiende como protagonista.
+- La web explica el proyecto y sus decisiones de forma atractiva.
+- Comunidad tiene un propósito independiente y el formulario muestra 12° fijo y grupo en texto libre.
+- Parches se mantiene como una sección independiente.
+- No reaparece «Personalizar tu Varsity».
+- No se convierten las tareas antiguas de vectores en una prioridad.
+- Las propuestas, referencias, estimaciones y declaraciones de terceros están identificadas con honestidad.
+- Las imágenes tienen calidad adecuada, proporciones correctas y encuadres intencionales.
+- La experiencia funciona con comodidad en móvil y escritorio.
+- La solución técnica, sus pruebas, accesibilidad y rendimiento se verifican de acuerdo con la arquitectura elegida.
 
 ## 33.5. Fuentes consultadas y límites de verificación
 
