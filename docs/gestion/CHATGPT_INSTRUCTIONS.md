@@ -1,8 +1,8 @@
 # CONTEXTO TÉCNICO HEREDADO — IPTCH PROMOCIÓN 2027
 
-> **Documento técnico heredado.** La directriz activa para Claude está en el [README raíz](../../README.md). Consulta también el [índice](../README.md), la [especificación maestra](../especificaciones/ESPECIFICACION_TECNICA_MAESTRA_IPTCH_PROMOCION_2027%20%281%29.md), los [pendientes](PENDIENTES.md) y el [historial](CAMBIOS.md). Las restricciones visuales antiguas no limitan la libertad creativa actual; contrasta los detalles técnicos con el código real.
-
-> Manual operativo y técnico para cualquier ChatGPT o agente que continúe este repositorio. Léelo antes de analizar, diseñar, programar, corregir o documentar cambios. Este archivo describe el proyecto real y sus criterios de trabajo; no sustituye la especificación maestra ni el código.
+> **ARCHIVO TÉCNICO HISTÓRICO · NO ES UNA DIRECTRIZ ACTIVA.** Este documento conserva notas de una implementación anterior. Léelo únicamente para comprender decisiones y estructuras heredadas cuando sean relevantes. No sigas sus instrucciones de conservar componentes, rutas, arquitectura, stack, stores, funcionalidades o distribución visual si contradicen el [README raíz](../../README.md), que concede libertad completa para evolucionar el código y el producto.
+>
+> **Decisiones vigentes:** el propósito es presentar la colección propia de IPTCH · Promoción 2027 y evolucionar libremente toda la experiencia sin perder ese concepto. La función «Personalizar tu Varsity» está retirada y no debe reconstruirse. Parches permanece como sección independiente. No hay tareas activas para crear, reparar, vectorizar o redibujar insignias, letras, parches ni ilustraciones SVG.
 
 ## 1. Identidad y objetivo del proyecto
 
@@ -10,27 +10,21 @@
 - **Rama de trabajo habitual:** `main`.
 - **Sitio publicado:** [https://rc3dl.github.io/I.P.T.CH/](https://rc3dl.github.io/I.P.T.CH/)
 - **Proyecto:** experiencia web editorial para la Promoción 2027 del Instituto Profesional y Técnico de La Chorrera (IPTCH).
-- **Objetivo:** presentar una colección conceptual de prendas, su identidad, materiales, referencias visuales y herramientas locales de personalización. No es una tienda ni un sistema de pedidos.
+- **Objetivo vigente:** presentar y explicar el proyecto y la colección propia del usuario para Promoción 2027; Comunidad sirve para explorar propuestas de compañeros y Parches permanece como una galería independiente. El sitio no es una tienda ni un sistema de pedidos.
 
 La web debe sentirse como una campaña premium de moda universitaria: heritage collegiate, streetwear juvenil, fotografía de producto, narrativa visual y detalles técnicos. La calidad visual debe convivir con información clara, navegación rápida, accesibilidad y honestidad sobre lo que está confirmado y lo que todavía es conceptual.
 
 ## 2. Documentos que debes leer y mantener coordinados
 
-Antes de comenzar una tarea, revisa las versiones actuales en `main` de:
+Antes de comenzar una tarea, lee primero el [README raíz](../../README.md), que es la única autoridad activa sobre autonomía, libertad para modificar código y decisiones de producto. Consulta después la especificación maestra, los pendientes y el historial para comprender el propósito y las prioridades actuales.
 
-1. `CHATGPT_INSTRUCTIONS.md` — este manual: reglas de trabajo, arquitectura, tecnologías y criterios permanentes.
-2. `README.md` — estructura real, comandos, páginas y datos centralizados.
-3. `docs/especificaciones/ESPECIFICACION_TECNICA_MAESTRA_IPTCH_PROMOCION_2027 (1).md` — fuente principal de requisitos de producto, dirección visual, animaciones, materiales, configurador, fuentes y límites.
-4. `docs/gestion/PENDIENTES.md` — decisiones o entregables que aún esperan confirmación o trabajo.
-5. `docs/gestion/CAMBIOS.md` — historial de implementaciones y verificaciones registradas.
-
-Si estos documentos se contradicen, inspecciona el código y el historial reciente de GitHub. No des por vigente una instrucción antigua si el código y una decisión posterior la sustituyeron. La especificación maestra define el alcance; este manual ayuda a ejecutar de forma consistente; el código confirma lo que realmente está implementado.
+Este manual no establece reglas de conservación ni limita la implementación. Los detalles técnicos que aparecen a continuación son una fotografía histórica: contrástalos con el repositorio. Cuando una sección describa el configurador Varsity, sus SVG, stores o rutas, considérala archivada y no la conviertas en una tarea.
 
 **Mantenimiento de documentación:** cuando un punto de trabajo quede realmente completado y comprobado, actualiza su estado y retíralo de la lista activa de `docs/gestion/PENDIENTES.md` si ya no requiere acción. Conserva el registro de lo realizado en `docs/gestion/CAMBIOS.md`. No borres pendientes que dependan de una aprobación, muestra, documento o respuesta externa todavía no recibida. No elimines requisitos permanentes de este manual solo porque una tarea puntual ya se haya completado.
 
-## 3. Stack y herramientas existentes
+## 3. Stack histórico (solo inventario)
 
-No introduzcas una arquitectura paralela. El proyecto ya utiliza:
+La siguiente lista describe herramientas presentes en una versión anterior. No es un stack obligatorio ni una prohibición de migrar. Claude puede mantenerlo, cambiarlo o reemplazarlo libremente si una solución superior ayuda al proyecto.
 
 - React 19 y TypeScript 5.8.
 - Vite 6 como herramienta de desarrollo y build.
@@ -239,17 +233,13 @@ No conviertas objetivos de desarrollo en características confirmadas. Gramajes,
 - No cambies el estado a aprobado sin evidencia real.
 - El sistema debe distinguir la insignia institucional, el parche académico y el parche personal.
 
-### 8.5 Configurador Varsity
+### 8.5 «Personalizar tu Varsity» — función retirada
 
-- La experiencia actual es una simulación local 2D, no un configurador 3D ni un sistema de pedidos.
-- El estado se gestiona con Zustand en `src/stores/personalization-store.ts`.
-- Tipos de vista actuales: `front`, `back`, `detail`; modos de previsualización: `technical`, `reference`.
-- Las selecciones académica y personal se identifican con IDs estables.
-- La distribución de slots se centraliza en `src/data/garment-placement.ts`.
-- La vista técnica SVG muestra una distribución conceptual; no es un patrón industrial ni una aprobación de fabricación.
-- Las fotografías existentes de Varsity contienen arte incorporado. No las uses como fondos limpios para superponer nuevos parches si ya incluyen textos o insignias.
-- El pendiente de desarrollo visual importante es disponer de bases fotográficas conceptuales coherentes y limpias de la misma chaqueta para FRONT, BACK y SLEEVE DETAILS, sin letras ni parches, y superponer las capas 2D con anclajes normalizados. Consulta `docs/gestion/PENDIENTES.md` antes de afirmar que esto ya está resuelto.
-- La vista de referencia y la vista técnica deben diferenciarse claramente; no finjas que la foto cambia realmente por capas si no existe esa integración.
+Esta sección describe una función antigua y queda archivada. No debe implementarse, reconstruirse, repararse ni utilizarse como base para una nueva experiencia. El usuario decidió retirar la personalización interactiva de la Varsity.
+
+Al evolucionar la web, deben retirarse los accesos, CTA, rutas, componentes, stores y lógica exclusivos de esa función. La sección Parches permanece y debe funcionar de forma independiente, sin lanzar ni depender del configurador.
+
+No crear ilustraciones vectoriales, SVG de parches, escudos, letra gótica ni bases fotográficas para esta función.
 
 ### 8.6 Herramientas locales y privacidad
 
@@ -346,9 +336,9 @@ Cuando el usuario aporte una captura, imagen de referencia o nuevo brief visual:
 1. Examina la referencia real; no adivines detalles de una imagen que no puedas ver.
 2. Identifica tipografía, paleta, composición, proporciones, fotografía, ritmo, microinteracciones y comportamiento responsive.
 3. Traduce ese lenguaje a todo el sistema visual de IPTCH: Inicio, Colección, fichas, Material Lab, Galería, Parches, Configurador, Proceso, Identidad, Herramientas, Fabricante y Transparencia, según corresponda.
-4. Mantén el contenido, los datos, las funcionalidades y la identidad del proyecto, mejorando su presentación y coherencia.
-5. Comprueba que el cambio sea global y consistente, no solo una sección aislada.
-6. No sustituyas una navegación funcional ni elimines módulos como atajo para conseguir parecido visual.
+4. Puedes cambiar contenido editorial, estructura, navegación, código, funcionalidades, componentes y arquitectura cuando una solución mejor lo justifique. Conserva el propósito del proyecto, la colección propia como protagonista, Comunidad como espacio de propuestas y Parches como sección independiente.
+5. Comprueba que la evolución sea coherente en toda la experiencia, no solo en una sección aislada.
+6. Retira sin conservar por inercia funciones que ya no pertenecen al producto, en particular «Personalizar tu Varsity».
 7. Compara el resultado en móvil y escritorio y documenta diferencias que aún falten.
 
 ## 13. Cómo utilizar este manual hoy
@@ -364,7 +354,7 @@ No es obligatorio repetir una frase de confirmación predeterminada. Lee los doc
 
 
 ## 12. Referencia visual histórica y continuidad
-La libertad para evolucionar la identidad y replantear la dirección de arte está establecida en el [README raíz](../../README.md). La siguiente descripción conserva el contexto visual de esta etapa, pero no limita las propuestas creativas actuales. La referencia visual está archivada en `docs/referencias/direccion-visual-promocion-2027.webp`. Su lenguaje guía es: verde bosque profundo, oro antiguo, marfil cálido, tipografía editorial serif de alto contraste, fotografía de prendas y estudiantes como protagonista, composición amplia y limpia, tarjetas fotográficas con esquinas suaves y microinteracciones discretas. Evolucionar todas las páginas hacia ese sistema sin borrar contenido, navegación, funciones, estructura multi-page ni advertencias de estado del proyecto. No convertir la referencia en una plantilla literal ni sustituir fotografías existentes por una captura de la referencia. Mantener contraste, responsive y reduced motion.
+La referencia visual archivada en `docs/referencias/direccion-visual-promocion-2027.webp` es inspiración, no una plantilla obligatoria. El lenguaje anterior —verde bosque, oro antiguo, marfil, tipografía editorial y fotografía de prendas— puede reinterpretarse o evolucionar. Claude puede rediseñar, reorganizar, sustituir o eliminar cualquier parte de la web si con ello construye una experiencia mejor y mantiene el concepto IPTCH · Promoción 2027. No hay obligación de conservar la estructura multipágina, el sistema visual, los módulos o las funciones heredadas. La función «Personalizar tu Varsity» queda retirada; Parches continúa de forma independiente. No se deben crear encargos de vectores ni ilustraciones SVG para completar trabajos heredados.
 
 
 ## Enlaces directos
