@@ -47,5 +47,5 @@ La experiencia «Personalizar tu Varsity» está retirada del producto; no debe 
 1. Leer el [README](../README.md).
 2. Inspeccionar [imagen principal](referencias/direccion-visual-promocion-2027.webp) y [ZIP](../referencias_imagens.zip).
 3. Leer la [especificación](especificaciones/ESPECIFICACION_TECNICA_MAESTRA_IPTCH_PROMOCION_2027%20%281%29.md).
-4. Revisar [pendientes](gestion/PENDIENTES.md), [cambios](gestion/CAMBIOS.md) y [manual heredado](gestion/CHATGPT_INSTRUCTIONS.md).
+4. Revisar [pendientes](gestion/PENDIENTES.md) y [cambios](gestion/CAMBIOS.md). Consulta el [manual heredado](gestion/CHATGPT_INSTRUCTIONS.md) solo cuando necesites contexto histórico; no es una lectura obligatoria ni una directriz.
 5. Inspeccionar código y estado real de GitHub antes de tomar decisiones.
