@@ -17,6 +17,8 @@ No reduzcas el sitio a una ficha de productos ni a un catálogo rígido. Es una 
 
 **La Comunidad es un espacio diferenciado y secundario:** su propósito es descubrir y explorar propuestas de diseño realizadas por otros compañeros de la Promoción 2027. No debe confundirse con la colección principal del usuario ni presentar las propuestas de los estudiantes como diseños oficiales o aprobados.
 
+En el formulario de propuestas, el grado es siempre **12°**: no debe existir un selector de grados. Muestra 12° como dato fijo y ofrece un campo de texto libre para que cada estudiante escriba su grupo/sección (letra, número o código). Puedes conservar nombre o modo anónimo, imagen y descripción, y añadir otros datos opcionales útiles. Rediseña tanto el formulario como la vista previa; la galería para explorar propuestas de compañeros debe ser el centro de esta sección. Una vista previa local no significa que el diseño ya se haya publicado.
+
 El sitio no es una tienda ni un sistema de pedidos. No añadas checkout, pagos, carrito, pedidos o cuentas comerciales. Sí puedes diseñar apartados informativos sobre costes, materiales, empresas, proveedores, planificación y producción, siempre distinguiendo las estimaciones de los datos confirmados.
 
 ### Libertad para ampliar la experiencia
