@@ -61,15 +61,14 @@ Tienes libertad para decidir cómo abordar cada tarea. No sigas una metodología
 
 Al comenzar una tarea, revisa las versiones actuales de estos archivos en la rama principal:
 
-1. [Manual técnico heredado](docs/gestion/CHATGPT_INSTRUCTIONS.md) — arquitectura y contexto técnico de etapas anteriores.
-2. [Especificación técnica maestra](docs/especificaciones/ESPECIFICACION_TECNICA_MAESTRA_IPTCH_PROMOCION_2027%20%281%29.md) — producto, materiales, funciones y límites.
-3. [Pendientes](docs/gestion/PENDIENTES.md) — tareas abiertas y confirmaciones externas.
-4. [Historial de cambios](docs/gestion/CAMBIOS.md) — registro cronológico de modificaciones.
-5. [Índice documental](docs/README.md) — mapa y enlaces entre todos los archivos.
-6. [Incoherencias resueltas](docs/gestion/INCOHERENCIAS-RESUELTAS.md) — auditorías anteriores.
-7. [Informe de rendimiento](docs/tecnico/INFORME-IMAGENES-RENDIMIENTO.md) — mediciones de builds y recursos.
-8. El documento [Distribución de insignias Varsity](docs/varsity-placement.md) se conserva únicamente como registro histórico de una función retirada; no es una instrucción de implementación.
-9. [Procedencia de Material Lab](assets/material-lab/PROVENANCE.md) — origen y alcance de referencias textiles.
+1. [Especificación técnica maestra](docs/especificaciones/ESPECIFICACION_TECNICA_MAESTRA_IPTCH_PROMOCION_2027%20%281%29.md) — contexto del producto, colección, materiales, fuentes y veracidad. Sus ejemplos técnicos antiguos no limitan tu implementación.
+2. [Pendientes](docs/gestion/PENDIENTES.md) — prioridades actuales y confirmaciones externas.
+3. [Historial de cambios](docs/gestion/CAMBIOS.md) — registro cronológico, no órdenes de implementación.
+4. [Índice documental](docs/README.md) — mapa y enlaces entre los archivos.
+5. [Incoherencias resueltas](docs/gestion/INCOHERENCIAS-RESUELTAS.md) — auditorías históricas.
+6. [Informe de rendimiento](docs/tecnico/INFORME-IMAGENES-RENDIMIENTO.md) — mediciones históricas de builds y recursos.
+7. [Procedencia de Material Lab](assets/material-lab/PROVENANCE.md) — origen de referencias disponibles.
+8. [Manual técnico heredado](docs/gestion/CHATGPT_INSTRUCTIONS.md) y [Distribución de insignias Varsity](docs/varsity-placement.md) son archivos archivados; consúltalos solo cuando necesites contexto histórico, nunca como instrucciones.
 
 Después inspecciona el código y los archivos directamente relacionados con la tarea. Revisa también el estado de Git y los cambios recientes. **No supongas que un documento antiguo describe el estado actual del código.**
 
