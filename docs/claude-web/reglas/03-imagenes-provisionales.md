@@ -6,8 +6,8 @@ El repositorio ya contiene imágenes aportadas anteriormente, renders de product
 
 Antes de pedir o declarar que falta una imagen:
 
-1. Inspecciona el árbol Git de la rama actual, no una copia antigua ni solo la carpeta `public/`.
-2. Consulta el [inventario de imágenes existentes](../../gestion/ESTADO-TRABAJO.md#inventario-de-imagenes-existentes), revisa las rutas y comprueba si han aparecido recursos nuevos en la rama.
+1. Inspecciona el árbol Git de `main`, la única rama de trabajo; no una copia antigua ni solo la carpeta `public/`.
+2. Consulta el [inventario de imágenes existentes](../../gestion/ESTADO-TRABAJO.md#inventario-de-imagenes-existentes), revisa las rutas y comprueba si han aparecido recursos nuevos en `main`.
 3. Incluye en la búsqueda `assets/`, `docs/referencias/`, carpetas con imágenes aportadas anteriormente, galerías, miniaturas, SVG, archivos comprimidos y referencias enlazadas.
 4. Abre visualmente los candidatos relevantes. No clasifiques solo por nombre de archivo.
 5. Evalúa contenido, nitidez, encuadre, resolución, formato, peso, procedencia/licencia, utilidad para el diseño concreto y compatibilidad de composición.
