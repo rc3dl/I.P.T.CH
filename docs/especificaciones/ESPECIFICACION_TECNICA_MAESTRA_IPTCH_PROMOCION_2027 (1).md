@@ -18,9 +18,9 @@
 
 Actúa como **ingeniero frontend senior, diseñador de producto digital y especialista en interfaces editoriales de moda**. Tu tarea es continuar el repositorio real de IPTCH Promoción 2027 y llevarlo a una versión visualmente consistente, funcional, técnicamente sólida y honesta con respecto a la fabricación de las prendas.
 
-No debes crear un proyecto nuevo ni reemplazar la aplicación existente por una web estática de HTML, CSS y JavaScript. El repositorio ya fue migrado a **React 19, TypeScript y Vite**. La implementación debe continuar sobre esa base, respetando sus componentes, sus utilidades, sus rutas, su configuración de compilación, las pruebas y el despliegue de GitHub Pages.
+El repositorio actual utiliza **React, TypeScript y Vite**, pero esa implementación es una base técnica, no un contrato. Claude tiene libertad para modificar, reescribir, migrar o sustituir cualquier parte del código, la arquitectura, el framework, las rutas, componentes, estilos, dependencias, herramientas de build, pruebas y despliegue cuando una solución mejor sirva al proyecto. No hay obligación de conservar la tecnología actual ni de limitarse a cambios pequeños.
 
-El objetivo no es solamente corregir textos o cambiar colores. Hay que terminar el trabajo visual y funcional que todavía está incompleto: el Material Lab, los estados de las muestras, las galerías de parches, la vista técnica del configurador Varsity, la coherencia de las insignias, la claridad de las fichas de producto, la calidad de las animaciones, el uso correcto de las imágenes y la transparencia de los datos del fabricante.
+El objetivo es evolucionar la web hacia una experiencia editorial, visual e interactiva mucho más completa y profesional. No conviertas el trabajo en una lista de reparaciones de componentes heredados. Puedes replantear la presentación, crear secciones nuevas, rediseñar la arquitectura, sustituir los recorridos actuales y proponer ideas que todavía no existan. La colección propia del usuario debe seguir siendo protagonista, Comunidad debe ofrecer un espacio independiente para explorar propuestas de compañeros y Parches debe mantenerse como galería propia. La función «Personalizar tu Varsity» está retirada. No se asignan tareas de creación o reparación de vectores ni de reconstrucción de insignias, letras, parches o SVG.
 
 **No presentes como fabricadas prendas que solo existen como renders o visualizaciones generadas con IA. No presentes como aprobadas telas que todavía no han sido verificadas mediante muestras físicas. No conviertas estimaciones en hechos.**
 
@@ -37,33 +37,34 @@ Aplica las siguientes fuentes según el tipo de decisión:
 
 La libertad creativa del README prevalece sobre las restricciones visuales antiguas de esta especificación. No inventes una solución cuando un dato de producto o fabricación siga abierto: conserva el estado **Por confirmar**, identifica al responsable y continúa con las partes que sí pueden implementarse.
 
-## 0.2. Dirección de producto y creatividad vigente · 8 de diciembre de 2026
+## 0.2. Dirección de producto y autonomía total · vigente
 
-La web debe presentar y explicar primero la colección y el proyecto creativo propios del usuario. La Comunidad es una sección diferenciada para explorar propuestas de diseño de compañeros; no reemplaza ni desplaza la colección principal. El sitio actual es una base aprovechable, no el diseño, sitemap ni modelo funcional definitivo.
+La web debe presentar primero el proyecto creativo y la colección propia del usuario para **IPTCH · Promoción 2027**. La versión actual no es el diseño definitivo ni una estructura que deba preservarse. Claude puede modificar libremente código, componentes, páginas, navegación, modelos de datos, estado, estilos, animaciones, rutas, dependencias, framework, arquitectura y despliegue. Puede crear una experiencia nueva dentro del repositorio, siempre que la solución sea mejor y mantenga el propósito del proyecto.
 
-Claude puede idear y construir secciones nuevas, reorganizar la arquitectura, ampliar fichas, rediseñar formularios y añadir campos de empresa, materiales, costes y planificación. Puede completar espacios con contenido provisional y estimaciones ilustrativas visibles para dar contexto y generar ideas. Debe marcar claramente lo no confirmado y nunca presentar una hipótesis como hecho, cotización, acuerdo comercial, aprobación institucional o dato de fabricación.
+La colección propia —Varsity, Hoodie y Polo— es la protagonista. La web debe explicar su concepto, identidad, decisiones creativas, detalles, materiales, acabados, personalización prevista y evolución. Claude puede imaginar nuevas secciones, herramientas, comparativas, explicaciones, recursos visuales y recorridos que ayuden al visitante a entenderla. Empresa/fabricante, costes, materiales, producción, logística, planificación, mantenimiento y preguntas frecuentes son ejemplos de contenido ampliable, no límites de un sitemap.
 
-En Comunidad el grado es siempre **12°**, sin selector de grado; el estudiante escribe su grupo/sección en un campo de texto libre. La sección debe priorizar la exploración de propuestas de compañeros y puede incluir un flujo para preparar o aportar diseños, rediseñando por completo la experiencia actual. No debe fingir que una vista previa local ya fue publicada en una galería.
+**Comunidad** es un espacio independiente para descubrir propuestas de compañeros. El grado es siempre **12°**, sin selector, y el grupo/sección se introduce en texto libre. La exploración de propuestas es el centro de esa sección; los ejemplos y vistas previas deben distinguirse de publicaciones reales.
 
-Esta directriz supersede cualquier instrucción antigua de esta especificación que prohíba ampliar el presupuesto, añadir campos informativos, instalar dependencias, rediseñar la Comunidad o modificar el mapa de páginas. La información de producto, privacidad, seguridad, veracidad y límites de fabricación sigue siendo obligatoria.
+**Parches** permanece como sección independiente para explorar propuestas y categorías académicas/personales. No la elimines ni la conviertas en parte de una herramienta de personalización de la Varsity.
+
+**«Personalizar tu Varsity» queda retirada.** No desarrollar, restaurar, reparar ni reconstruir el configurador. Durante la evolución del sitio, elimina sus accesos, CTA, enlaces, rutas, controles, stores, vistas y código que solo sirvan a esa función. Examina «Mi Kit» y conserva o rediseña las herramientas que aporten valor independiente; no mantengas una interfaz de personalización residual.
+
+**No crear encargos de vectores.** No dedicar trabajo a vectorizar, dibujar, reconstruir o reparar escudos, insignias, letra gótica, parches, monogramas o ilustraciones SVG. Esas tareas pertenecen a iteraciones previas y no son objetivos actuales. Parches puede rediseñarse usando recursos apropiados, fotografías, imágenes de referencia o un tratamiento visual distinto, sin crear una nueva colección vectorial.
+
+Claude puede cambiar por completo la dirección visual y tecnológica, pero debe proteger el concepto: proyecto IPTCH · Promoción 2027, colección propia como protagonista, Comunidad como espacio de compañeros y Parches como sección independiente. No convertirlo en tienda genérica, ecommerce, portafolio ajeno o web institucional sin relación con la colección.
+
+Las estimaciones, ejemplos e hipótesis pueden incorporarse para explicar costes, materiales y planificación, siempre identificados con claridad. Nunca presentar estimaciones como cotizaciones, acuerdos comerciales, aprobaciones, muestras o hechos confirmados.
+
+Esta directriz supersede todas las instrucciones históricas de este documento que exijan conservar la arquitectura, páginas, rutas, componentes, stack, stores, configurador, animaciones, ilustraciones, vectores o funcionalidades existentes. Los límites de privacidad, seguridad, honestidad, accesibilidad y veracidad sí permanecen vigentes.
 
 
-## 0.2. Regla de no regresión
+## 0.3. Seguridad del repositorio y verificación
 
-Antes de editar:
+Antes de modificar, inspecciona el estado de Git, rama, cambios recientes y workflow. Protege cambios ajenos, evita sobrescribir trabajo no guardado y no uses force-push. Puedes eliminar o sustituir código, componentes, páginas, recursos generados y funcionalidades obsoletas cuando formen parte de una evolución justificada. Comprueba referencias y efectos antes de borrar recursos originales o datos fuente.
 
-- Revisa `git status`, la rama actual, el último commit y el workflow más reciente.
-- Sigue la directriz vigente del [README raíz](../../README.md) para trabajar en main. No crees ramas automáticamente; respeta cambios ajenos y consulta antes de operaciones destructivas.
-- Lee `package.json`, `vite.config.*`, `tsconfig*.json`, los estilos globales, el README y los componentes existentes.
-- Identifica qué componentes ya resuelven cada apartado.
-- No reemplaces un componente funcional por otro equivalente solo para reorganizar el código.
-- No cambies el `base` de Vite, las entradas multipágina, el workflow de GitHub Pages ni `.nojekyll` sin una razón técnica demostrable.
-- No elimines archivos hasta verificar sus referencias, duplicados mediante hash y uso en producción.
-- No borres la galería histórica ni rompas la URL `/I.P.T.CH/galerias.html`.
+No es obligatorio conservar las rutas, el sitemap, las librerías, el framework, el pipeline de build ni GitHub Pages si una arquitectura distinta ofrece una mejora real. Evalúa el impacto y verifica el resultado en las condiciones de despliegue correspondientes. Los servicios externos con coste, las bases de datos públicas y la publicación de datos personales requieren evaluación de privacidad y autorización correspondiente.
 
-El último estado de despliegue confirmado en la revisión anterior fue el workflow **#52**, con resultado satisfactorio y commit **`29e22d5`**. Es un punto de referencia histórico, no una garantía de que siga siendo el `HEAD` actual. Verifica el repositorio antes de comenzar.
-
----
+El código debe probarse según la solución elegida. Un build exitoso no sustituye la comprobación de navegación, interacciones, accesibilidad, responsive y estados reales.
 
 # 1. CONTEXTO REAL DEL PROYECTO
 
@@ -113,22 +114,22 @@ Conserva los datos comprobados, las tres prendas, las referencias útiles y las 
 
 | Área | Estado conocido | Instrucción |
 |---|---|---|
-| Migración a React 19 + TypeScript + Vite | Implementada | No volver a HTML estático ni iniciar otra aplicación |
-| Tailwind CSS 4 | Implementado | Mantener el plugin de Vite y los estilos de marca |
+| React + TypeScript + Vite | Stack observado en una versión anterior | Puede mantenerse o sustituirse si una alternativa mejora el proyecto |
+| Tailwind CSS 4 | Presente | Recurso técnico opcional; puede mantenerse, complementarse o sustituirse |
 | Hero editorial | Existe | Mejorar su ritmo y claridad sin destruir la composición actual |
 | Sección de colección y tres prendas | Existe | Mantener los tres productos y mejorar presentación y jerarquía |
 | Fichas / visor de producto | Existe | Conservar vistas y lookbook funcionales; corregir inconsistencias visuales |
 | Material Lab | Existe con nueve referencias | Mejorar lectura, escala, jerarquía, estados y precisión de las etiquetas |
-| Configurador Varsity | Existe | Terminar la representación técnica; no fingir que las capas son parches finales |
+| «Personalizar tu Varsity» | Función retirada | No reconstruir; retirar accesos y código exclusivo de esa experiencia |
 | Galería personal y académica | Existen | Sustituir placeholders genéricos por conceptos visuales diferenciados, con estado provisional |
 | Identidad | Existe | Mejorar los elementos que todavía están representados como números o bloques genéricos |
 | Proceso de producción | Existe | Mantener sus etapas y hacer más narrativa la secuencia visual |
-| Zustand | Existe | Reutilizar el estado existente, no crear una segunda fuente de configuración |
+| Zustand | Presente en la versión anterior | Mantener solo si sigue siendo útil tras retirar el configurador; puede eliminarse |
 | Motion y GSAP | Existen | Asignar tareas claras a cada librería y respetar movimiento reducido |
 | Embla Carousel | Existe | Es la opción actual; mantenerlo si resuelve bien la experiencia o sustituirlo si otra herramienta ofrece una mejora justificada |
 | Radix UI | Existe | Reutilizar los componentes accesibles existentes |
 | Lucide React | Existe | Reutilizar los iconos instalados |
-| Vitest, Testing Library y Playwright | Existen | Ampliar las pruebas; no sustituir el sistema de testing |
+| Vitest, Testing Library y Playwright | Presentes en la versión anterior | Mantener o sustituir por un sistema de pruebas adecuado a la arquitectura elegida |
 | GitHub Pages | Es el despliegue vigente | Mantener su compatibilidad y el workflow actual |
 
 ### Hallazgos concretos que deben resolverse
@@ -157,7 +158,7 @@ El README público del repositorio describe actualmente:
 - Radix UI para Dialog, Tabs, Accordion, Select, Popover, Tooltip y Toast.
 - Vitest + React Testing Library + Playwright.
 
-El README también documenta `index.html` como entrada principal React y `galerias.html` como entrada histórica separada que debe conservarse. Los paneles de Material Lab y la vista 2D del configurador son ilustraciones conceptuales; el proyecto no tiene un modelo GLB propio y no debe simular 3D rotando fotografías.
+La implementación multipágina y las rutas observadas son contexto histórico, no compromisos. Claude puede simplificar, unificar o reorganizar la navegación y la arquitectura. La antigua vista técnica del configurador pertenece a una función retirada y no requiere continuidad ni reemplazo.
 
 Fuente de referencia del stack: [README de I.P.T.CH](https://github.com/rc3dl/I.P.T.CH/blob/main/README.md).
 
@@ -165,19 +166,19 @@ Fuente de referencia del stack: [README de I.P.T.CH](https://github.com/rc3dl/I.
 
 # 2. ALCANCE DE ESTA ITERACIÓN
 
-## 2.1. Sí se debe hacer
+## 2.1. Dirección de trabajo (orientativa, no limitante)
 
-1. Corregir incoherencias de producto y materiales a partir de la especificación maestra de este documento.
-2. Mejorar el Hero, la colección, las fichas de las tres prendas y sus transiciones.
-3. Rediseñar la jerarquía visual del Material Lab sin quitar las nueve referencias aportadas.
-4. Terminar el configurador técnico de Varsity y su sistema de ubicación de parches.
-5. Dar identidad visual distinta a los parches personales y a las posiciones académicas, sin inventar nombres de bachilleratos.
-6. Corregir las ubicaciones provisionales de insignias en las prendas.
-7. Mejorar la sección de identidad y la presentación del proceso.
-8. Incorporar un bloque factual del fabricante Selmond, con declaraciones, límites y verificaciones pendientes.
-9. Corregir las imágenes rotas, enlaces locales, rutas de recursos, duplicados demostrables y referencias externas usadas como imágenes.
-10. Mejorar rendimiento, accesibilidad, responsive y pruebas automatizadas.
-11. Actualizar README y producir informes de los cambios y pendientes.
+- Presentar el proyecto y la colección propia como centro de la experiencia.
+- Crear una narrativa visual y editorial que explique las prendas, la identidad, las decisiones y el proceso.
+- Reimaginar el mapa del sitio y la arquitectura de información; crear, combinar, dividir o retirar secciones según la necesidad real del visitante.
+- Rediseñar libremente portada, catálogo, fichas de producto, Material Lab, Galería, Parches, Proceso, Identidad, Fabricante, Transparencia y Comunidad.
+- Mantener Parches como galería independiente; rediseñarla sin convertirla en un configurador ni encargar nuevos vectores.
+- Retirar «Personalizar tu Varsity» y todas sus dependencias visibles o técnicas.
+- Incorporar información útil de fabricante, materiales, costes, escenarios, logística, cantidades, planificación y producción mediante datos confirmados o estimaciones provisionales etiquetadas.
+- Seleccionar o sustituir libremente librerías, frameworks, herramientas de animación y arquitectura para obtener un resultado de calidad.
+- Verificar el resultado en móvil y escritorio, con pruebas reales de interacción, accesibilidad, rendimiento y despliegue.
+
+Esta lista orienta el resultado, pero no impone orden de ejecución ni limita las ideas que Claude pueda proponer. No conviertas tareas de reparación heredadas en el objetivo principal.
 
 ## 2.2. Costes, empresa y planificación: alcance ampliable
 
@@ -211,7 +212,7 @@ La sección del fabricante puede ampliarse con información útil sobre empresa,
 
 La dirección visual debe sentirse como una **campaña editorial de moda universitaria**, con mezcla de heritage collegiate, streetwear juvenil y fotografía de producto. Debe verse cuidada, con personalidad y coherente con el IPTCH.
 
-Referencias de intención visual — tres sitios obligatorios:
+Referencias de inspiración visual — consulta opcional, no una lista obligatoria ni un límite creativo:
 
 1. **[Atelier Nord · Fashion e-commerce landing page](https://freedesignmd.com/landingpage/atelier-nord)** — referencia principal para el lenguaje editorial y Material Lab.
    - Tipografía de gran escala y estrecha, titulares que se revelan por letras y conviven con la fotografía.
@@ -227,18 +228,9 @@ Referencias de intención visual — tres sitios obligatorios:
    - Estudiar la continuidad entre imágenes, cambios de escena y comportamiento de navegación en la web viva; trasladar únicamente los movimientos que aporten continuidad y no ralenticen la exploración.
    - En IPTCH se adapta la sensación editorial limpia y la secuencia visual; se conservan los colores, identidad, navegación y contenido propios del colegio. No se sustituye la barra de navegación ni se copia la marca OUTFIT.
 
-3. **[Salsa Apparel · Custom team uniforms & sublimated sportswear](https://www.salsaapparel.com/)** — referencia funcional para el configurador de prendas.
-   - Flujo guiado y comprensible: selección de categoría/producto, personalización, datos y resultado; mostrar el progreso para que se entienda en qué etapa está el usuario.
-   - Cambios de vista **Front / Back** visibles y directos, con controles separados de la imagen.
-   - Previsualización del diseño mientras se modifican opciones; selección de paneles, colores, nombres, números y logotipos como patrón de interacción, adaptado solo a los elementos que IPTCH permite personalizar.
-   - Diferenciar de forma explícita los renders/ilustraciones de previsualización de las fotografías de trabajos terminados.
-   - En IPTCH se adapta el flujo por pasos y las vistas frontales, posteriores y de detalles de manga. No se copia el giro 3D por arrastre, la cotización, el roster de jugadores, el pago, la tienda ni el proceso de pedido; el configurador IPTCH sigue siendo una simulación local 2D, sin pedidos ni promesas de producción.
+Las referencias anteriores pueden inspirar escala editorial, fotografía protagonista, ritmo, macrotexturas y continuidad visual. No son modelos obligatorios ni delimitan el tipo de experiencia que Claude puede construir. Selecciona otras referencias o lenguajes visuales cuando ayuden a desarrollar una identidad más propia del IPTCH.
 
-### Cómo se combinan las tres referencias
-
-- **Atelier Nord = lenguaje visual, macrotexturas, lookbook y transiciones de Material Lab.**
-- **OUTFIT = composición editorial, fotografía protagonista, ritmo y reducción del texto.**
-- **Salsa Apparel = estructura de interacción del configurador, estados de selección y vistas por cara.**
+La identidad del proyecto debe ser reconocible y coherente con su contexto escolar, su colección y sus referencias auténticas. Claude puede transformar paleta, tipografía, composición, fotografía y movimiento si la propuesta mejora el resultado.
 
 ### Reglas de movimiento que se deben respetar
 
@@ -395,7 +387,7 @@ Esta estructura es una guía, no una orden para duplicar archivos. Si el proyect
 
 ## 4.3. Una sola fuente de verdad
 
-Toda la información que se repite en varias secciones debe salir de datos tipados compartidos. No mantengas una descripción del producto en el Hero, otra en el configurador y otra diferente en una tarjeta.
+Procura que la información compartida tenga una fuente coherente, pero elige la arquitectura y el modelo de datos que mejor se adapten a la nueva experiencia. No dupliques datos de producto de forma que produzcan contradicciones. La antigua referencia al configurador ya no aplica.
 
 Utiliza módulos TypeScript en `src/data/` o la carpeta equivalente existente. Es preferible a introducir una carpeta JSON paralela que no se integra con la arquitectura React.
 
@@ -420,7 +412,7 @@ La interfaz puede reorganizar estos datos, pero no puede cambiarlos silenciosame
 
 ## 5.1. Regla general
 
-Antes de instalar paquetes, inspecciona `package.json` y `package-lock.json`. El proyecto ya dispone de las herramientas principales. No agregues una segunda librería que haga lo mismo.
+Antes de elegir herramientas, inspecciona el stack actual para conocer el punto de partida. No estás obligado a reutilizarlo: puedes incorporar, sustituir o retirar dependencias si el cambio mejora la experiencia, la mantenibilidad, la accesibilidad o el rendimiento.
 
 ### Librerías que se deben reutilizar
 
@@ -841,235 +833,42 @@ Duración sugerida de transición: aproximadamente 450–650 ms. Ajusta tras rev
 
 ---
 
-# 9. CONFIGURADOR VARSITY
+# 9. «PERSONALIZAR TU VARSITY» — FUNCIÓN RETIRADA
 
-## 9.1. Objetivo
+La experiencia de personalización interactiva de la Varsity está retirada por decisión del usuario. No la implementes, reconstruyas, repares, modernices ni conviertas en una nueva herramienta.
 
-El configurador debe mostrar con claridad dónde iría cada elemento en la chaqueta y permitir cambiar opciones visuales sin sugerir que el diseño final de producción ya está aprobado.
+En la evolución del sitio deben retirarse la página o ruta de configurador, sus CTA, enlaces «Personalizar Varsity» o «Ver en Varsity», controles, vistas, estados, stores y código que solo existan para esa función. Si alguna herramienta como «Mi Kit» contiene partes útiles independientes, Claude puede conservarlas y rediseñarlas; debe eliminar los restos que dependan únicamente del configurador.
 
-No lo conviertas en un editor industrial complejo. No añadas barras laterales con decenas de controles, capas de Photoshop, herramientas de dibujo ni una interfaz técnica difícil de usar.
+La galería **Parches** permanece como sección autónoma. Puede mostrar información, propuestas, nombres académicos y categorías personales; no debe seleccionar parches para una prenda ni abrir un configurador.
 
-## 9.2. Modos de visualización
+Este apartado sustituye por completo las instrucciones técnicas antiguas que describían vistas Front/Back, capas, ubicaciones, SVG, fotografía base y posiciones del configurador. Esas tareas no están pendientes.
 
-Mantén diferenciadas la referencia completa, la configuración fotográfica 2D y la vista técnica:
+# 10. GALERÍA DE PARCHES E IDENTIDAD
 
-### A. Referencia fotográfica actual
+## 10.1. Propósito
 
-- Usa las fotografías/renders completos que ya existen solo como referencia conceptual.
-- Conserva el tamaño y proporción natural de la imagen.
-- No superpongas parches artificiales sobre una fotografía que ya contiene ilustraciones o decoraciones antiguas.
-- Etiqueta el modo como **Visualización conceptual IA · referencia no definitiva** cuando el contenido gráfico no esté validado.
-- Si la foto muestra un emblema, una letra, una manga o un arte anterior que no coincide con la especificación vigente, mantén el aviso de referencia no definitiva.
+Parches continúa como una sección independiente para descubrir y explorar propuestas y categorías académicas/personales relacionadas con la Promoción 2027. No es un configurador, no debe activar la personalización de prendas y no debe depender de una vista previa de Varsity.
 
-### B. Configurador fotográfico 2D — requisito de Visual Experience 2.1
+## 10.2. Presentación de información
 
-Cuando existan bases limpias y coherentes, el configurador debe mostrar la prenda como fotografía conceptual 2D y permitir cambiar las capas seleccionables sin simular 3D.
+- Mostrar nombres de programas académicos con su fuente y estado de confirmación cuando sea relevante.
+- Separar categorías académicas y personales para que el visitante comprenda qué representa cada propuesta.
+- Distinguir conceptos, referencias y diseños aprobados. No atribuir oficialidad a elementos que no hayan sido confirmados.
+- Diseñar una galería atractiva, legible y fácil de explorar en móvil y escritorio.
+- Utilizar recursos gráficos existentes o imágenes apropiadas de buena calidad; Claude decide el tratamiento visual y la composición.
+- No usar cifras o códigos como sustitutos permanentes del nombre del programa.
 
-Se necesitan tres recursos base independientes:
+## 10.3. Alcance visual y límites
 
-1. **FRONT:** chaqueta completa de frente, sin letras, textos, insignias, números, bordados ni parches incorporados.
-2. **BACK:** chaqueta completa desde atrás, igualmente limpia y sin arte aplicado.
-3. **SLEEVE DETAILS:** fotografía de detalle de mangas y zonas de aplicación, sin insignias ni bordados preexistentes.
+La página puede rediseñarse por completo, cambiar su disposición, filtros, tarjetas, interacciones y forma de presentar las categorías. No hay que conservar la galería ni sus símbolos actuales por obligación.
 
-Las tres imágenes deben representar el mismo modelo de chaqueta: proporciones, materiales, iluminación, escala, fondo y ángulo coherentes. Deben conservar espacio visible alrededor de la prenda y suficiente detalle para distinguir cuerpo, mangas, cuello, puños y rib.
+No se asignan tareas de crear, vectorizar, reconstruir, reparar o redibujar ilustraciones SVG, escudos, insignias, la letra gótica, parches o monogramas. Esos encargos pertenecen a iteraciones anteriores y no forman parte del trabajo actual. El rediseño puede apoyarse en fotografía, imágenes de referencia, tipografía, composición editorial u otros recursos adecuados.
 
-Las capas de letras, textos, insignias y parches se ubican sobre esas bases mediante coordenadas normalizadas (porcentaje del ancho/alto o un mapa de anclajes único). Los elementos deben mantener su posición y proporción en escritorio y móvil. Cambiar Front / Back / Sleeve Details debe usar un cross-fade corto y conservar las selecciones; las capas solo aparecen en la vista donde corresponden.
+## 10.4. Identidad institucional y veracidad
 
-Cada base se etiqueta como **Base fotográfica conceptual IA · no es muestra física**. Cada arte superpuesto mantiene su propio estado: conceptual, pendiente o aprobado. La fotografía limpia no convierte un parche conceptual en uno aprobado.
+La insignia, los nombres institucionales y los programas académicos solo deben describirse como oficiales cuando exista evidencia. Si un dato no está confirmado, mostrarlo como propuesta o pendiente de validación. No inventar identidades académicas ni confundir una referencia conceptual con un diseño aprobado.
 
-**No uses como base limpia** los archivos actuales `site_image_010.webp`, `site_image_011.webp`, `site_image_002.webp` ni `product_varsity_actual.webp`: ya contienen letras, textos, parches, bordados o composiciones de detalle. Tampoco elimines los adornos mediante máscaras o recortes que dañen la textura del tejido. Se deben incorporar recursos limpios creados para esta finalidad y revisados visualmente.
-
-Si todavía no están disponibles las tres bases limpias, conserva la referencia fotográfica sin capas y la vista técnica SVG 2D como alternativas separadas. No presentes el SVG como fotografía ni bloquees el resto del configurador.
-
-### C. Vista técnica 2D
-
-- Conserva la ilustración vectorial técnica de frente y espalda como vista esquemática complementaria.
-- Las zonas de aplicación de parches deben estar claramente separadas.
-- Los parches se muestran como elementos gráficos diferenciados, no como simples rectángulos numerados.
-- La vista debe actualizarse desde la configuración central y reflejar la ubicación seleccionada.
-- Etiqueta la vista como **Previsualización de distribución · conceptual · pendiente de muestra física**.
-
-No elimines un aviso de inconsistencia mientras el arte incorrecto siga visible en el modo fotográfico. Primero incorpora y verifica el recurso correcto y después actualiza el aviso.
-
-## 9.3. Elementos y ubicaciones
-
-La distribución provisional autorizada es:
-
-| Zona | Elemento |
-|---|---|
-| Pecho izquierdo | Letra gótica I de chenille |
-| Pecho derecho | Parche personal pequeño |
-| Manga izquierda | Insignia oficial institucional |
-| Manga derecha | Parche académico del bachillerato |
-| Frente | «Class of 27» y laureles conforme a la composición actual |
-| Espalda | «PROMOCIÓN 2027» en tackle twill y laurel dorado bordado |
-
-Cada etiqueta debe decir qué se está viendo. No utilices `ACADEMIC` o `PERSONAL` como única explicación de un bloque gráfico genérico.
-
-## 9.4. Flujo de configuración
-
-El usuario debe realizar una secuencia corta:
-
-1. seleccionar **Vista frontal** o **Vista posterior**;
-2. seleccionar el elemento que desea revisar (institucional, académico o personal);
-3. elegir una de las opciones disponibles;
-4. ver cómo cambia en la ilustración técnica;
-5. leer una nota de estado si la opción es provisional;
-6. copiar un resumen de la selección, si ya existe esa función.
-
-No añadas una acción de enviar pedido. El catálogo no debe recoger pedidos ni datos personales.
-
-## 9.5. Modelo central de ubicaciones
-
-Crea una estructura única, equivalente a:
-
-```ts
-export type PatchSlotId =
-  | 'institutional-left-sleeve'
-  | 'academic-right-sleeve'
-  | 'personal-right-chest';
-
-export interface PatchSlot {
-  id: PatchSlotId;
-  label: string;
-  view: 'front' | 'back';
-  status: 'Decidido provisional';
-  description: string;
-}
-
-export const varsityPatchSlots: PatchSlot[] = [
-  {
-    id: 'institutional-left-sleeve',
-    label: 'Insignia institucional',
-    view: 'front',
-    status: 'Decidido provisional',
-    description: 'Manga izquierda, según la decisión provisional de la auditoría.',
-  },
-  {
-    id: 'academic-right-sleeve',
-    label: 'Parche académico',
-    view: 'front',
-    status: 'Decidido provisional',
-    description: 'Manga derecha; la lista oficial de bachilleratos está pendiente.',
-  },
-  {
-    id: 'personal-right-chest',
-    label: 'Parche personal',
-    view: 'front',
-    status: 'Decidido provisional',
-    description: 'Pecho derecho, en tamaño pequeño.',
-  },
-];
-```
-
-Ajusta las coordenadas del SVG desde un único mapa de posiciones. No dupliques coordenadas en CSS, JSX y JSON.
-
-## 9.6. Requisitos del SVG técnico
-
-- Utiliza `viewBox` estable y escalable.
-- Conserva las proporciones reales de la prenda.
-- Define zonas de parche como grupos SVG identificables.
-- Añade `aria-label`, `title` o texto accesible donde corresponda.
-- Mantén el orden de capas: silueta, piezas de tela, costuras, rib, bolsillos, arte decorativo y parches.
-- No uses filtros pesados o texturas gigantes que incrementen innecesariamente el peso.
-- Evita `object-fit: fill` sobre imágenes con proporciones distintas. El SVG debe escalar sin deformarse.
-- Si el proyecto conserva el dibujo original, trabaja sobre esa base y no redibujes la silueta completa sin necesidad.
-
-## 9.7. No simular bordados como si fueran reales
-
-Puedes usar texturas y bordes vectoriales para una **previsualización conceptual**, pero no afirmes que representan la densidad, el relieve o la calidad exacta del bordado final. Etiqueta el preview como tal y deja la aprobación para la muestra física.
-
----
-
-# 10. GALERÍAS DE PARCHES E IDENTIDAD
-
-## 10.1. Opciones académicas
-
-Hasta que el instituto entregue la lista oficial, las nueve opciones se llaman:
-
-- Bachillerato 1
-- Bachillerato 2
-- Bachillerato 3
-- Bachillerato 4
-- Bachillerato 5
-- Bachillerato 6
-- Bachillerato 7
-- Bachillerato 8
-- Bachillerato 9
-
-No inventes especialidades ni asignes símbolos que puedan atribuir una identidad académica falsa.
-
-La galería académica debe mostrar nueve tarjetas diferentes en composición visual, pero con el nombre provisional visible. Puedes utilizar un identificador numerado sobrio acompañado de una estructura de parche bordado de ejemplo, siempre señalando que el arte académico está pendiente.
-
-## 10.2. Diez conceptos personales provisionales
-
-La Parte IV autoriza diez motivos genéricos:
-
-1. Laurel.
-2. Estrella.
-3. Engranaje.
-4. Libro.
-5. Átomo.
-6. Llave inglesa.
-7. Rueda alada.
-8. Martillo.
-9. Compás.
-10. Antorcha.
-
-Los cuatro elementos que aparecen en la descripción del emblema y que pueden redibujarse de forma simplificada son engranaje, libro, átomo y rueda alada. No alteres el emblema institucional oficial para transformarlo en diez insignias diferentes.
-
-Estos motivos son **conceptos provisionales**, no una colección final aprobada por el instituto.
-
-## 10.3. Tratamiento visual
-
-No mantengas tarjetas que sean solo:
-
-- un degradado de fondo;
-- un número gigante;
-- un texto `PLACEHOLDER`;
-- un título `PERSONAL` o `ACADEMIC`.
-
-Cada parche debe tener un concepto gráfico diferenciable. Se recomienda construir ilustraciones SVG propias y ligeras, con:
-
-- silueta de parche;
-- borde cosido;
-- un símbolo central legible;
-- paleta limitada de la colección;
-- texto breve cuando corresponda;
-- textura visual discreta, sin exagerar el relieve.
-
-Los diez iconos deben ser distintos. No copies y pegues un icono y cambies solo el número. Puedes usar Lucide como referencia estructural inicial, pero el arte final del parche debe dibujarse para el formato textil, con trazos suficientemente gruesos y sin detalles diminutos.
-
-## 10.4. Selección de parches
-
-- Cada tarjeta es seleccionable por mouse, teclado y tacto.
-- Indica el estado seleccionado mediante borde, fondo y texto, no solo por color.
-- La selección debe reflejarse en la vista técnica.
-- El carrusel puede usar Embla si el catálogo es horizontal.
-- No hagas autoplay obligatorio.
-- No permitas seleccionar un parche inexistente.
-- Mantén el estado sincronizado con el configurador existente mediante Zustand.
-
-## 10.5. Insignia institucional
-
-La insignia oficial debe conservarse como el recurso principal de identidad institucional. Su texto visible incluye «IPT DE LA CHORRERA» y el lema «Cultura · Trabajo · Progreso».
-
-Las prendas usan la sigla «IPTCH». Hasta recibir confirmación institucional, utiliza:
-
-- **IPTCH** en las prendas;
-- **Instituto Profesional y Técnico de La Chorrera** en texto corrido;
-- **IPT de La Chorrera** únicamente dentro de la insignia si así figura en el arte oficial.
-
-No inventes una insignia sustituta con estrella ni un sello nuevo.
-
-## 10.6. Lema de promoción
-
-- Lema institucional visible en el emblema: «Cultura · Trabajo · Progreso».
-- «IPTCH, soy yo» se mantiene como propuesta de lema de promoción, con estado **Decidido provisional**.
-
-No lo presentes como lema oficial aprobado por la institución.
-
----
+La sección Parches debe poder mantenerse y evolucionar con independencia de la colección principal y de cualquier configurador de prendas.
 
 # 11. HERO, COLECCIÓN Y FICHAS DE PRODUCTO
 
@@ -1491,103 +1290,21 @@ Si el usuario prefiere movimiento reducido, la información debe seguir siendo v
 
 ---
 
-# 16. ESTADO COMPARTIDO Y CONFIGURACIÓN
+# 16. ESTADO DE INTERFAZ Y DATOS
 
-## 16.1. Zustand
+El manejo de estado debe responder a la arquitectura que Claude decida implementar. No es requisito conservar Zustand ni una store de personalización. Mantén compartido únicamente el estado que realmente deba comunicarse entre secciones; usa estado local o una arquitectura diferente cuando sea más simple y clara.
 
-La selección de prenda, vista y parche debe utilizar el store existente si ya resuelve esa función.
+La experiencia «Personalizar tu Varsity» queda retirada: no conservar stores, persistencia, tipos, vistas o controles que solo existan para ella. Parches funciona como una galería informativa independiente, sin sincronización con un configurador.
 
-Ejemplo de estructura:
+Protege los datos personales. No persistas nombres, identificaciones, teléfonos, direcciones, tallas asociadas a personas ni otros datos sensibles en el navegador sin una necesidad legítima y un mecanismo de privacidad adecuado.
 
-```ts
-import { create } from 'zustand';
-import type { ProductId, PatchSlotId } from '../data/types';
+# 17. HERRAMIENTAS DEL PROYECTO E INFORMACIÓN DE TALLAS
 
-interface CollectionState {
-  activeProduct: ProductId;
-  activeView: 'front' | 'back';
-  selectedPatches: Partial<Record<PatchSlotId, string>>;
-  setActiveProduct: (product: ProductId) => void;
-  setActiveView: (view: 'front' | 'back') => void;
-  setPatch: (slot: PatchSlotId, patchId: string) => void;
-  resetConfiguration: () => void;
-}
+Las herramientas de planificación, presupuesto, comparación y control de calidad pueden mantenerse, reorganizarse, ampliarse o reemplazarse según su utilidad para explicar y desarrollar la colección. No están obligadas a conservar el diseño actual.
 
-const initialState = {
-  activeProduct: 'varsity' as ProductId,
-  activeView: 'front' as const,
-  selectedPatches: {},
-};
+No conservar una pantalla de «Mi Kit» cuyo único propósito sea resumir la personalización de Varsity. Puede retirarse o convertirse en un espacio de planificación del proyecto si esa propuesta aporta valor real.
 
-export const useCollectionStore = create<CollectionState>((set) => ({
-  ...initialState,
-  setActiveProduct: (activeProduct) => set({ activeProduct }),
-  setActiveView: (activeView) => set({ activeView }),
-  setPatch: (slot, patchId) =>
-    set((state) => ({
-      selectedPatches: {
-        ...state.selectedPatches,
-        [slot]: patchId,
-      },
-    })),
-  resetConfiguration: () => set(initialState),
-}));
-```
-
-No crees este store si el repositorio ya tiene otro que cubre las mismas necesidades. Integra las acciones en el store existente.
-
-## 16.2. Persistencia
-
-La persistencia existente puede conservar preferencias de interfaz y la configuración no sensible si ya está implementada.
-
-No guardes nombres de estudiantes, teléfonos, identificaciones, direcciones, tallas asociadas a personas ni pedidos en `localStorage`. El nombre utilizado para ver el bordado debe permanecer en memoria de la sesión y desaparecer al recargar o cerrar la pestaña, salvo aprobación expresa de un mecanismo de privacidad distinto.
-
-## 16.3. Botón de reinicio
-
-Si la configuración tiene botón de reinicio:
-
-- restaura la selección inicial;
-- muestra un estado visual claro;
-- no recarga toda la página;
-- no modifica otros controles de la web.
-
----
-
-# 17. MI KIT Y GUÍA DE TALLAS
-
-## 17.1. Función
-
-La interfaz de Mi Kit es una previsualización, no un formulario de pedido. Puede permitir revisar:
-
-- prenda;
-- bachillerato provisional;
-- parche personal;
-- nombre de ejemplo;
-- talla cuando existan datos oficiales.
-
-La selección debe actualizar la vista previa y generar un resumen copiable si la función ya existe.
-
-## 17.2. Nombre de ejemplo
-
-- Relleno único: **Nombre Apellido**.
-- Validar caracteres para que el preview no rompa el layout.
-- No mostrar ejemplos mal escritos como «Nombre Apelliido» o «Nombre Apellida».
-- No enviar ese texto a ningún servicio externo.
-- No persistir el nombre en `localStorage`.
-
-## 17.3. Bachilleratos
-
-Mientras no se reciba la lista oficial, usa `Bachillerato 1` a `Bachillerato 9`. Muestra el badge `Decidido provisional`.
-
-## 17.4. Tallas
-
-No inventes medidas corporales ni tablas asiáticas, estadounidenses o europeas. La tabla de tallas debe mostrar:
-
-**«Medidas oficiales pendientes de la hoja graduada del fabricante.»**
-
-Cuando la fábrica envíe la hoja, incorpora los valores exactos, su fecha y la fuente. Hasta entonces, cualquier recomendación de ajuste debe aparecer como una sugerencia de validación, no como una tabla oficial.
-
----
+No inventar medidas oficiales ni tablas de tallas. Cuando falten datos del fabricante, mostrar el estado como pendiente o utilizar ejemplos claramente identificados como provisionales.
 
 # 18. CALENDARIO Y PROCESO
 
@@ -1693,7 +1410,7 @@ Reglas de implementación:
 - No convertir el catálogo en una tienda.
 - No enviar formularios personales a un endpoint desconocido.
 - Si en el futuro se requiere un formulario aprobado, utilizar un proveedor externo autorizado y revisar privacidad, protección de menores y permisos institucionales antes de enlazarlo.
-- Mantener el sitio estático y compatible con GitHub Pages.
+- GitHub Pages es el alojamiento observado actualmente, no una obligación inmutable. Puede mantenerse o sustituirse por una arquitectura de despliegue superior si existe una razón clara y se evalúan su seguridad, disponibilidad y coste.
 
 ---
 
@@ -1826,13 +1543,12 @@ Si Playwright ya está configurado, crea capturas de las rutas y estados princip
 - La textura se ve de verdad, no como un bloque de color.
 - El estado del material está visible.
 
-## 23.5. Revisión de configurador
+## 23.5. Revisión de Comunidad y Parches
 
-- La vista técnica no deforma la chaqueta.
-- La letra frontal se lee como I.
-- Las posiciones de insignias y parches son coherentes.
-- No se superponen capas sobre fotografía de referencia.
-- Los conceptos provisionales se distinguen de los diseños oficiales.
+- Comunidad debe funcionar como galería de propuestas de compañeros; el formulario no debe ocupar toda la jerarquía.
+- El grado se presenta fijo en 12° y el grupo/sección se introduce en texto libre.
+- La vista previa debe distinguirse de una publicación real.
+- Parches debe seguir accesible como sección independiente y no depender de una herramienta para personalizar la Varsity.
 
 ## 23.6. Revisión de responsive
 
@@ -1844,97 +1560,20 @@ Si Playwright ya está configurado, crea capturas de las rutas y estados princip
 
 ---
 
-# 24. PLAN DE EJECUCIÓN POR FASES
+# 24. FLUJO DE TRABAJO Y VERIFICACIÓN
 
-No realices todos los cambios al mismo tiempo sin checkpoints. Ejecuta las fases en orden y comprueba la compilación después de cada una.
+No hay una secuencia de fases obligatoria. Claude puede organizar el trabajo de la forma más eficaz según el alcance. La prioridad no es reparar cada detalle heredado: es evolucionar la web y mejorar la experiencia completa.
 
-## Fase 1 — Inventario y seguridad
+Como guía, puede:
+1. Comprender el concepto, los materiales de referencia y el estado real del repositorio.
+2. Proponer una dirección creativa y una arquitectura de información superiores.
+3. Rediseñar y desarrollar la experiencia completa, incorporando nuevas secciones y eliminando las que ya no correspondan.
+4. Retirar «Personalizar tu Varsity» y desacoplar Parches para que funcione de forma independiente.
+5. Incorporar contenido explicativo, fabricante, materiales, costes y planificación cuando aporte valor.
+6. Elegir libremente arquitectura, librerías y dependencias apropiadas.
+7. Verificar navegación, interacciones, imágenes, responsive, accesibilidad, rendimiento, pruebas y despliegue.
 
-1. Revisar `git status`, rama, commit y workflows.
-2. Inspeccionar `package.json`, Vite, TSConfig y README.
-3. Localizar componentes actuales de Hero, colección, Material Lab, configurador, parches, identidad y proceso.
-4. Identificar el estado real de las nueve imágenes de Material Lab.
-5. Localizar las referencias externas y las imágenes duplicadas.
-6. Crear una tabla de «ya funciona / hay que corregir / falta implementar».
-7. No eliminar nada todavía.
-
-**Salida de la fase:** inventario del repositorio y mapa de componentes.
-
-## Fase 2 — Datos y coherencia de producto
-
-1. Centralizar los tres productos.
-2. Actualizar las especificaciones de Varsity, Hoodie y Polo.
-3. Corregir el texto de poliéster sublimado para el Polo.
-4. Centralizar los estados.
-5. Centralizar materiales y sus nueve imágenes.
-6. Centralizar ubicaciones y opciones de parches.
-7. Crear los registros de fuentes del proveedor.
-8. Asegurar que las páginas leen de una fuente compartida.
-
-**Salida de la fase:** modelo de datos tipado y coherente.
-
-## Fase 3 — Material Lab
-
-1. Corregir nombres y estados.
-2. Rediseñar composición de escritorio.
-3. Rediseñar carrusel de móvil.
-4. Mejorar tipografía y escala.
-5. Añadir crossfade de selección.
-6. Añadir zoom controlado.
-7. Probar las nueve referencias y estados.
-
-**Salida de la fase:** Material Lab terminado y legible.
-
-## Fase 4 — Varsity y sistema de parches
-
-1. Revisar el SVG técnico actual.
-2. Corregir la letra gótica I.
-3. Configurar las tres ubicaciones provisionales.
-4. Crear los diez motivos personales diferenciados.
-5. Mantener nueve opciones académicas provisionales.
-6. Sincronizar selección con Zustand.
-7. Separar la referencia fotográfica de la vista técnica.
-8. Retirar o etiquetar arte antiguo incorrecto.
-
-**Salida de la fase:** configurador entendible, coherente y honesto.
-
-## Fase 5 — Identidad, producto y proceso
-
-1. Revisar el Hero.
-2. Mejorar tarjetas de las tres prendas.
-3. Corregir fichas y galerías front/back/detail.
-4. Corregir la sección de identidad.
-5. Mejorar el relato visual del proceso.
-6. Añadir sección factual del fabricante.
-7. Incorporar transparencia de estados y pendientes.
-
-**Salida de la fase:** experiencia editorial coherente de principio a fin.
-
-## Fase 6 — Rendimiento y recursos
-
-1. Corregir extensiones rotas.
-2. Generar formatos optimizados cuando convenga.
-3. Corregir `width`, `height`, `loading`, `fetchPriority` y `alt`.
-4. Retirar hotlinks externos.
-5. Eliminar duplicados comprobados, con registro.
-6. Medir carpeta de assets, build y transferencia inicial.
-
-**Salida de la fase:** informe de rendimiento antes/después.
-
-## Fase 7 — Calidad y despliegue
-
-1. Ejecutar tests unitarios.
-2. Ejecutar tests de componentes.
-3. Ejecutar Playwright.
-4. Probar tamaños responsive.
-5. Revisar movimiento reducido y teclado.
-6. Ejecutar `npm run build`.
-7. Revisar GitHub Actions.
-8. Confirmar que el sitio publicado corresponde al build validado.
-
-**Salida de la fase:** despliegue satisfactorio y documentación final.
-
----
+La forma de trabajo es flexible. Claude decide qué pasos necesita, qué prototipos crear y qué herramientas o skills combinar. No debe dedicar la sesión a generar vectores ni reconstruir funcionalidades que el usuario ya retiró.
 
 # 25. ENTREGABLES OBLIGATORIOS
 
@@ -2024,94 +1663,28 @@ Genera capturas reales del navegador para Hero, colección, Material Lab, config
 
 ---
 
-# 26. CRITERIOS DE ACEPTACIÓN FINAL
+# 26. CRITERIOS DE CALIDAD DEL RESULTADO
 
-El trabajo no está terminado hasta que se cumpla todo lo siguiente:
+El resultado debe evaluarse por su capacidad para presentar y explicar mejor el proyecto, no por conservar la implementación heredada.
 
-| Criterio | Aprobado cuando… |
-|---|---|
-| Arquitectura | Sigue utilizando React 19 + TypeScript + Vite |
-| Build | `npm run build` finaliza sin errores |
-| GitHub Pages | El workflow actual despliega correctamente |
-| Rutas | `index.html` y `galerias.html` siguen abriendo en sus URLs actuales |
-| Productos | Varsity, Hoodie y Polo coinciden con la especificación maestra |
-| Polo | No se presenta como piqué de algodón sublimado |
-| Imágenes IA | Todas las visualizaciones conceptuales llevan aviso visible |
-| Material Lab | Las nueve referencias existen, son legibles y tienen estado correcto |
-| Configurador | Vista fotográfica, configurador fotográfico 2D (cuando existan las tres bases limpias) y vista técnica SVG están claramente diferenciados; no hay capas sobre fotos con arte antiguo |
-| Letra Varsity | Se entiende como una I gótica |
-| Parches | Diez motivos personales diferenciados y nueve opciones académicas provisionales |
-| Ubicaciones | Insignia izquierda, parche académico derecha y parche personal pecho derecho, como decisión provisional |
-| Fabricante | Los datos se presentan como declaraciones de Selmond, no como hechos auditados |
-| Certificaciones | No aparecen como verificadas sin documentos |
-| Hoodie/Polo Selmond | No se afirma que la fábrica los haya confirmado sin evidencia escrita |
-| Galería | Contadores dinámicos y cero imágenes rotas |
-| Recursos | No quedan hotlinks de imágenes externas sin justificación |
-| Responsive | Sin scroll horizontal involuntario a 360, 390, 768 y 1440 px |
-| Accesibilidad | Teclado, foco, etiquetas, contraste y movimiento reducido revisados |
-| Pruebas | Vitest, Testing Library y Playwright ejecutados según corresponda |
-| Costes y planificación | Si se incluyen, distinguir estimaciones ilustrativas de cotizaciones y valores confirmados; documentar supuestos y unidades |
-| Documentación | `CAMBIOS.md`, `INCOHERENCIAS-RESUELTAS.md`, `PENDIENTES.md` y README actualizados |
-| Evidencia | Se entregan capturas reales y registro de pruebas |
+- La colección propia del usuario se entiende como protagonista.
+- La experiencia explica el concepto, las prendas, materiales, detalles y proceso de forma atractiva.
+- La arquitectura y navegación tienen sentido en móvil y escritorio.
+- Las secciones nuevas aportan valor y no son relleno.
+- Comunidad tiene un propósito claro y separado de la colección principal; grado fijo 12° y grupo en texto libre.
+- Parches permanece accesible como galería independiente.
+- «Personalizar tu Varsity» y sus dependencias visibles han sido retirados; no hay CTA ni rutas residuales.
+- No se han creado encargos de ilustraciones vectoriales o SVG para insignias, monogramas, letra gótica o parches.
+- Los contenidos provisionales, estimaciones, imágenes conceptuales y declaraciones de proveedores están identificados con honestidad.
+- Las imágenes tienen resolución adecuada, proporciones correctas y recortes intencionales.
+- Las animaciones aportan calidad sin perjudicar lectura, interacción, rendimiento ni movimiento reducido.
+- La implementación fue verificada mediante las pruebas y herramientas adecuadas a la nueva arquitectura.
 
----
+# 27. INSTRUCCIONES ANTIGUAS RETIRADAS
 
-# 27. PROMPT DE EJECUCIÓN PARA EL AGENTE DE PROGRAMACIÓN
+Los prompts anteriores de ejecución se han retirado de esta especificación porque imponían una arquitectura, un sitemap, un configurador de Varsity y trabajos de arte vectorial que ya no representan la dirección actual.
 
-El siguiente bloque es un prompt histórico de una iteración anterior. **No lo copies ni lo trates como instrucción vigente**, porque sus exclusiones de presupuesto, límites de librerías y mapa fijo de páginas quedaron supersedidos por la dirección actual del usuario y por el README raíz. Consúltalo solo como registro histórico.
-
-```text
-ROL
-Eres un ingeniero frontend senior especializado en React, TypeScript, Vite, diseño editorial de moda, animaciones web y accesibilidad.
-
-OBJETIVO
-Continúa el repositorio existente de IPTCH Promoción 2027. No crees un proyecto nuevo. El proyecto ya usa React 19, TypeScript, Vite multipágina, Tailwind CSS 4, Motion, GSAP/ScrollTrigger, Zustand, Embla, Radix UI, Lucide React, Vitest, React Testing Library y Playwright. Reutiliza las dependencias y los componentes existentes.
-
-FUENTES DE VERDAD
-Lee primero la especificación técnica maestra completa. Sus decisiones de producto prevalecen sobre textos antiguos del código cuando exista contradicción. Revisa también el repositorio y su README. Confirma las rutas, recursos y estado del código antes de cambiar archivos.
-
-NO REGRESIÓN
-No reescribas la aplicación como HTML estático. Mantén `index.html` como entrada React, conserva `galerias.html` como entrada histórica, respeta el `base` de Vite, el workflow de Pages y `.nojekyll`. No borres componentes funcionales ni assets sin revisar imports, referencias y hashes.
-
-ALCANCE
-Mejora Hero, colección, fichas de producto, Material Lab, configurador Varsity, galerías de parches, identidad, proceso, bloque informativo de Selmond, transparencia, imágenes, responsive, rendimiento, accesibilidad y pruebas.
-
-PRESUPUESTO EXCLUIDO
-No crees ni dupliques calculadoras, tablas, secciones ni contenido de presupuesto. Si existe un módulo previo, déjalo intacto. No incorpores precios unitarios, impuestos ni estimaciones de importación en esta tarea.
-
-REGLAS DE PRODUCTO
-- Varsity: cuerpo Melton, mangas PU mate tipo gamuza crema sujetas a muestra, rib tricolor, letra gótica I en chenille, Class of 27, laureles, Promoción 2027 en tackle twill, forro de satén y broches metálicos. Insignia institucional en manga izquierda, parche académico en manga derecha y parche personal pequeño en pecho derecho como decisión provisional.
-- Hoodie: French Terry 280–300 g/m² como objetivo de muestreo; capucha doble con Single Jersey dorado; IPTCH y 2027 en twill; parche institucional en manga izquierda; bolsillo canguro con ribete dorado; nombre bordado a validar.
-- Polo: poliéster 100 % para sublimación, interlock o piqué fino sujeto a muestra; jaguar sublimado; mangas negras con franja dorada; cuello rib verde/dorado; botones dorado antiguo; bordado plano y parche institucional izquierdo.
-- Las imágenes de prendas y modelos son visualizaciones conceptuales generadas con IA, no prendas fabricadas.
-- Los materiales y gramajes pendientes deben mostrarse como objetivos de desarrollo o por confirmar.
-
-MATERIAL LAB
-Conserva las nueve imágenes locales y su asignación semántica. Rediseña el panel para que el material seleccionado sea grande y legible. No utilices la imagen de chenille con una S como letra final I. No confundas Single Jersey con piqué ni French Terry con fleece. Las imágenes son referencias visuales, salvo que el proyecto registre una muestra física validada.
-
-CONFIGURADOR
-Separa la referencia fotográfica actual de la vista técnica SVG 2D. No superpongas parches sobre una fotografía con arte antiguo. Para la experiencia fotográfica 2D de Visual Experience 2.1, incorpora solo cuando existan las tres bases limpias FRONT, BACK y SLEEVE DETAILS definidas en 9.2.B; ubica las capas con coordenadas normalizadas y sincronízalas con el store existente. Mientras falten esas bases, conserva la vista de referencia sin capas y el SVG técnico como alternativas. No simules 3D rotando fotografías.
-
-PARCHES
-Mantén nueve opciones académicas provisionales llamadas Bachillerato 1–9. Construye diez motivos personales distintos: laurel, estrella, engranaje, libro, átomo, llave inglesa, rueda alada, martillo, compás y antorcha. Identifícalos como conceptos provisionales, no como diseños oficiales.
-
-SELMOND
-Presenta únicamente declaraciones de su web oficial con etiqueta Fuente del proveedor. La web declara MOQ desde 100 unidades por estilo/color para Varsity, muestras generalmente de 7–10 días tras aprobar arte y producción Varsity de 25–35 días tras confirmar muestra y depósito. También declara pago completo por adelantado para el primer pedido y mejores condiciones para clientes recurrentes. No generalices esos plazos a Hoodie y Polo. No marques certificados como verificados. No muestres logos como certificados aprobados. Pide evidencia documental, muestras físicas y confirmación escrita de capacidades para Hoodie y Polo.
-
-ARQUITECTURA Y CÓDIGO
-Centraliza productos, materiales, técnicas, estados, ubicaciones de parches, fuentes y galería en módulos TypeScript tipados. Reutiliza `assetUrl()` y el store existente. Utiliza Motion para microinteracciones y estados; GSAP/ScrollTrigger para secuencias de scroll; Embla para carruseles; Radix para componentes accesibles; Lucide para iconos. Evita librerías duplicadas y no añadas dependencias sin justificación.
-
-CALIDAD
-Optimiza imágenes, corrige extensiones rotas, calcula contadores desde los arrays, retira hotlinks y duplicados solo después de verificar imports. Añade width/height, loading, fetchPriority y alt adecuados. Respeta prefers-reduced-motion y teclado. Ejecuta build, tests y Playwright; revisa 360, 390, 768, 1366 y 1440 px.
-
-ENTREGABLES
-Actualiza CAMBIOS.md, INCOHERENCIAS-RESUELTAS.md, PENDIENTES.md, README.md y un informe de rendimiento/activos. Adjunta capturas reales del sitio local o publicado. No declares que algo está terminado si no lo has verificado.
-
-FORMA DE TRABAJO
-Trabaja por fases: inventario, datos, Material Lab, configurador/parches, secciones editoriales, fabricante/transparencia, imágenes/rendimiento, pruebas/despliegue. Después de cada fase comprueba que compila. Antes de finalizar, entrega un resumen claro de lo implementado, lo que no pudo completarse y lo que necesita confirmación del instituto o Selmond.
-```
-
----
+No reutilices instrucciones antiguas para reconstruir «Personalizar tu Varsity», crear ilustraciones SVG, mantener rutas fijas o conservar componentes por obligación. La directriz activa está en el [README raíz](../../README.md).
 
 # 28. FUENTES Y TRAZABILIDAD
 
@@ -2171,12 +1744,13 @@ La siguiente tabla es un mapa de posibilidades basado en la estructura de una it
 | `/` | Inicio | Presentación breve | Hero, identidad Promoción 2027, tres tarjetas visuales de prendas, accesos a las secciones y CTA |
 | `/coleccion` | Colección | Explorar los tres productos | Polo, Varsity y Hoodie, comparación visual y enlaces a detalle |
 | `/coleccion/polo` | Polo | Página independiente del Polo | Fotos front/back/detalles, descripción corta, materiales, especificaciones y galería |
-| `/coleccion/varsity` | Varsity | Página independiente de la Varsity | Fotos, detalles, insignias, mangas, espalda, parches y acceso al configurador |
+| `/coleccion/varsity` | Varsity | Página independiente de la Varsity | Fotos, detalles, materiales, acabados, insignias y referencias de la prenda |
 | `/coleccion/hoodie` | Hoodie | Página independiente del Hoodie | Fotos front/back/detalles, construcción, capucha, forro, cordones y manga |
 | `/materiales` | Materiales | Explorar textiles | Material Lab con nueve referencias, muestras, macrofotografía, composición objetivo y advertencias de validación |
 | `/galeria` | Galería | Ver dirección visual y arte conceptual | Moodboards, bocetos, renders, composiciones, referencias de textiles y propuestas visuales claramente etiquetadas |
-| `/parches` | Parches | Explorar insignias por bachiller | Parches académicos, nombres oficiales de bachilleres confirmados, estilos y reglas de ubicación |
-| `/configurador/varsity` | Personalizar Varsity | Selección de opciones | Vista frontal/trasera/detalles, selección de parche académico y personal, nombre y vista previa |
+| `/parches` | Parches | Explorar propuestas y categorías | Galería independiente con propuestas académicas/personales y sus estados de verificación |
+| `/comunidad` | Comunidad | Explorar propuestas de compañeros | Galería de diseños propuestos por estudiantes y participación cuando exista un flujo real |
+
 | `/proceso` | Proceso | Explicar el desarrollo de la colección | Etapas visuales desde concepto hasta producción, sin repetir detalles de materiales |
 | `/identidad` | Identidad | Explicar símbolos de Promoción 2027 | Escudo, monograma, tipografía, colores, laureles y significado de los elementos |
 
@@ -2219,9 +1793,6 @@ const HoodiePage = lazy(() => import('@/pages/products/HoodiePage'));
 const MaterialsPage = lazy(() => import('@/pages/MaterialsPage'));
 const GalleryPage = lazy(() => import('@/pages/GalleryPage'));
 const PatchesPage = lazy(() => import('@/pages/PatchesPage'));
-const VarsityConfiguratorPage = lazy(
-  () => import('@/pages/configurator/VarsityConfiguratorPage'),
-);
 const ProcessPage = lazy(() => import('@/pages/ProcessPage'));
 const IdentityPage = lazy(() => import('@/pages/IdentityPage'));
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
@@ -2240,10 +1811,6 @@ export function AppRouter() {
             <Route path="/materiales" element={<MaterialsPage />} />
             <Route path="/galeria" element={<GalleryPage />} />
             <Route path="/parches" element={<PatchesPage />} />
-            <Route
-              path="/configurador/varsity"
-              element={<VarsityConfiguratorPage />}
-            />
             <Route path="/proceso" element={<ProcessPage />} />
             <Route path="/identidad" element={<IdentityPage />} />
             <Route path="*" element={<NotFoundPage />} />
@@ -2308,13 +1875,13 @@ No crear componentes duplicados con nombres diferentes para hacer lo mismo. Comp
 
 ## 30.6. Rendimiento y carga por página
 
-- Usar `React.lazy` y `Suspense` para que Material Lab, Galería, Parches, Configurador y páginas de producto no se descarguen todas al entrar a Inicio.
+- Cargar solo los módulos necesarios para la experiencia y arquitectura que se elijan; separar recursos pesados cuando mejore el rendimiento.
 - Dividir el código por rutas; comprobar el resultado real del build con el analizador disponible o `vite --debug`/visualizador de bundle si ya está instalado.
 - Cargar imágenes de secciones no visibles de forma diferida (`loading="lazy"` o el mecanismo del componente de imagen actual).
 - Para la imagen LCP del Hero, no aplicar lazy loading si es la imagen principal visible al abrir; optimizarla y usar prioridad alta cuando corresponda.
 - Evitar importar GSAP, Embla o galerías pesadas en el layout global si solo se usan en una página. Importar esas dependencias en el módulo de la sección que las necesita.
 - Registrar y limpiar contextos/animaciones GSAP en `useEffect` o `useGSAP`, respetando el patrón actual del proyecto.
-- Evitar que un `Zustand` store global contenga estados locales de cada página. Mantener en global únicamente selecciones que deban persistir al navegar, por ejemplo el parche seleccionado si el flujo del configurador lo requiere.
+- Elegir un sistema de estado que responda a las necesidades reales; no mantener un store cuya única finalidad fuera el configurador retirado.
 - No duplicar la carga de fuentes ni de iconos.
 - No cargar todas las imágenes de la Galería al abrir Inicio.
 - Medir el bundle antes y después; reportar chunks iniciales, chunks diferidos y recursos más pesados. No declarar una mejora sin medición.
@@ -2327,7 +1894,7 @@ No crear componentes duplicados con nombres diferentes para hacer lo mismo. Comp
 2. Presentación breve de la colección.
 3. Tres tarjetas visuales de Polo, Varsity y Hoodie.
 4. Un teaser pequeño de Materiales y otro de Galería.
-5. Accesos claros a Parches y Configurador.
+5. Acceso claro a Parches y Comunidad.
 6. Footer y navegación.
 
 **Debe moverse a páginas propias:**
@@ -2337,7 +1904,7 @@ No crear componentes duplicados con nombres diferentes para hacer lo mismo. Comp
 - Las nueve referencias de Material Lab y sus fichas.
 - La Galería completa y todos sus filtros.
 - Las galerías completas de parches.
-- Las herramientas y controles del configurador.
+- Herramientas de planificación y control que sigan teniendo valor independiente.
 - Las explicaciones largas del proceso.
 - La descripción detallada de cada símbolo de identidad.
 
@@ -2522,7 +2089,7 @@ En la galería y en el configurador de Varsity:
 - Cada parche académico debe estar asociado a un `programId` estable.
 - El nombre oficial del bachiller debe aparecer debajo o al lado del parche, no solo en una tooltip.
 - El parche debe aparecer en la sección `ACADEMIC` / `BACHILLERATO`, nunca mezclado con parches personales.
-- La selección de un bachiller debe actualizar la vista previa en la ubicación académica prevista de la prenda.
+- La tarjeta debe explicar a qué programa corresponde; no requiere selección ni vista previa sobre una prenda.
 - El texto debe ser legible en móvil y desktop.
 - Si un bachiller no tiene arte final aprobado, mostrar una tarjeta de diseño conceptual con la etiqueta `DISEÑO DEL PARCHE PENDIENTE`, conservando el nombre correcto del bachiller.
 - No usar números genéricos `01`, `02`, `03` como sustituto del nombre.
@@ -2628,29 +2195,17 @@ export interface AcademicPatch {
 
 Reglas para los componentes:
 
-- `PatchesPage` consulta `academicPrograms` y relaciona cada parche por `programId`.
-- `PatchGallery` separa claramente `ACADEMIC PATCHES` de `PERSONAL PATCHES`.
-- `VarsityConfigurator` solo permite seleccionar parches académicos de la categoría correspondiente.
-- El parche seleccionado se posiciona en el lugar académico establecido para la Varsity; no debe reemplazar ni solaparse con el parche personal.
-- Si la ubicación exacta todavía no está definida en el arte de la prenda, mantenerla como variable de configuración y dejarla pendiente; no inventar coordenadas definitivas.
+- La página Parches consulta los programas y categorías desde datos coherentes y muestra sus nombres y estado.
+- La galería separa claramente propuestas académicas y personales.
+- No existe una acción para personalizar la Varsity ni una vista previa de colocación.
 - Los parches conceptuales llevan un distintivo textual `CONCEPT` o `PROPUESTA`.
 - No mostrar `APPROVED` hasta tener aprobación.
 
-## 32.6. Propuesta de lenguaje visual para cada parche
+## 32.6. Dirección visual de Parches
 
-El agente puede desarrollar bocetos conceptuales que ayuden a visualizar cada área, pero debe respetar la identidad de la colección: verde forestal, crema, oro antiguo, carbón, tipografía universitaria y lenguaje collegiate. Los símbolos pueden inspirarse en el campo técnico de cada bachiller, pero no deben afirmar que son emblemas oficiales del colegio.
+La galería puede reinterpretar sus tarjetas, jerarquía, fotografía, tipografía, navegación y presentación de categorías con libertad creativa. Debe facilitar la exploración y explicar el significado o estado de cada propuesta cuando esa información exista.
 
-Direcciones conceptuales posibles (no diseños oficiales):
-
-| Bachiller | Dirección gráfica conceptual | Precaución |
-|---|---|---|
-| Electrónica | Circuito, pistas, componente electrónico abstracto | No usar un circuito genérico como escudo institucional aprobado |
-| Tecnología Mecánica | Engranaje, herramienta mecánica o esquema técnico | No confundir con Autotrónica |
-| Refrigeración | Flujo de aire, copo geométrico o sistema térmico | Evitar símbolos infantiles o clipart |
-| Marítimo | Silueta náutica, brújula, ola o elemento de navegación | No afirmar que representa una especialidad concreta de marina sin confirmación |
-| Informática / Tecnología e Informática | Patrón de datos, cursor o arquitectura digital | Confirmar nombre oficial antes de fijar texto en el parche |
-
-Todos estos elementos son propuestas creativas. El texto oficial del bachiller es el dato principal y debe permanecer correcto aunque el diseño cambie.
+No encargar nuevos símbolos, dibujos, emblemas, insignias o ilustraciones vectoriales. Los conceptos gráficos de etapas anteriores no constituyen tareas activas. Claude puede elegir otros recursos visuales adecuados y de buena calidad, sin simular que una imagen alternativa es una insignia oficial.
 
 ## 32.7. Diseño de la página de Parches
 
@@ -2659,7 +2214,7 @@ La página debe iniciar con un encabezado como `YOUR FIELD. YOUR PATCH.` y un te
 1. Área de visualización del parche (arte aprobado o placeholder conceptual bien identificado).
 2. Nombre completo del bachiller.
 3. Etiqueta de estado (`Diseño conceptual`, `Pendiente de confirmación` o `Aprobado`).
-4. Acción `Ver en Varsity` o `Personalizar Varsity` que abra el configurador con ese `programId` preseleccionado, si el estado permite previsualización.
+4. La tarjeta puede abrir una ficha informativa o ampliar la propuesta dentro de la propia galería; no debe abrir ni depender de un configurador de prendas.
 
 No crear una lista de tarjetas diminutas ni una cuadrícula de 5 columnas en pantallas estrechas. La prioridad es que el nombre se lea y el parche se entienda.
 
@@ -2682,66 +2237,34 @@ No retrasar la construcción técnica: dejar el sistema de datos preparado y pub
 
 # 33. ACTUALIZACIONES OBLIGATORIAS AL PLAN DE EJECUCIÓN Y AL PROMPT DEL AGENTE
 
-## 33.1. Añadir una fase de arquitectura de páginas
+## 33.1. Evolución abierta de la experiencia
 
-Antes de pulir animaciones o crear nuevos efectos, ejecutar:
+La arquitectura de páginas sugerida en esta especificación no es obligatoria. Claude puede replantear la navegación, crear o retirar rutas, unificar páginas o desarrollar secciones nuevas si mejora la comprensión del proyecto. La web debe mantener la colección propia como centro, Comunidad como galería de compañeros y Parches como espacio independiente.
 
-1. Inventariar las secciones actuales y sus componentes.
-2. Diseñar el mapa de rutas de la sección 30.2.
-3. Implementar `SiteLayout`, navegación y páginas separadas sin romper URLs existentes.
-4. Mover el detalle de productos a páginas independientes.
-5. Separar Material Lab, Galería, Parches y Configurador.
-6. Añadir carga diferida por ruta.
-7. Verificar que Inicio solo carga sus componentes y recursos esenciales.
-8. Probar navegación directa a cada URL, refresco de página, atrás/adelante del navegador y enlaces internos.
+## 33.2. Prioridades de evolución
 
-## 33.2. Orden actualizado de implementación
+1. Crear una dirección creativa y editorial superior basada en el concepto IPTCH · Promoción 2027.
+2. Rediseñar Inicio para explicar el proyecto y conducir a la exploración de la colección.
+3. Desarrollar nuevas secciones y contenidos útiles cuando aporten valor.
+4. Reimaginar Comunidad y Parches con propósitos claros e independientes.
+5. Retirar «Personalizar tu Varsity» y sus enlaces, rutas, componentes y estados residuales.
+6. Ampliar fabricante, materiales, costes y planificación con estimaciones transparentes.
+7. Elegir libremente arquitectura, librerías y dependencias.
+8. Verificar la experiencia completa en navegador y registrar pruebas reales.
 
-| Orden | Trabajo | Resultado esperado |
-|---|---|---|
-| 1 | Auditoría de rutas y estructura actual | No duplicar rutas ni romper navegación existente |
-| 2 | Separar páginas y navegación | Inicio corto y secciones independientes |
-| 3 | Página Galería conceptual | Aclaración visible y etiquetas correctas |
-| 4 | Datos de bachilleratos y página Parches | Nombres de programas asociados al parche correcto y estado de verificación |
-| 5 | Integración con Varsity Configurator | Selección académica por `programId` |
-| 6 | Mejoras visuales y animaciones | Experiencia editorial y motion consistente |
-| 7 | Optimización y pruebas | Carga por rutas, accesibilidad y build estable |
+No se asignan tareas para crear vectores, reparar SVG ni reconstruir el configurador.
 
-## 33.3. Bloque histórico de ejecución — supersedido
+## 33.3. Instrucciones antiguas archivadas
 
-El bloque siguiente refleja instrucciones de una etapa anterior. No debe imponerse sobre la dirección vigente del README ni sobre la actualización del apartado 0.2. En particular, no son obligatorias su lista fija de páginas ni sus restricciones antiguas de presupuesto y dependencias. Puede consultarse como contexto, no como prompt vigente.
-
-```text
-NUEVOS REQUISITOS OBLIGATORIOS
-
-A. DIVIDIR LA WEB EN PÁGINAS REALES
-No sigas agregando todas las secciones a la página principal. Quiero una web multipágina con rutas independientes. Inicio debe ser una portada breve, visual y fácil de entender. Crea páginas separadas para Colección, Polo, Varsity, Hoodie, Materiales, Galería, Parches, Configurador, Proceso e Identidad, reutilizando el código actual. Implementa navegación clara, breadcrumbs y rutas que funcionen al entrar directamente o refrescar el navegador. Usa lazy loading por página. No descargues las galerías ni los configuradores al abrir Inicio.
-
-B. GALERÍA = ARTE CONCEPTUAL
-Al abrir Galería, el visitante debe leer claramente que las imágenes son arte conceptual, bocetos, renders, mockups y referencias visuales. No son necesariamente prendas finales ni muestras aprobadas. Usa el texto introductorio de la sección 31.2. Cada imagen debe tener tipo y estado: conceptual, referencia, pendiente de revisión o aprobada. Nunca presentes un render como fotografía de producción.
-
-C. BACHILLERATOS Y PARCHES
-Investiga y usa los nombres de bachilleratos del IPTCH con la trazabilidad de la sección 32. La fuente reciente de la Asamblea Nacional de 2025 menciona Electrónica, Tecnología Mecánica, Refrigeración, Marítima e Informática, entre otros. La lista del blog de 2017 es histórica; no la trates como oferta vigente completa. Los nombres históricos adicionales (Electricidad, Construcción, Autotrónica) solo deben mostrarse como vigentes si se confirman con el plantel. Mantén los peritos separados de los bachilleratos.
-
-En la página Parches, cada parche académico debe mostrar el nombre completo del bachiller al que pertenece. Relaciona el arte con un programId estable. En Varsity Configurator, la selección debe mostrar el parche correcto en la ubicación académica, separado del parche personal. Si todavía no hay arte final, muestra un placeholder elegante con el nombre correcto y la etiqueta DISEÑO CONCEPTUAL o PENDIENTE; no inventes un emblema oficial. La fuente reciente no confirma la lista 2027 completa: conserva estados de verificación y documenta qué falta confirmar.
-
-D. PRESERVAR LO EXISTENTE
-No rehagas la migración tecnológica ni reemplaces componentes estables sin necesidad. No borres funcionalidades existentes. Antes de modificar, revisa rutas, dependencias, stores, datos, imágenes y CSS. Conserva las tres prendas y las nueve referencias textiles. Mantén las funcionalidades de presupuesto ya existentes intactas: no crear módulos, tablas, cálculos o páginas de presupuesto nuevos ni duplicar los que ya estén implementados.
-
-E. ENTREGA Y PRUEBAS
-Entrega mapa de rutas, lista de archivos creados/modificados, dependencias nuevas justificadas, pruebas de cada URL, prueba de carga directa y refresh, revisión responsive, reporte de bundle inicial frente a chunks diferidos y capturas de las páginas principales. No declares que una sección está terminada si contiene placeholders sin etiquetar.
-
-F. APLICAR LAS TRES REFERENCIAS WEB
-Usa Atelier Nord para escala editorial, macrotexturas, swatches, cross-fade y zoom-parallax; OUTFIT para la composición image-first, continuidad y copy mínimo; Salsa Apparel para el flujo de configurador y vistas Front/Back. La adaptación concreta, los elementos que sí se toman y los que se excluyen están detallados en la sección 3.1. No copies sus marcas, fotografías ni código. IPTCH no tendrá giro 3D, carrito, checkout, cotización ni envío de pedidos. Las tres referencias deben verse reflejadas en las decisiones de interfaz y en las pruebas de aceptación, no limitarse a aparecer como enlaces en la documentación.
-```
+Los prompts de implementación anteriores se retiran como instrucciones. No deben copiarse ni utilizarse para reconstruir un configurador Varsity, generar insignias/ilustraciones vectoriales, imponer un sitemap fijo o conservar componentes por obligación. El README raíz contiene la dirección vigente.
 
 ## 33.4. Criterios de aceptación históricos y adaptables
 
 Los puntos siguientes pertenecen al mapa de trabajo de una etapa anterior. Úsalos como comprobaciones útiles, no como obligación de conservar exactamente aquel sitemap. La nueva arquitectura debe evaluarse frente al objetivo principal de presentar la colección propia y la sección secundaria Comunidad.
 
 - [ ] La página Inicio es una portada breve y no contiene todos los módulos.
-- [ ] Las páginas de Polo, Varsity y Hoodie tienen URL propia.
-- [ ] Materiales, Galería, Parches, Configurador, Proceso e Identidad tienen rutas independientes.
+- [ ] Polo, Varsity y Hoodie se pueden explorar con una arquitectura que tenga sentido para el usuario.
+- [ ] Las secciones que se decidan conservar o crear tienen rutas y navegación coherentes.
 - [ ] Los enlaces funcionan al navegar, al abrir una URL directamente y al refrescar.
 - [ ] Las páginas pesadas se cargan bajo demanda.
 - [ ] La Galería muestra la aclaración de arte conceptual en la primera vista.
@@ -2752,9 +2275,8 @@ Los puntos siguientes pertenecen al mapa de trabajo de una etapa anterior. Úsal
 - [ ] Los programas históricos no confirmados no se publican como vigentes.
 - [ ] Los peritos no se mezclan con bachilleratos.
 - [ ] Cada tarjeta de parche muestra el nombre del bachiller asociado.
-- [ ] El configurador asocia el parche mediante `programId`, no por índices frágiles de arrays.
-- [ ] Los parches sin arte aprobado están etiquetados como conceptuales o pendientes.
-- [ ] El parche académico no se confunde ni se solapa con el parche personal.
+- [ ] Parches funciona de forma independiente, muestra categorías y nombres correctos.
+- [ ] Las propuestas sin aprobación están etiquetadas como conceptuales o pendientes.
 - [ ] Si se añaden campos o herramientas de costes, sus valores provisionales están identificados y no se presentan como cotizaciones confirmadas.
 - [ ] Las pruebas y el build pasan después de la separación de páginas.
 
