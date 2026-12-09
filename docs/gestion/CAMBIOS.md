@@ -1,6 +1,8 @@
 # Registro de cambios · IPTCH Promoción 2027
 
 > **Registro histórico:** cada entrada describe lo ocurrido en su momento y no necesariamente el estado actual. La directriz vigente para Claude está en el [README raíz](../../README.md). Consulta el [índice documental](../README.md), los [pendientes](PENDIENTES.md) y la [especificación maestra](../especificaciones/ESPECIFICACION_TECNICA_MAESTRA_IPTCH_PROMOCION_2027%20%281%29.md).
+>
+> Las entradas sobre el antiguo configurador Varsity, la distribución de insignias, SVG y arquitectura multipágina documentan decisiones pasadas. No son órdenes para restaurar funciones o recursos. «Personalizar tu Varsity» está retirada; Parches permanece independiente.
 
 ## Arquitectura multipágina
 - **Archivos:** `src/app/RouteApp.tsx`, `src/app/PageFrame.tsx`, `src/main.tsx`, entradas HTML y `vite.config.ts`.
