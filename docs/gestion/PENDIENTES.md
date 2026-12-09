@@ -4,9 +4,13 @@
 
 Este archivo separa cuatro clases de trabajo. No se marca una tarea como resuelta solo porque exista un componente o una captura: debe comprobarse en el código y, cuando corresponda, en el navegador.
 
-## A0. Evolución creativa prioritaria
+## A0. Evolución del proyecto y libertad creativa prioritaria
 
-- [ ] Desarrollar una identidad visual original y coherente para I.P.T.CH · Promoción 2027. Analizar la [imagen principal](../referencias/direccion-visual-promocion-2027.webp) y las [18 imágenes](../../referencias_imagens.zip). Aprovechar Impeccable, design-taste-frontend, Learn taste, Break ui y los skills pertinentes de animación, prototipado y responsive. Reinterpretar el ADN visual auténtico; no copiar literalmente ni inventar insignias oficiales.
+- [ ] Diseñar una presentación editorial centrada en la colección propia de Promoción 2027: explicar el concepto, la historia, las decisiones de diseño, las tres prendas, los materiales, acabados, personalización y estado de desarrollo. La web actual es una base de trabajo, no un modelo visual ni estructural definitivo.
+- [ ] Replantear libremente la arquitectura de información y el recorrido del visitante. Evaluar qué páginas, nuevas secciones, herramientas, comparativas o visualizaciones ayudarían a comprender el proyecto. No limitarse al sitemap existente ni añadir secciones por cantidad; cada una debe tener un propósito claro.
+- [ ] Rediseñar Comunidad como espacio independiente para explorar propuestas de compañeros. Priorizar la galería de propuestas y su descubrimiento; rediseñar también el formulario de participación y la vista previa. El grado debe aparecer fijo como **12°**, sin selector; el grupo/sección se introduce en un campo de texto libre. Distinguir propuestas de estudiantes de la colección principal y no simular publicaciones reales.
+- [ ] Ampliar cuando aporte valor la información de empresa/fabricante, materiales, composición, acabados, costes, cantidades, logística, plazos y planificación. Se permiten estimaciones y contenido provisional para completar la experiencia, siempre identificados como tales y diferenciados de cotizaciones, acuerdos o datos confirmados.
+- [ ] Desarrollar una identidad visual original y coherente para I.P.T.CH · Promoción 2027. Analizar la [imagen principal](../referencias/direccion-visual-promocion-2027.webp) y las [18 imágenes](../../referencias_imagens.zip). Aprovechar los skills de diseño, animación, prototipado y responsive. Reinterpretar el ADN visual auténtico; no copiar literalmente ni inventar insignias oficiales.
 - [ ] Aplicar la dirección creativa al recorrido completo y verificar las páginas en escritorio y móvil con Playwright.
 
 ## A. Pendientes de implementación confirmados
