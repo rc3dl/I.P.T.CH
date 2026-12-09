@@ -676,78 +676,48 @@ Solo si el instituto cambia la prioridad: piqué de algodón con jaguar bordado 
 
 ---
 
-# 8. MATERIAL LAB
+# 8. MATERIALES Y REFERENCIAS TEXTILES
 
-## 8.1. Objetivo de experiencia
+## 8.1. Propósito
 
-Material Lab debe sentirse como un laboratorio editorial de tejidos, no como una lista pequeña de muestras. Su trabajo es mostrar cómo se relacionan los materiales con cada prenda y qué tan confirmados están.
+La sección de materiales debe ayudar al visitante a comprender las decisiones textiles de la colección, comparar opciones, conocer las técnicas y distinguir objetivos de desarrollo de muestras recibidas o aprobadas. Su presentación visual, arquitectura, filtros, fichas, interacciones y navegación quedan completamente a criterio de Claude.
 
-La experiencia debe permitir:
+La versión actual contiene nueve referencias textiles. Son contexto disponible, no un inventario obligatorio que deba conservarse ni una limitación para incorporar mejores fotografías, macrofotografía, comparativas, diagramas, vídeos o nuevas fuentes visuales con derechos de uso adecuados.
 
-1. seleccionar un material;
-2. observar una fotografía grande o textura macro;
-3. identificar la prenda donde se utiliza;
-4. leer composición y gramaje objetivo, si existe;
-5. conocer la técnica de decoración relacionada;
-6. distinguir entre referencia visual, material pendiente y muestra física aprobada.
+## 8.2. Inventario histórico de referencias actuales
 
-## 8.2. Las nueve imágenes aportadas
+| N.º | Archivo observado | Contexto que aporta |
+|---:|---|---|
+| 01 | `01-pique-forest-green.avif` | Referencia de tejido verde para el Polo; la construcción exacta debe confirmarse |
+| 02 | `02-french-terry-green.webp` | Referencia French Terry para Hoodie |
+| 03 | `03-melton-forest-green.webp` | Referencia Melton verde para Varsity |
+| 04 | `04-twill-cream.webp` | Referencia de twill crema, no muestra de PU tipo gamuza |
+| 05 | `05-chenille-green-gold-cream.png` | Referencia de textura Chenille; contiene una letra S y no es arte final de la colección |
+| 06 | `06-tackle-twill.jpg` | Referencia de Tackle Twill |
+| 07 | `07-rib-green-cream-gold.jpg` | Referencia de Rib tricolor |
+| 08 | `08-single-jersey-ochre.jpg` | Referencia Single Jersey para forro interior de capucha |
+| 09 | `09-gold-laurel-embroidery.webp` | Referencia de bordado de laurel dorado |
 
-Conserva las nueve referencias aportadas al repositorio. En el estado revisado están organizadas dentro de `assets/material-lab/`, con estos nombres y formatos:
+Claude puede reutilizar, sustituir, ampliar o retirar cualquiera de estos recursos cuando una nueva solución visual sea mejor. No es obligatorio conservar el número de nueve, sus nombres, formatos, orden, disposición ni tratamiento actual. Si usa otra imagen para explicar un material, debe describirla con honestidad y no hacerla pasar por muestra física propia.
 
-| N.º | Archivo actual | Qué representa | Uso correcto |
-|---:|---|---|---|
-| 01 | `01-pique-forest-green.avif` | Tejido verde identificado como referencia de piqué | Polo. Mantener como referencia visual; la estructura del tejido debe confirmarse con una muestra identificada por Selmond. |
-| 02 | `02-french-terry-green.webp` | French Terry verde | Hoodie. Referencia de textura, no muestra aprobada. |
-| 03 | `03-melton-forest-green.webp` | Melton verde bosque | Cuerpo de Varsity. Referencia de textura y tono. |
-| 04 | `04-twill-cream.webp` | Twill crema | Referencia de aplicación/tela para detalles de Varsity. No sustituye la decisión de mangas PU tipo gamuza. |
-| 05 | `05-chenille-green-gold-cream.png` | Muestra de chenille; la imagen muestra una letra «S» | Técnica y textura de chenille. No utilizar como arte final de la letra I de la promoción. |
-| 06 | `06-tackle-twill.jpg` | Tackle Twill | Letras y números aplicados de Varsity/Hoodie. |
-| 07 | `07-rib-green-cream-gold.jpg` | Rib con franjas verde, crema y dorado | Cuello, puños y cintura de Varsity. Referencia; comprobar el orden y los tonos reales. |
-| 08 | `08-single-jersey-ochre.jpg` | Single Jersey dorado/ocre | Forro interior de capucha del Hoodie. No confundir con piqué ni con French Terry. |
-| 09 | `09-gold-laurel-embroidery.webp` | Bordado dorado de laurel | Referencia de técnica de bordado; no equivale al laurel final aprobado. |
+## 8.3. Libertad de diseño
 
-No cambies los nombres sin revisar antes todos los imports. Utiliza el helper `assetUrl()` existente si es el mecanismo establecido por el proyecto para resolver los recursos.
+Claude decide si Material Lab debe ser una página, una sección editorial, un archivo visual, una comparativa interactiva, un conjunto de fichas o una combinación distinta. No existe una composición obligatoria de escritorio o móvil, ni una obligación de utilizar carruseles, swatches o un panel de dos columnas.
 
-## 8.3. Diseño de escritorio
+Puede emplear fotografía macro, comparativas, vídeo, zoom, filtros, diagramas, fichas expandibles, visualizaciones, animaciones o recursos nuevos si ayudan a explicar los materiales. Selecciona las tecnologías apropiadas; Embla, Motion, GSAP, Radix o cualquier otra biblioteca existente no son requisitos.
 
-- Mantén la fotografía/textura principal con un tamaño dominante.
-- Utiliza una composición de dos zonas: visual principal y panel de selección/datos.
-- Evita las nueve miniaturas comprimidas en tres columnas estrechas con textos diminutos.
-- Presenta las muestras en una banda vertical amplia, en una rejilla de dos columnas bien espaciada o en una banda horizontal inferior; escoge la opción que mejor encaje con la estructura ya implementada.
-- El nombre del material debe ser legible a primera vista.
-- Las etiquetas técnicas secundarias no pueden bajar a tamaños microscópicos.
-- La imagen debe mostrar textura real de la referencia, no una ilustración CSS que simule fibras.
+## 8.4. Veracidad de los materiales
 
-## 8.4. Diseño móvil
+- Una fotografía de tejido no demuestra su composición, gramaje, proveedor, desempeño ni aprobación.
+- Distinguir referencia visual, declaración del proveedor, muestra física recibida, muestra probada y muestra aprobada.
+- Los rangos de gramaje y las mezclas no confirmadas son objetivos de desarrollo o estimaciones, no especificaciones finales.
+- No describir la referencia de Chenille con la S como letra I de la promoción.
+- No confundir piqué, Single Jersey, French Terry, Melton, Tackle Twill, Chenille o PU.
+- No afirmar aprobación de producción sin evidencia.
 
-- La imagen principal debe conservar un ancho generoso.
-- Los swatches se convierten en carrusel horizontal con `scroll-snap`/Embla.
-- El usuario debe poder cambiar material con toque y teclado.
-- Evita que el panel de datos empuje la imagen varios pantallazos hacia abajo.
-- El estado y la prenda asociada permanecen visibles en la tarjeta activa.
+## 8.5. Calidad de imagen
 
-## 8.5. Interacción
-
-Al seleccionar un swatch:
-
-1. actualiza el estado seleccionado;
-2. cambia la imagen principal con una transición de opacidad/clip suave;
-3. actualiza el nombre, composición, gramaje objetivo, prenda asociada y estado;
-4. anuncia el cambio de manera accesible para lectores de pantalla;
-5. no reinicia el scroll global ni salta al inicio de la sección.
-
-Duración sugerida de transición: aproximadamente 450–650 ms. Ajusta tras revisar la sensación real; no ralentices una interacción que debe sentirse inmediata.
-
-## 8.6. Tratamiento de fotografías dudosas
-
-- Retira la imagen antigua de «piqué» que el propio texto alternativo identifica como Single Jersey. No la presentes como piqué auténtico.
-- Mantén la imagen nueva `01-pique-forest-green.avif` solo como referencia visual, sin afirmar que la estructura está confirmada.
-- No uses la fotografía externa de laurel dorado cuyo origen fue cuestionado en la auditoría.
-- La referencia local `09-gold-laurel-embroidery.webp` puede permanecer como referencia visual aportada, pero no como fotografía de una muestra oficial de Selmond.
-- No incrustes imágenes remotas desde tiendas de tejidos, fabricantes o talleres externos. Enlazar una fuente informativa es distinto de hotlinkear su fotografía.
-
----
+Utiliza imágenes con resolución suficiente para el tamaño en que se muestran, evita estirarlas o deformarlas y elige el encuadre según su contenido. Si no existe la imagen exacta, selecciona otra referencia visual de calidad y coherente con el material o la idea que se está explicando. No conviertas la falta de una imagen concreta en un hueco vacío ni en una excusa para crear ilustraciones vectoriales.
 
 # 9. «PERSONALIZAR TU VARSITY» — FUNCIÓN RETIRADA
 
@@ -1059,140 +1029,24 @@ Busca:
 
 ---
 
-# 15. ANIMACIÓN Y MOVIMIENTO
+# 15. DIRECCIÓN DE ANIMACIÓN Y MOVIMIENTO
 
-## 15.1. Principio
+La web debe sentirse viva, fluida y profesional. Las animaciones deben mejorar la narración, dirigir la atención, explicar cambios de estado y dar calidad a las interacciones; no deben parecer una demostración de plugins ni ralentizar la experiencia.
 
-Las animaciones deben conducir la mirada y comunicar una transición de estado. La página debe sentirse viva, fluida y editorial, pero no debe parecer una demostración de plugins.
+Claude tiene libertad para definir el lenguaje de movimiento, las curvas, tiempos, secuencias, transiciones, gestos, desplazamientos, efectos de scroll y tecnologías. Puede utilizar Motion, GSAP, CSS, librerías distintas o una combinación propia; no existe una secuencia obligatoria para Hero, productos, galería, Material Lab o Parches.
 
-Usa:
+Puede diseñar una identidad de movimiento coherente para todo el sitio, experimentar con nuevos patrones y sustituir las animaciones actuales. Evita efectos decorativos repetitivos, movimientos que tapen información, saltos de layout o transiciones que bloqueen controles.
 
-- **GSAP + ScrollTrigger** para secuencias grandes ligadas al scroll y escenas narrativas.
-- **Motion** para microinteracciones, cambios de estado, paneles y transiciones de componentes.
-- **CSS** para hover, focus, estados sencillos y transiciones pequeñas.
+Criterios de calidad:
 
-No animes la misma propiedad de un mismo elemento desde dos librerías.
+- Respetar `prefers-reduced-motion` y mantener el contenido y las funciones disponibles sin animación.
+- Evitar que dos motores controlen simultáneamente la misma propiedad del mismo elemento.
+- Limpiar suscripciones, listeners, timelines y efectos al desmontar componentes.
+- Mantener respuestas rápidas a clics, teclado y gestos.
+- Verificar fluidez y rendimiento en móvil y escritorio.
+- Elegir las dependencias de animación por sus ventajas reales, no por obligación de reutilizar las instaladas.
 
-## 15.2. Secuencia del Hero
-
-Orden sugerido:
-
-1. composición de fondo aparece;
-2. año 2027 entra con una máscara/revelación controlada;
-3. letras IPTCH se revelan de forma escalonada;
-4. render de la prenda entra desde una máscara lateral o recorte editorial;
-5. titular y llamada principal se estabilizan;
-6. al comenzar el scroll, la imagen acompaña unos pocos puntos de parallax.
-
-No muevas el texto y la imagen en direcciones que hagan perder legibilidad.
-
-## 15.3. Transición entre productos
-
-- Cambio de prenda con crossfade o clip-path medido.
-- El nombre, descripción y etiquetas cambian al mismo tiempo que la imagen.
-- No mantengas información del producto anterior durante el nuevo estado.
-- Evita rotación de 360 grados de una foto para aparentar una vista 3D.
-
-## 15.4. Material Lab
-
-- Crossfade claro al seleccionar una textura.
-- Zoom suave solo cuando el usuario solicita ampliar.
-- Parallax discreto en escritorio, desactivado en móvil si interfiere con el scroll.
-- No animar la textura como si fuera un tejido real en movimiento.
-
-## 15.5. Parches
-
-- Transición de borde/fondo al seleccionar.
-- Pequeño cambio de escala o elevación en la tarjeta activa.
-- La previsualización técnica actualiza la zona de parche con un fade breve.
-- No animar cada tarjeta continuamente.
-
-## 15.6. Proceso
-
-Mantén las etapas actuales, pero mejora la progresión para que se entienda el recorrido desde idea y arte hasta muestra y producción. La línea de progreso debe estar sincronizada con las etapas visibles. No inventes fechas.
-
-## 15.7. Limpieza GSAP
-
-En React, cada animación debe revertirse o limpiarse al desmontar el componente. Usa `gsap.context()` o la estrategia ya establecida en el proyecto.
-
-Ejemplo orientativo:
-
-```tsx
-import { useLayoutEffect, useRef } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
-
-export function EditorialSection() {
-  const rootRef = useRef<HTMLElement | null>(null);
-
-  useLayoutEffect(() => {
-    const root = rootRef.current;
-    if (!root) return;
-
-    const reduceMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches;
-
-    if (reduceMotion) return;
-
-    const context = gsap.context(() => {
-      gsap.fromTo(
-        '[data-reveal]',
-        { y: 32, autoAlpha: 0 },
-        {
-          y: 0,
-          autoAlpha: 1,
-          duration: 0.8,
-          stagger: 0.12,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: root,
-            start: 'top 78%',
-            once: true,
-          },
-        },
-      );
-    }, root);
-
-    return () => context.revert();
-  }, []);
-
-  return (
-    <section ref={rootRef}>
-      {/* Contenido real de la sección */}
-    </section>
-  );
-}
-```
-
-Ajusta el ejemplo al componente y al sistema de animación existentes. No copies selectores que no existan.
-
-## 15.8. Motion con movimiento reducido
-
-```tsx
-import { motion, useReducedMotion } from 'motion/react';
-
-export function RevealCard({ children }: { children: React.ReactNode }) {
-  const shouldReduceMotion = useReducedMotion();
-
-  return (
-    <motion.div
-      initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: shouldReduceMotion ? 0 : 0.55, ease: 'easeOut' }}
-    >
-      {children}
-    </motion.div>
-  );
-}
-```
-
-Si el usuario prefiere movimiento reducido, la información debe seguir siendo visible y el sitio debe funcionar sin depender de animaciones.
-
----
+Las secuencias GSAP, los ejemplos de Motion y los efectos descritos en versiones anteriores de este documento son referencias históricas, no recetas obligatorias.
 
 # 16. ESTADO DE INTERFAZ Y DATOS
 
@@ -1233,7 +1087,7 @@ Cada duración publicada debe tener etiqueta y fuente. Los tiempos publicados pa
 
 ## 18.2. Proceso visual
 
-Conserva el componente de proceso actual y utiliza una narrativa de etapas con imagen, titular breve y una explicación de una línea. Los detalles adicionales pueden desplegarse.
+El proceso puede explicarse mediante cronología, narrativa editorial, comparativas, mapas, fotografías, vídeos u otra presentación que Claude considere más clara. No es obligatorio conservar el componente, la cantidad de etapas ni el formato actual.
 
 No conviertas un calendario estimado en una fecha de promesa pública.
 
@@ -1243,7 +1097,7 @@ No conviertas un calendario estimado en una fecha de promesa pública.
 
 ## 19.1. Voz institucional
 
-Todo el contenido debe estar en español claro de Panamá, con acentos, ñ, signos de apertura y términos textiles coherentes.
+El español claro de Panamá es el idioma principal recomendado para comunicar el proyecto. Claude puede emplear términos en inglés de forma editorial cuando aporten identidad o sean habituales en moda, diseño y tecnología; la información funcional debe seguir siendo comprensible.
 
 No uses lenguaje interno como:
 
@@ -1345,53 +1199,27 @@ No ocultes controles esenciales hasta que se active un hover; en pantallas táct
 
 # 22. PRUEBAS AUTOMATIZADAS
 
-Usa las herramientas ya instaladas. Amplía los tests actuales.
+Utiliza herramientas de prueba apropiadas para la arquitectura que Claude elija. Las instaladas son un punto de partida, no una obligación.
 
-## 22.1. Tests de datos
+## 22.1. Enfoque de pruebas
 
-Comprobar que:
+Las pruebas deben corresponder a la arquitectura y a los recorridos reales que Claude decida construir. Puedes conservar, ampliar, sustituir o retirar el sistema de tests y herramientas actuales si la evolución técnica lo requiere.
 
-- existen exactamente tres productos principales;
-- los nombres son Varsity, Hoodie y Polo;
-- el Polo no contiene la descripción «piqué de algodón» para la versión sublimada;
-- el Polo define poliéster 100 % como objetivo de sublimación y mantiene el estado de muestra;
-- los materiales tienen estados válidos;
-- las nueve referencias de Material Lab existen y tienen los recursos correctos;
-- no se asigna la imagen de chenille con letra S como arte final de la I;
-- la galería calcula sus contadores desde los datos;
-- los nueve bachilleratos usan nombres provisionales y no especialidades inventadas;
-- existen diez conceptos personales distintos.
+Las pruebas deben proteger, como mínimo:
 
-## 22.2. Tests de componentes
+- el contenido y los datos centrales de la colección propia;
+- la separación entre concepto, referencia, muestra física y aprobación;
+- Comunidad como galería independiente, con grado fijo 12° y grupo en texto libre;
+- Parches como sección independiente;
+- ausencia de enlaces, rutas y controles residuales de «Personalizar tu Varsity»;
+- navegación, enlaces directos, estados y formularios;
+- imágenes sin rotura, proporciones correctas y carga adecuada;
+- uso con teclado, foco, contraste y movimiento reducido;
+- respuesta en móvil, tablet y escritorio.
 
-Comprobar que:
+No mantengas pruebas que exijan funciones retiradas ni selectores de una interfaz antigua. Actualiza la suite para que represente el producto que realmente existe. Utiliza herramientas unitarias, de componente y end-to-end adecuadas a la nueva solución.
 
-- seleccionar un material actualiza imagen, nombre y datos;
-- cambiar de prenda actualiza la ficha completa;
-- cambiar frontal/espalda/detalle de manga en Varsity conserva las selecciones y actualiza la vista con transición breve;
-- las bases fotográficas limpias solo aceptan capas 2D cuando FRONT, BACK y SLEEVE DETAILS existen y corresponden al mismo modelo;
-- las fotografías conceptuales actuales con adornos incorporados nunca reciben parches superpuestos;
-- seleccionar un parche actualiza la zona asignada;
-- reset devuelve al estado inicial;
-- los badges incluyen texto accesible;
-- el aviso de visualización IA aparece junto a los renders.
 
-## 22.3. Tests e2e
-
-Usa Playwright para verificar:
-
-1. carga de `/I.P.T.CH/`;
-2. navegación hasta Material Lab;
-3. selección de los nueve materiales;
-4. apertura de la ficha de cada producto;
-5. cambio de vista frontal/trasera;
-6. selección de parche personal y académico;
-7. navegación a `/I.P.T.CH/galerias.html`;
-8. ausencia de imágenes rotas;
-9. layout en móvil y escritorio;
-10. movimiento reducido;
-11. reload sin errores de consola;
-12. compilación y preview local compatibles con Pages.
 
 ## 22.4. Comandos de verificación
 
@@ -1406,7 +1234,7 @@ npm test
 npm run test:e2e
 ```
 
-No cambies estos comandos sin verificar `package.json`.
+Los comandos anteriores son ejemplos de una versión previa. Inspecciona los scripts y herramientas reales después de cada cambio de arquitectura; puedes reemplazarlos si corresponde.
 
 ---
 
@@ -1624,26 +1452,26 @@ Las rutas pueden ajustarse a la estructura actual del proyecto, pero deben conse
 
 ## 30.3. Navegación global
 
-Crear o adaptar un `SiteHeader` compartido con enlaces a Inicio, Colección, Materiales, Galería, Parches y Proceso. Los enlaces secundarios como Identidad pueden ir dentro de un menú desplegable o del footer si el encabezado se satura.
+Diseña la navegación que mejor ayude a descubrir el proyecto. Puede utilizar encabezado, menú, navegación secundaria, footer, navegación contextual u otros patrones. Mantén consistencia entre móvil y escritorio sin imponer una lista fija de enlaces.
 
 Requisitos:
 
 - El logo/nombre IPTCH debe volver a `/`.
 - El elemento activo debe distinguirse visualmente y también mediante `aria-current="page"`.
-- El menú móvil debe abrir/cerrar correctamente, cerrar al navegar y permitir uso por teclado.
+- La navegación móvil debe ofrecer interacciones accesibles y funcionar de forma fiable con tacto y teclado.
 - El encabezado no debe ocupar demasiado alto en desktop ni móvil.
 - Añadir breadcrumbs en páginas de detalle: Inicio → Colección → Varsity, por ejemplo.
 - Cada página debe tener un título H1 único y descriptivo.
 - Los CTA deben llevar a la ruta exacta, no a anclas ambiguas dentro de una página gigante.
 - El footer compartido debe incluir navegación secundaria, créditos y enlaces relevantes.
 
-No añadir una barra de navegación con demasiadas opciones. En móvil, usar menú compacto o navegación desplegable; no comprimir todos los enlaces en una sola fila.
+Evita que la navegación resulte confusa o incómoda. Claude decide la solución para cada tamaño de pantalla.
 
 ## 30.4. Implementación de rutas en React
 
-Primero inspeccionar `package.json`, el punto de entrada, la estructura `src/`, el router existente y los aliases de TypeScript. Mantén la solución actual si es adecuada; si una librería o arquitectura de routing diferente ofrece una ventaja sustancial, puedes adoptarla tras evaluar compatibilidad, impacto y rutas del despliegue.
+La implementación de rutas y navegación es una decisión abierta. Claude puede conservar, sustituir o migrar el sistema de routing y la arquitectura completa.
 
-Si no hay router, usar React Router (preferiblemente la versión compatible con React 19 que el proyecto pueda instalar sin conflictos). Ejemplo orientativo con `react-router-dom`; adaptar imports y APIs a la versión realmente instalada:
+El siguiente fragmento es un ejemplo histórico de una posible solución React Router; no es una elección tecnológica obligatoria. Claude puede ignorarlo y seleccionar el framework, router o sistema de navegación que mejor resuelva el producto.
 
 ```tsx
 import { Suspense, lazy } from 'react';
