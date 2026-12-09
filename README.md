@@ -29,7 +29,29 @@ Puedes proponer, por ejemplo, una historia o presentación del proyecto, explica
 
 Puedes añadir campos de información que actualmente no existan —como empresa, fabricante, materiales, composición, gramaje, acabados, cantidades mínimas, costes por componente, coste estimado por prenda, logística, plazos, mantenimiento o estado de aprobación— cuando aporten valor. **No dejes esos apartados vacíos por falta de una cifra definitiva:** puedes completarlos con contenido de trabajo, hipótesis razonables o estimaciones ilustrativas, siempre marcadas de forma visible como «Provisional», «Estimación», «Ejemplo» o «Por confirmar». Indica la base y las limitaciones de cada estimación. Nunca presentes una estimación propia como cotización, precio confirmado, compromiso de un proveedor o decisión aprobada.
 
-La versión actual de la web es una base de trabajo que contiene información, recursos y funcionalidades aprovechables. **No es el modelo visual ni estructural definitivo.** Puedes rediseñar la experiencia completa, cambiar la jerarquía, navegación, composición, distribución, componentes, estilos y arquitectura cuando una solución mejor lo justifique. Conserva los datos comprobados y las capacidades útiles, no necesariamente su presentación actual. El objetivo es que tu trabajo también descubra posibilidades nuevas y dé al usuario ideas que todavía no había considerado.
+La versión actual de la web es solamente una base de trabajo. **No es el modelo visual, estructural, técnico ni funcional definitivo.** No estás obligado a mantener su código, componentes, páginas, rutas, stores, formularios, estilos, animaciones, dependencias, framework ni arquitectura. Puedes reescribirlos, sustituirlos, reorganizarlos, reducirlos, ampliarlos o eliminarlos cuando una solución superior sirva mejor al proyecto. No te limites a corregir errores heredados o a aplicar pequeños retoques: imagina y construye una experiencia mejor, con nuevas secciones y recursos cuando tengan sentido.
+
+### Libertad total sobre el código y la implementación
+
+Tienes autonomía profesional para modificar cualquier parte del código fuente y de la estructura del proyecto: crear, editar, reemplazar, refactorizar, migrar o retirar páginas, componentes, módulos, estilos, modelos de datos, estado, rutas, herramientas, pruebas, configuración, dependencias y tecnologías. Puedes cambiar la arquitectura completa o empezar una implementación nueva dentro del repositorio cuando sea la mejor decisión. No necesitas conservar una solución simplemente porque ya esté hecha ni pedir permiso para decisiones técnicas o creativas ordinarias.
+
+Elige las librerías, frameworks, herramientas de animación y dependencias que mejor resuelvan el producto. Evalúa mantenimiento, licencia, seguridad, accesibilidad y rendimiento; consulta antes de generar gastos, contratar servicios externos o crear infraestructura de pago. Verifica la solución final y protege el trabajo en Git.
+
+### El concepto que sí debes proteger
+
+La libertad de implementación no significa cambiar el propósito del proyecto. La web debe seguir siendo la presentación editorial, visual e interactiva del proyecto de colección que desarrolla el usuario para el **IPTCH · Promoción 2027**. Su colección propia es el centro. La Comunidad es un espacio separado para descubrir propuestas de compañeros. Parches sigue siendo una sección independiente para explorar la identidad y las propuestas académicas/personales. No conviertas el proyecto en una tienda genérica, un ecommerce, un portafolio ajeno o una web institucional sin relación con la colección.
+
+Puedes reinterpretar radicalmente cómo se cuenta y presenta ese concepto, pero no atribuyas decisiones, aprobaciones, costes, acuerdos, muestras o datos oficiales que no estén confirmados.
+
+### Decisión de producto: retirar «Personalizar tu Varsity»
+
+La experiencia o sección **«Personalizar tu Varsity» queda retirada del producto**. No la continúes, reconstruyas ni conviertas en una nueva versión del configurador. Al evolucionar la web, retira sus accesos visibles, CTA, enlaces de navegación, página/ruta, controles y código que quede exclusivamente ligado a esa experiencia. Revisa también si «Mi Kit» contiene partes que dependan de ella y conserva o rediseña únicamente lo que siga aportando valor independiente.
+
+**No elimines Parches.** Parches debe continuar como una sección propia para descubrir y explorar propuestas, símbolos y categorías académicas/personales. Desvincúlala del configurador retirado; no debe ofrecer acciones «Personalizar Varsity» ni depender de una previsualización de chaqueta.
+
+### No convertir tareas antiguas de vectores en objetivos
+
+No dediques el trabajo a crear, reconstruir, vectorizar, reparar o redibujar escudos, la letra gótica, insignias, parches ni colecciones de ilustraciones SVG. Esos encargos pertenecen a iteraciones anteriores y no son el objetivo de la evolución actual. No los conviertas en tareas prioritarias ni los presentes como condición para rediseñar Parches. Puedes aprovechar, sustituir o retirar los recursos gráficos existentes según el nuevo diseño, sin emprender un proyecto de creación vectorial.
 
 ## 2. AUTONOMÍA Y LIBERTAD CREATIVA
 
@@ -46,7 +68,7 @@ Al comenzar una tarea, revisa las versiones actuales de estos archivos en la ram
 5. [Índice documental](docs/README.md) — mapa y enlaces entre todos los archivos.
 6. [Incoherencias resueltas](docs/gestion/INCOHERENCIAS-RESUELTAS.md) — auditorías anteriores.
 7. [Informe de rendimiento](docs/tecnico/INFORME-IMAGENES-RENDIMIENTO.md) — mediciones de builds y recursos.
-8. [Distribución de insignias Varsity](docs/varsity-placement.md) — referencia técnica complementaria.
+8. El documento [Distribución de insignias Varsity](docs/varsity-placement.md) se conserva únicamente como registro histórico de una función retirada; no es una instrucción de implementación.
 9. [Procedencia de Material Lab](assets/material-lab/PROVENANCE.md) — origen y alcance de referencias textiles.
 
 Después inspecciona el código y los archivos directamente relacionados con la tarea. Revisa también el estado de Git y los cambios recientes. **No supongas que un documento antiguo describe el estado actual del código.**
@@ -127,7 +149,7 @@ Mantén estos principios:
 - Sensación collegiate/heritage con una lectura actual, no un uniforme escolar genérico ni una plantilla corporativa.
 - Verde profundo, oro antiguo y marfil bien equilibrados; el dorado debe ser un acento, no cubrirlo todo.
 - Espacios negativos, separadores finos y detalles técnicos discretos.
-- Coherencia visual entre inicio, colección, fichas de producto, materiales, parches, galería y configurador.
+- Coherencia visual entre inicio, colección, fichas de producto, materiales, parches, galería, proceso y Comunidad.
 
 Evita el aspecto genérico de una web generada por IA: tarjetas repetitivas, degradados gratuitos, brillos excesivos, sombras pesadas, adornos sin función, iconos genéricos como sustituto de ilustraciones y fotografías artificiales que no parezcan producto real.
 
@@ -173,26 +195,21 @@ La web debe ser agradable y funcional en ambos entornos. No diseñes únicamente
 
 **Criterio de decisión:** cuando tengas que elegir entre un efecto creativo llamativo y una solución más sencilla, clara, consistente y cómoda de usar, elige la que resuelva mejor la necesidad del usuario. La creatividad debe mejorar el proyecto, no complicarlo.
 
-## 6. RESPONSABILIDAD TÉCNICA Y PRESERVACIÓN
+## 6. AUTONOMÍA TÉCNICA, CÓDIGO Y CALIDAD
 
-El proyecto actual utiliza React 19, TypeScript, Vite 6, Tailwind CSS 4, Motion for React, GSAP + ScrollTrigger, Zustand, Embla Carousel, Radix UI, Lucide React, Vitest, Testing Library y Playwright.
+El stack actual —React 19, TypeScript, Vite, Tailwind, Motion, GSAP, Zustand, Embla, Radix, Lucide, Vitest y Playwright— es un inventario de la implementación existente, no una obligación tecnológica.
 
-Antes de elegir herramientas, consulta `package.json` y evalúa el stack actual, pero considéralo una base y no una lista cerrada. Tienes autonomía para investigar e instalar librerías, paquetes, frameworks auxiliares y herramientas nuevas cuando aporten una mejora clara. También puedes sustituir dependencias existentes si encuentras una alternativa superior. Evalúa compatibilidad, mantenimiento, licencia, seguridad, rendimiento y tamaño del bundle; actualiza el lockfile y verifica el build y las pruebas. No agregues dependencias por moda ni sin una necesidad concreta.
+Puedes modificar libremente el código y la infraestructura del repositorio: reescribir componentes, cambiar el sistema de estilos, retirar stores, reemplazar dependencias, introducir nuevas librerías, cambiar el framework, reorganizar rutas, migrar la arquitectura, crear nuevas páginas o eliminar módulos que ya no correspondan al producto. Puedes conservar la base técnica si sigue siendo la mejor opción, pero no es un requisito. El usuario autoriza decisiones técnicas amplias y rediseños completos.
 
-Respeta obligatoriamente:
+No mantengas funcionalidades, pantallas o recursos solo por el coste de haberlos creado. Evalúa su propósito dentro del concepto actual. Puedes retirar las piezas obsoletas de «Personalizar tu Varsity» y todo código que solo sirva a esa experiencia. Parches debe sobrevivir como sección independiente.
 
-- La aplicación React/Vite y la compatibilidad del despliegue actual con GitHub Pages, salvo que exista una razón técnica sólida para evolucionar esa arquitectura.
-- Las rutas, enlaces y comportamientos útiles que ya funcionen; puedes reorganizarlos, fusionarlos, dividirlos o sustituirlos como parte de un rediseño coherente, comprobando después los enlaces directos y la navegación.
-- Los componentes, stores, modelos de datos y estilos actuales son recursos reutilizables, no estructuras intocables. Puedes refactorizarlos o reemplazarlos cuando una solución mejor sea justificable.
-- Los tokens, tipografías, composición y sistema visual actuales son una base, no una obligación de conservar el aspecto existente.
-- Los recursos y sus rutas. No muevas, renombres ni reemplaces imágenes sin comprobar todos sus usos.
-- La accesibilidad, el comportamiento responsive y el rendimiento.
+Selecciona e instala herramientas por su aporte real. Considera compatibilidad, mantenimiento, licencia, seguridad, accesibilidad, rendimiento, bundle y facilidad de evolución. La implementación puede cambiar radicalmente; los hechos del proyecto y su propósito deben permanecer reconocibles.
 
-Puedes reorganizar la arquitectura o sustituir componentes si existe una razón técnica o de producto clara y el resultado conserva o mejora las capacidades útiles. Cualquier cambio arquitectónico amplio debe sustentarse con inspección y pruebas.
+Los únicos límites que no deben sacrificarse son la coherencia con IPTCH · Promoción 2027, la honestidad de los datos, la privacidad, la seguridad, la accesibilidad, la experiencia móvil/escritorio y la protección del repositorio. No inventes fabricación, aprobación, cotizaciones, certificaciones ni identidad institucional oficial. No introduzcas gastos, servicios de pago ni infraestructura externa con coste sin consultarlo.
 
-Las fotografías, renders, mockups y diseños de prendas deben describirse con honestidad: una referencia conceptual no demuestra que una prenda esté fabricada, que una muestra esté aprobada ni que un fabricante haya confirmado una especificación. Mantén visibles las diferencias entre concepto, referencia, muestra, aprobación y producción.
+No conviertas el sitio en ecommerce ni en sistema de pedidos. La información de materiales, empresas, costes y planificación puede desarrollarse libremente, siempre diferenciando los datos confirmados de las hipótesis y estimaciones.
 
-Para animaciones, evita movimientos que distraigan o bloqueen la lectura. Respeta `prefers-reduced-motion`, evita animar la misma propiedad de un elemento simultáneamente con GSAP y Motion, y comprueba que las transiciones no provoquen saltos de layout.
+Las animaciones deben aportar significado, ritmo o respuesta. Respeta `prefers-reduced-motion`, utiliza las herramientas que elijas con criterio y verifica que el movimiento no perjudique lectura, controles, rendimiento ni estabilidad visual.
 
 ## 7. HERRAMIENTAS, CONECTORES E INTEGRACIONES
 
