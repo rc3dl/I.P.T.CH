@@ -18,15 +18,17 @@ Este índice organiza instrucciones que Claude Web debe abrir manualmente desde 
 ## Procedimientos
 
 - [Auditoría inicial](procedimientos/AUDITORIA-INICIAL.md): inspección del repositorio y capacidades reales.
-- [Cierre de trabajo](procedimientos/CIERRE-SESION.md): revisión de cambios, pruebas, commit, PR y continuidad.
+- [Cierre de trabajo](procedimientos/CIERRE-SESION.md): revisión de cambios, pruebas, commit y continuidad.
 
 Son procedimientos manuales en Markdown, no comandos slash ni Skills instaladas.
 
 ## Registros de gestión
 
 - [Estado](../gestion/ESTADO-TRABAJO.md).
-- [Inventario de Skills](../gestion/INVENTARIO-SKILLS.md).
-- [Protocolo de sesiones](../gestion/PROTOCOLO-SESIONES-CLAUDE.md).
+- [Inventario de Skills](../gestion/INVENTARIO-SKILLS.md): catálogo y matriz rápida.
+- [Matriz de selección de Skills](../gestion/MATRIZ-SELECCION-SKILLS.md): selección por especialidad y combinación.
+- [Protocolo de uso de Skills](../gestion/PROTOCOLO-USO-SKILLS.md): procedimiento obligatorio antes, durante y después de una tarea.
+- [Protocolo de sesiones](../gestion/PROTOCOLO-SESIONES-CLAUDE.md): ciclo general de trabajo.
 - [Pendientes](../gestion/PENDIENTES.md).
 - [Inventario de imágenes existentes](../gestion/ESTADO-TRABAJO.md#inventario-de-imagenes-existentes).
 - [Imágenes pendientes](../gestion/IMAGENES-PENDIENTES.md).
