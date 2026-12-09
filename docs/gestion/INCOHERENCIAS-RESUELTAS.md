@@ -1,6 +1,6 @@
 # Incoherencias auditadas y tratamiento en código
 
-> **Auditoría histórica, no directriz visual inmutable.** Las decisiones visuales pueden evolucionar bajo la libertad creativa del [README raíz](../../README.md). Este documento registra inconsistencias y tratamientos de una versión concreta; comprueba el código actual y la [especificación maestra](../especificaciones/ESPECIFICACION_TECNICA_MAESTRA_IPTCH_PROMOCION_2027%20%281%29.md) antes de asumir que un estado sigue igual. Consulta el [índice](../README.md) y los [pendientes activos](PENDIENTES.md).
+> **REGISTRO HISTÓRICO, NO LISTA DE TRABAJO ACTIVA.** Este archivo documenta decisiones de iteraciones anteriores. No convierte sus soluciones, vectores, componentes o pantallas en elementos que deban conservarse o terminarse. La autoridad actual es el [README raíz](../../README.md) y la [especificación vigente](../especificaciones/ESPECIFICACION_TECNICA_MAESTRA_IPTCH_PROMOCION_2027%20%281%29.md). El usuario autorizó rediseñar y modificar libremente el código; «Personalizar tu Varsity» está retirado y Parches permanece independiente.
 
 | N.º | Evidencia / problema | Decisión aplicada | Archivos | Estado |
 |---:|---|---|---|---|
@@ -8,8 +8,8 @@
 | 2 | Referencia visual anterior identificada erróneamente como Single Jersey/piqué | La referencia 01 queda como visual; el texto no confirma fibra ni construcción desde la foto | `src/data/materials.ts`, `src/components/layout/MaterialLab.tsx` | Corregido en contenido; muestra pendiente |
 | 3 | Mangas Varsity descritas como sarga y en otros lugares como PU/cuero | PU mate tipo gamuza crema, 0.8 mm de referencia; twill se marca como referencia alternativa, no manga aprobada | `src/data/products.ts`, `src/data/materials.ts` | Corregido en contenido; muestra pendiente |
 | 4 | Técnicas y gramajes de Hoodie podían confundirse | French Terry loopback, comparación 260/280/300 GSM, objetivo 280–300; Single Jersey solo forro | `src/data/products.ts`, `src/features/tools/ToolsSection.tsx` | Corregido en datos principales |
-| 5 | Riesgo de insignias institucionales inventadas | El configurador usa una distribución esquemática con aviso conceptual; se conserva la insignia original de referencia | `src/features/personalization/VarsityConfigurator.tsx`, `src/features/identity/IdentityOverview.tsx` | Parcial; vector institucional final pendiente |
-| 6 | Letra gótica podía leerse como E | La vista técnica representa explícitamente una I; arte vectorial final sigue pendiente | `src/features/personalization/VarsityConfigurator.tsx` | Parcial; arte final pendiente |
+| 5 | Riesgo histórico de atribuir oficialidad a una insignia | Se documentó la diferencia entre referencia, concepto y recurso oficial verificado | Archivos de identidad de una iteración anterior | Registro histórico; no encarga crear un vector nuevo |
+| 6 | Legibilidad histórica de la letra gótica | Se registró una observación sobre una representación provisional | Vista técnica heredada | Registro histórico; no es un encargo vigente de redibujo vectorial |
 | 7 | Textos genéricos/placeholder en tarjetas | Se sustituyen los marcadores personales por diez motivos distintos y nombres de bachilleratos en tarjetas académicas | `src/data/patches.ts`, `src/features/personalization/PatchGalleries.tsx` | Corregido en catálogo |
 | 8 | Parches adicionales o ubicaciones contradictorias | Se centralizan tres slots provisionales; Polo mantiene una insignia institucional sin parches personal/académico | `src/data/garment-placement.ts`, `src/data/products.ts` | Corregido como decisión provisional |
 | 9 | Total/categorías de galería manuales e inconsistentes | Los contadores se derivan de tarjetas y slots presentes en el DOM | `galerias.html` | Implementado; Playwright pendiente |
@@ -18,13 +18,14 @@
 | 12 | Jerarquía de nombre/lema y estados de identidad | Se separan identidad institucional, generación, académica y personal; los nombres académicos siguen sujetos a validación | `src/features/identity/IdentityOverview.tsx`, `PENDIENTES.md` | Parcial; lema oficial por confirmar |
 | 13 | Nombres alternativos de Polo/Suéter | La colección mantiene el nombre público Polo IPTCH; no se mezcla con una ficha de suéter | `src/data/products.ts` | Corregido en datos de producto |
 | 14 | Tono digital confundido con color físico aprobado | Se etiqueta la paleta como dirección digital y se deja lab dip como validación pendiente | `src/features/tools/ToolsSection.tsx`, `PENDIENTES.md` | Corregido en estado |
-| 15 | Configurador superponía capas sobre foto de referencia | La foto se muestra sin capas; la distribución se dibuja en SVG 2D separado | `src/features/personalization/VarsityConfigurator.tsx` | Implementado; revisión visual pendiente |
+| 15 | Antiguo configurador mezclaba capas y fotografía | Se separaron los tipos de visualización en esa versión | `src/features/personalization/VarsityConfigurator.tsx` | Función retirada del producto; no continuar ni reconstruir |
 
 ## Limitaciones que permanecen
 
 - La oferta académica 2026/2027 debe confirmarse directamente con el IPTCH.
-- El arte final de la letra I, la insignia y los parches requiere aprobación.
-- La vista técnica es una distribución esquemática, no un patrón de confección.
+- Las referencias gráficas de etapas anteriores no deben confundirse con insignias oficiales aprobadas.
+- Los vectores, la letra gótica y la vista técnica del configurador son contexto histórico; no hay una tarea activa para redibujarlos o repararlos.
+- La función «Personalizar tu Varsity» está retirada.
 - No se afirma que existan muestras físicas, pruebas de laboratorio ni certificaciones aprobadas.
 
 - Los cuatro peritos históricos (Fontanería, Soldadura, Ebanistería y Chapistería) se conservan como registros separados, ocultos y marcados como históricos; no se mezclan con los bachilleratos.
