@@ -1,6 +1,6 @@
 # Registro de cambios · IPTCH Promoción 2027
 
-> **Registro histórico:** cada entrada describe lo ocurrido en su momento y no necesariamente el estado actual. La directriz vigente para Claude está en [CLAUDE.md](../../CLAUDE.md). Consulta el [índice documental](../README.md), los [pendientes](PENDIENTES.md) y la [especificación maestra](../especificaciones/ESPECIFICACION_TECNICA_MAESTRA_IPTCH_PROMOCION_2027%20%281%29.md).
+> **Registro histórico:** cada entrada describe lo ocurrido en su momento y no necesariamente el estado actual. La directriz vigente para Claude Web está en [CLAUDE-WEB.md](../../CLAUDE-WEB.md). Consulta el [índice documental](../README.md), los [pendientes](PENDIENTES.md) y la [especificación maestra](../especificaciones/ESPECIFICACION_TECNICA_MAESTRA_IPTCH_PROMOCION_2027%20%281%29.md).
 >
 > Las entradas sobre el antiguo configurador Varsity, la distribución de insignias, SVG y arquitectura multipágina documentan decisiones pasadas. No son órdenes para restaurar funciones o recursos. «Personalizar tu Varsity» está retirada; Parches permanece independiente.
 
@@ -174,3 +174,26 @@
 - **Verificación:** se formalizan viewport móvil y escritorio, Playwright cuando esté disponible, evidencia visual y separación entre pruebas locales, CI y deployment.
 - **Dirección visual:** se corrigen referencias activas para que la paleta verde/dorado/marfil/crema sea opcional y pueda descartarse.
 - **Alcance:** esta actualización modifica instrucciones, configuración y documentación; no modifica componentes, estilos, assets ni funcionalidades de la web. La auditoría local de skills y herramientas sigue pendiente.
+
+
+## Migración del sistema documental a Claude Web · 9 de diciembre de 2026
+
+- **Punto de entrada:** se crea `CLAUDE-WEB.md` como guía operativa explícita. Debe abrirse manualmente desde GitHub al comenzar cada sesión; no se afirma carga automática.
+- **Reglas portables:** se trasladan las siete áreas de identidad/producto, dirección visual, imágenes provisionales, animación, ingeniería/GitHub, calidad/verificación e idioma a `docs/claude-web/reglas/`.
+- **Procedimientos:** auditoría inicial y cierre se convierten en procedimientos Markdown manuales; ya no se presentan como comandos slash o Skills instaladas.
+- **Capacidades:** se añade una guía para distinguir lectura, escritura, creación de ramas, commits, PR, Actions y Pages con evidencia de cada sesión.
+- **Skills:** se conserva el catálogo como referencias opcionales sujetas a disponibilidad real; Impeccable sigue siendo una opción prioritaria para revisión visual solo si está disponible.
+- **Retirada del flujo activo:** `CLAUDE.md`, `.claude/README.md`, reglas automáticas, settings, hooks, scripts de hooks, Skills locales y definiciones de agentes se retiran del flujo Claude Web. La guía anterior se conserva como documento histórico.
+- **Decisiones:** se preservan colección protagonista, Comunidad independiente, Parches independiente, configurador retirado, ausencia de ecommerce, veracidad de datos e imágenes provisionales sin bloqueo.
+- **Identidad cromática:** verde bosque/dorado/marfil/crema se mantiene como inspiración opcional, reinterpretables o descartables.
+- **Alcance:** migración documental y del flujo de trabajo. No se modifican páginas, componentes, estilos, assets, dependencias ni funcionalidades de la web.
+
+
+## Corrección documental final del PR #10 · Claude Web · 9 de diciembre de 2026
+
+- **Autoridad operativa:** la especificación maestra deja de describir el README raíz como autoridad operativa de Claude. Las secciones 0.1, 27 y 33.3 apuntan a `CLAUDE-WEB.md` y `docs/claude-web/`. También se contextualizó el stack de 1.4 como registro previo que debe contrastarse con la configuración actual.
+- **Inicio y colección:** se establece que Polo, Varsity y Hoodie deben mantener presencia clara y reconocible en Inicio. Un rediseño no puede retirar ninguno sin decisión explícita del usuario.
+- **Imágenes:** antes de afirmar que falta una fotografía o solicitar otra, se debe inspeccionar el inventario y evaluar contenido, utilidad, calidad, procedencia y estado. El inventario de 300 recursos (297 raster y 3 SVG) se integra en `ESTADO-TRABAJO.md`; se mantiene `IMAGENES-PENDIENTES.md` como registro de huecos concretos.
+- **Muestras y limitaciones:** las cinco PNG previas y los tres modelos principales se abrieron visualmente y se clasificaron como renders conceptuales, no como fotos de producto final ni aprobaciones. La galería y miniaturas se inventariaron por ruta/nombre; no se hizo revisión visual individual de los 300 archivos. El ZIP con 18 referencias existe, pero no se pudo descomprimir en esta sesión.
+- **Recuento del PR:** la versión auditada antes de esta corrección tenía 40 archivos cambiados: 12 añadidos, 10 modificados, 17 eliminados y 1 renombrado. El traslado de `CLAUDE.md` se clasificó como renombrado y cuenta una sola vez.
+- **Alcance:** solo documentación que ya formaba parte del PR; no se modifican imágenes, páginas, componentes, estilos, dependencias ni workflows.

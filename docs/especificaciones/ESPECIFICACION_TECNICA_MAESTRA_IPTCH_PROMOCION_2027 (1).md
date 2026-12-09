@@ -1,12 +1,12 @@
-> **CONTEXTO DE PRODUCTO, NO CONTRATO DE IMPLEMENTACIÓN.** Este documento conserva información y decisiones del proyecto. Para trabajar con Claude, la autoridad es [CLAUDE.md](../../CLAUDE.md) y sus [reglas y skills](../../.claude/README.md). Los ejemplos técnicos, layouts, rutas, componentes, librerías, modelos de datos y secuencias de implementación que aparezcan aquí pueden estar desactualizados y no obligan a conservar la arquitectura actual. La web es una base para evolucionar; Claude puede reconstruirla si una solución mejor sirve al propósito.
+> **CONTEXTO DE PRODUCTO, NO CONTRATO DE IMPLEMENTACIÓN.** Este documento conserva información y decisiones del proyecto. La autoridad operativa para Claude Web es [CLAUDE-WEB.md](../../CLAUDE-WEB.md) y sus [reglas portables](../claude-web/README.md). Los ejemplos técnicos, layouts, rutas, componentes, librerías, modelos de datos y secuencias de implementación pueden estar desactualizados; no obligan a conservar la arquitectura actual.
 >
-> **Imágenes:** las fotografías definitivas serán proporcionadas posteriormente por el usuario. Su ausencia no bloquea el diseño, el código, el responsive, las animaciones ni las transiciones. Utiliza recursos provisionales cuando sean necesarios, deja comentarios en español sobre la imagen que deberá sustituirse y registra cada caso en [IMAGENES-PENDIENTES.md](../gestion/IMAGENES-PENDIENTES.md).
+> **Imágenes:** antes de afirmar que faltan fotografías o solicitar otras, revisa el [inventario de imágenes existentes](../gestion/ESTADO-TRABAJO.md#inventario-de-imagenes-existentes), abre visualmente los candidatos y evalúa utilidad, calidad, procedencia y estado. El repositorio ya contiene renders, imágenes aportadas, galería y referencias textiles; su presencia no las convierte automáticamente en fotografías finales ni aprobadas. La falta de una fotografía adecuada no bloquea diseño, código, responsive, animaciones ni transiciones. Utiliza recursos provisionales cuando sea necesario, añade comentarios en español y registra únicamente necesidades concretas en [IMAGENES-PENDIENTES.md](../gestion/IMAGENES-PENDIENTES.md).
 >
-> **Dirección cromática vigente:** verde bosque, dorado/oro antiguo, blanco marfil y crema. La aplicación visual puede evolucionar libremente mientras conserve este ADN reconocible.
+> **Dirección cromática:** verde bosque, dorado/oro antiguo, marfil y crema son preferencias orientativas, no una paleta obligatoria ni identidad inmutable. Se pueden reinterpretar o descartar si otra dirección mejora la experiencia.
 >
 > **Idioma:** toda documentación y comentario nuevo debe estar en español.
 
-> **Directriz vigente para Claude:** la autoridad creativa es el [README raíz](../../README.md). Existe libertad profesional para evolucionar la identidad visual y la experiencia digital de I.P.T.CH · Promoción 2027. Las restricciones visuales anteriores no impiden replantear la dirección de arte o sustituir soluciones débiles. Se mantienen requisitos funcionales, datos de producto, privacidad, seguridad, accesibilidad y veracidad.
+> **Directriz vigente para Claude Web:** la autoridad operativa es [CLAUDE-WEB.md](../../CLAUDE-WEB.md); el README raíz presenta el proyecto. Existe libertad profesional para evolucionar la identidad visual y la experiencia digital de I.P.T.CH · Promoción 2027. Las restricciones visuales anteriores no impiden replantear la dirección de arte o sustituir soluciones débiles. Se mantienen requisitos funcionales, datos de producto, privacidad, seguridad, accesibilidad y veracidad.
 >
 > Referencias: [imagen principal](../referencias/direccion-visual-promocion-2027.webp) · [ZIP de 18 imágenes](../../referencias_imagens.zip) · [índice documental](../README.md).
 
@@ -37,19 +37,19 @@ El objetivo es evolucionar la web hacia una experiencia editorial, visual e inte
 Aplica las siguientes fuentes según el tipo de decisión:
 
 1. **Instrucción más reciente y explícita del usuario.**
-2. **README raíz:** autoridad vigente sobre autonomía de Claude, libertad creativa, dirección de arte, uso de skills, conectores, rama de trabajo y criterios de ejecución.
+2. **CLAUDE-WEB.md y el sistema portable de `docs/claude-web/`:** única autoridad operativa para Claude Web. `CLAUDE-WEB.md` establece el flujo general y las reglas portables desarrollan los criterios temáticos. El `README.md` raíz presenta el proyecto y enlaza la documentación; no es la guía operativa de Claude.
 3. **Código y configuración actuales:** fuente para el comportamiento implementado, arquitectura real, dependencias, rutas y pruebas.
 4. **Esta especificación técnica maestra:** fuente principal para requisitos de producto, prendas, materiales, datos, privacidad, seguridad, accesibilidad y límites de fabricación.
 5. **Auditoría del fabricante Selmond:** fuente para registrar las declaraciones atribuidas al proveedor, sin tratarlas como validaciones independientes.
 6. **Historiales y referencias visuales:** contexto y evidencia que debe interpretarse según fecha y procedencia.
 
-La libertad creativa del README prevalece sobre las restricciones visuales antiguas de esta especificación. No inventes una solución cuando un dato de producto o fabricación siga abierto: conserva el estado **Por confirmar**, identifica al responsable y continúa con las partes que sí pueden implementarse.
+La libertad creativa y técnica definida en `CLAUDE-WEB.md` y las reglas portables prevalece sobre las restricciones visuales antiguas de esta especificación. No inventes una solución cuando un dato de producto o fabricación siga abierto: conserva el estado **Por confirmar**, identifica al responsable y continúa con las partes que sí pueden implementarse.
 
 ## 0.2. Dirección de producto y autonomía total · vigente
 
 La web debe presentar primero el proyecto creativo y la colección propia del usuario para **IPTCH · Promoción 2027**. La versión actual no es el diseño definitivo ni una estructura que deba preservarse. Claude puede modificar libremente código, componentes, páginas, navegación, modelos de datos, estado, estilos, animaciones, rutas, dependencias, framework, arquitectura y despliegue. Puede crear una experiencia nueva dentro del repositorio, siempre que la solución sea mejor y mantenga el propósito del proyecto.
 
-La colección propia —Varsity, Hoodie y Polo— es la protagonista. La web debe explicar su concepto, identidad, decisiones creativas, detalles, materiales, acabados, personalización prevista y evolución. Claude puede imaginar nuevas secciones, herramientas, comparativas, explicaciones, recursos visuales y recorridos que ayuden al visitante a entenderla. Empresa/fabricante, costes, materiales, producción, logística, planificación, mantenimiento y preguntas frecuentes son ejemplos de contenido ampliable, no límites de un sitemap.
+La colección propia —Varsity, Hoodie y Polo— es la protagonista. **Inicio debe dar presencia clara, reconocible y equilibrada a los tres modelos principales: Polo, Varsity y Hoodie.** Un rediseño puede cambiar su composición, orden o interacción, pero no debe ocultar, omitir ni retirar ninguno de los tres de Inicio sin una decisión explícita del usuario. Esta regla no obliga a usar tarjetas ni una maquetación concreta. La web debe explicar su concepto, identidad, decisiones creativas, detalles, materiales, acabados y evolución. Claude puede imaginar nuevas secciones, herramientas, comparativas, explicaciones, recursos visuales y recorridos que ayuden al visitante a entenderla. Empresa/fabricante, costes, materiales, producción, logística, planificación, mantenimiento y preguntas frecuentes son ejemplos de contenido ampliable, no límites de un sitemap.
 
 **Comunidad** es un espacio independiente para descubrir propuestas de compañeros. El grado es siempre **12°**, sin selector, y el grupo/sección se introduce en texto libre. La exploración de propuestas es el centro de esa sección; los ejemplos y vistas previas deben distinguirse de publicaciones reales.
 
@@ -163,9 +163,9 @@ Conserva los datos comprobados, las tres prendas, las referencias útiles y las 
 - Algunas tarjetas de producto utilizan `object-fit: cover`; una prenda puede quedar cortada si el encuadre no coincide con el contenedor.
 - El avance de animación del proceso y el efecto de entrada de producto son moderados. Mejorar la narrativa sin añadir animaciones decorativas en todos los elementos.
 
-## 1.4. Stack técnico que confirma el README actual
+## 1.4. Stack técnico registrado en una revisión anterior
 
-El README público del repositorio describe actualmente:
+La siguiente lista conserva el stack que se documentó en una revisión previa del repositorio. **No debe tratarse como un inventario actual ni como una declaración respaldada por el README raíz.** Antes de usarla, comprueba `package.json`, `package-lock.json`, `vite.config.ts`, los archivos de configuración y el código de la rama que se está trabajando:
 
 - React 19 + TypeScript + Vite en configuración multipágina.
 - Tailwind CSS 4 a través del plugin oficial de Vite.
@@ -178,7 +178,7 @@ El README público del repositorio describe actualmente:
 
 La implementación multipágina y las rutas observadas son contexto histórico, no compromisos. Claude puede simplificar, unificar o reorganizar la navegación y la arquitectura. La antigua vista técnica del configurador pertenece a una función retirada y no requiere continuidad ni reemplazo.
 
-Fuente de referencia del stack: [README de I.P.T.CH](https://github.com/rc3dl/I.P.T.CH/blob/main/README.md).
+Fuentes de comprobación del stack actual: [`package.json`](../../package.json), [`package-lock.json`](../../package-lock.json), [`vite.config.ts`](../../vite.config.ts) y las configuraciones/código vigentes de la rama de trabajo.
 
 ---
 
@@ -1276,7 +1276,7 @@ El resultado debe evaluarse por su capacidad para presentar y explicar mejor el 
 
 Los prompts anteriores de ejecución se han retirado de esta especificación porque imponían una arquitectura, un sitemap, un configurador de Varsity y trabajos de arte vectorial que ya no representan la dirección actual.
 
-No reutilices instrucciones antiguas para reconstruir «Personalizar tu Varsity», crear ilustraciones SVG, mantener rutas fijas o conservar componentes por obligación. La directriz activa está en el [README raíz](../../README.md).
+No reutilices instrucciones antiguas para reconstruir «Personalizar tu Varsity», crear ilustraciones SVG, mantener rutas fijas o conservar componentes por obligación. La directriz operativa vigente está en [CLAUDE-WEB.md](../../CLAUDE-WEB.md), complementada por el [índice de reglas y procedimientos](../claude-web/README.md). El README raíz es una presentación e índice público del proyecto.
 
 # 28. FUENTES Y TRAZABILIDAD
 
@@ -1670,7 +1670,7 @@ No se asignan tareas para crear vectores, reparar SVG ni reconstruir el configur
 
 ## 33.3. Instrucciones antiguas archivadas
 
-Los prompts de implementación anteriores se retiran como instrucciones. No deben copiarse ni utilizarse para reconstruir un configurador Varsity, generar insignias/ilustraciones vectoriales, imponer un sitemap fijo o conservar componentes por obligación. El README raíz contiene la dirección vigente.
+Los prompts de implementación anteriores se retiran como instrucciones. No deben copiarse ni utilizarse para reconstruir un configurador Varsity, generar insignias/ilustraciones vectoriales, imponer un sitemap fijo o conservar componentes por obligación. La autoridad operativa vigente para Claude Web es [CLAUDE-WEB.md](../../CLAUDE-WEB.md), complementada por [docs/claude-web/](../claude-web/README.md). El README raíz conserva su función de presentación e índice público del proyecto.
 
 ## 33.4. Criterios de calidad · referencia adaptable
 

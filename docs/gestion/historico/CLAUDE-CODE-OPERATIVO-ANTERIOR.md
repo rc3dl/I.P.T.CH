@@ -1,3 +1,6 @@
+> **ARCHIVO HISTÓRICO · NO USAR COMO INSTRUCCIÓN ACTIVA.**
+> Copia íntegra del antiguo `CLAUDE.md`, conservada para preservar el registro documental. Sus instrucciones estaban diseñadas para Claude Code y no describen capacidades automáticas de Claude Web. No ejecutes ni restaures hooks, settings, permisos locales, Skills slash ni agentes descritos aquí. La guía vigente es [CLAUDE-WEB.md](../../../CLAUDE-WEB.md).
+
 # Sistema operativo de Claude Code
 ## I.P.T.CH · Promoción 2027
 
