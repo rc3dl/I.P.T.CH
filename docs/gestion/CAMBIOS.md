@@ -197,3 +197,15 @@
 - **Muestras y limitaciones:** las cinco PNG previas y los tres modelos principales se abrieron visualmente y se clasificaron como renders conceptuales, no como fotos de producto final ni aprobaciones. La galería y miniaturas se inventariaron por ruta/nombre; no se hizo revisión visual individual de los 300 archivos. El ZIP con 18 referencias existe, pero no se pudo descomprimir en esta sesión.
 - **Recuento del PR:** la versión auditada antes de esta corrección tenía 40 archivos cambiados: 12 añadidos, 10 modificados, 17 eliminados y 1 renombrado. El traslado de `CLAUDE.md` se clasificó como renombrado y cuenta una sola vez.
 - **Alcance:** solo documentación que ya formaba parte del PR; no se modifican imágenes, páginas, componentes, estilos, dependencias ni workflows.
+
+
+## Sistema obligatorio de selección y aplicación de Skills · 9 de diciembre de 2026
+
+- **Selección operativa:** CLAUDE-WEB.md obliga a analizar cada tarea, identificar sus especialidades, consultar la matriz, seleccionar Skills, verificar disponibilidad, leer instrucciones, aplicarlas, revisar el resultado y registrar el uso real.
+- **Matriz:** se crea docs/gestion/MATRIZ-SELECCION-SKILLS.md con combinaciones por diseño UI/UX, frontend, arquitectura, móvil/responsive, animación, rendimiento, prototipado, accesibilidad, depuración, backend e integraciones.
+- **Protocolo:** se crea docs/gestion/PROTOCOLO-USO-SKILLS.md con el proceso de nueve etapas y reglas para tareas simples, complejas y multidisciplinarias.
+- **Inventario:** INVENTARIO-SKILLS.md pasa a ser catálogo y matriz rápida; distingue referencia, detección, lectura, invocación y aplicación. No se afirma que un nombre documentado esté instalado.
+- **Integración:** se actualizan el protocolo de sesiones, docs/README.md y docs/claude-web/README.md para enlazar el sistema y exigirlo antes del trabajo pertinente.
+- **Límites:** no hay Skills especializadas confirmadas en el catálogo documentado para accesibilidad general, arquitectura general, debugging general o QA. Se indican los controles alternativos sin inventar herramientas.
+- **Veracidad:** los documentos Markdown imponen el procedimiento de decisión, pero no instalan ni cargan Skills automáticamente en segundo plano. La disponibilidad se vuelve a comprobar en cada sesión.
+- **Alcance:** cambios documentales únicamente; no se modificó código de la web ni se afirma que alguna Skill se haya aplicado para redactar estos documentos.
