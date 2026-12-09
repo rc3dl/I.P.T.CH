@@ -13,6 +13,16 @@
 - **Rama `docs/claude-web-migration`:** antecedente histórico de la migración; no es una rama de trabajo vigente.
 - **Alcance de la migración:** documentación y flujo operativo; no se modificaron páginas, estilos, assets ni funcionalidades.
 
+## Sistema de selección y uso de Skills integrado
+
+- Se añadió el procedimiento obligatorio de selección y aplicación de Skills a CLAUDE-WEB.md.
+- Se crearon docs/gestion/MATRIZ-SELECCION-SKILLS.md y docs/gestion/PROTOCOLO-USO-SKILLS.md.
+- INVENTARIO-SKILLS.md se convirtió en catálogo con matriz rápida y estados de verificación independientes.
+- PROTOCOLO-SESIONES-CLAUDE.md, docs/README.md y docs/claude-web/README.md enlazan y activan el sistema.
+- Los nombres del inventario son referencias documentadas; la disponibilidad real debe comprobarse en cada sesión.
+- No se afirma haber aplicado Skills para esta intervención documental. No hay Skill general de accesibilidad, arquitectura, debugging o QA confirmada en el catálogo.
+- La selección y el uso son obligatorios por procedimiento, pero los archivos Markdown no instalan ni autoejecutan Skills en segundo plano.
+
 ## Decisiones de producto vigentes
 
 - Colección propia protagonista.
