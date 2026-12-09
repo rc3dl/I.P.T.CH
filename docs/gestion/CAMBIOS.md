@@ -147,3 +147,15 @@
 - **Sin encargos vectoriales heredados:** no se solicita crear, redibujar, vectorizar o reparar escudos, insignias, letra gótica, parches o ilustraciones SVG. Los pendientes antiguos de este tipo quedan archivados, no activos.
 - **Hoja de ruta:** se reemplazó el foco de la lista de pendientes: ya no prioriza reparar vectores ni completar el configurador; prioriza evolución creativa, presentación de la colección, nuevas secciones útiles, Comunidad, Parches y calidad global.
 - **Alcance de este cambio documental:** se actualizaron README, especificación maestra, PENDIENTES, índice documental, manual heredado, auditoría de incoherencias y documentos de distribución histórica. No se modificó el código de la aplicación en esta actualización.
+
+
+## Sistema autónomo de Claude y evolución sin bloqueos de imágenes · 9 de diciembre de 2026
+
+- **Punto de entrada:** se creó `CLAUDE.md` en la raíz como autoridad operativa para Claude Code. El README raíz se reorganizó como presentación del proyecto y mapa de acceso.
+- **Reglas modulares:** se creó `.claude/README.md` con la matriz de skills y siete reglas separadas para identidad, dirección visual, imágenes provisionales, animación, ingeniería, calidad e idioma.
+- **Skills visuales:** Impeccable queda destacado como skill prioritario para pulir la web, complementado por skills de criterio visual, prototipado y diseño de interfaz.
+- **Imágenes:** la ausencia de fotografías definitivas deja de ser un bloqueo. Claude puede usar recursos provisionales, debe documentar en español qué imagen se necesita y registrar su sustitución en `docs/gestion/IMAGENES-PENDIENTES.md`.
+- **Movimiento:** se instruye desarrollar transiciones, animaciones y microinteracciones sin depender de fotografías finales.
+- **Identidad:** se reafirma verde bosque, dorado/oro antiguo, blanco marfil y crema como ADN cromático reconocible.
+- **Documentación anterior:** el manual de ChatGPT se sustituye por un registro histórico con nombre Claude; ya no funciona como directriz activa.
+- **Alcance:** cambios documentales y de organización de instrucciones. No se modificó el código de la aplicación ni se retiró todavía la función del configurador.
