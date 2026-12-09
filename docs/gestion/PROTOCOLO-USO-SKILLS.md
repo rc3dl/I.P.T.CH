@@ -34,17 +34,19 @@ Abre [MATRIZ-SELECCION-SKILLS.md](MATRIZ-SELECCION-SKILLS.md) y localiza las fil
 
 La matriz es la fuente de decisión por especialidad; el inventario es la fuente de nombres y evidencia de disponibilidad. Si no existe una Skill para el área, no inventes una.
 
-### 4. Seleccionar las Skills apropiadas
+### 4. Seleccionar el conjunto mínimo suficiente
 
-Selecciona una Skill principal para la especialidad dominante y complementarias únicamente para las especialidades adicionales que formen parte real del alcance.
+Empieza por la necesidad concreta que la tarea no cubre adecuadamente con el criterio y las capacidades normales. Selecciona **solo las Skills que aporten una contribución especializada, distinta y necesaria** para el resultado.
 
-- Tareas simples: puede bastar una Skill o ninguna, con una razón explícita.
-- Tareas complejas de una especialidad: usa la principal y las complementarias que cubran las subtareas.
-- Tareas multidisciplinarias: combina una principal por cada especialidad significativa, eliminando duplicidades.
-- Tareas de diseño e implementación: combina las Skills de criterio visual con la de implementación cuando ambas actividades estén incluidas.
-- Tareas de creación y optimización: no asumas que las Skills de creación cubren rendimiento; añade las de rendimiento cuando corresponda.
+- **Sin necesidad especializada:** ninguna Skill. Es una decisión válida, no un incumplimiento.
+- **Una especialidad dominante:** normalmente una única Skill principal, la que mejor cubra el núcleo del trabajo.
+- **Tarea compleja dentro de una especialidad:** añade una complementaria únicamente cuando resuelva una subtarea real que la principal no cubre.
+- **Varias especialidades significativas:** combina Skills cuando existan líneas de trabajo diferenciadas que afecten al entregable. No cuentes como especialidad independiente cada aspecto incidental de la tarea.
+- **Varias candidatas en una fila:** son opciones entre las que elegir, no una instrucción para utilizarlas todas.
+- **Diseño e implementación:** combina criterio visual e implementación solo cuando la tarea incluya ambas actividades de forma sustantiva.
+- **Creación y optimización:** añade Skills de rendimiento si optimizar o diagnosticar el rendimiento forma parte del objetivo, no por el simple hecho de crear una animación.
 
-No existe un número mínimo o máximo rígido. La selección debe ser proporcional y defendible.
+No existe un número mínimo o máximo rígido. La selección debe ser proporcional y defendible; evita duplicar criterios o añadir Skills por cobertura aparente. Antes de incorporar otra Skill, indica qué aporte concreto y no redundante se espera de ella.
 
 ### 5. Verificar disponibilidad real
 
