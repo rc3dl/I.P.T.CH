@@ -16,6 +16,8 @@ Los estados son independientes: leer una Skill no demuestra que sea invocable; i
 
 ## Matriz rápida por actividad
 
+Las Skills enumeradas son candidatas, no un conjunto que deba ejecutarse completo. Cuando una celda contenga varios nombres, elige la opción más adecuada y añade otras solo si aportan una especialidad distinta necesaria. La regla es utilizar el conjunto mínimo suficiente, incluida la posibilidad de no utilizar ninguna.
+
 | Actividad detectada | Selección principal | Añadir solo cuando corresponda |
 |---|---|---|
 | UI/UX, interfaz o rediseño | Impeccable; design-taste-frontend; Learn taste | Break ui, Apple design, Emil design eng |
@@ -97,7 +99,7 @@ Esto no exime de realizar esos trabajos. Aplica las reglas 05 y 06, reproduce y 
 ## Reglas de mantenimiento y uso
 
 1. Antes de cualquier tarea pertinente, consulta [MATRIZ-SELECCION-SKILLS.md](MATRIZ-SELECCION-SKILLS.md) y sigue [PROTOCOLO-USO-SKILLS.md](PROTOCOLO-USO-SKILLS.md).
-2. No pruebes todo el catálogo. Elige por especialidad, necesidad y evidencia.
+2. No pruebes todo el catálogo ni selecciones todos los nombres de una fila. Empieza por ninguna y elige el conjunto mínimo suficiente según especialidad, necesidad y evidencia.
 3. Abre instrucciones completas antes de aplicar una Skill disponible.
 4. Si la Skill no aparece o no es invocable, no simules su uso: continúa con capacidades normales.
 5. Mantén separados los estados Referenciada, Detectada, Leída, Invocable y Aplicada.
