@@ -1,15 +1,26 @@
-> **Referencia técnica complementaria.** La autonomía y dirección creativa vigentes están en el [README raíz](../README.md). Los requisitos de producto están en la [especificación maestra](especificaciones/ESPECIFICACION_TECNICA_MAESTRA_IPTCH_PROMOCION_2027%20%281%29.md). Comprueba las coordenadas activas en src/data/garment-placement.ts y revisa [pendientes](gestion/PENDIENTES.md) antes de asumir que esta distribución sigue vigente. Recursos: [ZIP de referencias](../referencias_imagens.zip).
+# Archivo histórico · distribución de insignias Varsity
 
-# Distribución de insignias — Varsity IPTCH 2027
+<badge>ARCHIVADO · NO ES UNA INSTRUCCIÓN ACTIVA</badge>
 
-Distribución única para el configurador:
+Este documento registra una distribución utilizada durante una iteración anterior del configurador **«Personalizar tu Varsity»**, función que el usuario ha decidido retirar de la web.
 
-- **Manga derecha de quien viste la chaqueta:** insignia institucional IPTCH fija.
-- **Manga izquierda, parte superior:** emblema académico seleccionado.
-- **Manga izquierda, parte inferior:** parche personal seleccionado.
+No debe utilizarse como requisito para reconstruir el configurador, generar capas, crear recursos gráficos, definir una nueva interfaz o restaurar enlaces. La distribución que contiene es contexto histórico, no una decisión actual que Claude deba implementar.
 
-Las coordenadas relativas viven en `src/data/garment-placement.ts`. Desde el frente, la manga derecha de quien viste queda a la izquierda de la imagen. Desde atrás, queda a la derecha de la imagen.
+## Registro de la distribución anterior
 
-## Límite de la fotografía actual
+La iteración antigua describía estos lugares:
 
-`assets/site_image_010.webp` (frente) y `assets/site_image_011.webp` (espalda) son fotografías de referencia del diseño, no bases limpias: conservan aplicaciones antiguas. El configurador muestra capas superpuestas de personalización para indicar posición y selección; las fotos maestras no se borraron ni se retocaron. La vista SLEEVE DETAILS usa el collage original `assets/site_image_002.webp`. No presentar las capas como bordado final ni como prototipo físico.
+- Manga derecha de quien viste la chaqueta: insignia institucional.
+- Manga izquierda, parte superior: emblema académico.
+- Manga izquierda, parte inferior: parche personal.
+
+Las coordenadas técnicas se almacenaban en `src/data/garment-placement.ts`. Las fotografías históricas `site_image_010.webp`, `site_image_011.webp` y `site_image_002.webp` se utilizaron como referencias de aquella experiencia.
+
+## Dirección vigente
+
+- La experiencia «Personalizar tu Varsity» queda retirada y no debe reconstruirse.
+- La sección **Parches** permanece como galería independiente para explorar propuestas y categorías académicas/personales.
+- No se solicita crear, redibujar, vectorizar ni reparar insignias o ilustraciones SVG.
+- La información sobre prendas y símbolos solo debe presentarse como oficial cuando exista confirmación real.
+
+Para las decisiones vigentes, sigue el [README raíz](../README.md), la [especificación maestra](especificaciones/ESPECIFICACION_TECNICA_MAESTRA_IPTCH_PROMOCION_2027%20%281%29.md) y los [pendientes activos](gestion/PENDIENTES.md).
