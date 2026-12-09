@@ -349,81 +349,11 @@ La tabla siguiente es un inventario de herramientas observadas en una versión a
 | Iconos | Lucide |
 | Pruebas | Vitest, Testing Library, Playwright |
 
-## 5.2. Imports recomendados
+## 5.2. Ejemplos de implementación histórica
 
-Ajusta cada import al nombre y a la versión que realmente figuren en el repositorio. No cambies las dependencias para copiar literalmente estos ejemplos.
+Los imports y fragmentos que aparecían en versiones anteriores de esta especificación no son instrucciones ni recomendaciones obligatorias. Claude puede ignorarlos y elegir cualquier librería, framework, patrón de estado, herramienta de animación o sistema de componentes que sea adecuado para la solución nueva.
 
-### React
-
-```tsx
-import { useEffect, useMemo, useRef, useState } from 'react';
-```
-
-Usa `useState` para estados locales, `useMemo` solo cuando exista un cálculo derivado que lo justifique, `useRef` para nodos DOM o instancias de librerías y `useEffect` para suscripciones y efectos con limpieza.
-
-### Motion for React
-
-```tsx
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-```
-
-Usa Motion para transiciones de componentes, estados activos, paneles, tabs y cambios de imagen. No uses Motion y GSAP para animar simultáneamente las mismas propiedades del mismo elemento.
-
-### GSAP y ScrollTrigger
-
-```tsx
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
-```
-
-Registra el plugin una sola vez en el módulo o en el punto de inicialización establecido. No repitas registros dentro de cada render.
-
-### Zustand
-
-```tsx
-import { create } from 'zustand';
-```
-
-Si ya existe un store con `persist`, reutilízalo. No crees un segundo store para la misma selección de prenda o parche.
-
-### Embla
-
-```tsx
-import useEmblaCarousel from 'embla-carousel-react';
-```
-
-Utiliza la instancia devuelta por el hook para los controles de navegación. No agregues Swiper, Slick ni otro carrusel.
-
-### Radix UI
-
-Utiliza los wrappers de UI existentes si el repositorio ya los tiene. Si el componente se importa directamente desde Radix, utiliza el paquete concreto que esté instalado, por ejemplo:
-
-```tsx
-import * as Dialog from '@radix-ui/react-dialog';
-import * as Tabs from '@radix-ui/react-tabs';
-import * as Accordion from '@radix-ui/react-accordion';
-```
-
-No vuelvas a construir manualmente un diálogo, tabs o accordion si ya existe un wrapper accesible en el proyecto.
-
-### Lucide React
-
-```tsx
-import {
-  ArrowDown,
-  ArrowUpRight,
-  Check,
-  ChevronLeft,
-  ChevronRight,
-  Maximize2,
-  RotateCcw,
-  ZoomIn,
-} from 'lucide-react';
-```
-
-Usa iconos para acciones comprensibles. No conviertas todos los títulos o etiquetas en iconos decorativos.
+No cambies ni instales dependencias solo para copiar un ejemplo de este archivo. Evalúa el problema real y selecciona la herramienta que mejor lo resuelva.
 
 ## 5.3. Selección abierta de librerías y tecnologías
 
@@ -932,22 +862,11 @@ const countsByCategory = galleryItems.reduce<Record<string, number>>(
 
 No escribas el mismo total manualmente en el encabezado, las categorías y el footer.
 
-## 13.3. Imágenes duplicadas
+## 13.3. Optimización y limpieza de recursos
 
-La auditoría de la versión estática detectó alrededor de 19 MB de duplicados y una carpeta de imágenes antiguas sin referencias. Este hallazgo debe volver a comprobarse mediante hashes en el repositorio actual.
+La optimización de assets es una tarea opcional que debe abordarse cuando aporte una mejora real al resultado. Las auditorías anteriores registraron posibles duplicados y archivos históricos, pero esos datos no son necesariamente actuales.
 
-Proceso obligatorio:
-
-1. localizar cada archivo;
-2. calcular hash;
-3. identificar todos los imports y referencias;
-4. confirmar si el archivo se utiliza en las páginas o en la compilación;
-5. conservar una copia original en un archivo histórico si procede;
-6. actualizar todas las referencias;
-7. volver a compilar y abrir el sitio;
-8. documentar el archivo retirado y el motivo.
-
-No elimines imágenes por nombre parecido: dos renders pueden tener variaciones visuales aunque se llamen casi igual.
+Claude puede medir, convertir, reemplazar, mover o eliminar recursos cuando forme parte de una evolución coherente. Antes de retirar un original o un recurso fuente, revisa sus usos y conserva respaldo cuando corresponda. No conviertas la limpieza de imágenes en el objetivo principal de una tarea de diseño o evolución del producto.
 
 ## 13.4. Imágenes de terceros
 
@@ -1223,7 +1142,7 @@ No mantengas pruebas que exijan funciones retiradas ni selectores de una interfa
 
 ## 22.4. Comandos de verificación
 
-Respeta los scripts actuales del README. La referencia vigente indica:
+Consulta los scripts disponibles en el proyecto resultante. Los siguientes comandos pertenecían a una versión anterior y son solo una referencia:
 
 ```bash
 npm install
@@ -1467,56 +1386,11 @@ Requisitos:
 
 Evita que la navegación resulte confusa o incómoda. Claude decide la solución para cada tamaño de pantalla.
 
-## 30.4. Implementación de rutas en React
+## 30.4. Navegación y routing
 
-La implementación de rutas y navegación es una decisión abierta. Claude puede conservar, sustituir o migrar el sistema de routing y la arquitectura completa.
+El routing y la navegación son decisiones técnicas abiertas. Claude puede mantener el sistema actual, elegir otro router, adoptar otra arquitectura o utilizar un framework diferente. El ejemplo React Router de una versión anterior queda archivado y no prescribe la implementación.
 
-El siguiente fragmento es un ejemplo histórico de una posible solución React Router; no es una elección tecnológica obligatoria. Claude puede ignorarlo y seleccionar el framework, router o sistema de navegación que mejor resuelva el producto.
-
-```tsx
-import { Suspense, lazy } from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
-import SiteLayout from '@/layouts/SiteLayout';
-import PageLoader from '@/components/ui/PageLoader';
-
-const HomePage = lazy(() => import('@/pages/HomePage'));
-const CollectionPage = lazy(() => import('@/pages/CollectionPage'));
-const PoloPage = lazy(() => import('@/pages/products/PoloPage'));
-const VarsityPage = lazy(() => import('@/pages/products/VarsityPage'));
-const HoodiePage = lazy(() => import('@/pages/products/HoodiePage'));
-const MaterialsPage = lazy(() => import('@/pages/MaterialsPage'));
-const GalleryPage = lazy(() => import('@/pages/GalleryPage'));
-const PatchesPage = lazy(() => import('@/pages/PatchesPage'));
-const ProcessPage = lazy(() => import('@/pages/ProcessPage'));
-const IdentityPage = lazy(() => import('@/pages/IdentityPage'));
-const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
-
-export function AppRouter() {
-  return (
-    <BrowserRouter>
-      <SiteLayout>
-        <Suspense fallback={<PageLoader label="Cargando sección…" />}>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/coleccion" element={<CollectionPage />} />
-            <Route path="/coleccion/polo" element={<PoloPage />} />
-            <Route path="/coleccion/varsity" element={<VarsityPage />} />
-            <Route path="/coleccion/hoodie" element={<HoodiePage />} />
-            <Route path="/materiales" element={<MaterialsPage />} />
-            <Route path="/galeria" element={<GalleryPage />} />
-            <Route path="/parches" element={<PatchesPage />} />
-            <Route path="/proceso" element={<ProcessPage />} />
-            <Route path="/identidad" element={<IdentityPage />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
-        </Suspense>
-      </SiteLayout>
-    </BrowserRouter>
-  );
-}
-```
-
-Este fragmento es una guía, no una orden para reemplazar sin revisar el router existente. Si el proyecto usa ya `createBrowserRouter`, layouts anidados o rutas tipadas, mantener esa arquitectura y aplicar la carga diferida equivalente.
+La arquitectura debe permitir una navegación comprensible, acceso directo a las secciones que existan, estados claros y un comportamiento fiable al refrescar. La ruta de «Personalizar tu Varsity» no debe reaparecer.
 
 ## 30.5. Organización del código
 
@@ -1545,7 +1419,7 @@ No hagas una página interminable por acumular módulos, pero tampoco reduzcas I
 
 ## 30.8. Transiciones entre páginas
 
-Mantener transiciones elegantes y cortas. La navegación no debe sentirse como una presentación que obliga a esperar. Se puede usar Motion para un fade/slide muy ligero del contenido de página, pero:
+Las transiciones entre páginas son opcionales. Si se utilizan, deben sentirse ágiles y no retrasar la navegación. El tipo de transición y la tecnología quedan a criterio de Claude.
 
 - Respetar `prefers-reduced-motion`.
 - No animar simultáneamente todos los elementos al navegar.
