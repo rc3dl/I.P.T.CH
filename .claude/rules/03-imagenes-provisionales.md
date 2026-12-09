@@ -4,6 +4,8 @@
 
 Las fotografías definitivas serán proporcionadas más adelante por el usuario, en el formato que solicite el proyecto. Su ausencia **nunca debe detener el trabajo creativo o técnico**.
 
+- Revisa críticamente las imágenes existentes: comprueba si su contenido, calidad, resolución, proporción, encuadre y composición sirven realmente al nuevo diseño.
+- No conserves ni reutilices una imagen solo porque ya está en el repositorio. Si no es adecuada, reemplázala por un recurso provisional aunque no encaje con la estética final; lo importante es mantener el flujo creativo y funcional.
 - Continúa con composición, layout, tipografía, estructura, contenido, estados, responsive, animación y transiciones.
 - No esperes por una foto para completar una sección.
 - Si una imagen es técnicamente necesaria para que un componente funcione o para validar el flujo, utiliza un recurso provisional. Puede no coincidir con la estética final: basta con que permita seguir trabajando.
