@@ -6,7 +6,7 @@ La web es una base en evolución. Su objetivo es contar el concepto, explorar la
 
 ## Dirección visual
 
-La identidad creativa se construye alrededor del **verde bosque**, el **dorado / oro antiguo** y los tonos **blanco marfil y crema**, con negros y tonos oscuros como apoyo. La relación entre estos colores debe seguir siendo reconocible aunque la dirección de arte, el diseño y la implementación evolucionen.
+Como referencia inicial, al usuario le agrada la combinación de verde bosque, dorado/oro antiguo y blanco marfil/crema. Es una preferencia orientativa, no una paleta obligatoria: Claude puede reinterpretarla o proponer otra dirección cromática si mejora el resultado.
 
 ## Guía para trabajar con Claude
 
