@@ -1,6 +1,6 @@
 # Archivo histórico · distribución de insignias Varsity
 
-<badge>ARCHIVADO · NO ES UNA INSTRUCCIÓN ACTIVA</badge>
+**ARCHIVADO · NO ES UNA INSTRUCCIÓN ACTIVA**
 
 Este documento registra una distribución utilizada durante una iteración anterior del configurador **«Personalizar tu Varsity»**, función que el usuario ha decidido retirar de la web.
 
