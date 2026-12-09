@@ -6,6 +6,7 @@
 
 - [ ] Imaginar y construir una experiencia editorial mucho más completa y memorable que la versión actual. No limitarse a corregir bugs ni a pulir componentes heredados.
 - [ ] Presentar primero el proyecto creativo y la colección propia: concepto, identidad, prendas, decisiones de diseño, materiales, acabados y evolución hacia producción.
+- [ ] Mantener en Inicio una presencia visual clara y reconocible de Polo, Varsity y Hoodie. Un rediseño puede cambiar su tratamiento, pero no ocultar ni retirar ninguno sin decisión explícita del usuario.
 - [ ] Rediseñar libremente arquitectura de información, navegación, páginas, composición, tipografía, fotografía, animaciones, interacciones y sistema visual.
 - [ ] Idear nuevas secciones, herramientas, comparativas, explicaciones y visualizaciones que ayuden a comprender el proyecto.
 - [ ] Explorar una dirección cromática adecuada al concepto. Verde bosque, dorado/oro antiguo, marfil y crema son solo una preferencia orientativa: pueden reinterpretarse o descartarse.
@@ -15,6 +16,7 @@
 
 ## A1. Imágenes: nunca bloquear el desarrollo
 
+- [ ] Antes de afirmar que falta una fotografía o solicitarla, revisar el inventario actual del repositorio, incluidas imágenes aportadas anteriormente, modelos, galería, referencias textiles, recursos heredados y archivos comprimidos.
 - [ ] Continuar diseño, estructura, composición, animación y responsive sin esperar fotografías finales.
 - [ ] Usar recursos provisionales cuando un componente necesite una imagen para funcionar o validar el flujo.
 - [ ] Añadir comentarios en español junto a cada recurso provisional.

@@ -12,13 +12,14 @@ La web presenta el proyecto creativo y la colección propia de Promoción 2027. 
 
 Decisiones que deben preservarse:
 - **Colección:** centro de la experiencia.
+- **Inicio:** debe presentar de forma clara, reconocible y equilibrada los tres modelos principales: **Polo, Varsity y Hoodie**. Ningún rediseño debe ocultarlos, omitirlos o retirarlos de la portada sin una decisión explícita del usuario. La composición puede cambiar libremente; no se impone una cuadrícula ni un orden.
 - **Comunidad:** espacio independiente; grado fijo **12°** y grupo/sección mediante texto libre.
 - **Parches:** galería independiente; no convertirla en configurador.
 - **«Personalizar tu Varsity»:** función retirada; no reconstruirla.
 - **No es ecommerce:** no añadir carrito, checkout, pagos ni pedidos.
 - No inventar muestras físicas, aprobaciones, acuerdos, cotizaciones, proveedores, certificaciones ni hechos institucionales.
 - No iniciar encargos heredados de creación o reparación de escudos, insignias, letras góticas, parches, monogramas o vectores/SVG.
-- Las fotografías definitivas las aportará el usuario. Su ausencia no bloquea composición, código, responsive, animaciones ni transiciones.
+- Hay imágenes previas y referencias dentro del repositorio. Antes de decir que falta una fotografía o solicitar otra, inspecciona el árbol, abre los candidatos pertinentes y consulta el [inventario de imágenes](docs/gestion/ESTADO-TRABAJO.md#inventario-de-imagenes-existentes). Distingue renders, fotografías, referencias, miniaturas y recursos aprobados; su existencia tampoco los convierte automáticamente en definitivos. La falta de una foto adecuada no bloquea composición, código, responsive, animaciones ni transiciones.
 - Verde bosque, dorado/oro antiguo, marfil y crema son una preferencia cromática orientativa, no una paleta obligatoria ni identidad institucional inmutable. Se puede reinterpretar o descartar si una dirección mejor sirve al concepto.
 
 ## 2. Inicio obligatorio de cada sesión
@@ -61,7 +62,7 @@ El código permite conocer el comportamiento presente, pero no anula una decisi�
 |---|---|
 | Producto y decisiones | `reglas/01-identidad-y-producto.md`, README y especificación cuando corresponda |
 | Rediseño/dirección visual | `reglas/02-direccion-visual.md`, `reglas/03-imagenes-provisionales.md` |
-| Imágenes | `reglas/03-imagenes-provisionales.md`, `docs/gestion/IMAGENES-PENDIENTES.md` |
+| Imágenes | `reglas/03-imagenes-provisionales.md`, `docs/gestion/ESTADO-TRABAJO.md#inventario-de-imagenes-existentes`, `docs/gestion/IMAGENES-PENDIENTES.md` |
 | Animación | `reglas/04-animacion-y-movimiento.md`, `reglas/06-calidad-y-verificacion.md` |
 | Código, arquitectura, dependencias o GitHub | `reglas/05-ingenieria-y-trabajo-en-github.md`, `reglas/06-calidad-y-verificacion.md` |
 | Tests, accesibilidad, rendimiento o CI | `reglas/06-calidad-y-verificacion.md` y workflow aplicable |

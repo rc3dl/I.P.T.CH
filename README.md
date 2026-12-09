@@ -16,7 +16,7 @@ Verde bosque, dorado/oro antiguo y blanco marfil/crema son una preferencia esté
 
 ## Secciones y decisiones
 
-- **Colección:** centro de la presentación.
+- **Colección:** centro de la presentación; Inicio debe mostrar con claridad Polo, Varsity y Hoodie, sin ocultar ninguno en un rediseño salvo decisión explícita del usuario.
 - **Comunidad:** espacio independiente; grado fijo 12° y grupo/sección en texto libre.
 - **Parches:** galería independiente.
 - **«Personalizar tu Varsity»:** función retirada; no reconstruir.
@@ -29,6 +29,7 @@ Verde bosque, dorado/oro antiguo y blanco marfil/crema son una preferencia esté
 - [Especificación de producto](docs/especificaciones/).
 - [Historial de cambios](docs/gestion/CAMBIOS.md).
 - [Pendientes](docs/gestion/PENDIENTES.md).
+- [Inventario de imágenes existentes](docs/gestion/ESTADO-TRABAJO.md#inventario-de-imagenes-existentes).
 - [Imágenes pendientes](docs/gestion/IMAGENES-PENDIENTES.md).
 
 ## Desarrollo

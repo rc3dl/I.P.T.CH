@@ -10,3 +10,5 @@
 - No reabrir encargos heredados de redibujo, creación o reparación de escudos, insignias, letras góticas, parches, monogramas o vectores/SVG.
 - Se pueden crear nuevas secciones, narrativas y experiencias si ayudan a comprender y presentar el proyecto.
 - Una vista previa local o un placeholder nunca debe presentarse como aportación publicada, prenda real o arte aprobado.
+
+- **Inicio debe presentar Polo, Varsity y Hoodie como los tres modelos principales.** Deben ser claramente reconocibles en la portada; no ocultarlos ni retirarlos en una evolución visual sin decisión explícita del usuario. La composición es libre.

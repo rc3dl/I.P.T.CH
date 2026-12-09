@@ -15,6 +15,7 @@ Claude Web no carga automáticamente `CLAUDE-WEB.md` ni las reglas por estar en 
 
 - Especificación de producto y contexto: [especificación técnica maestra](especificaciones/ESPECIFICACION_TECNICA_MAESTRA_IPTCH_PROMOCION_2027%20%281%29.md). Los ejemplos técnicos históricos no fijan la arquitectura actual.
 - [Hoja de ruta](gestion/PENDIENTES.md): oportunidades, no límites creativos.
+- [Inventario de imágenes existentes](gestion/ESTADO-TRABAJO.md#inventario-de-imagenes-existentes).
 - [Imágenes pendientes](gestion/IMAGENES-PENDIENTES.md).
 - [Historial de cambios](gestion/CAMBIOS.md).
 - [Incoherencias resueltas](gestion/INCOHERENCIAS-RESUELTAS.md).
@@ -30,7 +31,8 @@ Las referencias deben comprenderse y reinterpretarse; no prueban que un elemento
 
 ## Decisiones vigentes
 
-- La colección propia es el centro.
+- La colección propia es el centro; Inicio debe dar presencia reconocible a Polo, Varsity y Hoodie.
+- El inventario de imágenes existentes precede a cualquier afirmación de ausencia o solicitud de nuevas fotografías.
 - Comunidad es independiente; grado 12° fijo y grupo/sección en texto libre.
 - Parches es galería independiente.
 - «Personalizar tu Varsity» está retirada.

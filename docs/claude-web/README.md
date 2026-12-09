@@ -28,6 +28,7 @@ Son procedimientos manuales en Markdown, no comandos slash ni Skills instaladas.
 - [Inventario de Skills](../gestion/INVENTARIO-SKILLS.md).
 - [Protocolo de sesiones](../gestion/PROTOCOLO-SESIONES-CLAUDE.md).
 - [Pendientes](../gestion/PENDIENTES.md).
+- [Inventario de imágenes existentes](../gestion/ESTADO-TRABAJO.md#inventario-de-imagenes-existentes).
 - [Imágenes pendientes](../gestion/IMAGENES-PENDIENTES.md).
 - [Historial de cambios](../gestion/CAMBIOS.md).
 - [Contexto histórico](../gestion/CLAUDE-HISTORICO.md).

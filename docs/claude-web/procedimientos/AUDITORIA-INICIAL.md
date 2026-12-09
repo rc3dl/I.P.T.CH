@@ -17,7 +17,8 @@ Utiliza este procedimiento al iniciar trabajo sustancial en un repositorio, cuan
 2. Lee `CLAUDE-WEB.md`, `README.md`, `docs/README.md`, el estado de trabajo y el índice portable.
 3. Abre las reglas completas que afecten el trabajo.
 4. Lee especificaciones, auditorías, imágenes pendientes y registros cuando sean relevantes.
-5. Busca referencias a `Claude Code`, `CLAUDE.md`, `.claude/`, hooks, settings, slash commands, terminal, Bash, PowerShell, subagentes y automatizaciones.
+5. Antes de afirmar que faltan imágenes o pedir más al usuario, inventaría el árbol visual completo de la rama: recursos aportados anteriormente, `assets/`, galerías, miniaturas, `docs/referencias/`, SVG y archivos comprimidos. Consulta `docs/gestion/ESTADO-TRABAJO.md#inventario-de-imagenes-existentes`, abre los candidatos pertinentes y evalúa utilidad, calidad, procedencia y estado. Registra archivos/ZIP que no se pudieron inspeccionar sin afirmar que estén vacíos o ausentes.
+6. Busca referencias a `Claude Code`, `CLAUDE.md`, `.claude/`, hooks, settings, slash commands, terminal, Bash, PowerShell, subagentes y automatizaciones.
 6. Clasifica cada resultado: conservar, adaptar, retirar del flujo activo o histórico.
 7. Sigue enlaces relativos y confirma que la rama coincide con la rama que se va a editar.
 

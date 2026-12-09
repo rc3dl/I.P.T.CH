@@ -187,3 +187,13 @@
 - **Decisiones:** se preservan colección protagonista, Comunidad independiente, Parches independiente, configurador retirado, ausencia de ecommerce, veracidad de datos e imágenes provisionales sin bloqueo.
 - **Identidad cromática:** verde bosque/dorado/marfil/crema se mantiene como inspiración opcional, reinterpretables o descartables.
 - **Alcance:** migración documental y del flujo de trabajo. No se modifican páginas, componentes, estilos, assets, dependencias ni funcionalidades de la web.
+
+
+## Corrección documental final del PR #10 · Claude Web · 9 de diciembre de 2026
+
+- **Autoridad operativa:** la especificación maestra deja de describir el README raíz como autoridad operativa de Claude. Las secciones 0.1, 27 y 33.3 apuntan a `CLAUDE-WEB.md` y `docs/claude-web/`. También se contextualizó el stack de 1.4 como registro previo que debe contrastarse con la configuración actual.
+- **Inicio y colección:** se establece que Polo, Varsity y Hoodie deben mantener presencia clara y reconocible en Inicio. Un rediseño no puede retirar ninguno sin decisión explícita del usuario.
+- **Imágenes:** antes de afirmar que falta una fotografía o solicitar otra, se debe inspeccionar el inventario y evaluar contenido, utilidad, calidad, procedencia y estado. El inventario de 300 recursos (297 raster y 3 SVG) se integra en `ESTADO-TRABAJO.md`; se mantiene `IMAGENES-PENDIENTES.md` como registro de huecos concretos.
+- **Muestras y limitaciones:** las cinco PNG previas y los tres modelos principales se abrieron visualmente y se clasificaron como renders conceptuales, no como fotos de producto final ni aprobaciones. La galería y miniaturas se inventariaron por ruta/nombre; no se hizo revisión visual individual de los 300 archivos. El ZIP con 18 referencias existe, pero no se pudo descomprimir en esta sesión.
+- **Recuento del PR:** la versión auditada antes de esta corrección tenía 40 archivos cambiados: 12 añadidos, 10 modificados, 17 eliminados y 1 renombrado. El traslado de `CLAUDE.md` se clasificó como renombrado y cuenta una sola vez.
+- **Alcance:** solo documentación que ya formaba parte del PR; no se modifican imágenes, páginas, componentes, estilos, dependencias ni workflows.
