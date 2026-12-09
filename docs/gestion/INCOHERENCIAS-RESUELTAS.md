@@ -1,5 +1,7 @@
 # Incoherencias auditadas y tratamiento en código
 
+> **Auditoría histórica, no directriz visual inmutable.** Las decisiones visuales pueden evolucionar bajo la libertad creativa del [README raíz](../../README.md). Este documento registra inconsistencias y tratamientos de una versión concreta; comprueba el código actual y la [especificación maestra](../especificaciones/ESPECIFICACION_TECNICA_MAESTRA_IPTCH_PROMOCION_2027%20%281%29.md) antes de asumir que un estado sigue igual. Consulta el [índice](../README.md) y los [pendientes activos](PENDIENTES.md).
+
 | N.º | Evidencia / problema | Decisión aplicada | Archivos | Estado |
 |---:|---|---|---|---|
 | 1 | Polo descrito como piqué de algodón sublimado | Se especifica poliéster 100% compatible con sublimación, interlock o piqué fino sujeto a muestra | `src/data/products.ts`, `src/data/materials.ts` | <badge>Corregido</badge> |

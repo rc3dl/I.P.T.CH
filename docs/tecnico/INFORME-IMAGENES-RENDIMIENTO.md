@@ -1,5 +1,7 @@
 # Informe de imágenes y rendimiento
 
+> **Informe de mediciones históricas.** Las cifras pertenecen a workflows concretos y no son métricas actuales garantizadas. Consulta el [README raíz](../../README.md), el [índice documental](../README.md) y el [historial](../gestion/CAMBIOS.md). Actualiza este informe solo con mediciones nuevas y reproducibles del build vigente.
+
 ## Evidencia de build más reciente
 
 **Workflow #98 · commit `afd0af791b30d4ed062b4f50bfb6c0a2d79e7e5d` · 7 de diciembre de 2026**

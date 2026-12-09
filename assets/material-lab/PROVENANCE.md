@@ -1,3 +1,5 @@
+> **Procedencia y límites de materiales.** Consulta la dirección creativa activa en el [README raíz](../../README.md), la [especificación maestra](../../docs/especificaciones/ESPECIFICACION_TECNICA_MAESTRA_IPTCH_PROMOCION_2027%20%281%29.md), el [índice documental](../../docs/README.md), la [imagen principal](../../docs/referencias/direccion-visual-promocion-2027.webp) y el [ZIP de 18 referencias del IPTCH](../../referencias_imagens.zip). Las nueve imágenes textiles de este documento son referencias de Material Lab; no deben confundirse con las 18 referencias históricas/institucionales del ZIP.
+
 # IPTCH Material Lab — referencias visuales suministradas
 
 Los nueve archivos originales se subieron al directorio raíz del repositorio en el commit `f650ac82f0c9d5b12d951a310031865d4e303d3e`. Se conservan intactos. Las copias de esta carpeta se integran en la página mediante `assetUrl()` y la canalización existente de Vite, que copia `assets/` a `dist/assets/`.

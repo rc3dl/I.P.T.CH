@@ -1,3 +1,5 @@
+> **Referencia técnica complementaria.** La autonomía y dirección creativa vigentes están en el [README raíz](../README.md). Los requisitos de producto están en la [especificación maestra](especificaciones/ESPECIFICACION_TECNICA_MAESTRA_IPTCH_PROMOCION_2027%20%281%29.md). Comprueba las coordenadas activas en src/data/garment-placement.ts y revisa [pendientes](gestion/PENDIENTES.md) antes de asumir que esta distribución sigue vigente. Recursos: [ZIP de referencias](../referencias_imagens.zip).
+
 # Distribución de insignias — Varsity IPTCH 2027
 
 Distribución única para el configurador:

@@ -1,3 +1,7 @@
+> **Directriz vigente para Claude:** la autoridad creativa es el [README raíz](../../README.md). Existe libertad profesional para evolucionar la identidad visual y la experiencia digital de I.P.T.CH · Promoción 2027. Las restricciones visuales anteriores no impiden replantear la dirección de arte o sustituir soluciones débiles. Se mantienen requisitos funcionales, datos de producto, privacidad, seguridad, accesibilidad y veracidad.
+>
+> Referencias: [imagen principal](../referencias/direccion-visual-promocion-2027.webp) · [ZIP de 18 imágenes](../../referencias_imagens.zip) · [índice documental](../README.md).
+
 # ESPECIFICACIÓN TÉCNICA MAESTRA
 # IPTCH · Promoción 2027
 
@@ -160,7 +164,7 @@ Esta exclusión también significa que el apartado del fabricante no debe conver
 - No mostrar logos de certificaciones de Selmond como certificaciones verificadas.
 - No fingir un modelo 3D con rotación, volteo o deformación de una fotografía.
 - No usar librerías adicionales si Motion, GSAP, Embla, Radix o Lucide ya resuelven la necesidad.
-- No rehacer todo el diseño desde cero ni borrar los componentes existentes que ya funcionan.
+- **Restricción visual anterior supersedida:** Claude puede replantear la dirección visual de forma integral y desarrollar una identidad original. Debe conservar o mejorar las funcionalidades útiles y comprobar que los cambios no introduzcan regresiones.
 
 ---
 

@@ -1,26 +1,45 @@
-# Organización del repositorio
+# Índice documental — I.P.T.CH · Promoción 2027
 
-## Estructura
-- `src/app/`: composición y páginas.
-- `src/components/layout/`: componentes de presentación compartidos.
-- `src/features/`: funcionalidades por dominio.
-- `src/data/`: catálogo, materiales, fuentes y estados.
-- `src/stores/`: estado compartido.
-- `src/styles/`: estilos globales.
-- `assets/galeria/`: archivo fotográfico, referencias y miniaturas.
-- `assets/material-lab/`: referencias textiles.
-- `docs/especificaciones/`: especificación maestra.
-- `docs/gestion/`: pendientes, historial e incoherencias resueltas.
-- `docs/tecnico/`: informes técnicos y mediciones.
-- `docs/referencias/`: dirección visual y referencias no destinadas a publicarse como contenido de la web.
-- `docs/gestion/CHATGPT_INSTRUCTIONS.md`: manual operativo para agentes que continúen el proyecto.
-- `tests/`: pruebas E2E; las pruebas unitarias permanecen junto a los módulos.
+> **Punto de entrada:** [README raíz — Professional Autonomous Agent](../README.md). Léelo primero: establece autonomía, libertad creativa, identidad, skills, herramientas y responsabilidad vigentes para Claude.
 
-## Archivos que permanecen en la raíz
-Los HTML (`index.html`, `coleccion.html`, etc.) son entradas multi-page declaradas en `vite.config.ts`. También permanecen en la raíz los archivos de configuración estándar de Vite, TypeScript, Playwright, Vitest, npm y GitHub Pages, además de `README.md` y `.nojekyll`. Moverlos sin modificar la configuración rompería el build o el despliegue. Las nueve imágenes numeradas que estaban sueltas en la raíz se retiraron porque son duplicados binarios exactos de `assets/material-lab/`; se conserva allí la única copia organizada. El manual de ChatGPT se trasladó a `docs/gestion/`.
+## Jerarquía documental
+1. [README raíz](../README.md): directriz vigente para Claude.
+2. [Especificación técnica maestra](especificaciones/ESPECIFICACION_TECNICA_MAESTRA_IPTCH_PROMOCION_2027%20%281%29.md): producto, materiales, funcionalidad, privacidad y veracidad.
+3. [Pendientes](gestion/PENDIENTES.md): tablero vivo de trabajo.
+4. [Historial de cambios](gestion/CAMBIOS.md): registro cronológico, no estado garantizado.
+5. [Manual técnico heredado](gestion/CHATGPT_INSTRUCTIONS.md): arquitectura y contexto anterior.
+6. Auditorías e informes: evidencia histórica que debe verificarse frente al código.
 
-## Convenciones
-- No duplicar imágenes entre carpetas.
-- No mover recursos de `assets/` sin actualizar sus referencias en código.
-- Mantener nombres descriptivos para nuevos recursos.
-- Consultar la documentación desde este árbol, no desde copias antiguas.
+Si una restricción visual antigua contradice el README, prevalece el README. Los requisitos técnicos, de producto, privacidad y veracidad siguen vigentes salvo instrucción posterior expresa.
+
+## Referencias visuales
+- [Dirección visual principal](referencias/direccion-visual-promocion-2027.webp).
+- [ZIP con 18 imágenes del IPTCH](../referencias_imagens.zip).
+- [Procedencia de Material Lab](../assets/material-lab/PROVENANCE.md).
+
+Analiza las referencias y crea una identidad original. No las copies literalmente ni atribuyas carácter oficial a elementos no verificados.
+
+## Documentos del proyecto
+- [Especificación técnica maestra](especificaciones/ESPECIFICACION_TECNICA_MAESTRA_IPTCH_PROMOCION_2027%20%281%29.md).
+- [Pendientes](gestion/PENDIENTES.md).
+- [Historial de cambios](gestion/CAMBIOS.md).
+- [Incoherencias resueltas](gestion/INCOHERENCIAS-RESUELTAS.md).
+- [Manual técnico heredado](gestion/CHATGPT_INSTRUCTIONS.md).
+- [Informe de rendimiento](tecnico/INFORME-IMAGENES-RENDIMIENTO.md).
+- [Distribución de insignias Varsity](varsity-placement.md).
+- [Procedencia de Material Lab](../assets/material-lab/PROVENANCE.md).
+
+## Mantenimiento
+- Actualiza especificación cuando cambien decisiones de producto.
+- Actualiza Pendientes y Cambios cuando el trabajo se complete y verifique.
+- Conserva Cambios como historia cronológica.
+- Actualiza métricas solo con mediciones reproducibles.
+- Repara enlaces relativos cuando se muevan documentos.
+- Evita instrucciones contradictorias o duplicadas.
+
+## Inicio
+1. Leer el [README](../README.md).
+2. Inspeccionar [imagen principal](referencias/direccion-visual-promocion-2027.webp) y [ZIP](../referencias_imagens.zip).
+3. Leer la [especificación](especificaciones/ESPECIFICACION_TECNICA_MAESTRA_IPTCH_PROMOCION_2027%20%281%29.md).
+4. Revisar [pendientes](gestion/PENDIENTES.md), [cambios](gestion/CAMBIOS.md) y [manual heredado](gestion/CHATGPT_INSTRUCTIONS.md).
+5. Inspeccionar código y estado real de GitHub antes de tomar decisiones.

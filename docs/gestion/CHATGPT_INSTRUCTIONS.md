@@ -1,4 +1,6 @@
-# CHATGPT INSTRUCTIONS — IPTCH PROMOCIÓN 2027
+# CONTEXTO TÉCNICO HEREDADO — IPTCH PROMOCIÓN 2027
+
+> **Documento técnico heredado.** La directriz activa para Claude está en el [README raíz](../../README.md). Consulta también el [índice](../README.md), la [especificación maestra](../especificaciones/ESPECIFICACION_TECNICA_MAESTRA_IPTCH_PROMOCION_2027%20%281%29.md), los [pendientes](PENDIENTES.md) y el [historial](CAMBIOS.md). Las restricciones visuales antiguas no limitan la libertad creativa actual; contrasta los detalles técnicos con el código real.
 
 > Manual operativo y técnico para cualquier ChatGPT o agente que continúe este repositorio. Léelo antes de analizar, diseñar, programar, corregir o documentar cambios. Este archivo describe el proyecto real y sus criterios de trabajo; no sustituye la especificación maestra ni el código.
 
@@ -349,7 +351,7 @@ Cuando el usuario aporte una captura, imagen de referencia o nuevo brief visual:
 6. No sustituyas una navegación funcional ni elimines módulos como atajo para conseguir parecido visual.
 7. Compara el resultado en móvil y escritorio y documenta diferencias que aún falten.
 
-## 13. Instrucción obligatoria de confirmación de lectura
+## 13. Cómo utilizar este manual hoy
 
 Al iniciar una sesión de trabajo en este repositorio, el agente debe:
 
@@ -368,3 +370,15 @@ Al iniciar una sesión de trabajo en este repositorio, el agente debe:
 
 ## 12. Dirección visual aprobada como referencia de evolución
 La referencia visual vigente está archivada en `docs/referencias/direccion-visual-promocion-2027.webp`. Su lenguaje guía es: verde bosque profundo, oro antiguo, marfil cálido, tipografía editorial serif de alto contraste, fotografía de prendas y estudiantes como protagonista, composición amplia y limpia, tarjetas fotográficas con esquinas suaves y microinteracciones discretas. Evolucionar todas las páginas hacia ese sistema sin borrar contenido, navegación, funciones, estructura multi-page ni advertencias de estado del proyecto. No convertir la referencia en una plantilla literal ni sustituir fotografías existentes por una captura de la referencia. Mantener contraste, responsive y reduced motion.
+
+
+## Enlaces directos
+- [Instrucciones vigentes de Claude](../../README.md)
+- [Índice documental](../README.md)
+- [Especificación maestra](../especificaciones/ESPECIFICACION_TECNICA_MAESTRA_IPTCH_PROMOCION_2027%20%281%29.md)
+- [Pendientes](PENDIENTES.md)
+- [Historial](CAMBIOS.md)
+- [Incoherencias](INCOHERENCIAS-RESUELTAS.md)
+- [Informe de rendimiento](../tecnico/INFORME-IMAGENES-RENDIMIENTO.md)
+- [Imagen principal](../referencias/direccion-visual-promocion-2027.webp)
+- [ZIP de 18 referencias](../../referencias_imagens.zip)

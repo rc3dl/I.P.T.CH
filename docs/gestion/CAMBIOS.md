@@ -1,5 +1,7 @@
 # Registro de cambios · IPTCH Promoción 2027
 
+> **Registro histórico:** cada entrada describe lo ocurrido en su momento y no necesariamente el estado actual. La directriz vigente para Claude está en el [README raíz](../../README.md). Consulta el [índice documental](../README.md), los [pendientes](PENDIENTES.md) y la [especificación maestra](../especificaciones/ESPECIFICACION_TECNICA_MAESTRA_IPTCH_PROMOCION_2027%20%281%29.md).
+
 ## Arquitectura multipágina
 - **Archivos:** `src/app/RouteApp.tsx`, `src/app/PageFrame.tsx`, `src/main.tsx`, entradas HTML y `vite.config.ts`.
 - **Cambio:** Inicio breve y páginas independientes para Colección, Polo, Varsity, Hoodie, Materiales, Parches, Configurador, Proceso, Identidad, Herramientas, Fabricante y Transparencia.
@@ -113,3 +115,14 @@
 - **Responsive:** en tablet y móvil se conserva el carrusel táctil existente; no se reemplazó Embla ni se alteró la selección de muestras.
 - **Preservación:** se mantienen los nueve materiales, sus datos, estados, fichas técnicas, zoom, cross-fade y avisos de muestra física pendiente.
 - **Verificación:** cambio CSS únicamente; pendiente confirmar build y revisión visual en el navegador después del despliegue.
+
+
+## Gobierno documental y autonomía creativa · 9 de diciembre de 2026
+
+- **Directriz principal:** el README raíz se establece como punto de entrada para Claude y establece libertad creativa, autonomía y responsabilidad sobre el producto.
+- **Identidad:** se autoriza evolucionar profundamente el lenguaje visual de I.P.T.CH · Promoción 2027, manteniendo su esencia y el propósito institucional. No es obligatorio conservar decisiones visuales antiguas si existe una solución superior.
+- **Skills:** se explicita el aprovechamiento real de las capacidades disponibles, incluyendo Impeccable como revisión crítica anti-genérica, junto con skills de criterio visual, prototipado, animación y rendimiento. No se impone un orden rígido de herramientas.
+- **Herramientas:** se documenta el uso autónomo de GitHub, Figma, Playwright, Supabase y otras integraciones disponibles, respetando permisos, seguridad y necesidad real.
+- **Referencias:** se enlazan la dirección visual principal y el ZIP con 18 imágenes del IPTCH. Se exige analizar y reinterpretar, no copiar literalmente.
+- **Documentación:** se conectan los documentos con enlaces relativos directos. Los manuales y auditorías antiguos quedan identificados como contexto histórico cuando sus instrucciones visuales contradicen la directriz vigente.
+- **Alcance:** cambios documentales únicamente; no se modificaron componentes, estilos, recursos de imagen ni funcionalidades.

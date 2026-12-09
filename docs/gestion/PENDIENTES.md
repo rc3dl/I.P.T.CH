@@ -1,6 +1,13 @@
 # Hoja de ruta y pendientes · IPTCH Promoción 2027
 
+> **Tablero vivo.** La directriz vigente de autonomía creativa está en el [README raíz](../../README.md). Consulta el [índice](../README.md), la [especificación maestra](../especificaciones/ESPECIFICACION_TECNICA_MAESTRA_IPTCH_PROMOCION_2027%20%281%29.md), el [historial](CAMBIOS.md) y el [ZIP de referencias](../../referencias_imagens.zip). Las observaciones antiguas deben comprobarse contra el repositorio actual.
+
 Este archivo separa cuatro clases de trabajo. No se marca una tarea como resuelta solo porque exista un componente o una captura: debe comprobarse en el código y, cuando corresponda, en el navegador.
+
+## A0. Evolución creativa prioritaria
+
+- [ ] Desarrollar una identidad visual original y coherente para I.P.T.CH · Promoción 2027. Analizar la [imagen principal](../referencias/direccion-visual-promocion-2027.webp) y las [18 imágenes](../../referencias_imagens.zip). Aprovechar Impeccable, design-taste-frontend, Learn taste, Break ui y los skills pertinentes de animación, prototipado y responsive. Reinterpretar el ADN visual auténtico; no copiar literalmente ni inventar insignias oficiales.
+- [ ] Aplicar la dirección creativa al recorrido completo y verificar las páginas en escritorio y móvil con Playwright.
 
 ## A. Pendientes de implementación confirmados
 
