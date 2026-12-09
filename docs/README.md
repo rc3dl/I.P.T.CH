@@ -10,7 +10,7 @@
 5. [Manual técnico heredado](gestion/CHATGPT_INSTRUCTIONS.md): arquitectura y contexto anterior.
 6. Auditorías e informes: evidencia histórica que debe verificarse frente al código.
 
-Si una restricción visual antigua contradice el README, prevalece el README. Los requisitos técnicos, de producto, privacidad y veracidad siguen vigentes salvo instrucción posterior expresa.
+El README raíz es la autoridad activa. Ningún documento técnico, auditoría, hoja de ruta o registro histórico puede limitar la libertad para modificar el código, sustituir la arquitectura, cambiar tecnologías, rediseñar secciones o retirar funciones obsoletas. La especificación maestra aporta contexto de producto y datos; los requisitos de privacidad, seguridad y veracidad siguen siendo límites. Cuando un documento histórico contradiga el README o decisiones posteriores, no lo sigas como instrucción.
 
 ## Referencias visuales
 - [Dirección visual principal](referencias/direccion-visual-promocion-2027.webp).
@@ -26,8 +26,14 @@ Analiza las referencias y crea una identidad original. No las copies literalment
 - [Incoherencias resueltas](gestion/INCOHERENCIAS-RESUELTAS.md).
 - [Manual técnico heredado](gestion/CHATGPT_INSTRUCTIONS.md).
 - [Informe de rendimiento](tecnico/INFORME-IMAGENES-RENDIMIENTO.md).
-- [Distribución de insignias Varsity](varsity-placement.md).
+- [Distribución de insignias Varsity](varsity-placement.md): documento archivado; no es una instrucción activa.
 - [Procedencia de Material Lab](../assets/material-lab/PROVENANCE.md).
+
+## Libertad de evolución y decisiones vigentes
+
+El código y la arquitectura no son intocables. Claude puede reescribir, sustituir, migrar, crear o retirar componentes, páginas, rutas, módulos y dependencias si mejora la experiencia y conserva el concepto de IPTCH · Promoción 2027.
+
+La experiencia «Personalizar tu Varsity» está retirada del producto; no debe reconstruirse. La sección Parches permanece independiente. No hay tareas activas para producir o reparar vectores, insignias, monogramas o colecciones de ilustraciones SVG.
 
 ## Mantenimiento
 - Actualiza especificación cuando cambien decisiones de producto.
