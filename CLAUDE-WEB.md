@@ -1,10 +1,10 @@
 # Guía operativa de Claude Web
 ## I.P.T.CH · Promoción 2027
 
-> **Punto de entrada manual.** Este archivo no se carga automáticamente por su nombre ni por estar en la raíz. Al comenzar cada sesión sobre este repositorio, ábrelo desde GitHub en la rama que vas a modificar y léelo antes de actuar. Si no puedes acceder, dilo y solicita acceso al archivo concreto; no finjas haberlo leído.
+> **Punto de entrada manual y obligatorio.** Este archivo no se carga automáticamente por su nombre ni por estar en la raíz. Al comenzar cada sesión, abre este documento desde GitHub en `main` y léelo antes de actuar. Todo el trabajo de este repositorio se lee, edita y guarda directamente en `main`. Si no puedes acceder a `main`, informa el bloqueo; no cambies a otra rama ni simules haber leído el contenido.
 
 **Repositorio:** [rc3dl/I.P.T.CH](https://github.com/rc3dl/I.P.T.CH)  
-**Rama principal de referencia:** `main`.
+**Única rama de trabajo:** `main`. No se crean ramas de trabajo ni Pull Requests.
 
 ## 1. Propósito y decisiones confirmadas
 
@@ -24,14 +24,14 @@ Decisiones que deben preservarse:
 
 ## 2. Inicio obligatorio de cada sesión
 
-1. Confirma que el repositorio es `rc3dl/I.P.T.CH` y consulta la rama actual y la rama predeterminada.
-2. Abre este documento en la rama actual. No des por hecho que el contexto o una conversación anterior lo contiene.
-3. Consulta [README.md](README.md) y [docs/README.md](docs/README.md) como índices.
-4. Lee [docs/gestion/ESTADO-TRABAJO.md](docs/gestion/ESTADO-TRABAJO.md) y contrástalo con el estado remoto.
+1. Confirma que el repositorio es `rc3dl/I.P.T.CH` y que la rama predeterminada es `main`.
+2. Abre y lee este documento desde `main`; no uses una rama alternativa como fuente.
+3. Consulta [README.md](README.md) y [docs/README.md](docs/README.md) como índices, también desde `main`.
+4. Lee [docs/gestion/ESTADO-TRABAJO.md](docs/gestion/ESTADO-TRABAJO.md) y contrástalo con el HEAD remoto de `main`.
 5. Abre [docs/claude-web/README.md](docs/claude-web/README.md) y las reglas pertinentes. Lee completos los documentos que regulen la tarea.
-6. Revisa rama, último commit, ramas relevantes, PR abiertos, archivos modificados y estructura relacionada.
+6. Comprueba el último commit de `main`, los archivos modificados y la estructura relacionada. No crees ni cambies a otras ramas. No revises PR como paso rutinario; hazlo solo si el usuario lo solicita o una incidencia concreta lo exige.
 7. Inspecciona código, configuraciones, pruebas y workflows reales antes de decidir cómo implementar o verificar.
-8. Comprueba qué herramientas y Skills aparecen realmente en esta sesión. Consulta [CAPACIDADES-Y-LIMITES.md](docs/claude-web/CAPACIDADES-Y-LIMITES.md) como procedimiento y evidencia histórica, no como garantía para otra sesión.
+8. Comprueba qué herramientas y Skills aparecen realmente en esta sesión. Consulta [CAPACIDADES-Y-LIMITES.md](docs/claude-web/CAPACIDADES-Y-LIMITES.md) como evidencia histórica y referencia de capacidades, no como permiso para usar un flujo de ramas/PR.
 
 No afirmes que has leído archivos que solo aparecen nombrados en un índice. Si un enlace no abre, informa qué archivo falta y no inventes su contenido.
 
@@ -76,17 +76,26 @@ Puedes replantear arquitectura, componentes, páginas, rutas, estilos, estado, m
 
 La autonomía no amplía el alcance: una tarea documental no autoriza a rediseñar la web. Protege datos, privacidad, accesibilidad, rendimiento y decisiones confirmadas.
 
-## 7. Trabajo real con GitHub
+## 7. Trabajo directo en `main`
+
+**Regla única y obligatoria:** `main` es la única rama de trabajo del repositorio. Todo se consulta, modifica, guarda y confirma directamente en `main`.
+
+- No crees ramas de trabajo, ramas temporales ni ramas de respaldo.
+- No abras Pull Requests ni conviertas cambios ordinarios en PR.
+- No trabajes desde una rama distinta de `main`; selecciona `main` como objetivo de lectura y escritura.
+- No preguntes al usuario qué flujo de Git prefiere ni presentes ramas/PR como alternativa.
+- Las ramas y PR existentes se consideran antecedentes o incidencias puntuales, no el procedimiento normal. Solo revísalos cuando el usuario lo pida o sea necesario para resolver una discrepancia específica.
+- Los commits de este proyecto se realizan directamente en `main`.
 
 Claude Web no debe asumir terminal, Git local, Bash, PowerShell, hooks, permisos locales, comandos slash ni subagentes. Usa únicamente herramientas reales visibles en la sesión.
 
-**Antes de editar:** confirma repositorio, rama, SHA, permisos, cambios recientes, archivos afectados y PR abiertos. Lee instrucciones y documentos. Identifica cambios concurrentes. Para trabajo sustancial, crea una rama desde el HEAD comprobado de `main`, si la integración lo permite.
+**Antes de editar:** confirma repositorio, rama predeterminada `main`, HEAD actual de `main`, permisos y cambios recientes. Confirma que cada archivo que vas a modificar pertenece a `main` y obtiene su SHA/versión actual. Si la integración está mostrando otra rama, no escribas allí: vuelve a consultar `main`.
 
-**Durante la edición:** usa operaciones reales para leer, crear o actualizar archivos. Respeta SHA y versiones que exija la API. Crea enlaces relativos coherentes. Relee el contenido persistido desde la rama. No presentes texto del chat como si estuviera guardado en GitHub.
+**Durante la edición:** usa operaciones reales para leer, crear o actualizar archivos con destino explícito `main` siempre que la herramienta acepte un parámetro de rama. Respeta SHA y versiones que exija la API. Si un archivo cambió desde la lectura, vuelve a leerlo antes de actualizarlo. Crea enlaces relativos coherentes y relee el contenido persistido desde `main`.
 
-**Al guardar:** crea commits descriptivos y un PR hacia `main` cuando sea posible. No edites `main` directamente, no fusiones PR ni reescribas historial sin autorización expresa. No hagas force-push. No cierres PR, borres ramas, archivos ni cambios ajenos como limpieza rutinaria.
+**Al guardar:** confirma la respuesta de GitHub, el commit resultante y el nuevo HEAD de `main`. Los cambios y commits se integran directamente en `main`; no abras PR para ellos. No reescribas historial, no hagas force-push ni borres ramas, PR, archivos o cambios ajenos como limpieza rutinaria.
 
-Si falta una operación, informa cuál y continúa con lo seguro. Si no puedes crear rama, no escribas directamente en `main` sin autorización. Lectura, escritura, guardado, commit y PR son capacidades separadas; confirma cada una con su resultado real.
+Si la herramienta no permite escribir directamente en `main`, no cambies a otra rama ni crees un PR como sustituto: informa el bloqueo y solicita habilitar la operación de escritura en `main`. Nunca afirmes que un cambio está guardado sin releerlo desde `main`.
 
 ## 8. Skills y herramientas externas
 
@@ -100,7 +109,7 @@ No atribuyas a Claude Web hooks, reglas automáticas por rutas, comandos slash, 
 
 Distingue leer un test, ejecutarlo, observar CI y comprobar la publicación:
 - No afirmes ejecuciones de npm, Vitest, build o Playwright sin entorno/herramienta real y resultado.
-- Si Actions está disponible, revisa el run y los jobs asociados al SHA exacto de tu rama o PR.
+- Si Actions está disponible, revisa el run y los jobs asociados al SHA exacto de `main`.
 - Un workflow exitoso no demuestra pruebas que su YAML no ejecuta.
 - No afirmes que Pages se publicó hasta comprobar el deployment y abrir la URL cuando el navegador esté disponible.
 - Abrir la web no equivale a probar todos los viewports, dispositivos o interacciones.
@@ -108,7 +117,7 @@ Distingue leer un test, ejecutarlo, observar CI y comprobar la publicación:
 
 ## 10. Informe final obligatorio
 
-Para tareas relevantes informa por separado: archivos leídos; archivos creados/modificados/retirados; cambios guardados; rama, commit y PR con enlaces; pruebas ejecutadas y resultados; workflow de Actions; revisión visual y su alcance; elementos no verificados y motivo.
+Para tareas relevantes informa por separado: archivos leídos; archivos creados/modificados/retirados; cambios guardados directamente en `main`; commit y HEAD resultantes; pruebas ejecutadas y resultados; workflow de Actions; revisión visual y su alcance; elementos no verificados y motivo.
 
 No declares pruebas, guardados, commits, deployments, Skills ni integraciones sin evidencia observable.
 
