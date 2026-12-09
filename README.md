@@ -17,11 +17,15 @@ Tienes libertad para decidir cómo abordar cada tarea. No sigas una metodología
 
 Al comenzar una tarea, revisa las versiones actuales de estos archivos en la rama principal:
 
-1. `docs/gestion/CHATGPT_INSTRUCTIONS.md` — manual técnico y operativo existente. Aunque conserva su nombre histórico, sus reglas de proyecto también sirven como contexto para Claude.
-2. `docs/especificaciones/ESPECIFICACION_TECNICA_MAESTRA_IPTCH_PROMOCION_2027 (1).md` — especificación maestra y decisiones de producto.
-3. `docs/gestion/PENDIENTES.md` — tareas abiertas, verificaciones y confirmaciones externas.
-4. `docs/gestion/CAMBIOS.md` — historial de modificaciones y verificaciones.
-5. `docs/README.md` — mapa de la estructura del repositorio.
+1. [Manual técnico heredado](docs/gestion/CHATGPT_INSTRUCTIONS.md) — arquitectura y contexto técnico de etapas anteriores.
+2. [Especificación técnica maestra](docs/especificaciones/ESPECIFICACION_TECNICA_MAESTRA_IPTCH_PROMOCION_2027%20%281%29.md) — producto, materiales, funciones y límites.
+3. [Pendientes](docs/gestion/PENDIENTES.md) — tareas abiertas y confirmaciones externas.
+4. [Historial de cambios](docs/gestion/CAMBIOS.md) — registro cronológico de modificaciones.
+5. [Índice documental](docs/README.md) — mapa y enlaces entre todos los archivos.
+6. [Incoherencias resueltas](docs/gestion/INCOHERENCIAS-RESUELTAS.md) — auditorías anteriores.
+7. [Informe de rendimiento](docs/tecnico/INFORME-IMAGENES-RENDIMIENTO.md) — mediciones de builds y recursos.
+8. [Distribución de insignias Varsity](docs/varsity-placement.md) — referencia técnica complementaria.
+9. [Procedencia de Material Lab](assets/material-lab/PROVENANCE.md) — origen y alcance de referencias textiles.
 
 Después inspecciona el código y los archivos directamente relacionados con la tarea. Revisa también el estado de Git y los cambios recientes. **No supongas que un documento antiguo describe el estado actual del código.**
 
@@ -39,7 +43,7 @@ Hay dos recursos proporcionados por el usuario. Debes inspeccionarlos antes de p
 
 ### A. Imagen principal de dirección visual
 
-**Ruta:** `docs/referencias/direccion-visual-promocion-2027.webp`
+**[Abrir imagen principal de dirección visual](docs/referencias/direccion-visual-promocion-2027.webp)**
 
 Es la referencia visual principal para comprender la dirección que debe seguir la Promoción 2027. Analízala en tamaño completo y observa composición, jerarquía, paleta, contraste, iluminación, materiales, tipografía, tratamiento fotográfico, detalles y atmósfera.
 
@@ -47,7 +51,7 @@ Es la referencia visual principal para comprender la dirección que debe seguir 
 
 ### B. Archivo de fotografías y referencias
 
-**Ruta en la raíz:** `referencias_imagens.zip`
+**[Abrir ZIP con las 18 imágenes de referencia](referencias_imagens.zip)**
 
 El usuario indicó que este archivo contiene **18 imágenes de referencia**. Debes:
 
