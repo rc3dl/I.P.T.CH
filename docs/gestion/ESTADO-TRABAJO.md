@@ -2,16 +2,16 @@
 
 > Resumen de continuidad. Verifica siempre este registro contra GitHub y las herramientas de la sesión antes de decidir.
 
-## Estado de la migración Claude Web
+## Migración Claude Web integrada
 
-- **Objetivo:** trasladar el sistema de instrucciones de Claude Code a documentos portables para Claude Web, conservando reglas útiles y la capacidad de trabajo real con GitHub cuando la integración lo permita.
+- **Objetivo completado:** trasladar el sistema operativo documental de Claude Code a instrucciones portables para Claude Web.
 - **Repositorio:** [rc3dl/I.P.T.CH](https://github.com/rc3dl/I.P.T.CH).
-- **Rama principal:** `main`.
-- **HEAD de main utilizado como base:** `a367315f670894194a989237992702c90dd5a03a` (9 de diciembre de 2026).
-- **Rama de trabajo:** [`docs/claude-web-migration`](https://github.com/rc3dl/I.P.T.CH/tree/docs/claude-web-migration).
-- **Commit de migración inicial:** [`880f6a1`](https://github.com/rc3dl/I.P.T.CH/commit/880f6a122eeade1c1c444227e4103880008be8a4).
-- **Pull Request:** [#10 · Migrar instrucciones del proyecto a Claude Web](https://github.com/rc3dl/I.P.T.CH/pull/10), abierto y sin fusionar.
-- **Alcance:** documentación y flujo de trabajo; no modificar páginas, estilos, assets ni funcionalidades.
+- **Única rama de trabajo:** `main`. Todo se lee, modifica, guarda y confirma directamente en esta rama. No se crean ramas ni Pull Requests.
+- **HEAD remoto:** consulta siempre el valor actual de `main` en GitHub; este resumen no fija un SHA permanente.
+- **Migración:** [PR #10 · Migrar instrucciones del proyecto a Claude Web](https://github.com/rc3dl/I.P.T.CH/pull/10), integrado y cerrado el 9 de diciembre de 2026.
+- **Commit de integración:** [`a003276`](https://github.com/rc3dl/I.P.T.CH/commit/a003276f2b143a3dd535649e40ead50f903cc14d).
+- **Rama `docs/claude-web-migration`:** antecedente histórico de la migración; no es una rama de trabajo vigente.
+- **Alcance de la migración:** documentación y flujo operativo; no se modificaron páginas, estilos, assets ni funcionalidades.
 
 ## Decisiones de producto vigentes
 
@@ -36,12 +36,14 @@
 
 ## GitHub, CI y Pages
 
-- Rama de trabajo creada desde el SHA auditado de `main`.
-- Commit confirmado: `880f6a122eeade1c1c444227e4103880008be8a4`.
-- PR #10 abierto hacia `main`; no fusionado.
-- Run #226 sobre el commit base `a367315`: completed/success. Ejecutó `npm ci`, `npm test`, script de imágenes, build y despliegue de Pages.
-- El workflow de Pages no ejecuta Playwright y está configurado para push a `main` o ejecución manual. No apareció un run para la rama de PR.
-- No se ha comprobado visualmente el sitio publicado ni el deployment de esta rama.
+- **Política vigente:** trabajar únicamente en `main`. No crear ramas de trabajo ni abrir Pull Requests. Los commits se realizan directamente en `main`.
+- **PR #10:** cerrado y fusionado el 9 de diciembre de 2026. [Ver PR #10](https://github.com/rc3dl/I.P.T.CH/pull/10).
+- **Commit de integración:** [`a003276`](https://github.com/rc3dl/I.P.T.CH/commit/a003276f2b143a3dd535649e40ead50f903cc14d).
+- **Rama temporal de migración:** `docs/claude-web-migration`; se conserva solo como antecedente del PR #10 y no forma parte del flujo actual.
+- **Actions del commit integrado:** [run 48239088540](https://github.com/rc3dl/I.P.T.CH/actions/runs/48239088540), `completed / success`, asociado exactamente a `a003276f2b143a3dd535649e40ead50f903cc14d`.
+- **Workflow previo:** run #226 sobre `a367315` también terminó correctamente antes de la migración. El YAML leído ejecuta instalación, tests, comprobación de imágenes, build y despliegue de Pages; no ejecuta Playwright.
+- **Verificación visual:** el resultado correcto de Actions no equivale a una revisión visual en navegador. No se declara una inspección visual de Pages posterior al despliegue asociado a `a003276`.
+- **Pruebas locales:** no se ejecutaron npm, Vitest, build local ni Playwright desde esta conversación de migración. No se hizo prueba táctil en un teléfono físico.
 
 ## Inventario de imágenes existentes
 
@@ -314,7 +316,7 @@ Se inspeccionaron visualmente los archivos 05 (chenille) y 06 (tackle twill). La
 ### 8. Regla antes de solicitar nuevas fotografías
 
 Antes de afirmar que falta una fotografía o pedirla al usuario:
-1. Inspecciona el árbol y el inventario de la rama que realmente se va a modificar.
+1. Inspecciona el árbol y el inventario de `main`, la única rama de trabajo.
 2. Revisa imágenes de `assets/`, carpetas de referencias, imágenes aportadas anteriormente, galería, miniaturas, SVG y archivos comprimidos presentes.
 3. Abre visualmente los candidatos pertinentes y evalúa contenido, nitidez, encuadre, resolución, formato, peso, procedencia, licencia y utilidad para la composición concreta.
 4. Distingue render conceptual, fotografía real, referencia externa, imagen histórica, original, miniatura y recurso aprobado.
@@ -335,10 +337,10 @@ Antes de afirmar que falta una fotografía o pedirla al usuario:
 
 - No se ejecutaron npm, Vitest, build local ni Playwright desde esta conversación.
 - No se hizo prueba táctil en un teléfono físico.
-- No se validó Pages para la rama de migración; el PR no publica la rama.
+- No se hizo una revisión visual en navegador de Pages después del despliegue asociado al commit integrado.
 - No se usaron Skills externas durante esta migración; su disponibilidad debe comprobarse en cada sesión.
 - El inventario visual documentado cubre 300 archivos individuales del árbol (297 raster y 3 SVG). Se inspeccionaron visualmente las cinco PNG anteriores, los tres modelos principales y muestras representativas de galería y materiales; no se inspeccionó cada uno de los 300 recursos. El ZIP de 18 referencias está presente, pero no se pudo descomprimir en esta sesión.
 
 ## Próxima acción
 
-Revisar el [Pull Request #10](https://github.com/rc3dl/I.P.T.CH/pull/10). Mantenerlo sin fusionar hasta que el usuario lo apruebe expresamente. No se requiere intervención técnica adicional para que Claude Web comience a utilizar el sistema desde la rama del PR; el punto de entrada debe abrirse manualmente.
+Continuar la siguiente tarea directamente en `main`. Al comenzar, leer `CLAUDE-WEB.md` y las reglas pertinentes desde `main`, confirmar su HEAD y trabajar/guardar los cambios en esa misma rama. No crear ramas ni Pull Requests.
