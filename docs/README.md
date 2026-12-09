@@ -1,51 +1,43 @@
 # Índice documental — I.P.T.CH · Promoción 2027
 
-> **Punto de entrada:** [README raíz — Professional Autonomous Agent](../README.md). Léelo primero: establece autonomía, libertad creativa, identidad, skills, herramientas y responsabilidad vigentes para Claude.
+## Sistema operativo de Claude
 
-## Jerarquía documental
-1. [README raíz](../README.md): directriz vigente para Claude.
-2. [Especificación técnica maestra](especificaciones/ESPECIFICACION_TECNICA_MAESTRA_IPTCH_PROMOCION_2027%20%281%29.md): producto, materiales, funcionalidad, privacidad y veracidad.
-3. [Pendientes](gestion/PENDIENTES.md): tablero vivo de trabajo.
-4. [Historial de cambios](gestion/CAMBIOS.md): registro cronológico, no estado garantizado.
-5. [Manual técnico heredado](gestion/CHATGPT_INSTRUCTIONS.md): arquitectura y contexto anterior.
-6. Auditorías e informes: evidencia histórica que debe verificarse frente al código.
+1. [CLAUDE.md](../CLAUDE.md): punto de entrada y autoridad operativa.
+2. [Índice de reglas y skills](../.claude/README.md): selección de capacidades según la tarea.
+3. [Reglas modulares](../.claude/rules/): identidad, visual, imágenes, animación, ingeniería, calidad e idioma.
 
-El README raíz es la autoridad activa. Ningún documento técnico, auditoría, hoja de ruta o registro histórico puede limitar la libertad para modificar el código, sustituir la arquitectura, cambiar tecnologías, rediseñar secciones o retirar funciones obsoletas. La especificación maestra aporta contexto de producto y datos; los requisitos de privacidad, seguridad y veracidad siguen siendo límites. Cuando un documento histórico contradiga el README o decisiones posteriores, no lo sigas como instrucción.
+El [README raíz](../README.md) es la presentación del proyecto, no un manual técnico. Las instrucciones operativas viven en `CLAUDE.md` y en `.claude/rules/`. Evita duplicar reglas o convertir documentos históricos en obligaciones.
+
+## Documentos activos
+
+- [Especificación de producto y contexto](especificaciones/ESPECIFICACION_TECNICA_MAESTRA_IPTCH_PROMOCION_2027%20%281%29.md): información del proyecto, colección, materiales, referencias y límites de veracidad. Consulta solo las partes necesarias; sus ejemplos técnicos antiguos no fijan la arquitectura.
+- [Hoja de ruta](gestion/PENDIENTES.md): oportunidades y trabajo pendiente, no una lista cerrada.
+- [Registro de imágenes pendientes](gestion/IMAGENES-PENDIENTES.md): recursos definitivos que el usuario proporcionará más adelante.
+- [Historial de cambios](gestion/CAMBIOS.md): registro cronológico de cambios confirmados.
+- [Incoherencias resueltas](gestion/INCOHERENCIAS-RESUELTAS.md): auditoría histórica que debe contrastarse con el código.
+- [Informe de imágenes y rendimiento](tecnico/INFORME-IMAGENES-RENDIMIENTO.md): mediciones históricas; no asumir que siguen vigentes.
+- [Procedencia de Material Lab](../assets/material-lab/PROVENANCE.md): procedencia y límites de referencias textiles.
+- [Contexto técnico histórico](gestion/CLAUDE-HISTORICO.md): manual anterior archivado, solo para contexto.
+- [Distribución histórica Varsity](varsity-placement.md): registro de una función retirada, no una instrucción activa.
 
 ## Referencias visuales
+
 - [Dirección visual principal](referencias/direccion-visual-promocion-2027.webp).
 - [ZIP con 18 imágenes del IPTCH](../referencias_imagens.zip).
 - [Procedencia de Material Lab](../assets/material-lab/PROVENANCE.md).
 
-Analiza las referencias y crea una identidad original. No las copies literalmente ni atribuyas carácter oficial a elementos no verificados.
+Las referencias sirven para comprender y reinterpretar el lenguaje visual. No son una plantilla que deba copiarse literalmente ni justifican declarar oficiales elementos no verificados.
 
-## Documentos del proyecto
-- [Especificación técnica maestra](especificaciones/ESPECIFICACION_TECNICA_MAESTRA_IPTCH_PROMOCION_2027%20%281%29.md).
-- [Pendientes](gestion/PENDIENTES.md).
-- [Historial de cambios](gestion/CAMBIOS.md).
-- [Incoherencias resueltas](gestion/INCOHERENCIAS-RESUELTAS.md).
-- [Manual técnico heredado](gestion/CHATGPT_INSTRUCTIONS.md).
-- [Informe de rendimiento](tecnico/INFORME-IMAGENES-RENDIMIENTO.md).
-- [Distribución de insignias Varsity](varsity-placement.md): documento archivado; no es una instrucción activa.
-- [Procedencia de Material Lab](../assets/material-lab/PROVENANCE.md).
+## Decisiones vigentes
 
-## Libertad de evolución y decisiones vigentes
-
-El código y la arquitectura no son intocables. Claude puede reescribir, sustituir, migrar, crear o retirar componentes, páginas, rutas, módulos y dependencias si mejora la experiencia y conserva el concepto de IPTCH · Promoción 2027.
-
-La experiencia «Personalizar tu Varsity» está retirada del producto; no debe reconstruirse. La sección Parches permanece independiente. No hay tareas activas para producir o reparar vectores, insignias, monogramas o colecciones de ilustraciones SVG.
+- La colección propia es el centro de la web.
+- Comunidad es un espacio independiente; el grado es 12° fijo y el grupo/sección es texto libre.
+- Parches permanece como galería independiente.
+- «Personalizar tu Varsity» está retirada y no debe reconstruirse.
+- No hay encargos activos para crear o reparar vectores, insignias, monogramas o colecciones de SVG.
+- Verde bosque, dorado/oro antiguo, blanco marfil y crema forman la dirección cromática reconocible.
+- La ausencia de fotografías definitivas no bloquea el desarrollo: usar recursos provisionales, documentarlos en español y sustituirlos cuando el usuario proporcione las imágenes.
 
 ## Mantenimiento
-- Actualiza especificación cuando cambien decisiones de producto.
-- Actualiza Pendientes y Cambios cuando el trabajo se complete y verifique.
-- Conserva Cambios como historia cronológica.
-- Actualiza métricas solo con mediciones reproducibles.
-- Repara enlaces relativos cuando se muevan documentos.
-- Evita instrucciones contradictorias o duplicadas.
 
-## Inicio
-1. Leer el [README](../README.md).
-2. Inspeccionar [imagen principal](referencias/direccion-visual-promocion-2027.webp) y [ZIP](../referencias_imagens.zip).
-3. Leer la [especificación](especificaciones/ESPECIFICACION_TECNICA_MAESTRA_IPTCH_PROMOCION_2027%20%281%29.md).
-4. Revisar [pendientes](gestion/PENDIENTES.md) y [cambios](gestion/CAMBIOS.md). Consulta el [manual heredado](gestion/CHATGPT_INSTRUCTIONS.md) solo cuando necesites contexto histórico; no es una lectura obligatoria ni una directriz.
-5. Inspeccionar código y estado real de GitHub antes de tomar decisiones.
+Mantén una sola fuente de verdad para cada regla. Actualiza pendientes, registro de imágenes y cambios cuando exista información nueva y comprobada. Repara enlaces relativos al mover documentos. No mantengas instrucciones duplicadas o contradictorias.
