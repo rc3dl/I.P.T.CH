@@ -1556,96 +1556,25 @@ Mantener transiciones elegantes y cortas. La navegación no debe sentirse como u
 
 ---
 
-# 31. PÁGINA GALERÍA: EXPLICAR DESDE EL PRINCIPIO QUE ES ARTE CONCEPTUAL
+# 31. GALERÍA Y ARCHIVO VISUAL
 
-## 31.1. Objetivo y mensaje obligatorio
+La Galería puede funcionar como archivo visual, recorrido editorial, moodboard interactivo, colección de referencias, narrativa de diseño o cualquier combinación que explique bien el proyecto. Su estructura, filtros, categorías, navegación, tipografía y tratamiento de imágenes quedan a criterio de Claude.
 
-Al entrar a `/galeria`, antes de mostrar las imágenes o como encabezado inmediatamente visible, explicar de forma clara que el contenido es **arte conceptual y material de exploración visual**. No presentar los renders, bocetos, mockups, composiciones digitales, propuestas de parches ni referencias textiles como productos finales ya fabricados o aprobados.
+Cuando se muestren renders, referencias textiles, propuestas o imágenes generadas, la interfaz debe comunicar con claridad su naturaleza conceptual. No presentar una propuesta como prenda fabricada, muestra recibida, arte aprobado o producto de proveedor sin evidencia.
 
-La página debe comunicar que estas imágenes sirven para visualizar la dirección creativa de la Promoción 2027 y explorar posibles acabados, combinaciones y detalles antes de confirmar la producción.
+Claude puede reutilizar, sustituir, ampliar o reorganizar los recursos visuales existentes. Puede buscar imágenes de referencia o incorporar nuevos recursos con derechos de uso apropiados. Si no existe una imagen exacta, puede utilizar una alternativa visual coherente y de calidad suficiente. No deformar imágenes ni convertir un recurso alternativo en una supuesta muestra real del proyecto.
 
-## 31.2. Texto introductorio recomendado
+La presentación debe ser agradable y funcional tanto en móvil como en escritorio. Claude decide el diseño, los filtros, los formatos de imagen, las interacciones, lightbox, animaciones y técnicas de carga que tengan sentido para la solución elegida. No existe una plantilla, grid, cantidad de columnas ni lista fija de filtros obligatoria.
 
-Usar este texto como base, con una jerarquía visual editorial y sin convertirlo en un párrafo enorme:
+Diferencia de forma comprensible:
+- arte conceptual o mockup;
+- referencia visual;
+- declaración del proveedor;
+- muestra física recibida;
+- muestra revisada o aprobada;
+- fotografía real de producción.
 
-> **Arte conceptual — Promoción 2027**
->
-> Esta galería reúne ideas, bocetos, renders y referencias visuales creadas para explorar la identidad de nuestra colección. Son propuestas conceptuales para visualizar estilos, materiales, colores y posibles detalles. No todas las imágenes representan prendas terminadas ni diseños aprobados para producción; los acabados finales pueden cambiar después de revisar muestras y confirmar cada elemento.
-
-Versión breve para un rótulo o etiqueta:
-
-> **ARTE CONCEPTUAL · REFERENCIA VISUAL · NO ES UNA MUESTRA FINAL DE PRODUCCIÓN**
-
-No esconder esta aclaración en el footer, tooltip o un modal. Debe ser visible al abrir la Galería.
-
-## 31.3. Jerarquía de la página
-
-1. Encabezado grande: `THE CONCEPT GALLERY` o `GALERÍA CONCEPTUAL`.
-2. Etiqueta visible: `CONCEPT ART / EXPLORACIÓN VISUAL`.
-3. Texto introductorio breve de la sección 31.2.
-4. Filtros sencillos: `Todo`, `Polo`, `Varsity`, `Hoodie`, `Parches`, `Texturas`, `Identidad`.
-5. Grid editorial de imágenes con formatos variados y composición asimétrica.
-6. Visor de imagen o lightbox accesible, con cerrar, anterior y siguiente.
-7. Pie de cada imagen con nombre, categoría y estado de referencia.
-
-No convertir los filtros en un panel complicado. Deben ser botones simples, legibles y funcionales.
-
-## 31.4. Clasificación y etiquetas de veracidad
-
-Cada recurso visual debe tener una categoría y un estado. Definir tipos en datos, no inferirlos por el nombre del archivo:
-
-```ts
-export type GalleryAssetType =
-  | 'concept-art'
-  | 'digital-mockup'
-  | 'sketch'
-  | 'textile-reference'
-  | 'embroidery-reference'
-  | 'production-photo';
-
-export type GalleryApprovalStatus =
-  | 'concept-only'
-  | 'reference-only'
-  | 'pending-review'
-  | 'approved';
-
-export interface GalleryAsset {
-  id: string;
-  title: string;
-  category: 'polo' | 'varsity' | 'hoodie' | 'patches' | 'textiles' | 'identity';
-  type: GalleryAssetType;
-  status: GalleryApprovalStatus;
-  src: string;
-  alt: string;
-  description?: string;
-}
-```
-
-Reglas:
-
-- Las imágenes conceptuales existentes deben etiquetarse `concept-only`.
-- Las nueve fotos textiles del Material Lab son referencias visuales; no son pruebas de muestras físicas aprobadas.
-- La imagen de Chenille con una letra distinta a la I de IPTCH debe describirse como referencia de técnica/textura, no como arte final del monograma.
-- La imagen de rib con franjas debe considerarse referencia, no confirmación de la combinación final.
-- Solo marcar `approved` cuando exista aprobación documentada por el responsable del proyecto.
-- `production-photo` se reserva a fotografías reales de prendas/muestras producidas. No etiquetar renders como fotografía de producción.
-- No inventar fotos de prendas reales ni presentar renders como si fueran imágenes del fabricante.
-
-## 31.5. Diseño visual
-
-La Galería debe sentirse como un editorial de moda universitaria: imágenes grandes, fondos limpios, espacios amplios, tipografía expresiva, alternancia de imágenes verticales y horizontales, y captions pequeños pero legibles. Evitar un grid uniforme de tarjetas pequeñas como un dashboard.
-
-Las imágenes deben mantener proporciones correctas. Usar `object-fit: contain` para renders de prendas completas y `cover` solo para fotografías editoriales donde el recorte sea intencional. No cortar escudos, parches, mangas, bordados ni detalles de confección.
-
-## 31.6. Accesibilidad y comportamiento
-
-- Alt text descriptivo real, no `image 1`.
-- Lightbox usable con teclado, Escape para cerrar y foco controlado.
-- Botones de filtros con estado activo accesible.
-- No depender solo del color para indicar `conceptual`.
-- No descargar la galería entera al cargar Inicio.
-
----
+No cambies el estado de un recurso sin evidencia. No asignes tareas para crear, reparar o redibujar vectores, insignias, monogramas o ilustraciones SVG.
 
 # 32. INVESTIGACIÓN DE BACHILLERATOS DEL IPTCH Y SISTEMA DE PARCHES ACADÉMICOS
 
