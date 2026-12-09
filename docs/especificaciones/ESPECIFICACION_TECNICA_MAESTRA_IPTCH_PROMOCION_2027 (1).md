@@ -66,6 +66,16 @@ No es obligatorio conservar las rutas, el sitemap, las librerías, el framework,
 
 El código debe probarse según la solución elegida. Un build exitoso no sustituye la comprobación de navegación, interacciones, accesibilidad, responsive y estados reales.
 
+## 0.4. Cómo interpretar los ejemplos técnicos de este documento
+
+Esta especificación conserva información y ejemplos de distintas etapas del proyecto. **Las rutas, nombres de carpetas, frameworks, componentes, librerías, stores, interfaces TypeScript, snippets de código, mapas de páginas, layouts, filtros, secuencias de animación, comandos, tamaños de pantalla y listas de pruebas que aparecen más adelante son referencias de implementación, no una arquitectura que Claude deba seguir.**
+
+No estás obligado a conservar ni reproducir esos ejemplos. Puedes descartarlos, reescribirlos o sustituirlos por completo cuando una solución mejor sirva al objetivo. Tampoco necesitas terminar todas las ideas o componentes históricos para poder diseñar algo nuevo.
+
+Lo que sí debe permanecer coherente es el propósito del proyecto y los hechos comprobados: la colección propia del usuario como protagonista, Comunidad como espacio independiente de propuestas de compañeros, Parches como galería propia, el grado fijo 12° en Comunidad y la información de producto/fabricación correctamente identificada. Las decisiones de seguridad, privacidad, accesibilidad, derechos de uso y veracidad no se sacrifican por diseño.
+
+**«Personalizar tu Varsity» está retirada. No reconstruirla. No asignar trabajo de creación, reparación o vectorización de insignias, escudos, letra gótica, parches o ilustraciones SVG.**
+
 # 1. CONTEXTO REAL DEL PROYECTO
 
 ## 1.1. Propósito
@@ -365,7 +375,7 @@ La lista de dependencias existentes y las alternativas mencionadas abajo son ref
 - Tailwind y Radix son parte del stack actual, no obligaciones visuales. Puedes complementarlos o sustituir componentes cuando la calidad, accesibilidad y mantenimiento lo justifiquen.
 - Puedes incorporar routers, librerías de gráficos, formularios, visualización, edición de imágenes u otras herramientas si resuelven una necesidad real.
 
-Antes de incorporar una dependencia, evalúa compatibilidad con React/Vite, mantenimiento, licencia, accesibilidad, seguridad, coste de bundle, rendimiento móvil y complejidad. La decisión ordinaria de instalar una dependencia no requiere autorización del usuario; los costes de servicios externos, suscripciones o infraestructura sí deben consultarse.
+Antes de incorporar una dependencia, evalúa compatibilidad con el stack que hayas elegido, mantenimiento, licencia, accesibilidad, seguridad, coste de bundle, rendimiento móvil y complejidad. La decisión ordinaria de instalar una dependencia no requiere autorización del usuario; los costes de servicios externos, suscripciones o infraestructura sí deben consultarse.
 
 ---
 
@@ -1226,55 +1236,16 @@ Como guía, puede:
 
 La forma de trabajo es flexible. Claude decide qué pasos necesita, qué prototipos crear y qué herramientas o skills combinar. No debe dedicar la sesión a generar vectores ni reconstruir funcionalidades que el usuario ya retiró.
 
-# 25. ENTREGABLES OBLIGATORIOS
+# 25. DOCUMENTACIÓN Y COMUNICACIÓN DE CAMBIOS
 
-Al terminar, entrega estos documentos dentro del repositorio:
+La documentación debe acompañar el trabajo real, no convertirse en un proyecto paralelo ni en una lista de entregables repetitivos.
 
-## 25.1. `CAMBIOS.md`
-
-Debe contener:
-
-- qué cambió;
-- archivo y componente;
-- motivo del cambio;
-- cómo se implementó;
-- librerías reutilizadas;
-- pruebas ejecutadas;
-- resultado.
-
-No escribas «mejoras generales» sin especificar qué cambió.
-
-## 25.2. `INCOHERENCIAS-RESUELTAS.md`
-
-Registra las incoherencias reales que se hayan comprobado durante una evolución concreta. Incluye evidencia, decisión, archivos y resultado. Los registros sobre vectores, letra gótica y configurador pertenecen a iteraciones anteriores; deben quedar marcados como históricos, no como encargos de trabajo.
-
-## 25.3. `PENDIENTES.md`
-
-Registra prioridades actuales de evolución, verificaciones relevantes y confirmaciones externas. No mantener tareas de generación o reparación de vectores, construcción de insignias, letra gótica ni desarrollo del configurador Varsity. «Personalizar tu Varsity» está retirada; Parches permanece como galería independiente.
-
-## 25.4. `README.md`
-
-Actualiza instrucciones, arquitectura real, scripts, estructura de secciones y límites de las visualizaciones. El README no debe afirmar que las ilustraciones conceptuales son muestras físicas ni que existe un visor 3D.
-
-## 25.5. Informe de imágenes y rendimiento
-
-Debe incluir:
-
-- assets totales antes/después;
-- tamaño del directorio de build;
-- tamaño individual de los recursos principales;
-- transferencia estimada/medida de primera carga;
-- lista de recursos convertidos;
-- lista de duplicados retirados;
-- lista de archivos movidos a archivo;
-- lista de hotlinks retirados;
-- prueba de que las rutas locales siguen funcionando.
-
-## 25.6. Evidencia visual
-
-Genera capturas reales del navegador para los recorridos más relevantes de la nueva experiencia, incluyendo escritorio, tablet y móvil. No incluir capturas de «Personalizar tu Varsity», que está retirada.
-
----
+- Actualiza `CAMBIOS.md` cuando exista una decisión o implementación relevante que deba quedar registrada.
+- Mantén `PENDIENTES.md` centrado en prioridades vigentes y confirmaciones externas.
+- Actualiza README, especificación y registros técnicos solo cuando la evolución haya cambiado su contenido.
+- Actualiza mediciones de rendimiento con datos reproducibles; no copies cifras de informes anteriores como métricas actuales.
+- Utiliza capturas y evidencia del navegador cuando ayuden a revisar una experiencia, sin imponer una lista fija de páginas o tamaños para cada tarea.
+- En la entrega, informa qué cambió, qué se verificó, qué no se pudo comprobar y qué queda pendiente. Distingue commits, push y deployment.
 
 # 26. CRITERIOS DE CALIDAD DEL RESULTADO
 
@@ -1337,7 +1308,7 @@ Una prenda representada en pantalla no es una prenda fabricada. Un material de r
 La versión final debe ser atractiva, fluida, fácil de usar y técnicamente verificable, sin sacrificar la precisión de la información.
 # 30. NUEVA ARQUITECTURA DE PÁGINAS: DIVIDIR EL CONTENIDO Y ALIGERAR EL INICIO
 
-## 30.1. Decisión obligatoria de experiencia
+## 30.1. Dirección prioritaria de experiencia
 
 La página de inicio debe presentar con claridad el proyecto del usuario y su colección, y conducir a una exploración profunda de sus prendas, decisiones y procesos. Puede ser una portada editorial, una experiencia narrativa más desarrollada o una combinación de ambas; Claude debe decidir la mejor estructura. Evita una página interminable, pero no conviertas la brevedad de Inicio en una regla que impida explicar lo importante. La jerarquía debe priorizar la colección propia; Comunidad es un espacio separado para explorar propuestas de otros compañeros.
 
@@ -1670,7 +1641,7 @@ No retrasar la construcción técnica: dejar el sistema de datos preparado y pub
 
 ---
 
-# 33. ACTUALIZACIONES OBLIGATORIAS AL PLAN DE EJECUCIÓN Y AL PROMPT DEL AGENTE
+# 33. DIRECCIÓN VIGENTE Y CONTINUIDAD
 
 ## 33.1. Evolución abierta de la experiencia
 
