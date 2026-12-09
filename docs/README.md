@@ -6,8 +6,10 @@
 2. [Índice portable de reglas y procedimientos](claude-web/README.md): reglas temáticas, auditoría inicial y cierre.
 3. [Capacidades y límites](claude-web/CAPACIDADES-Y-LIMITES.md): cómo comprobar GitHub, Skills, Actions y Pages en cada sesión.
 4. [Estado de trabajo](gestion/ESTADO-TRABAJO.md): continuidad verificada.
-5. [Inventario de Skills](gestion/INVENTARIO-SKILLS.md): referencias frente a disponibilidad real.
-6. [Protocolo de sesiones](gestion/PROTOCOLO-SESIONES-CLAUDE.md): inicio, autonomía, GitHub y cierre.
+5. [Inventario de Skills](gestion/INVENTARIO-SKILLS.md): catálogo, estado de disponibilidad y matriz rápida de decisión.
+6. [Matriz de selección de Skills](gestion/MATRIZ-SELECCION-SKILLS.md): especialidades, Skills principales, complementarias y criterios de combinación.
+7. [Protocolo de uso de Skills](gestion/PROTOCOLO-USO-SKILLS.md): selección, verificación, lectura, aplicación, revisión y registro obligatorio.
+8. [Protocolo de sesiones](gestion/PROTOCOLO-SESIONES-CLAUDE.md): inicio, selección de Skills, autonomía, GitHub y cierre.
 
 Claude Web no carga automáticamente `CLAUDE-WEB.md` ni las reglas por estar en el repositorio. Debe abrir los documentos pertinentes desde GitHub. No se presuponen hooks, settings, comandos slash, subagentes ni terminal de Claude Code.
 
