@@ -52,6 +52,7 @@ No necesitas pedir permiso para decisiones técnicas o creativas ordinarias. Con
 
 El usuario proporcionará más adelante las fotografías y recursos definitivos en el formato, tamaño y calidad que se necesiten. **No esperes a recibirlos para diseñar o implementar la web.**
 
+- Evalúa también las imágenes que ya existen: si su contenido, calidad, resolución, encuadre o composición no son adecuados para la sección, no las fuerces ni las conserves por costumbre. Sustitúyelas temporalmente por un recurso de prueba o placeholder que permita avanzar.
 - Si falta una imagen, continúa con el layout, la composición, la estructura, el contenido, el responsive y la interacción.
 - Desarrolla libremente animaciones, transiciones, máscaras, revelados, parallax moderado, efectos de scroll, estados hover, microinteracciones y coreografías. Ninguna de estas tareas requiere esperar a la fotografía final.
 - Si un componente necesita obligatoriamente un archivo de imagen para funcionar o para validar el flujo, usa un recurso provisional cualquiera que permita avanzar. No es necesario que sea la imagen definitiva ni que encaje perfectamente con la estética. Puede ser una imagen temporal neutra, una imagen existente reutilizable con permiso, un recurso de prueba o un placeholder visual creado con CSS.
