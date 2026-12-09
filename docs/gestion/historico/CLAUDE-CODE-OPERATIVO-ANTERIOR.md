@@ -1,5 +1,5 @@
 > **ARCHIVO HISTÓRICO · NO USAR COMO INSTRUCCIÓN ACTIVA.**
-> Copia íntegra del antiguo `CLAUDE.md`, conservada para preservar el registro documental. Sus instrucciones estaban diseñadas para Claude Code y no describen capacidades automáticas de Claude Web. No ejecutes ni restaures hooks, settings, permisos locales, Skills slash ni agentes descritos aquí. La guía vigente es [CLAUDE-WEB.md](../../../CLAUDE-WEB.md).
+> Copia del antiguo `CLAUDE.md`, conservada como registro documental de Claude Code. Sus instrucciones, permisos y procedimiento Git pertenecen a una etapa anterior y no definen el flujo vigente. No ejecutes ni restaures hooks, settings, permisos locales, Skills slash ni agentes descritos aquí. La única política actual de Git es trabajar, leer, editar, guardar y hacer commits directamente en `main`, sin crear ramas ni Pull Requests. Consulta [CLAUDE-WEB.md](../../../CLAUDE-WEB.md) y su [regla 05](../../claude-web/reglas/05-ingenieria-y-trabajo-en-github.md).
 
 # Sistema operativo de Claude Code
 ## I.P.T.CH · Promoción 2027
