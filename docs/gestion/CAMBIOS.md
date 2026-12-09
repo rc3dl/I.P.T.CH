@@ -126,3 +126,11 @@
 - **Referencias:** se enlazan la dirección visual principal y el ZIP con 18 imágenes del IPTCH. Se exige analizar y reinterpretar, no copiar literalmente.
 - **Documentación:** se conectan los documentos con enlaces relativos directos. Los manuales y auditorías antiguos quedan identificados como contexto histórico cuando sus instrucciones visuales contradicen la directriz vigente.
 - **Alcance:** cambios documentales únicamente; no se modificaron componentes, estilos, recursos de imagen ni funcionalidades.
+
+
+## Dirección de producto y autonomía ampliada · 8 de diciembre de 2026
+- **Objetivo principal:** la web debe presentar y explicar el proyecto y la colección propia del usuario para Promoción 2027. No se limita a un catálogo; puede añadir secciones y experiencias que ayuden a contar el concepto, las prendas, las decisiones de diseño y el proceso.
+- **Comunidad:** se define como espacio diferenciado para explorar propuestas de compañeros. El grado es fijo en 12° y el grupo/sección se recoge en un campo de texto libre. La página y su formulario actual son una base rediseñable; una vista previa local no equivale a una publicación.
+- **Ampliación de contenido:** se autoriza añadir información de empresa/fabricante, materiales, costes y planificación, con estimaciones y datos provisionales claramente etiquetados y sin hacerlos pasar por cotizaciones o hechos confirmados.
+- **Libertad estructural y técnica:** la web y su sitemap actuales son una base, no el modelo definitivo. Se pueden replantear secciones, formularios, arquitectura, librerías y dependencias cuando exista una mejora justificada.
+- **Documentación alineada:** README, especificación maestra y pendientes actualizados para que las instrucciones nuevas prevalezcan sobre las restricciones históricas incompatibles. No se modificó código de la aplicación en esta actualización.
