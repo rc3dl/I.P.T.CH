@@ -220,4 +220,4 @@
 - **Calidad:** se añaden pruebas para la configuración de heroes y su representación con imagen o marcador.
 - **Documentación:** se amplía IMAGENES-PENDIENTES.md conservando el procedimiento general y registrando las tres referencias provisionales y la fotografía pendiente de Proceso.
 - **Alcance:** no se añaden imágenes, dependencias ni nuevas páginas. El enlace Configurador apunta a la ruta que ya existía; no se implementó una nueva función de personalización.
-- **Verificación:** las pruebas y el build locales no se ejecutaron en este entorno. El resultado de GitHub Actions debe comprobarse para el commit de integración antes de declarar CI satisfactorio.
+- **Verificación:** GitHub Actions run [#251](https://github.com/rc3dl/I.P.T.CH/actions/runs/48482954334), asociado al commit de integración, terminó en `completed / success`. Pasaron instalación, pruebas unitarias, verificación de imágenes, build de producción, carga del artefacto y despliegue de GitHub Pages. No se realizó una revisión visual manual posterior en navegador.

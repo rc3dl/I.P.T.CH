@@ -8,7 +8,7 @@
 - Se centralizaron los heroes de Materiales, Parches, Proceso e Identidad en `src/data/pageHeroes.ts`; tres utilizan imágenes existentes de carácter provisional y Proceso muestra un marcador accesible.
 - Se añadió `src/styles/design-system.css` con tokens y estilos compartidos, además de `ImagePlaceholder` y `PageHero`.
 - La entrada del hero de Inicio ahora se coreografía con Motion y respeta `prefers-reduced-motion`; la prioridad alta de carga queda únicamente en la Varsity central.
-- Se añadieron pruebas para la configuración y el componente PageHero. No se afirma que pasaron: comprobar Actions para el SHA actual.
+- Se añadieron pruebas para la configuración y el componente PageHero. GitHub Actions run [#251](https://github.com/rc3dl/I.P.T.CH/actions/runs/48482954334), asociado al commit `c2f87c70bcab617102cab891f8771adfb9f4f5b1`, terminó `completed / success`: pruebas unitarias, verificación de imágenes, build, carga del artefacto y despliegue de GitHub Pages.
 - Se conservó el registro general de imágenes y se amplió con los nuevos heroes. No se añadieron ni sustituyeron assets.
 - El vínculo Configurador incluido por el paquete apunta a la ruta existente; no se creó funcionalidad nueva de personalización.
 
