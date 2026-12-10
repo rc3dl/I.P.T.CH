@@ -1,3 +1,5 @@
+> **CONTEXTO PARA RECONSTRUCCIÓN DESDE CERO:** la fuente principal para entender I.P.T.CH · Promoción 2027 y crear una web nueva es [BRIEF-IMPECCABLE.md](../../BRIEF-IMPECCABLE.md). Este archivo aporta: Procedimiento de verificación y uso de Skills en Claude Web. No exige cargar herramientas en el entorno externo ni forma parte de los requisitos del sitio. La implementación actual que acompaña el ZIP es referencia de contenido y recursos, no una plantilla visual o arquitectura obligatoria.
+
 # Protocolo obligatorio de selección y uso de Skills — I.P.T.CH
 
 > **Alcance:** obligatorio para toda tarea de producto, diseño, frontend, ingeniería, animación, prototipado, accesibilidad, depuración o documentación técnica realizada en este repositorio. Se aplica antes de implementar, no después de haber elegido arbitrariamente una herramienta.

@@ -1,3 +1,5 @@
+> **CONTEXTO PARA RECONSTRUCCIÓN DESDE CERO:** la fuente principal para entender I.P.T.CH · Promoción 2027 y crear una web nueva es [BRIEF-IMPECCABLE.md](../../../BRIEF-IMPECCABLE.md). Este archivo aporta: Reglas operativas para modificar este repositorio y trabajar con GitHub. No convierten React/Vite, GitHub Pages ni el flujo de main en requisitos del sitio nuevo. La implementación actual que acompaña el ZIP es referencia de contenido y recursos, no una plantilla visual o arquitectura obligatoria.
+
 # 05 · Ingeniería y trabajo en GitHub
 
 ## Autonomía técnica

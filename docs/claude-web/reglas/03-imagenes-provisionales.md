@@ -1,3 +1,5 @@
+> **CONTEXTO PARA RECONSTRUCCIÓN DESDE CERO:** la fuente principal para entender I.P.T.CH · Promoción 2027 y crear una web nueva es [BRIEF-IMPECCABLE.md](../../../BRIEF-IMPECCABLE.md). Este archivo aporta: Criterios para inspeccionar, reutilizar y etiquetar imágenes existentes, provisionales y pendientes. La biblioteca del ZIP es una fuente de recursos; comprueba cada archivo antes de usarlo. La implementación actual que acompaña el ZIP es referencia de contenido y recursos, no una plantilla visual o arquitectura obligatoria.
+
 # 03 · Imágenes existentes, provisionales y pendientes
 
 ## Auditoría obligatoria antes de declarar una ausencia

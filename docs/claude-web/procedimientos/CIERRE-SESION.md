@@ -1,3 +1,5 @@
+> **CONTEXTO PARA RECONSTRUCCIÓN DESDE CERO:** la fuente principal para entender I.P.T.CH · Promoción 2027 y crear una web nueva es [BRIEF-IMPECCABLE.md](../../../BRIEF-IMPECCABLE.md). Este archivo aporta: Procedimiento de cierre para cambios en este repositorio. Sus comprobaciones documentales no sustituyen las pruebas de la futura web. La implementación actual que acompaña el ZIP es referencia de contenido y recursos, no una plantilla visual o arquitectura obligatoria.
+
 # Procedimiento de cierre de trabajo para Claude Web
 
 Aplica al terminar un cambio sustancial, hito o sesión que haya modificado el repositorio. No es un comando slash ni un Skill instalado.

@@ -1,3 +1,5 @@
+> **CONTEXTO PARA RECONSTRUCCIÓN DESDE CERO:** la fuente principal para entender I.P.T.CH · Promoción 2027 y crear una web nueva es [BRIEF-IMPECCABLE.md](../../../BRIEF-IMPECCABLE.md). Este archivo aporta: Criterios de calidad para animación, accesibilidad y movimiento. Son principios que pueden orientar la nueva experiencia, no una obligación de usar una tecnología o animar cada pantalla. La implementación actual que acompaña el ZIP es referencia de contenido y recursos, no una plantilla visual o arquitectura obligatoria.
+
 # 04 · Animación, transiciones y movimiento
 
 La falta de fotografías definitivas no impide desarrollar movimiento. Puedes trabajar con tipografía, contenedores, líneas, máscaras, geometría, fondos, texturas CSS, estados y elementos reales de interfaz.

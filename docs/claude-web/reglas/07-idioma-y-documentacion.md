@@ -1,3 +1,5 @@
+> **CONTEXTO PARA RECONSTRUCCIÓN DESDE CERO:** la fuente principal para entender I.P.T.CH · Promoción 2027 y crear una web nueva es [BRIEF-IMPECCABLE.md](../../../BRIEF-IMPECCABLE.md). Este archivo aporta: Criterios de idioma y mantenimiento documental. El contenido público de la experiencia del proyecto se plantea principalmente en español, salvo términos propios o decisiones bilingües justificadas. La implementación actual que acompaña el ZIP es referencia de contenido y recursos, no una plantilla visual o arquitectura obligatoria.
+
 # 07 · Idioma y documentación
 
 - Todo documento nuevo o modificado y todo comentario nuevo en el código debe estar en español.

@@ -1,3 +1,5 @@
+> **CONTEXTO PARA RECONSTRUCCIÓN DESDE CERO:** la fuente principal para entender I.P.T.CH · Promoción 2027 y crear una web nueva es [BRIEF-IMPECCABLE.md](../../BRIEF-IMPECCABLE.md). Este archivo aporta: Hoja de ruta flexible de evolución del sitio anterior. Úsala para descubrir oportunidades de contenido y producto; no es un checklist cerrado ni obliga a reproducir las páginas actuales. La implementación actual que acompaña el ZIP es referencia de contenido y recursos, no una plantilla visual o arquitectura obligatoria.
+
 # Hoja de ruta de evolución · IPTCH Promoción 2027
 
 > **Directriz vigente:** consulta [CLAUDE-WEB.md](../../CLAUDE-WEB.md) y el [índice portable de reglas](../claude-web/README.md). Esta hoja de ruta orienta oportunidades, no impone un orden cerrado ni limita la autonomía creativa o técnica. La implementación actual es una base, no una obligación.

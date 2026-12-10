@@ -1,3 +1,5 @@
+> **CONTEXTO PARA RECONSTRUCCIÓN DESDE CERO:** la fuente principal para entender I.P.T.CH · Promoción 2027 y crear una web nueva es [BRIEF-IMPECCABLE.md](../../BRIEF-IMPECCABLE.md). Este archivo aporta: Registro de procedencia de las nueve referencias textiles. Sirve para identificar qué representa cada archivo y qué no puede inferirse de una fotografía. La implementación actual que acompaña el ZIP es referencia de contenido y recursos, no una plantilla visual o arquitectura obligatoria.
+
 > **Procedencia y límites de materiales.** Consulta la dirección creativa activa en el [README raíz](../../README.md), la [especificación maestra](../../docs/especificaciones/ESPECIFICACION_TECNICA_MAESTRA_IPTCH_PROMOCION_2027%20%281%29.md), el [índice documental](../../docs/README.md), la [imagen principal](../../docs/referencias/direccion-visual-promocion-2027.webp) y el [ZIP de 18 referencias del IPTCH](../../referencias_imagens.zip). Las nueve imágenes textiles de este documento son referencias de Material Lab; no deben confundirse con las 18 referencias históricas/institucionales del ZIP.
 
 # IPTCH Material Lab — referencias visuales suministradas

@@ -1,3 +1,5 @@
+> **CONTEXTO PARA RECONSTRUCCIÓN DESDE CERO:** la fuente principal para entender I.P.T.CH · Promoción 2027 y crear una web nueva es [BRIEF-IMPECCABLE.md](BRIEF-IMPECCABLE.md). Este archivo aporta: Guía operativa de Claude Web para trabajar en este repositorio. Sus reglas de sesión y GitHub no son requisitos de diseño para un agente externo que construya una web nueva con el brief. La implementación actual que acompaña el ZIP es referencia de contenido y recursos, no una plantilla visual o arquitectura obligatoria.
+
 # Guía operativa de Claude Web
 ## I.P.T.CH · Promoción 2027
 

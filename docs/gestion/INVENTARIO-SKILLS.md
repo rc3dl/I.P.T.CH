@@ -1,3 +1,5 @@
+> **CONTEXTO PARA RECONSTRUCCIÓN DESDE CERO:** la fuente principal para entender I.P.T.CH · Promoción 2027 y crear una web nueva es [BRIEF-IMPECCABLE.md](../../BRIEF-IMPECCABLE.md). Este archivo aporta: Inventario referencial de Skills para sesiones de Claude Web. No demuestra instalación ni disponibilidad y no es parte de los requisitos de producto del nuevo sitio. La implementación actual que acompaña el ZIP es referencia de contenido y recursos, no una plantilla visual o arquitectura obligatoria.
+
 # Inventario y matriz rápida de decisión de Skills — I.P.T.CH
 
 > **Función:** catálogo de Skills documentadas, estado verificable y acceso rápido a la selección por actividad. Este archivo no demuestra instalación ni disponibilidad. La decisión detallada está en la [Matriz de selección de Skills](MATRIZ-SELECCION-SKILLS.md); el uso obligatorio se rige por el [Protocolo de uso](PROTOCOLO-USO-SKILLS.md).

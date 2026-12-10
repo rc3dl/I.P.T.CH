@@ -1,3 +1,5 @@
+> **CONTEXTO PARA RECONSTRUCCIÓN DESDE CERO:** la fuente principal para entender I.P.T.CH · Promoción 2027 y crear una web nueva es [BRIEF-IMPECCABLE.md](../BRIEF-IMPECCABLE.md). Este archivo aporta: Archivo histórico de la distribución de insignias de una función de personalización retirada. No usar sus coordenadas como requisito ni reconstruir el configurador antiguo. La implementación actual que acompaña el ZIP es referencia de contenido y recursos, no una plantilla visual o arquitectura obligatoria.
+
 # Archivo histórico · distribución de insignias Varsity
 
 **ARCHIVADO · NO ES UNA INSTRUCCIÓN ACTIVA**

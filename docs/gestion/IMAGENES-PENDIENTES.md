@@ -1,3 +1,5 @@
+> **CONTEXTO PARA RECONSTRUCCIÓN DESDE CERO:** la fuente principal para entender I.P.T.CH · Promoción 2027 y crear una web nueva es [BRIEF-IMPECCABLE.md](../../BRIEF-IMPECCABLE.md). Este archivo aporta: Registro de briefs visuales pendientes de la implementación documentada. Es útil para conocer fotografías deseadas y placeholders, pero una nueva dirección de arte puede redefinir o sustituir esos briefs. La implementación actual que acompaña el ZIP es referencia de contenido y recursos, no una plantilla visual o arquitectura obligatoria.
+
 # Registro de imágenes pendientes
 ## IPTCH · Promoción 2027
 

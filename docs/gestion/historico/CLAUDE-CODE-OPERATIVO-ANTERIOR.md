@@ -1,3 +1,5 @@
+> **CONTEXTO PARA RECONSTRUCCIÓN DESDE CERO:** la fuente principal para entender I.P.T.CH · Promoción 2027 y crear una web nueva es [BRIEF-IMPECCABLE.md](../../../BRIEF-IMPECCABLE.md). Este archivo aporta: Copia archivada del antiguo sistema de Claude Code. No ejecutar ni restaurar sus hooks, agentes, Skills locales o instrucciones de Git; solo explica cómo evolucionó el trabajo. La implementación actual que acompaña el ZIP es referencia de contenido y recursos, no una plantilla visual o arquitectura obligatoria.
+
 > **ARCHIVO HISTÓRICO · NO USAR COMO INSTRUCCIÓN ACTIVA.**
 > Copia del antiguo `CLAUDE.md`, conservada como registro documental de Claude Code. Sus instrucciones, permisos y procedimiento Git pertenecen a una etapa anterior y no definen el flujo vigente. No ejecutes ni restaures hooks, settings, permisos locales, Skills slash ni agentes descritos aquí. La única política actual de Git es trabajar, leer, editar, guardar y hacer commits directamente en `main`, sin crear ramas ni Pull Requests. Consulta [CLAUDE-WEB.md](../../../CLAUDE-WEB.md) y su [regla 05](../../claude-web/reglas/05-ingenieria-y-trabajo-en-github.md).
 

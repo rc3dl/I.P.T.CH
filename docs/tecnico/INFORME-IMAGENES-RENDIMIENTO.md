@@ -1,3 +1,5 @@
+> **CONTEXTO PARA RECONSTRUCCIÓN DESDE CERO:** la fuente principal para entender I.P.T.CH · Promoción 2027 y crear una web nueva es [BRIEF-IMPECCABLE.md](../../BRIEF-IMPECCABLE.md). Este archivo aporta: Informe de mediciones y auditorías históricas. No tomar tamaños, chunks ni resultados antiguos como métricas actuales de la web nueva. La implementación actual que acompaña el ZIP es referencia de contenido y recursos, no una plantilla visual o arquitectura obligatoria.
+
 # Informe de imágenes y rendimiento
 
 > **Informe de mediciones históricas.** Las cifras pertenecen a workflows concretos y no son métricas actuales garantizadas. Consulta el [README raíz](../../README.md), el [índice documental](../README.md) y el [historial](../gestion/CAMBIOS.md). Actualiza este informe solo con mediciones nuevas y reproducibles del build vigente.

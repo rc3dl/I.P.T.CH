@@ -1,3 +1,5 @@
+> **CONTEXTO PARA RECONSTRUCCIÓN DESDE CERO:** la fuente principal para entender I.P.T.CH · Promoción 2027 y crear una web nueva es [BRIEF-IMPECCABLE.md](../../../BRIEF-IMPECCABLE.md). Este archivo aporta: Procedimiento manual de auditoría del repositorio y herramientas. No es una fase obligatoria de diseño de producto para un proyecto independiente. La implementación actual que acompaña el ZIP es referencia de contenido y recursos, no una plantilla visual o arquitectura obligatoria.
+
 # Procedimiento de auditoría inicial para Claude Web
 
 Utiliza este procedimiento al iniciar trabajo sustancial en un repositorio, cuando cambien permisos/herramientas o cuando el estado anterior sea dudoso. Es una guía manual; no es un comando slash ni un Skill instalado.

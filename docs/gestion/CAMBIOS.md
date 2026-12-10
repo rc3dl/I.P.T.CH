@@ -1,3 +1,5 @@
+> **CONTEXTO PARA RECONSTRUCCIÓN DESDE CERO:** la fuente principal para entender I.P.T.CH · Promoción 2027 y crear una web nueva es [BRIEF-IMPECCABLE.md](../../BRIEF-IMPECCABLE.md). Este archivo aporta: Registro cronológico de cambios. Sirve para entender la evolución y evitar repetir errores; las entradas no son órdenes actuales ni una lista de funcionalidades a restaurar. La implementación actual que acompaña el ZIP es referencia de contenido y recursos, no una plantilla visual o arquitectura obligatoria.
+
 # Registro de cambios · IPTCH Promoción 2027
 
 > **Registro histórico:** cada entrada describe lo ocurrido en su momento y no necesariamente el estado actual. La directriz vigente para Claude Web está en [CLAUDE-WEB.md](../../CLAUDE-WEB.md). Consulta el [índice documental](../README.md), los [pendientes](PENDIENTES.md) y la [especificación maestra](../especificaciones/ESPECIFICACION_TECNICA_MAESTRA_IPTCH_PROMOCION_2027%20%281%29.md).

@@ -1,3 +1,5 @@
+> **CONTEXTO PARA RECONSTRUCCIÓN DESDE CERO:** la fuente principal para entender I.P.T.CH · Promoción 2027 y crear una web nueva es [BRIEF-IMPECCABLE.md](../../BRIEF-IMPECCABLE.md). Este archivo aporta: Resumen de estado e inventario visual. Sus fechas y verificaciones son una fotografía de la revisión indicada, no una garantía de vigencia; usa el código y las fuentes originales para validar cada hecho. La implementación actual que acompaña el ZIP es referencia de contenido y recursos, no una plantilla visual o arquitectura obligatoria.
+
 # Estado de trabajo — I.P.T.CH · Promoción 2027
 
 > Resumen de continuidad. Verifica siempre este registro contra GitHub y las herramientas de la sesión antes de decidir.

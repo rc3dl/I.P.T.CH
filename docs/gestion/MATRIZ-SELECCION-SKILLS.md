@@ -1,3 +1,5 @@
+> **CONTEXTO PARA RECONSTRUCCIÓN DESDE CERO:** la fuente principal para entender I.P.T.CH · Promoción 2027 y crear una web nueva es [BRIEF-IMPECCABLE.md](../../BRIEF-IMPECCABLE.md). Este archivo aporta: Matriz operativa para elegir Skills durante trabajo del repositorio actual. Sus candidatas no son una lista de herramientas obligatorias para el agente externo. La implementación actual que acompaña el ZIP es referencia de contenido y recursos, no una plantilla visual o arquitectura obligatoria.
+
 # Matriz de selección de Skills — I.P.T.CH · Promoción 2027
 
 > Documento operativo de decisión. Claude debe consultarlo antes de iniciar cualquier trabajo de diseño, producto, frontend, ingeniería, animación, prototipado, accesibilidad o depuración. La selección proporcional es obligatoria; acumular Skills no lo es.

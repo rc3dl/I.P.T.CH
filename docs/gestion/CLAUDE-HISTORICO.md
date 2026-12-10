@@ -1,3 +1,5 @@
+> **CONTEXTO PARA RECONSTRUCCIÓN DESDE CERO:** la fuente principal para entender I.P.T.CH · Promoción 2027 y crear una web nueva es [BRIEF-IMPECCABLE.md](../../BRIEF-IMPECCABLE.md). Este archivo aporta: Resumen histórico de instrucciones y decisiones antiguas de Claude. Solo aporta contexto de evolución; no usar como prompt ni como requisitos técnicos o visuales de la nueva web. La implementación actual que acompaña el ZIP es referencia de contenido y recursos, no una plantilla visual o arquitectura obligatoria.
+
 # Contexto técnico histórico · Claude
 
 **ARCHIVO HISTÓRICO · NO ES UNA DIRECTRIZ ACTIVA**

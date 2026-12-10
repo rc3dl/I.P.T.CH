@@ -1,3 +1,5 @@
+> **CONTEXTO PARA RECONSTRUCCIÓN DESDE CERO:** la fuente principal para entender I.P.T.CH · Promoción 2027 y crear una web nueva es [BRIEF-IMPECCABLE.md](../../../BRIEF-IMPECCABLE.md). Este archivo aporta: Lista de criterios de calidad, accesibilidad, rendimiento y verificación. Adáptala a la nueva arquitectura; no copies métricas antiguas como si fueran actuales. La implementación actual que acompaña el ZIP es referencia de contenido y recursos, no una plantilla visual o arquitectura obligatoria.
+
 # 06 · Calidad y verificación
 
 ## Verificación proporcional

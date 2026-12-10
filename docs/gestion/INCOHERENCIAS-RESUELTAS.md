@@ -1,3 +1,5 @@
+> **CONTEXTO PARA RECONSTRUCCIÓN DESDE CERO:** la fuente principal para entender I.P.T.CH · Promoción 2027 y crear una web nueva es [BRIEF-IMPECCABLE.md](../../BRIEF-IMPECCABLE.md). Este archivo aporta: Registro de correcciones de iteraciones anteriores. No es una cola de trabajo ni una lista de componentes que la nueva web deba conservar. La implementación actual que acompaña el ZIP es referencia de contenido y recursos, no una plantilla visual o arquitectura obligatoria.
+
 # Incoherencias auditadas y tratamiento en código
 
 > **REGISTRO HISTÓRICO, NO LISTA DE TRABAJO ACTIVA.** Este archivo documenta decisiones de iteraciones anteriores. No convierte sus soluciones, vectores, componentes o pantallas en elementos que deban conservarse o terminarse. La autoridad operativa actual es [CLAUDE-WEB.md](../../CLAUDE-WEB.md); el [README raíz](../../README.md) y la [especificación vigente](../especificaciones/ESPECIFICACION_TECNICA_MAESTRA_IPTCH_PROMOCION_2027%20%281%29.md) aportan contexto de proyecto. El usuario autorizó rediseñar y modificar libremente el código; «Personalizar tu Varsity» está retirado y Parches permanece independiente.

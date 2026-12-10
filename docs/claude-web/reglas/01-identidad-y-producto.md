@@ -1,3 +1,5 @@
+> **CONTEXTO PARA RECONSTRUCCIÓN DESDE CERO:** la fuente principal para entender I.P.T.CH · Promoción 2027 y crear una web nueva es [BRIEF-IMPECCABLE.md](../../../BRIEF-IMPECCABLE.md). Este archivo aporta: Resumen de decisiones de producto para el trabajo actual. Contrasta sus límites con el brief maestro antes de aplicar reglas a una nueva experiencia. La implementación actual que acompaña el ZIP es referencia de contenido y recursos, no una plantilla visual o arquitectura obligatoria.
+
 # 01 · Identidad y producto
 
 - El proyecto es una experiencia web editorial e interactiva para presentar el proyecto y la colección propia de IPTCH · Promoción 2027.
