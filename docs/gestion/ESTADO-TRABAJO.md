@@ -2,6 +2,16 @@
 
 > Resumen de continuidad. Verifica siempre este registro contra GitHub y las herramientas de la sesión antes de decidir.
 
+## Fase 1 visual integrada desde iptch-fase1.zip
+
+- Se incorporó una cabecera compartida para Inicio y páginas interiores, menú de Colección, menú móvil agrupado y un pie de página con navegación organizada.
+- Se centralizaron los heroes de Materiales, Parches, Proceso e Identidad en `src/data/pageHeroes.ts`; tres utilizan imágenes existentes de carácter provisional y Proceso muestra un marcador accesible.
+- Se añadió `src/styles/design-system.css` con tokens y estilos compartidos, además de `ImagePlaceholder` y `PageHero`.
+- La entrada del hero de Inicio ahora se coreografía con Motion y respeta `prefers-reduced-motion`; la prioridad alta de carga queda únicamente en la Varsity central.
+- Se añadieron pruebas para la configuración y el componente PageHero. No se afirma que pasaron: comprobar Actions para el SHA actual.
+- Se conservó el registro general de imágenes y se amplió con los nuevos heroes. No se añadieron ni sustituyeron assets.
+- El vínculo Configurador incluido por el paquete apunta a la ruta existente; no se creó funcionalidad nueva de personalización.
+
 ## Migración Claude Web integrada
 
 - **Objetivo completado:** trasladar el sistema operativo documental de Claude Code a instrucciones portables para Claude Web.

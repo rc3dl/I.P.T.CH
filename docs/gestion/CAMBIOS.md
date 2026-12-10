@@ -209,3 +209,15 @@
 - **Límites:** no hay Skills especializadas confirmadas en el catálogo documentado para accesibilidad general, arquitectura general, debugging general o QA. Se indican los controles alternativos sin inventar herramientas.
 - **Veracidad:** los documentos Markdown imponen el procedimiento de decisión, pero no instalan ni cargan Skills automáticamente en segundo plano. La disponibilidad se vuelve a comprobar en cada sesión.
 - **Alcance:** cambios documentales únicamente; no se modificó código de la web ni se afirma que alguna Skill se haya aplicado para redactar estos documentos.
+
+## Fase 1 visual y de navegación aplicada · 10 de diciembre de 2026
+
+- **Cabecera unificada:** se sustituye la diferencia entre la cabecera de Inicio y las interiores por una navegación común, fija al desplazarse, con estado activo, submenú de Colección y menú móvil agrupado y desplazable.
+- **Heroes secundarios:** se incorpora un sistema de configuración central para Materiales, Parches, Proceso e Identidad. Tres páginas utilizan recursos existentes identificados como provisionales; Proceso conserva un marcador accesible mientras falta la fotografía.
+- **Portada:** se añade una entrada coreografiada del texto y de los tres modelos principales, respetando la preferencia de movimiento reducido. Solo la imagen central Varsity mantiene prioridad alta de carga.
+- **Pie de página:** se agrupan los enlaces existentes en tres bloques y se marca la página actual.
+- **Sistema visual:** se añaden tokens compartidos y estilos para cabecera, menú móvil, heroes, marcadores de imagen, botones y pie.
+- **Calidad:** se añaden pruebas para la configuración de heroes y su representación con imagen o marcador.
+- **Documentación:** se amplía IMAGENES-PENDIENTES.md conservando el procedimiento general y registrando las tres referencias provisionales y la fotografía pendiente de Proceso.
+- **Alcance:** no se añaden imágenes, dependencias ni nuevas páginas. El enlace Configurador apunta a la ruta que ya existía; no se implementó una nueva función de personalización.
+- **Verificación:** las pruebas y el build locales no se ejecutaron en este entorno. El resultado de GitHub Actions debe comprobarse para el commit de integración antes de declarar CI satisfactorio.

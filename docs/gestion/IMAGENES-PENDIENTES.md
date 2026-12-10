@@ -17,9 +17,14 @@ Añade una entrada cuando reserves un espacio para una imagen futura o utilices 
 
 ## Imágenes por definir
 
-| ID | Ubicación | Imagen definitiva necesaria | Formato / encuadre | Estado |
-|---|---|---|---|---|
-| — | Aún sin registrar | Claude debe añadir aquí las necesidades concretas que detecte durante el desarrollo. | Definir según el uso real. | Pendiente |
+| ID | Ubicación | Imagen definitiva necesaria | Formato / encuadre | Uso provisional | Estado |
+|---|---|---|---|---|---|
+| HERO-MAT-01 | Materiales · `src/data/pageHeroes.ts` | Fotografía definitiva de la referencia textil melton verde bosque utilizada como cabecera. | Horizontal, 16:9 aproximado; mantener la textura y el punto focal central. | `assets/material-lab/03-melton-forest-green.webp` | Provisional |
+| HERO-PAR-01 | Parches · `src/data/pageHeroes.ts` | Fotografía definitiva que represente la galería de parches y bordados de la colección. | Horizontal; motivo principal visible a la derecha para dejar espacio al texto. | `assets/galeria/g082-sudadera-universitaria-verde-con-bordados-y-parches.webp` | Provisional |
+| HERO-PRO-01 | Proceso · `src/data/pageHeroes.ts` | Manos dibujando a lápiz el patrón de una chaqueta varsity sobre papel; luz cálida, verde bosque y dorado. | Horizontal, 16:9 aproximado; dejar espacio legible para el texto a la izquierda. | Marcador visual etiquetado, sin fotografía. | Pendiente |
+| HERO-ID-01 | Identidad · `src/data/pageHeroes.ts` | Fotografía definitiva que represente la identidad colegial de IPTCH y los elementos de la promoción. | Horizontal; motivo principal a la derecha y espacio de texto a la izquierda. | `assets/galeria/g031-identidad-colegial-iptch-2027.webp` | Provisional |
+
+**Nota de verificación:** los tres archivos provisionales existen en el árbol Git de `main`. Sus descripciones alternativas se basan en la denominación y el contexto registrado; confirma visualmente que cada archivo corresponde exactamente a su texto alternativo antes de considerarlo definitivo. Ninguna imagen se declara aprobada por estar presente en el repositorio.
 
 ## Al recibir imágenes del usuario
 
@@ -31,3 +36,7 @@ Añade una entrada cuando reserves un espacio para una imagen futura o utilices 
 6. Retirar comentarios temporales solo después de comprobar la sustitución.
 
 No inventar fotografías reales ni atribuir carácter oficial a recursos provisionales.
+
+## Implementación de los heroes secundarios
+
+Las configuraciones se centralizan en `src/data/pageHeroes.ts`; los componentes no deben duplicar rutas de imágenes. Cada imagen provisional o pendiente se sustituye editando la entrada de su página. Si falta una fotografía, `ImagePlaceholder` conserva el área del hero y muestra una etiqueta accesible `[IMAGEN PENDIENTE: …]`. Las imágenes definitivas se integran siguiendo el procedimiento anterior y ejecutando las pruebas y el build.

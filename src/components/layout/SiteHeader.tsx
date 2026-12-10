@@ -1,43 +1,62 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import type { CSSProperties } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowUpRight, ChevronDown, Menu, ShoppingBag, X } from "lucide-react";
-import { assetUrl } from "../../data/products";
 
-const homeLinks = [
-  ["Inicio", "index.html"],
+type NavLink = readonly [label: string, href: string];
+
+const primaryLinks: readonly NavLink[] = [
   ["Materiales", "materiales.html"],
   ["Parches", "parches.html"],
   ["Galería", "galerias.html"],
   ["Proceso", "proceso.html"],
-  ["Identidad", "identidad.html"],
-] as const;
+  ["Identidad", "identidad.html"]
+];
 
-const allMobileLinks = [
-  ["Inicio", "index.html"],
-  ["Colección", "coleccion.html"],
+const collectionLinks: readonly NavLink[] = [
+  ["Ver colección", "coleccion.html"],
   ["Polo", "polo.html"],
   ["Varsity", "varsity.html"],
   ["Hoodie", "hoodie.html"],
-  ["Materiales", "materiales.html"],
-  ["Parches", "parches.html"],
-  ["Galería", "galerias.html"],
-  ["Proceso", "proceso.html"],
-  ["Identidad", "identidad.html"],
-  ["Mi Kit", "herramientas.html"],
-  ["Fabricante", "fabricante.html"],
-  ["Transparencia", "transparencia.html"],
-  ["Comunidad", "comunidad.html"]
-] as const;
+  ["Configurador", "configurador.html"]
+];
 
-const legacyLinks = [
-  ["Colección", "coleccion.html"],
-  ["Materiales", "materiales.html"],
-  ["Galería", "galerias.html"],
-  ["Parches", "parches.html"],
-  ["Proceso", "proceso.html"],
-  ["Identidad", "identidad.html"],
-  ["Comunidad", "comunidad.html"]
-] as const;
+const collectionPages = collectionLinks.map(([, href]) => href);
+
+interface MobileGroup {
+  title?: string;
+  links: readonly NavLink[];
+}
+
+const mobileGroups: readonly MobileGroup[] = [
+  { links: [["Inicio", "index.html"]] },
+  {
+    title: "Colección",
+    links: [
+      ["Colección", "coleccion.html"],
+      ["Polo", "polo.html"],
+      ["Varsity", "varsity.html"],
+      ["Hoodie", "hoodie.html"],
+      ["Configurador", "configurador.html"]
+    ]
+  },
+  { title: "Explorar", links: primaryLinks },
+  {
+    title: "Proyecto",
+    links: [
+      ["Mi Kit", "herramientas.html"],
+      ["Fabricante", "fabricante.html"],
+      ["Transparencia", "transparencia.html"],
+      ["Comunidad", "comunidad.html"]
+    ]
+  }
+];
+
+let linkOrder = 0;
+const mobileItems = mobileGroups.map((group) => ({
+  title: group.title,
+  links: group.links.map(([label, href]) => ({ label, href, order: linkOrder++ }))
+}));
 
 function LaurelMark() {
   return (
@@ -62,70 +81,55 @@ function LaurelMark() {
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
-  const current = window.location.pathname.split("/").pop() || "index.html";
-  const isHome = current === "index.html" || current === "";
-  const headerClass = "site-header" + (isHome ? " site-header--home" : "");
+  const [scrolled, setScrolled] = useState(false);
+  const current = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
+  const inCollection = collectionPages.includes(current);
+
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 8);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
 
   return (
     <>
       <a className="skip-link" href="#main-content">Saltar al contenido</a>
-      <header className={headerClass}>
+      <header className={"site-header site-header--home" + (scrolled ? " is-scrolled" : "")}>
         <div className="nav-shell">
           <a className="brand-lockup" href="index.html" aria-label="IPTCH Promoción 2027, inicio">
-            {isHome ? (
-              <>
-                <LaurelMark />
-                <span className="home-brand-type">
-                  <strong>IPTCH</strong>
-                  <small>PROMOCIÓN 2027</small>
-                </span>
-              </>
-            ) : (
-              <>
-                <img src={assetUrl("site_image_001.webp")} alt="" />
-                <span>
-                  <strong>IPTCH</strong>
-                  <small>PROMOCIÓN 2027</small>
-                </span>
-              </>
-            )}
+            <LaurelMark />
+            <span className="home-brand-type">
+              <strong>IPTCH</strong>
+              <small>PROMOCIÓN 2027</small>
+            </span>
           </a>
-
           <nav className="desktop-nav" aria-label="Navegación principal">
-            {isHome ? (
-              <>
-                <a href="index.html" aria-current={current === "index.html" ? "page" : undefined}>Inicio</a>
-                <div className="home-collection-dropdown">
-                  <a href="coleccion.html">
-                    Colección <ChevronDown size={15} aria-hidden="true" />
-                  </a>
-                  <div className="home-collection-menu">
-                    <a href="coleccion.html">Ver colección</a>
-                    <a href="polo.html">Polo</a>
-                    <a href="varsity.html">Varsity</a>
-                    <a href="hoodie.html">Hoodie</a>
-                  </div>
-                </div>
-                {homeLinks.slice(1).map(([label, href]) => (
-                  <a href={href} key={href}>{label}</a>
+            <a href="index.html" aria-current={current === "index.html" ? "page" : undefined}>Inicio</a>
+            <div className="home-collection-dropdown">
+              <a
+                href="coleccion.html"
+                aria-current={current === "coleccion.html" ? "page" : inCollection ? "true" : undefined}
+              >
+                Colección <ChevronDown size={15} aria-hidden="true" />
+              </a>
+              <div className="home-collection-menu">
+                {collectionLinks.map(([label, href]) => (
+                  <a href={href} key={href} aria-current={current === href ? "page" : undefined}>{label}</a>
                 ))}
-              </>
-            ) : (
-              <>
-                {legacyLinks.map(([label, href]) => (
-                  <a href={href} key={href} aria-current={current === href ? "page" : undefined}>
-                    {label}
-                  </a>
-                ))}
-              </>
-            )}
+              </div>
+            </div>
+            {primaryLinks.map(([label, href]) => (
+              <a href={href} key={href} aria-current={current === href ? "page" : undefined}>{label}</a>
+            ))}
           </nav>
-
-          <a className="header-cta" href={isHome ? "herramientas.html" : "configurador.html"}>
-            {isHome ? "Mi Kit" : "Personaliza Varsity"}
-            {isHome ? <ShoppingBag size={17} strokeWidth={1.6} /> : <ArrowUpRight size={14} />}
+          <a
+            className="header-cta"
+            href="herramientas.html"
+            aria-current={current === "herramientas.html" ? "page" : undefined}
+          >
+            Mi Kit <ShoppingBag size={17} strokeWidth={1.6} aria-hidden="true" />
           </a>
-
           <Dialog.Root modal={false} open={open} onOpenChange={setOpen}>
             <Dialog.Trigger asChild>
               <button className="mobile-menu-button" aria-label="Abrir menú">
@@ -134,7 +138,7 @@ export function SiteHeader() {
             </Dialog.Trigger>
             <Dialog.Portal>
               <Dialog.Overlay className="radix-overlay" />
-              <Dialog.Content className="mobile-menu-sheet">
+              <Dialog.Content className="mobile-menu-sheet" aria-describedby={undefined}>
                 <div className="sheet-head">
                   <span className="eyebrow">IPTCH · MENÚ</span>
                   <Dialog.Close asChild>
@@ -143,18 +147,25 @@ export function SiteHeader() {
                 </div>
                 <Dialog.Title className="sr-only">Navegación principal</Dialog.Title>
                 <nav className="mobile-nav" aria-label="Navegación móvil">
-                  {allMobileLinks.map(([label, href]) => (
-                    <a
-                      href={href}
-                      key={href}
-                      aria-current={current === href ? "page" : undefined}
-                      onClick={() => setOpen(false)}
-                    >
-                      {label}<ArrowUpRight size={15} />
-                    </a>
+                  {mobileItems.map((group) => (
+                    <div className="mobile-nav-group" key={group.title ?? "inicio"}>
+                      {group.title ? <p className="mobile-nav-group__title">{group.title}</p> : null}
+                      {group.links.map(({ label, href, order }) => (
+                        <a
+                          href={href}
+                          key={href}
+                          aria-current={current === href ? "page" : undefined}
+                          style={{ "--i": order } as CSSProperties}
+                          onClick={() => setOpen(false)}
+                        >
+                          {label}
+                          <ArrowUpRight size={15} aria-hidden="true" />
+                        </a>
+                      ))}
+                    </div>
                   ))}
                 </nav>
-                <p className="mono muted tiny">IPTCH... SOY YO.</p>
+                <p className="mobile-menu-sheet__motto">IPTCH... soy yo.</p>
               </Dialog.Content>
             </Dialog.Portal>
           </Dialog.Root>
