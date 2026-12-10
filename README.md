@@ -4,7 +4,7 @@ Proyecto creativo de colección propia para la Promoción 2027 del Instituto Pro
 
 ## ¿Vas a crear una web nueva desde cero?
 
-<badge>Empieza aquí</badge>
+**Empieza aquí:**
 
 Abre **[BRIEF-IMPECCABLE.md](BRIEF-IMPECCABLE.md)**. Es el dossier preparado para descargar el repositorio en ZIP y utilizarlo como contexto con Impeccable u otro agente de diseño/desarrollo. Explica el proyecto, las tres prendas, materiales, Parches, Comunidad, fabricante, pendientes, biblioteca visual y límites de veracidad. También incluye un prompt de arranque listo para usar.
 
