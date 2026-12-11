@@ -1,0 +1,15 @@
+// Para publicar una foto: copia el archivo a assets/img/ y escribe su ruta en img.
+const PRENDAS=[
+{id:'polo',nombre:'Polo',img:null,toma:'Polo de frente, estudio, formato 4:5',idea:'La prenda de diario, con el jaguar como protagonista.',
+ diseno:['Cuerpo verde con jaguar sublimado de gran formato','Mangas negras con franja dorada en los puños','Cuello rib rayado y botones dorado antiguo','IPTCH y laureles en bordado plano; insignia en la manga izquierda','Sin parches personales ni académicos'],
+ tela:'Poliéster 100 %, interlock o piqué fino. Objetivo de 160 a 220 GSM.',falta:'Composición, gramaje, tono y prueba de impresión.'},
+{id:'varsity',nombre:'Varsity',img:null,toma:'Varsity de frente y espalda, formato 4:5',idea:'La pieza insignia: reúne la identidad institucional, académica y personal.',
+ diseno:['Cuerpo verde bosque y mangas crema','Letra I gótica en chenille y “CLASS OF 27” en tackle twill','Espalda con “PROMOCIÓN 2027” y laurel dorado','Franjas diagonales en las mangas y rib tricolor'],
+ tela:'Melton lana/nylon 80/20 (referencia de 24 oz por confirmar). Mangas de PU mate tipo gamuza de 0,8 mm, o Melton crema.',falta:'Ubicación de insignias y parches, artes, forro, broches y muestra física.'},
+{id:'hoodie',nombre:'Hoodie',img:null,toma:'Hoodie con capucha abierta, formato 4:5',idea:'Comodidad y pertenencia, sin cremallera.',
+ diseno:['Capucha verde por fuera y dorada por dentro','Bolsillo canguro con vivo dorado y refuerzo','IPTCH al pecho; insignia en una manga y “2027” vertical en la otra','Espalda con nombre cursivo y “PROMOCIÓN 2027”'],
+ tela:'French Terry sin cepillar, 80 % algodón y 20 % poliéster propuesto. Cerca de 280 GSM (comparar 260, 280 y 300). Forro en jersey de 160 a 190 GSM.',falta:'Mezcla, gramaje, tacto, color y seguridad de cordones.'}];
+const MATS=[['Piqué verde','Polo','pique'],['French Terry','Hoodie','terry'],['Melton verde','Varsity','melton'],['Twill crema (alternativa, no son las mangas previstas)','Varsity','twill'],['Chenille','Varsity','chenille'],['Tackle Twill','Varsity','tackle'],['Rib 2×2 tricolor','Varsity','rib'],['Single Jersey ocre (forro de capucha)','Hoodie','jersey'],['Bordado de laurel dorado','Polo Varsity','bordado']];
+const PARCHES={Personales:['Laurel','Estrella','Engranaje','Libro','Átomo','Llave inglesa','Rueda alada','Martillo','Compás','Antorcha'].map(n=>[n,'Diseño pendiente']),
+Académicos:[...['Electrónica','Tecnología Mecánica','Refrigeración','Marítimo'].map(n=>[n,'Referencia pública de 2025']),['Informática','Por confirmar con el plantel'],...['Electricidad','Construcción','Autotrónica'].map(n=>[n,'Histórico (2017), no confirmado']),...['Fontanería','Soldadura','Ebanistería','Chapistería'].map(n=>[n,'Perito histórico, no confirmado'])]};
+const PENDIENTES=['Oferta académica vigente 2026/2027','Nombres y artes de parches académicos','Aprobación de los diez motivos personales','Distribución de insignias en la Varsity','Fichas técnicas, muestras, gramajes y tonos','Prototipos físicos de las tres prendas','Tabla graduada de tallas','Identidad legal, planta y certificados del proveedor'];
