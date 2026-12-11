@@ -1,87 +1,64 @@
-# Informe final
+# Informe · Rediseño v3
 
-## 1. Resumen
-Web de una página para la Promoción 2027, revisada con `impeccable` siguiendo la imagen de referencia. No se modificó el repositorio ni se publicó nada.
+## Resumen
+Se evolucionó la web a partir de la imagen de referencia: cabecera integrada en la portada, una sola familia tipográfica, una cabecera de sección común, un expositor único para las tres prendas y un patrón de pestañas para todos los filtros. El sistema está en `DESIGN.md`. No se tocó el repositorio ni se usaron imágenes antiguas.
 
-## 2. Arquitectura
-HTML, CSS y JavaScript sin dependencias ni compilación. Contenido en `js/data.js`; ilustraciones SVG en `js/app.js`; fuentes locales; rutas relativas.
+## Qué aprendí de la referencia (y qué no copié)
+Lo que la hace elegante es la estructura: marca grande y quieta, un solo borde izquierdo, titular en dos tonos, pocas piezas y tarjetas que cruzan el límite entre verde y crema. No copié sus fotos, «Mi Kit» ni «Configurador» (excluidos por el encargo) ni la etiqueta sobre el titular (`impeccable` la prohíbe).
 
-## 3. Secciones
-Portada, accesos a Materiales, Parches y Estado, Polo, Varsity, Hoodie, Materiales, Parches, Comunidad y Estado.
+## Crítica de la versión anterior
+⚠️ DEGRADED: single-context (no hay herramienta de subagentes en esta sesión). Solo se leyeron la primera mitad de `critique` y parte de su rúbrica; no se guardó snapshot.
 
-## 4. Funciones
-Navegación con sección activa, filtro de materiales, selector de parches, desplegables y salto al contenido.
+Heurísticas puntuadas 16/24 (5 y 9 no aplican por no haber formularios; 7 y 10 por ser una página de presentación).
 
-## Cambios de la revisión
-- Portada: titular serif con cursiva dorada, tres prendas superpuestas, dos botones y tres tarjetas.
-- Prendas ilustradas en lugar de bloques de color.
-- EB Garamond para titulares y navegación; Archivo para texto.
-- Dorado antiguo, crema y verde profundo; espaciado y radios unificados.
-- Cabecera con laurel y adaptación desde 320 px.
+| Hallazgo | Gravedad | Resolución |
+|---|---|---|
+| Barra sólida con marca pequeña | P1 | Cabecera superpuesta con marca grande; se vuelve sólida al desplazarse |
+| Títulos distintos a los del menú y cabeceras de sección dispares | P1 | Mismo nombre en menú, tarjeta y título; una sola cabecera de sección |
+| Tres secciones de prenda iguales, con ilustraciones repetidas | P2 | Un expositor con pestañas |
+| Dos familias tipográficas y cuerpo pequeño | P2 | EB Garamond; cuerpo de 19 px |
+| Tres patrones de selección distintos | P2 | Subrayado dorado en pestañas y filtros |
+| Comunidad como caja centrada; pie sin marca | P2/P3 | Banda horizontal y pie con la marca |
 
-## Contraste
-| Problema | Corrección |
+Questions skipped: el usuario pidió continuar hasta la entrega.
+
+## Branding
+Laurel dorado como marca, serif con cursiva dorada solo en el titular, filetes dorados como estructura, verde profundo y crema. El laurel es un dibujo decorativo, no una insignia oficial.
+
+## Cómo se usaron las skills
+| Skill o comando | Uso real |
 |---|---|
-| Texto de las tarjetas sobre zonas claras (hasta 1,1:1) | Texto sobre fondo sólido |
-| Pie de ilustración atenuado | Opacidad completa |
-| Destello al cambiar de pestaña en Parches | Cambio instantáneo |
+| `emil-design-eng` | Leída completa. Aplicada a curvas, fundido del panel solo por clic, pulsación, hover solo con puntero fino y movimiento reducido |
+| `critique` | Ver arriba |
+| `clarify` | Guía completa. En esta versión trata del texto de la interfaz; se usó para unificar nombres y la dirección visual quedó en `DESIGN.md` |
+| `typeset` | Guía completa y `detect --scope type` |
+| `layout` | Guía completa y `detect --scope layout`: 0 avisos |
+| `polish` | Guía completa; capturas con Playwright en lugar de `shot` |
+| `audit` | Guía completa; informe resumido abajo, sin guardar con `audit-storage` |
 
-Resultado: ningún aviso de contraste en el detector y ningún fallo en la medición propia del texto renderizado a 390 y 1440 px.
-
-## 5 a 7. Skills
-En esta revisión solo se usó `impeccable`: se leyeron SKILL.md y `craft-floor.md` y se ejecutaron `context` y `detect`. No se ejecutó `init`; las capturas se hicieron con Playwright.
-
-El detector deja tres avisos intencionados: titular serif en cursiva y fondo crema (vienen de la referencia) y degradados repetidos (texturas textiles).
-
-## 8. Imágenes y fuentes
-Ninguna fotografía; la referencia no se incrustó. Ilustraciones y texturas propias. EB Garamond y Archivo desde `@fontsource-variable` (OFL).
-
-## 9. Pendiente de sustituir
-Foto de grupo de la portada, fotos de las tres prendas, muestras de materiales, artes de parches y del jaguar. La foto de grupo no tiene campo propio: hoy la portada toma las imágenes de cada prenda.
-
-## 10. Pruebas (Chromium)
-- 390, 768 y 1440 px con carga lenta: sin errores de consola ni desbordes (también con textos extremos), CLS máximo 0,001, filtros y anclas correctos, movimiento reducido respetado.
-- 320, 390, 900, 901 y 1440 px: menú completo, sección activa, tarjetas y desplegables funcionando.
-- `node --check` correcto.
-
-No probado: Safari, Firefox, teléfonos reales, lector de pantalla, Lighthouse ni linter. El detector sobre la página renderizada no pudo arrancar su navegador.
-
-## 11. Limitaciones
-Requiere JavaScript. Las ilustraciones son aproximaciones, no fichas técnicas.
-
-## 12. Por confirmar
-- El titular «Más que una generación. Una identidad.» sale de la imagen de referencia.
-- El laurel con «I» es un dibujo decorativo, no una insignia oficial.
-- La posición de «CLASS OF 27» y de las insignias (círculo punteado) es ilustrativa.
-- El pie dice que no es el sitio oficial del instituto.
-- No se incluyeron «Mi Kit» ni «Configurador» (excluidos), ni Galería, Proceso o Identidad (sin contenido).
-- Los pendientes de fabricación que muestra la sección Estado.
-- `referencia6.jpg` del repositorio es una página HTML, no una imagen.
-
-## Anexo: Skills de la primera versión
-Parte de esas decisiones se sustituyó en la revisión.
-Las 11 del documento y las 5 añadidas en el mensaje estaban disponibles. Solo `frontend-design` se leyó completa; de las demás se leyó un fragmento y no se ejecutaron sus scripts.
-
-| Skill | Aplicación real |
-|---|---|
-| frontend-design | Dirección visual, paleta, tipografía, composición |
-| apple-design | Respuesta al pulsar |
-| impeccable | Revisión visual manual en tres anchos; sin su herramienta |
-| break-ui | Prueba con textos extremos; sin conmutador de demostración |
-| emil-design-eng | Curva de salida y hover solo con puntero |
-| animate, animation-vocabulary, choreograph | Una sola entrada (revelado por recorte), pulsación, elevación al pasar y fundido |
-| animation-performance | Solo transform, opacity y clip-path |
-| fix-layout-shift | CLS medido y corregido; sin vídeo |
-| review-animations | Autorrevisión parcial (tabla abajo) |
-| design-taste-frontend | Márgenes iguales y comprobación móvil; sin su verificador |
-| mobile-native | Áreas seguras, objetivos táctiles de 44 px; sin teléfono real |
-| pick-ui-library | Decisión: no usar bibliotecas |
-| learn-taste | Sin escribir reglas. Propuesta: conservar proporciones en imágenes pendientes |
-| prototype | **No aplicada**: no se construyeron variantes |
+Revisión de `emil-design-eng`:
 
 | Antes | Después | Motivo |
 |---|---|---|
-| `:hover` anulaba `:active` | `:hover:not(:active)` | Se perdía la respuesta al pulsar |
-| Desplazamiento suave | Eliminado | No animar la navegación por teclado |
-| Contenido insertado sin reserva | Espacio reservado con `:empty` | CLS 0,60 a 0 |
+| Entrada de portada de 900 ms | 500 ms con escalonado de 60 ms | La interfaz debe ir por debajo de 300 ms; la entrada ocurre una vez |
+| Selector con fondo animado | Subrayado instantáneo | Uso frecuente; evita un destello de bajo contraste |
+| `:hover` siempre | Solo con puntero fino y sin `:active` | Sin hover fantasma en táctil |
+| Movimiento reducido anulaba todo | Quita el desplazamiento y conserva el fundido | Sigue habiendo cambio de estado |
 
+## Auditoría (15/20, Good)
+Accesibilidad 3, rendimiento 3, temas 3, responsive 3, integridad 3.
+- P2: la página necesita JavaScript; se añadió un aviso `noscript`.
+- P2: `#polo`, `#varsity` y `#hoodie` son rutas gestionadas por JavaScript.
+- P3: los colores de las ilustraciones están en el código, no en tokens.
+- P3: filtros `drop-shadow` en las prendas, sin medir en dispositivo.
+- Detector completo: 4 avisos. Un falso positivo de contraste (cabecera transparente sobre verde) y tres intencionados: cursiva del titular, fondo crema y degradados de tejidos.
+
+## Verificación (Chromium)
+390, 768 y 1440 px con carga lenta: sin errores de consola, sin desborde (tampoco con textos extremos), CLS máximo 0, filtros 2/6/2/9 y 12 especialidades. Contraste medido en el render a 390 y 1440 px: 116 y 120 textos sin fallos. A 320, 390 y 1440 px: menú sin desborde, cabecera transparente que pasa a sólida, rutas `#hoodie`, flechas entre pestañas, sección activa y tarjetas funcionando.
+
+No probado: Safari, Firefox, teléfonos reales, lector de pantalla, Lighthouse ni linter.
+
+## Pendiente y por confirmar
+- Fotos de las tres prendas y de la portada, muestras de materiales y arte de parches y del jaguar.
+- Titular tomado de la referencia; laurel decorativo; posición ilustrativa de «CLASS OF 27» y de las insignias.
+- El pie dice que no es el sitio oficial del instituto.

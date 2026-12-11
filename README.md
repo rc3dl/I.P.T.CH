@@ -13,4 +13,4 @@ Abre http://localhost:8000. Usa un servidor: con doble clic el navegador puede b
 Publica solo fotos con permiso; no uses fotos de otras marcas como si fueran prendas propias.
 
 ## Estructura
-`index.html`, `css/styles.css`, `js/data.js` (contenido), `js/app.js`, `assets/fonts/` (EB Garamond y Archivo, OFL).
+`index.html`, `css/styles.css`, `js/data.js` (contenido), `js/app.js`, `assets/fonts/` (EB Garamond, OFL), `DESIGN.md` (sistema de marca).
