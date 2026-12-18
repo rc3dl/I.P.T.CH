@@ -22,7 +22,10 @@ export function IdentityPage() {
   return (
     <PageFrame title="Identidad">
       <PageHead
-        title={<>Identidad</>}
+        image="identidad"
+        theme="melton-deep"
+        eyebrow="Identidad"
+        title={<>Cultura, Trabajo,<em>Progreso.</em></>}
         intro={
           <>
             <p>Los símbolos que comparten las tres prendas: la insignia del instituto, la promoción, los programas y los motivos personales.</p>
@@ -83,12 +86,12 @@ export function IdentityPage() {
           </ul>
           <div className="type-specimen">
             <div>
-              <p className="type-specimen__big">Big Shoulders Display</p>
-              <p className="soft">Títulos y números. Tiene el corte de las letras atléticas de las chaquetas universitarias.</p>
+              <p className="type-specimen__big">Source Serif 4 <em>Display</em></p>
+              <p className="soft">Titulares. La misma serifa del texto en su tamaño óptico grande; la segunda línea va en cursiva dorada.</p>
             </div>
             <div>
-              <p className="type-specimen__serif">Source Serif 4</p>
-              <p className="soft">Textos largos. Una serifa de lectura cómoda en pantalla, con cursiva para notas.</p>
+              <p className="type-specimen__athletic">Big Shoulders Display</p>
+              <p className="soft">Etiquetas, navegación, botones y números. Tiene el corte de las letras atléticas de las chaquetas universitarias.</p>
             </div>
           </div>
         </div>

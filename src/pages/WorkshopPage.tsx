@@ -103,7 +103,9 @@ export function WorkshopPage() {
   return (
     <PageFrame title="Taller">
       <PageHead
-        title={<>Taller</>}
+        theme="sleeve"
+        eyebrow="Taller"
+        title={<>Herramientas<em>del equipo.</em></>}
         intro={
           <>
             <p>Dos herramientas de trabajo para el equipo de promoción: un estimador de presupuesto y la lista de controles antes de producir.</p>

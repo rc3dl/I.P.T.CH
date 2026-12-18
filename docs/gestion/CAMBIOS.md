@@ -6,6 +6,26 @@
 >
 > Las entradas sobre el antiguo configurador Varsity, la distribución de insignias, SVG y arquitectura multipágina documentan decisiones pasadas. No son órdenes para restaurar funciones o recursos. «Personalizar tu Varsity» está retirada; Parches permanece independiente.
 
+## Evolución visual editorial · 18-12-2026 (segunda fase)
+- **Nuevo:**
+  - `src/data/editorialImages.ts` con su prueba;
+  - `src/components/ui/{EditorialPhoto,PhotoInterlude}.tsx`;
+  - `scripts/editorial/procesar-fotos.mjs`;
+  - `assets/editorial/` (27 WebP de 9 fotos).
+- **Cambiado:**
+  - `tokens.css` (serif display, `oxblood`, escala), `base.css`, `components.css`, `pages/home.css`, `pages/interior.css`;
+  - `PageHead` (variantes `split`/`cover`);
+  - todas las páginas con cabecera;
+  - `HomePage` (hero fotográfico, tarjetas, banda);
+  - `TransparencyPage` (créditos fotográficos);
+  - las 14 entradas HTML (pesos de Source Serif 4 y favicon).
+- **Accesibilidad:**
+  - foco visible sobre crema;
+  - objetivos táctiles de 44 px en pie, migas y marca;
+  - nombre accesible de la marca igual al texto visible;
+  - contraste de detalles dorados sobre crema.
+- **Pruebas:** e2e del hero y de movimiento reducido actualizadas; nueva prueba de fotos editoriales.
+
 ## Evolución integral «Hilván» · 18-12-2026
 - **Archivos:**
   - `src/styles/*` (`tokens.css`, `base.css`, `components.css`, `pages/home.css`, `pages/interior.css`)

@@ -15,7 +15,7 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="rib rib--thin" aria-hidden="true" />
       <div className="wrap site-header__bar">
-        <a className="wordmark" href="index.html" aria-label="IPTCH Promoción 2027, inicio">
+        <a className="wordmark" href="index.html">
           <span className="wordmark__name">IPTCH</span>
           <span className="wordmark__year">Promoción 2027</span>
         </a>

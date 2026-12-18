@@ -44,7 +44,9 @@ export function PatchesPage() {
   return (
     <PageFrame title="Parches">
       <PageHead
-        title={<>Parches</>}
+        image="parches"
+        eyebrow="Parches"
+        title={<>Motivos y programas<em>para la Varsity.</em></>}
         intro={
           <>
             <p>Una galería de propuestas para la identidad de la promoción: diez motivos personales y cinco programas académicos.</p>

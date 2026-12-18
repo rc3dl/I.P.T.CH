@@ -1,153 +1,217 @@
 /* Inicio */
 
-/* ---------- Hero: el perchero ---------- */
-.hero { position: relative; isolation: isolate; padding-top: clamp(40px, 6vw, 88px); padding-bottom: var(--space-7); overflow: hidden; }
-/* Textura real del Melton de referencia (Ref. 03), muy atenuada: la tela del cuerpo de la Varsity como fondo. */
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--hero-texture, none) center / 360px repeat;
-  mix-blend-mode: luminosity;
-  opacity: 0.16;
-  pointer-events: none;
-}
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: radial-gradient(120% 80% at 20% 10%, transparent 40%, rgb(8 27 18 / 0.55) 100%);
-  pointer-events: none;
-}
-.hero__top {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: var(--space-7);
-  align-items: end;
-}
-.hero__title { display: block; line-height: 1; }
-.hero__title-line {
-  display: block;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(2.5rem, 1rem + 5vw, 5.25rem);
-  line-height: 0.9;
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
-  color: var(--color-chalk);
-}
-/* «2027» como letras de chenille: relleno crema y contorno bordado en dorado */
-.hero__year {
-  display: block;
-  margin-top: 0.02em;
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(6.5rem, 2rem + 19vw, 17rem);
-  line-height: 0.8;
-  letter-spacing: -0.015em;
-  color: var(--color-sleeve-100);
-  -webkit-text-stroke: 0.05em var(--color-thread-300);
-  paint-order: stroke fill;
-  text-shadow: 0 0.025em 0 var(--color-melton-950);
-}
-.hero__intro { padding-bottom: 0.6em; }
-.hero__intro .lede { margin-bottom: var(--space-4); }
-.hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
-
-.hero__rail {
+/* ---------- Apertura: foto de fondo, titular serif y las tres prendas ---------- */
+.opening {
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: min(100svh - var(--header-h), 980px);
+  padding-top: clamp(48px, 7vw, 112px);
+  padding-bottom: clamp(150px, 15vw, 220px); /* espacio para que las tarjetas se solapen */
+  background: var(--color-melton-975);
+}
+.opening__bg { position: absolute; inset: -8% 0 0; z-index: -2; }
+.opening__bg img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(0.25) sepia(0.15) contrast(1.08) brightness(0.86); }
+/* Velo funcional para leer el titular: tinte melton plano + sombra solo del lado del texto. */
+.opening::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgb(5 15 10 / 0.9) 0%, rgb(5 15 10 / 0.66) 36%, rgb(5 15 10 / 0.12) 68%, rgb(5 15 10 / 0.3) 100%),
+    rgb(12 45 28 / 0.38);
+}
+.opening__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: var(--space-6);
+  align-items: center;
+}
+.opening__title { font-size: clamp(3rem, 1.2rem + 5.4vw, 6.5rem); line-height: 0.98; margin-bottom: var(--space-6); }
+.opening__line { white-space: nowrap; }
+@media (max-width: 420px) { .opening__line { white-space: normal; } }
+.opening__line { display: block; overflow: hidden; padding-bottom: 0.06em; }
+.opening__line > span { display: block; }
+.opening__sub { font-size: var(--step-1); line-height: 1.5; color: var(--color-chalk); max-width: 40ch; }
+.opening__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
+.opening__actions .btn--solid { background: var(--color-sleeve-100); border-color: var(--color-sleeve-100); border-radius: 999px; padding-inline: 26px; }
+.opening__actions .btn { border-radius: 999px; padding-inline: 26px; }
+.opening__cue {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  margin-top: var(--space-8);
+  padding-top: var(--space-5);
+  border-top: 1px solid rgb(220 189 112 / 0.45);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  text-decoration: none;
+  color: var(--color-chalk-soft);
+}
+
+/* Las tres prendas: alturas escalonadas como un retrato de grupo. La Varsity, al centro y delante. */
+.opening__trio {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1.18fr 1fr;
+  align-items: end;
+  gap: 0;
+  margin-right: calc(var(--page-gutter) * -0.5);
+}
+.opening__piece { position: relative; }
+.opening__piece--polo { z-index: 1; translate: 6% 2%; }
+.opening__piece--varsity { z-index: 3; }
+.opening__piece--hoodie { z-index: 2; translate: -6% 6%; }
+.opening__piece a { display: block; text-decoration: none; color: inherit; }
+.opening__frame {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 3 / 4.2;
+  background: var(--color-melton-900);
+  box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.65);
+  outline: 1px solid rgb(220 189 112 / 0.35);
+  outline-offset: -1px;
+}
+.opening__piece--varsity .opening__frame { aspect-ratio: 3 / 4.6; }
+.opening__frame img { width: 100%; height: 100%; object-fit: cover; transition: scale 600ms var(--ease-out); }
+.opening__label { display: grid; gap: 2px; padding: var(--space-4) 4px 0; }
+.opening__label strong { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; letter-spacing: 0.02em; }
+.opening__label > span { font-style: italic; font-size: 0.9375rem; color: var(--color-chalk-soft); }
+@media (hover: hover) and (pointer: fine) {
+  .opening__piece a:hover .opening__frame img { scale: 1.04; }
+  .opening__piece a:hover .opening__label strong { color: var(--color-thread-300); }
+}
+.opening__note {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px var(--space-6);
+  margin-top: var(--space-7);
+  font-size: 0.875rem;
+  font-style: italic;
+  color: var(--color-chalk-soft);
+}
+.opening__note a { color: inherit; }
+
+@media (max-width: 1020px) {
+  .opening__grid { grid-template-columns: 1fr; }
+  .opening__trio { margin-right: 0; max-width: 720px; }
+  .opening { padding-bottom: clamp(120px, 20vw, 180px); }
+}
+@media (max-width: 560px) {
+  .opening__label > span { display: none; }
+  .opening__label strong { font-size: 1rem; }
+  .opening__piece--polo { translate: 4% 4%; }
+  .opening__piece--hoodie { translate: -4% 8%; }
+  .opening__cue { margin-top: var(--space-6); }
+}
+
+/* Entrada cinematográfica (una sola vez, al cargar): el fondo se asienta, el titular sube desde su máscara
+   y las prendas se revelan de abajo arriba, escalonadas. Con movimiento reducido: solo un fundido. */
+@media (prefers-reduced-motion: no-preference) {
+  .opening__bg img { animation: settle 1800ms var(--ease-out) backwards; }
+  .opening__line > span { animation: rise 900ms var(--ease-out) backwards; }
+  .opening__line:nth-child(2) > span { animation-delay: 120ms; }
+  .opening .eyebrow, .opening__sub, .opening__actions, .opening__cue { animation: fade-up 700ms var(--ease-out) backwards; animation-delay: 380ms; }
+  .opening__frame { animation: unveil 1100ms var(--ease-in-out) backwards; }
+  .opening__piece--varsity .opening__frame { animation-delay: 240ms; }
+  .opening__piece--polo .opening__frame { animation-delay: 420ms; }
+  .opening__piece--hoodie .opening__frame { animation-delay: 560ms; }
+  .opening__label { animation: fade-up 600ms var(--ease-out) backwards; animation-delay: 900ms; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .opening__copy, .opening__trio { animation: fade-in 300ms ease backwards; }
+}
+@keyframes rise { from { translate: 0 105%; } }
+
+/* Parallax del fondo del hero (scroll-driven, sin JavaScript): la foto baja más despacio que la página. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .opening__bg { animation: drift linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+  }
+}
+@keyframes drift { to { translate: 0 18%; } }
+
+/* ---------- Puertas: tarjetas fotográficas que se solapan sobre la banda crema ---------- */
+.doors { padding-bottom: clamp(56px, 7vw, 104px); }
+.doors__row {
   list-style: none;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(12px, 3vw, 48px);
-  margin-top: clamp(40px, 6vw, 80px);
-  padding-top: 6px;
+  gap: clamp(16px, 2vw, 28px);
+  margin-top: clamp(-200px, -14vw, -110px);
+  position: relative;
+  z-index: 2;
 }
-/* la barra del perchero */
-.hero__rail::before {
-  content: "";
-  position: absolute;
-  left: calc(var(--page-gutter) * -1);
-  right: calc(var(--page-gutter) * -1);
-  top: 0;
-  height: 4px;
-  background: linear-gradient(180deg, var(--color-thread-300), var(--color-thread-500));
-  box-shadow: 0 2px 0 var(--color-melton-950);
-}
-.hero__garment-link {
+.door a {
   position: relative;
   display: grid;
-  justify-items: center;
-  text-decoration: none;
+  min-height: clamp(220px, 19vw, 280px);
+  overflow: hidden;
+  border-radius: 14px;
+  outline: 1px solid rgb(220 189 112 / 0.55);
+  outline-offset: -1px;
   color: var(--color-chalk);
-  border-radius: 2px;
+  text-decoration: none;
+  background: var(--color-melton-900);
+  box-shadow: 0 24px 48px -24px rgb(5 15 10 / 0.7);
 }
-.hero__hanger {
-  width: 34%;
-  margin-top: -14px;
-  fill: none;
-  stroke: var(--color-thread-300);
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  overflow: visible;
-}
-.hero__flat {
-  display: block;
-  width: 100%;
-  max-width: 360px;
-  margin-top: -6px;
-  transform-origin: 50% 0;
-  transition: transform var(--dur-slow) var(--ease-out);
-}
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .hero__garment-link:hover .hero__flat { transform: rotate(-1.2deg); }
-  .hero__garment--hoodie .hero__garment-link:hover .hero__flat { transform: rotate(1.2deg); }
-}
-.hero__label {
+.door__media { position: absolute; inset: 0; }
+.door__media img { width: 100%; height: 100%; object-fit: cover; transition: scale 700ms var(--ease-out); }
+.door__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(5 15 10 / 0) 30%, rgb(5 15 10 / 0.86) 100%); }
+.door__text { position: relative; align-self: end; display: grid; gap: 4px; padding: var(--space-5) 72px var(--space-5) var(--space-5); }
+.door__title { font-family: var(--font-serif); font-variation-settings: "opsz" 60; font-weight: 400; font-size: clamp(1.75rem, 1.2rem + 1vw, 2.25rem); line-height: 1.05; letter-spacing: -0.015em; }
+.door__text > span { font-size: 1rem; line-height: 1.4; color: var(--color-sleeve-100); }
+.door__go {
+  position: absolute;
+  right: var(--space-5);
+  bottom: var(--space-5);
   display: grid;
-  justify-items: center;
-  gap: 2px;
-  margin-top: var(--space-3);
-  text-align: center;
+  place-items: center;
+  width: 46px; height: 46px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  transition: translate 300ms var(--ease-out), background-color 200ms ease;
 }
-.hero__label strong {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(1.375rem, 1rem + 1.2vw, 2rem);
-  line-height: 1;
-  text-transform: uppercase;
+@media (hover: hover) and (pointer: fine) {
+  .door a:hover .door__media img { scale: 1.05; }
+  .door a:hover .door__go { translate: 4px 0; background: rgb(244 239 225 / 0.12); }
 }
-.hero__label > span { font-size: 0.9375rem; color: var(--color-chalk-soft); font-style: italic; }
-@media (hover: hover) and (pointer: fine) { .hero__garment-link:hover .hero__label strong { color: var(--color-thread-300); } }
-.hero__note {
-  margin: var(--space-7) auto 0;
-  text-align: center;
-  font-size: 0.9375rem;
-  color: var(--color-chalk-soft);
-  max-width: 60ch;
+.door a:active { scale: 0.99; }
+@media (max-width: 860px) {
+  .doors__row { grid-template-columns: 1fr; }
+  .door a { min-height: 200px; }
 }
 
-@media (max-width: 900px) {
-  .hero__top { grid-template-columns: 1fr; gap: var(--space-5); }
+/* ---------- Interludio fotográfico ---------- */
+.interlude {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(420px, 62vw, 760px);
+  display: grid;
+  align-content: end;
+  padding-block: clamp(64px, 8vw, 120px) var(--space-6);
+  color: var(--color-chalk);
+  background: var(--color-melton-950);
 }
-@media (max-width: 640px) {
-  .hero__rail {
-    grid-template-columns: repeat(3, 72%);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    margin-inline: calc(var(--page-gutter) * -1);
-    padding-inline: var(--page-gutter);
-    padding-bottom: var(--space-3);
-    scroll-padding-inline: var(--page-gutter);
-    scrollbar-width: none;
+.interlude__media { position: absolute; inset: -12% 0; z-index: -2; }
+.interlude__media img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.85) brightness(0.78); }
+.interlude::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgb(5 15 10 / 0.88) 0%, rgb(5 15 10 / 0.35) 55%, rgb(5 15 10 / 0.1) 100%); }
+.interlude__copy { --accent-em: var(--color-thread-300); }
+.interlude--end .interlude__copy { display: grid; justify-items: end; text-align: right; }
+.interlude .h2 { max-width: 16ch; margin-bottom: var(--space-4); }
+.interlude__text { font-size: var(--step-1); max-width: 42ch; color: var(--color-sleeve-100); }
+.interlude__credit { margin-top: var(--space-7); }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .interlude__media { animation: interlude-drift linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
   }
-  .hero__rail::-webkit-scrollbar { display: none; }
-  .hero__rail::before { left: 0; right: auto; width: 260%; }
-  .hero__garment { scroll-snap-align: center; }
 }
+@keyframes interlude-drift { from { translate: 0 -8%; } to { translate: 0 8%; } }
 
 /* ---------- Lector de prendas ---------- */
 .reader__head {
@@ -194,6 +258,10 @@
   margin-bottom: var(--space-5);
 }
 .reader .link-arrow { margin-top: var(--space-6); }
+@media (prefers-reduced-motion: no-preference) {
+  .reader__body { animation: reader-in 260ms var(--ease-out) backwards; }
+}
+@keyframes reader-in { from { opacity: 0; translate: 0 8px; filter: blur(2px); } }
 
 .annotated {
   display: grid;
@@ -260,7 +328,7 @@
 }
 .track__stage.is-current::after { border: 0; background: var(--color-thread-300); box-shadow: 0 0 0 5px rgb(220 189 112 / 0.25); }
 .track__num { font-family: var(--font-display); font-weight: 700; font-size: 1rem; color: var(--color-chalk-soft); }
-.track__name { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.25rem, 0.9rem + 1vw, 1.75rem); line-height: 1.02; text-transform: uppercase; }
+.track__name { font-family: var(--font-serif); font-variation-settings: "opsz" 60; font-weight: 400; letter-spacing: -0.015em; font-size: clamp(1.25rem, 0.9rem + 1vw, 1.75rem); line-height: 1.02; }
 .track__state { font-style: italic; font-size: 0.9375rem; color: var(--color-chalk-soft); }
 .track__stage.is-current .track__state { color: var(--color-thread-300); font-style: normal; font-family: var(--font-display); font-weight: 700; font-size: 1.0625rem; }
 .progress__links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin-top: var(--space-8); }

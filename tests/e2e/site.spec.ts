@@ -53,7 +53,7 @@ test("ningún enlace interno está roto", async ({ page, request }) => {
 
 test("Inicio presenta las tres prendas y abre cada ficha", async ({ page }) => {
   await page.goto("index.html");
-  const rail = page.locator(".hero__rail");
+  const rail = page.locator(".opening__trio");
   for (const [name, file] of [["Polo IPTCH", "polo.html"], ["Varsity Jacket", "varsity.html"], ["Hoodie IPTCH", "hoodie.html"]]) {
     await expect(rail.getByText(name)).toBeVisible();
     await expect(rail.locator(`a[href="${file}"]`)).toHaveCount(1);
@@ -127,12 +127,41 @@ test("ninguna página pide imágenes de assets/galeria fuera del archivo", async
 
 test.describe("movimiento reducido", () => {
   test.use({ reducedMotion: "reduce" });
-  test("el dibujo del hero no se anima y el índice no se desliza", async ({ page }) => {
+  test("sin desplazamientos: titular, prendas, parallax y revelados quedan quietos", async ({ page }) => {
     await page.goto("index.html");
-    const drawing = await page.locator(".flat--draw .f-seam").first().evaluate((el) => getComputedStyle(el).animationName);
-    expect(drawing === "none" || drawing === "").toBeTruthy();
+    const names = await page.evaluate(() => {
+      const pick = (sel: string) => { const el = document.querySelector(sel); return el ? getComputedStyle(el).animationName : "missing"; };
+      return {
+        line: pick(".opening__line > span"),
+        frame: pick(".opening__frame"),
+        bg: pick(".opening__bg"),
+        interlude: pick(".interlude__media")
+      };
+    });
+    for (const [key, name] of Object.entries(names)) expect(["none", ""], key).toContain(name);
     await page.getByRole("button", { name: "Índice" }).click();
     const anim = await page.locator(".index-sheet").evaluate((el) => getComputedStyle(el).animationName);
     expect(anim).not.toContain("sheet-in");
   });
+});
+
+test("las fotos editoriales cargan, tienen crédito y reservan su tamaño", async ({ page }) => {
+  for (const url of ["index.html", "coleccion.html", "materiales.html", "proceso.html", "comunidad.html"]) {
+    await page.goto(url);
+    const imgs = page.locator("main img");
+    const count = await imgs.count();
+    for (let i = 0; i < count; i++) {
+      const img = imgs.nth(i);
+      if ((await img.getAttribute("src"))?.includes("/assets/galeria/")) continue;
+      await expect(img, url).toHaveAttribute("width", /\d+/);
+      await expect(img, url).toHaveAttribute("height", /\d+/);
+    }
+    await page.evaluate(async () => {
+      for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 40)); }
+    });
+    const broken = await page.evaluate(() => [...document.querySelectorAll("main img")].filter((i) => (i as HTMLImageElement).complete && (i as HTMLImageElement).naturalWidth === 0 && !(i as HTMLImageElement).src.includes("/assets/galeria/")).map((i) => (i as HTMLImageElement).src));
+    expect(broken, url).toEqual([]);
+  }
+  await page.goto("transparencia.html");
+  await expect(page.getByRole("heading", { name: "Créditos fotográficos" })).toBeVisible();
 });

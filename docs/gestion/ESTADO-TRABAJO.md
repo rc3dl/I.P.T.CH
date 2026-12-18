@@ -4,6 +4,25 @@
 
 > Resumen de continuidad. Verifica siempre este registro contra GitHub y las herramientas de la sesión antes de decidir.
 
+## Evolución visual editorial (18-12-2026, segunda fase)
+
+- **Dirección:** se interpreta la referencia del usuario: hero verde con fotografía, titulares serif con itálica dorada y tarjetas fotográficas solapadas. Detalle en [SISTEMA-DISENO-HILVAN.md](../tecnico/SISTEMA-DISENO-HILVAN.md).
+- **Inicio:**
+  - hero fotográfico con las tres prendas;
+  - tarjetas a Materiales, Parches y Comunidad;
+  - banda de La Chorrera.
+- **Páginas interiores:** cabeceras con foto (`split` o `cover`) en Colección, Materiales, Parches, Comunidad, Proceso, Identidad, Fabricante y las tres fichas.
+- **Fotografías:** nueve temporales con licencia libre (Wikimedia Commons), registradas en [IMAGENES-PENDIENTES.md](IMAGENES-PENDIENTES.md) y acreditadas en Transparencia.
+- **Movimiento:** dos efectos de scroll CSS (parallax suave y revelado de fotos) y la entrada del hero. Motion ya no se carga en Inicio.
+- **Componentes de código abierto:** no se instaló ninguno. Se descartó React Bits (MIT + Commons Clause) y no hizo falta shadcn/ui. Se siguen usando Radix Dialog/Tabs (MIT) y Motion (MIT).
+- **Pruebas:**
+  - Vitest: 26 pruebas en 5 archivos.
+  - Playwright: 24 pruebas, con `assets/galeria/` bloqueado y movimiento reducido.
+  - Lighthouse: accesibilidad 100 y SEO 100 en Inicio, Colección, Materiales y Comunidad.
+- **Pendiente:**
+  - sustituir las fotos temporales por fotos propias autorizadas;
+  - el rendimiento móvil de Materiales (70) depende del número de muestras y del renderizado en cliente.
+
 ## Evolución integral «Hilván» (18-12-2026)
 
 - **Sistema de diseño nuevo en código:** tokens únicos, tipografía Big Shoulders Display con Source Serif 4, dibujos técnicos SVG originales de las tres prendas y etiquetas de estado. Detalle en [SISTEMA-DISENO-HILVAN.md](../tecnico/SISTEMA-DISENO-HILVAN.md).
@@ -12,7 +31,7 @@
 - **Parches:** galería con estado local, sin store.
 - **Comunidad:** grado fijo 12°, grupo en texto libre y vista previa local sin publicación.
 - **Dependencias eliminadas** (ningún import en `src/`): gsap, @gsap/react, embla-carousel-react, zustand y @radix-ui/react-{accordion,popover,select,toast,tooltip}.
-- **Pruebas:** Vitest con 23 pruebas en 4 archivos. Playwright con 22 pruebas (11 casos × escritorio y móvil) y `assets/galeria/` bloqueado.
+- **Pruebas (en ese momento):** Vitest con 23 pruebas en 4 archivos. Playwright con 22 pruebas (11 casos × escritorio y móvil) y `assets/galeria/` bloqueado.
 - **Agente permanente:** `.claude/agents/frontend-qa.md`.
 - **Pendiente:**
   - fotografías auténticas con autorización ([IMAGENES-PENDIENTES.md](IMAGENES-PENDIENTES.md));

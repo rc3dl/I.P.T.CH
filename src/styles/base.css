@@ -49,13 +49,19 @@ table { border-collapse: collapse; }
   outline-offset: 3px;
   border-radius: 2px;
 }
-.theme-sleeve :focus-visible { outline-color: var(--color-melton-700); }
+.theme-sleeve :focus-visible,
+.theme-sleeve-deep :focus-visible,
+.index-sheet :focus-visible { outline-color: var(--color-melton-700); }
+/* Bloques oscuros dentro de secciones crema: el foco vuelve al dorado. */
+.theme-sleeve .on-dark :focus-visible,
+.theme-sleeve-deep .on-dark :focus-visible,
+.on-dark:focus-visible { outline-color: var(--color-thread-300); }
 
 /* Superficies: cada sección elige su tela */
 .theme-melton { background: var(--surface-melton); color: var(--color-chalk); --fg-soft: var(--color-chalk-soft); --accent: var(--color-thread-300); --line: rgb(244 239 225 / 0.22); }
 .theme-melton-deep { background: var(--surface-melton-deep); color: var(--color-chalk); --fg-soft: var(--color-chalk-soft); --accent: var(--color-thread-300); --line: rgb(244 239 225 / 0.2); }
-.theme-sleeve { background: var(--surface-sleeve); color: var(--color-ink); --fg-soft: var(--color-ink-soft); --accent: var(--color-thread-700); --line: rgb(17 34 26 / 0.2); }
-.theme-sleeve-deep { background: var(--surface-sleeve-deep); color: var(--color-ink); --fg-soft: var(--color-ink-soft); --accent: var(--color-thread-700); --line: rgb(17 34 26 / 0.22); }
+.theme-sleeve { background: var(--surface-sleeve); color: var(--color-ink); --fg-soft: var(--color-ink-soft); --accent: var(--color-thread-700); --accent-em: var(--color-thread-700); --line: rgb(17 34 26 / 0.2); }
+.theme-sleeve-deep { background: var(--surface-sleeve-deep); color: var(--color-ink); --fg-soft: var(--color-ink-soft); --accent: var(--color-thread-700); --accent-em: var(--color-thread-700); --line: rgb(17 34 26 / 0.22); }
 .theme-jersey { background: var(--color-jersey); color: var(--color-chalk); --fg-soft: #b4b8b2; --accent: var(--color-thread-300); --line: rgb(244 239 225 / 0.18); }
 
 /* Retícula */
@@ -81,9 +87,47 @@ table { border-collapse: collapse; }
   letter-spacing: -0.01em;
   text-transform: uppercase;
 }
-.h1 { font-family: var(--font-display); font-weight: 800; font-size: var(--step-4); line-height: 0.9; text-transform: uppercase; letter-spacing: -0.005em; }
-.h2 { font-family: var(--font-display); font-weight: 800; font-size: var(--step-3); line-height: 0.95; text-transform: uppercase; }
-.h3 { font-family: var(--font-display); font-weight: 700; font-size: var(--step-2); line-height: 1.05; }
+/* Titulares editoriales: serif de display, sin mayúsculas. La segunda línea en <em> va en itálica dorada,
+   como en la referencia de dirección visual. */
+.h1, .h2, .page-head__title, .serif-display {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  font-variation-settings: "opsz" 60;
+  font-weight: 380;
+  letter-spacing: -0.022em;
+  text-transform: none;
+}
+.h1 { font-size: var(--step-4); line-height: 0.98; }
+.h2 { font-size: var(--step-3); line-height: 1.02; }
+.h1 em, .h2 em, .page-head__title em, .serif-display em {
+  display: block;
+  font-style: italic;
+  font-weight: 360;
+  color: var(--accent-em, var(--color-thread-300));
+}
+.h3 { font-family: var(--font-display); font-weight: 700; font-size: var(--step-2); line-height: 1.1; letter-spacing: 0.005em; }
+
+/* Antetítulo con filete dorado (solo en aperturas: hero y cabeceras de página). */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin: 0 0 var(--space-5);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  max-width: none;
+}
+.eyebrow::after {
+  content: "";
+  flex: 0 1 140px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
 .lede { font-size: var(--step-1); line-height: 1.5; max-width: 44ch; }
 .soft { color: var(--fg-soft); }
 .meta { font-size: var(--step--1); line-height: 1.45; color: var(--fg-soft); font-variant-numeric: lining-nums tabular-nums; }

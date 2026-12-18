@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { PageFrame } from "../app/PageFrame";
+import { editorialImages } from "../data/editorialImages";
 import { PageHead } from "../components/ui/PageHead";
 import { StatusLegend, StatusTag } from "../components/ui/StatusTag";
 import { decisionItems } from "../data/decisions";
@@ -20,11 +21,14 @@ const registerStatus: Record<ProjectStatus, Status> = {
   "Declaración del proveedor": "proveedor"
 };
 
+const photoCredits = Object.entries(editorialImages).filter(([, image]) => image.credit);
+
 export function TransparencyPage() {
   return (
     <PageFrame title="Transparencia">
       <PageHead
-        title={<>Qué es real<br />y qué falta</>}
+        eyebrow="Transparencia"
+        title={<>Qué es real<em>y qué falta.</em></>}
         intro={
           <>
             <p>Esta página separa lo confirmado de lo propuesto y de lo pendiente. Se actualiza solo con evidencia nueva.</p>
@@ -91,6 +95,23 @@ export function TransparencyPage() {
                 <a href={s.url} target="_blank" rel="noreferrer">{s.title}</a>
                 <span className="source-list__pub">{s.publisher}. Consultado el {s.accessedOn}.</span>
                 <span className="soft">{s.limitations}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      <section className="theme-sleeve section-tight" aria-labelledby="credits-title">
+        <div className="wrap transparency-sources">
+          <div>
+            <h2 id="credits-title" className="h2">Créditos fotográficos</h2>
+            <p className="soft">Las fotografías de ambiente son temporales y vienen de bancos con licencia libre. No muestran el instituto, a sus estudiantes ni prendas de la colección; se sustituirán por fotos propias con autorización.</p>
+          </div>
+          <ul className="source-list">
+            {photoCredits.map(([slot, image]) => (
+              <li key={slot}>
+                <a href={image.credit!.page} target="_blank" rel="noreferrer">{image.credit!.author}</a>
+                <span className="source-list__pub">{image.credit!.source} · {image.credit!.license}{image.temporary ? " · temporal" : ""}</span>
+                <span className="soft">{image.role}.</span>
               </li>
             ))}
           </ul>

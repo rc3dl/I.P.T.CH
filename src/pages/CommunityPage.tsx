@@ -54,7 +54,10 @@ export function CommunityPage() {
   return (
     <PageFrame title="Comunidad">
       <PageHead
-        title={<>Comunidad</>}
+        layout="cover"
+        image="comunidad"
+        eyebrow="Comunidad"
+        title={<>Ideas de la promoción<em>de 12°.</em></>}
         intro={
           <>
             <p>Un espacio para las propuestas de compañeros de 12°: otra idea para una prenda, un parche o un detalle de la promoción.</p>

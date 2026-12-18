@@ -46,7 +46,7 @@ describe("Rutas y navegación", () => {
   it("Inicio presenta las tres prendas con enlace a su ficha", () => {
     const { container } = render(<HomePage />);
     for (const id of ["polo", "varsity", "hoodie"]) {
-      expect(container.querySelector(`.hero__rail a[href="${id}.html"]`), id).not.toBeNull();
+      expect(container.querySelector(`.opening__trio a[href="${id}.html"]`), id).not.toBeNull();
     }
   });
 

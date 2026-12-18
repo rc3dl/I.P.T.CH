@@ -1,5 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { PageFrame } from "../app/PageFrame";
+import { EditorialPhoto } from "../components/ui/EditorialPhoto";
+import type { EditorialSlot } from "../data/editorialImages";
 import { PageHead } from "../components/ui/PageHead";
 import { GarmentFlat } from "../components/garments/GarmentFlat";
 import { StatusLegend, StatusTag } from "../components/ui/StatusTag";
@@ -18,7 +20,10 @@ export function CollectionPage() {
   return (
     <PageFrame title="Colección">
       <PageHead
-        title={<>Tres prendas,<br />una promoción</>}
+        layout="cover"
+        image="coleccion"
+        eyebrow="La colección"
+        title={<>Tres prendas,<em>una promoción.</em></>}
         intro={<p>Polo, Varsity y Hoodie comparten paleta, insignia y lenguaje. Cada una resuelve un momento distinto del año. Todas están en diseño: nada de esto se ha fabricado.</p>}
       />
       <section className="theme-sleeve section" aria-labelledby="lineup-title">
@@ -28,8 +33,11 @@ export function CollectionPage() {
             {products.map((product) => (
               <li key={product.id} className="lineup__item">
                 <a href={`${product.id}.html`} className="lineup__link">
-                  <span className="lineup__drawing"><GarmentFlat garment={product.id} variant="line" /></span>
-                  <span className="lineup__name">{product.name}</span>
+                  <EditorialPhoto slot={`render-${product.id}` as EditorialSlot} ratio="4 / 5" sizes="(min-width: 860px) 31vw, 92vw" credit="none" />
+                  <span className="lineup__head">
+                    <span className="lineup__name">{product.name}</span>
+                    <span className="lineup__drawing" aria-hidden="true"><GarmentFlat garment={product.id} variant="line" /></span>
+                  </span>
                   <span className="lineup__tagline">{product.tagline}</span>
                   <span className="lineup__summary">{product.summary}</span>
                   <span className="lineup__cta">Ver la ficha <ArrowRight size={18} aria-hidden="true" /></span>
@@ -37,6 +45,7 @@ export function CollectionPage() {
               </li>
             ))}
           </ul>
+          <p className="lineup__note">Imágenes: renders conceptuales del proyecto. No son fotografías de prendas fabricadas.</p>
         </div>
       </section>
       <section className="theme-sleeve-deep section" aria-labelledby="compare-title">

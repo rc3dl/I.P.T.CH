@@ -27,7 +27,9 @@ export function ManufacturerPage() {
     <PageFrame title="Fabricante">
       <PageHead
         crumb={{ href: "transparencia.html", label: "Transparencia" }}
-        title={<>Selmond,<br />en revisión</>}
+        image="taller"
+        theme="melton-deep"
+        title={<>Selmond,<em>en revisión.</em></>}
         intro={
           <>
             <p>Selmond es un proveedor candidato que el proyecto está evaluando. No está contratado ni su fábrica ha sido auditada.</p>

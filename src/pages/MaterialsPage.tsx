@@ -12,7 +12,10 @@ export function MaterialsPage() {
   return (
     <PageFrame title="Materiales">
       <PageHead
-        title={<>El muestrario</>}
+        layout="cover"
+        image="materiales"
+        eyebrow="Materiales"
+        title={<>El muestrario<em>de la colección.</em></>}
         intro={
           <>
             <p>Nueve fotografías de telas y técnicas que orientan el diseño de la colección.</p>

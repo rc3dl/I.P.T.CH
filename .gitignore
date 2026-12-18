@@ -5,3 +5,6 @@ test-results/
 *.tsbuildinfo
 conversion-salida/
 conversion-prueba-webp/
+
+# Originales de fotografías editoriales (se conservan en local; la procedencia está en docs/gestion/IMAGENES-PENDIENTES.md)
+recursos/fotografia-original/

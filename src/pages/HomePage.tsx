@@ -1,9 +1,9 @@
 import * as Tabs from "@radix-ui/react-tabs";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { PageFrame } from "../app/PageFrame";
-import { GarmentFlat } from "../components/garments/GarmentFlat";
+import { PhotoInterlude } from "../components/ui/PhotoInterlude";
+import { editorialImages, imageSrcSet, type EditorialSlot } from "../data/editorialImages";
 import { AnnotatedGarment } from "../components/garments/AnnotatedGarment";
 import { PatchArtwork } from "../components/layout/PatchArtwork";
 import { StatusTag } from "../components/ui/StatusTag";
@@ -12,44 +12,44 @@ import { materials } from "../data/materials";
 import { personalPatches } from "../data/patches";
 import { stages } from "../data/stages";
 
-const rail: { id: ProductId; role: string }[] = [
-  { id: "polo", role: "La prenda ligera del día a día" },
-  { id: "varsity", role: "La pieza insignia" },
-  { id: "hoodie", role: "Comodidad con identidad" }
+const trio: { id: ProductId; slot: EditorialSlot; role: string }[] = [
+  { id: "polo", slot: "render-polo", role: "La prenda ligera del día a día" },
+  { id: "varsity", slot: "render-varsity", role: "La pieza insignia" },
+  { id: "hoodie", slot: "render-hoodie", role: "Comodidad con identidad" }
 ];
 
 function Hero() {
+  const bg = editorialImages["hero-fondo"];
   return (
-    <section className="hero theme-melton" aria-labelledby="hero-title" style={{ ["--hero-texture" as string]: `url(${assetUrl("material-lab/03-melton-forest-green.webp")})` }}>
-      <div className="wrap">
-        <div className="hero__top">
-          <h1 id="hero-title" className="hero__title">
-            <span className="hero__title-line">Promoción</span>
-            <span className="hero__year numerals" aria-label="2027">2027</span>
+    <section className="opening theme-melton" aria-labelledby="hero-title">
+      <div className="opening__bg" aria-hidden="true">
+        <img src={assetUrl(bg.src)} srcSet={imageSrcSet(bg)} sizes="100vw" alt="" width={bg.width} height={bg.height} fetchPriority="high" decoding="async" style={{ objectPosition: bg.focus }} />
+      </div>
+      <div className="wrap opening__grid">
+        <div className="opening__copy">
+          <p className="eyebrow">Promoción 2027</p>
+          <h1 id="hero-title" className="opening__title serif-display">
+            <span className="opening__line"><span>Tres prendas.</span></span>
+            <em className="opening__line"><span>Una generación.</span></em>
           </h1>
-          <div className="hero__intro">
-            <p className="lede">Tres prendas propias para la promoción que se gradúa del Instituto Profesional y Técnico de La Chorrera.</p>
-            <p className="soft">Polo, Varsity y Hoodie están en etapa de diseño. Aquí verás cómo son, de qué estarían hechas y qué falta para fabricarlas.</p>
-            <div className="hero__actions">
-              <a className="btn btn--solid" href="coleccion.html">Ver la colección</a>
-              <a className="btn" href="transparencia.html">Qué está confirmado</a>
-            </div>
+          <p className="opening__sub">Polo, Varsity y Hoodie: la colección propia de la promoción que se gradúa del Instituto Profesional y Técnico de La Chorrera. Hoy, en etapa de diseño.</p>
+          <div className="opening__actions">
+            <a className="btn btn--solid" href="coleccion.html">Ver la colección <ArrowRight size={18} aria-hidden="true" /></a>
+            <a className="btn" href="materiales.html">Conocer los materiales</a>
           </div>
+          <a className="opening__cue" href="#explora"><span>Descubre más</span> <ArrowDown size={18} aria-hidden="true" /></a>
         </div>
-        <ul className="hero__rail" aria-label="Las tres prendas">
-          {rail.map((item, i) => {
+        <ul className="opening__trio" aria-label="Las tres prendas">
+          {trio.map((item) => {
             const product = products.find((p) => p.id === item.id)!;
+            const image = editorialImages[item.slot];
             return (
-              <li key={item.id} className={`hero__garment hero__garment--${item.id}`}>
-                <a href={`${item.id}.html`} className="hero__garment-link">
-                  <svg className="hero__hanger" viewBox="0 0 120 34" aria-hidden="true">
-                    <path d="M60 18 V10 a5 5 0 1 1 5 -5" />
-                    <path d="M8 32 L60 18 L112 32" />
-                  </svg>
-                  <span className="hero__flat" style={{ ["--flat-delay" as string]: `${i * 180}ms` }}>
-                    <GarmentFlat garment={item.id} draw />
+              <li key={item.id} className={`opening__piece opening__piece--${item.id}`}>
+                <a href={`${item.id}.html`}>
+                  <span className="opening__frame">
+                    <img src={assetUrl(image.src)} alt={image.alt} width={image.width} height={image.height} decoding="async" style={{ objectPosition: image.focus }} />
                   </span>
-                  <span className="hero__label">
+                  <span className="opening__label">
                     <strong>{product.name}</strong>
                     <span>{item.role}</span>
                   </span>
@@ -58,15 +58,49 @@ function Hero() {
             );
           })}
         </ul>
-        <p className="hero__note">Dibujos técnicos de la propuesta. Las líneas discontinuas marcan zonas cuyo arte o ubicación aún no está aprobado.</p>
       </div>
+      <p className="wrap opening__note">
+        <span>Renders conceptuales de la propuesta: ninguna prenda está fabricada todavía.</span>
+        {bg.credit && <span>Fondo: Old Royal Naval College, Greenwich (no es el IPTCH) · <a href={bg.credit.page} target="_blank" rel="noopener">{bg.credit.author}</a>, {bg.credit.license}</span>}
+      </p>
+    </section>
+  );
+}
+
+const doors: { href: string; slot: EditorialSlot; title: string; text: string }[] = [
+  { href: "materiales.html", slot: "textil-melton", title: "Materiales", text: "Nueve telas de referencia, de la lana Melton al punto tricolor." },
+  { href: "parches.html", slot: "textil-laurel", title: "Parches", text: "Diez motivos personales y cinco programas académicos." },
+  { href: "comunidad.html", slot: "comunidad", title: "Comunidad", text: "Propuestas de la promoción de 12°, con vista previa local." }
+];
+
+function Doors() {
+  return (
+    <section id="explora" className="doors theme-sleeve" aria-label="Explora el proyecto">
+      <ul className="wrap doors__row">
+        {doors.map((door) => {
+          const image = editorialImages[door.slot];
+          return (
+            <li key={door.href} className="door">
+              <a href={door.href}>
+                <span className="door__media">
+                  <img src={assetUrl(image.src)} srcSet={imageSrcSet(image)} sizes="(min-width: 900px) 30vw, 90vw" alt="" width={image.width} height={image.height} loading="lazy" decoding="async" style={{ objectPosition: image.focus }} />
+                </span>
+                <span className="door__text">
+                  <strong className="door__title">{door.title}</strong>
+                  <span>{door.text}</span>
+                </span>
+                <span className="door__go" aria-hidden="true"><ArrowRight size={20} /></span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }
 
 function GarmentReader() {
   const [tab, setTab] = useState<ProductId>("varsity");
-  const reduce = useReducedMotion();
   return (
     <section className="reader theme-sleeve section" aria-labelledby="reader-title">
       <div className="wrap">
@@ -82,21 +116,13 @@ function GarmentReader() {
           </Tabs.List>
           {products.map((product) => (
             <Tabs.Content key={product.id} value={product.id} className="reader__panel" forceMount hidden={tab !== product.id}>
-              <AnimatePresence mode="wait" initial={false}>
-                {tab === product.id && (
-                  <motion.div
-                    key={product.id}
-                    initial={reduce ? { opacity: 0 } : { opacity: 0, y: 8, filter: "blur(2px)" }}
-                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                    exit={reduce ? { opacity: 0, transition: { duration: 0.12 } } : { opacity: 0, filter: "blur(2px)", transition: { duration: 0.14, ease: [0.23, 1, 0.32, 1] } }}
-                    transition={{ duration: 0.24, ease: [0.23, 1, 0.32, 1] }}
-                  >
+              {tab === product.id && (
+                  <div className="reader__body">
                     <p className="reader__tagline">{product.tagline}</p>
                     <AnnotatedGarment garment={product.id} />
                     <a className="link-arrow" href={`${product.id}.html`}>Abrir la ficha completa de {product.name} <ArrowRight size={18} aria-hidden="true" /></a>
-                  </motion.div>
+                  </div>
                 )}
-              </AnimatePresence>
             </Tabs.Content>
           ))}
         </Tabs.Root>
@@ -189,7 +215,9 @@ export function HomePage() {
   return (
     <PageFrame title="Inicio">
       <Hero />
+      <Doors />
       <GarmentReader />
+      <PhotoInterlude slot="territorio" title={<>Desde La Chorrera, <em>Panamá Oeste.</em></>} text="La colección nace en el instituto técnico de la ciudad y se piensa para quienes se gradúan en 2027." />
       <Progress />
       <MaterialsStrip />
       <PatchesAndCommunity />

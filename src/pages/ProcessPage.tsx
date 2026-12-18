@@ -22,7 +22,9 @@ export function ProcessPage() {
   return (
     <PageFrame title="Proceso">
       <PageHead
-        title={<>Del concepto<br />a la muestra</>}
+        image="proceso"
+        eyebrow="Proceso"
+        title={<>Del concepto<em>a la muestra.</em></>}
         intro={
           <>
             <p>Para que una prenda pase del papel a la mano hay cinco etapas. Esta página explica qué pide cada una.</p>

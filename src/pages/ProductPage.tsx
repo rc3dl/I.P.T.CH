@@ -5,7 +5,14 @@ import { AnnotatedGarment } from "../components/garments/AnnotatedGarment";
 import { StatusTag } from "../components/ui/StatusTag";
 import { products, assetUrl, type ProductId } from "../data/products";
 import { materials } from "../data/materials";
+import type { EditorialSlot } from "../data/editorialImages";
 import { varsityPatchSlots, varsityDistributionNote } from "../data/garment-placement";
+
+const roles: Record<ProductId, string> = {
+  polo: "La prenda del día a día.",
+  varsity: "El centro de la colección.",
+  hoodie: "Comodidad con identidad."
+};
 
 export function ProductPage({ id }: { id: ProductId }) {
   const index = products.findIndex((p) => p.id === id);
@@ -18,7 +25,10 @@ export function ProductPage({ id }: { id: ProductId }) {
     <PageFrame title={product.name}>
       <PageHead
         crumb={{ href: "coleccion.html", label: "Colección" }}
-        title={product.name}
+        image={`render-${id}` as EditorialSlot}
+        theme="melton-deep"
+        eyebrow={`Prenda ${index + 1} de ${products.length}`}
+        title={<>{product.name}<em>{roles[id]}</em></>}
         intro={<><p>{product.tagline}</p><p className="soft">{product.intendedUse}</p></>}
       />
 
