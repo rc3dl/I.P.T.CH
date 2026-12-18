@@ -77,7 +77,7 @@
 |---|---:|---:|---|
 | Carpeta previa `Chaquetas universitarias promoción 2027/` | 5 | 11.45 MiB | PNG de concepto aportados anteriormente; no son fotos de producción. |
 | `assets/galeria/` (tamaño completo) | 134 | 46.92 MiB | Galería visual: renders, tableros, referencias y composiciones; estado por imagen pendiente de validar. |
-| `assets/galeria/miniaturas/` | 134 | 6.45 MiB | Derivados para miniaturas; no sustituyen el archivo de tamaño completo. |
+| `assets/galeria/*-thumb.webp` (misma carpeta que los originales) | 134 | 6.45 MiB | Derivados para miniaturas; no sustituyen el archivo de tamaño completo. |
 | `assets/material-lab/` | 9 | 2.94 MiB | Nueve referencias visuales textiles; no son muestras físicas aprobadas. |
 | Otros `assets/` | 17 | 6.35 MiB | Modelos, imágenes heredadas de sitio y diagramas SVG. |
 | `docs/referencias/` | 1 | 1.39 MiB | Referencia visual institucional; no prueba aprobación ni vigencia oficial. |
@@ -123,7 +123,7 @@ La carpeta `assets/galeria/` contiene 134 archivos de tamaño completo, distribu
 
 #### Inventario nominal de los 134 archivos completos
 
-Cada nombre listado bajo `assets/galeria/` tiene una miniatura homónima comprobada bajo `assets/galeria/miniaturas/`:
+Cada nombre listado bajo `assets/galeria/` tiene una miniatura correspondiente comprobada en la misma carpeta, identificada por el sufijo `-thumb.webp`:
 
 **Serie g (105)**
 - `g001-tablero-de-uniformes-iptlc-2026.webp` — 0.32 MiB.
@@ -273,7 +273,7 @@ Cada nombre listado bajo `assets/galeria/` tiene una miniatura homónima comprob
 
 - `assets/galeria/g046-chaqueta-varsity-promocion-2027-iptch.webp`: tablero compuesto con vistas frontal/trasera y recortes de insignias, tipografía y acabados. Útil para explicar la Varsity; no es foto de prenda producida.
 - `assets/galeria/g073-tablero-de-diseno-del-hoodie-promocion-2027.webp`: composición que contiene una captura de una versión anterior de la portada y módulos de productos. Es referencia de una iteración anterior; el configurador visible en esa captura está retirado y no debe reconstruirse.
-- `assets/galeria/miniaturas/g091-polo-iptch-jaguar-y-promocion-2027.webp`: miniatura de Polo con jaguar; el archivo de tamaño completo está en `assets/galeria/g091-polo-iptch-jaguar-y-promocion-2027.webp`.
+- `assets/galeria/g091-polo-iptch-jaguar-y-promocion-2027-thumb.webp`: miniatura de Polo con jaguar; el archivo de tamaño completo está en `assets/galeria/g091-polo-iptch-jaguar-y-promocion-2027.webp`.
 
 No se abrieron individualmente los 134 archivos completos ni todas sus miniaturas. La clasificación restante se apoya en rutas/nombres, árbol Git y muestras visuales; requiere selección individual antes de elegir recursos definitivos para una composición nueva.
 
