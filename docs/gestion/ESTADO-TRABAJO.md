@@ -4,6 +4,21 @@
 
 > Resumen de continuidad. Verifica siempre este registro contra GitHub y las herramientas de la sesión antes de decidir.
 
+## Evolución integral «Hilván» (18-12-2026)
+
+- **Sistema de diseño nuevo en código:** tokens únicos, tipografía Big Shoulders Display con Source Serif 4, dibujos técnicos SVG originales de las tres prendas y etiquetas de estado. Detalle en [SISTEMA-DISENO-HILVAN.md](../tecnico/SISTEMA-DISENO-HILVAN.md).
+- **Páginas reescritas:** las 14 páginas React, en `src/pages/`. `galerias.html` pasa a ser una entrada React («Archivo visual»).
+- **Configurador retirado:** `configurador.html` solo redirige a `varsity.html` y no queda ningún enlace.
+- **Parches:** galería con estado local, sin store.
+- **Comunidad:** grado fijo 12°, grupo en texto libre y vista previa local sin publicación.
+- **Dependencias eliminadas** (ningún import en `src/`): gsap, @gsap/react, embla-carousel-react, zustand y @radix-ui/react-{accordion,popover,select,toast,tooltip}.
+- **Pruebas:** Vitest con 23 pruebas en 4 archivos. Playwright con 22 pruebas (11 casos × escritorio y móvil) y `assets/galeria/` bloqueado.
+- **Agente permanente:** `.claude/agents/frontend-qa.md`.
+- **Pendiente:**
+  - fotografías auténticas con autorización ([IMAGENES-PENDIENTES.md](IMAGENES-PENDIENTES.md));
+  - almacenamiento y moderación de Comunidad;
+  - confirmar los programas académicos con el plantel.
+
 ## Fase 1 visual integrada desde iptch-fase1.zip
 
 - Se incorporó una cabecera compartida para Inicio y páginas interiores, menú de Colección, menú móvil agrupado y un pie de página con navegación organizada.

@@ -6,6 +6,21 @@
 >
 > Las entradas sobre el antiguo configurador Varsity, la distribución de insignias, SVG y arquitectura multipágina documentan decisiones pasadas. No son órdenes para restaurar funciones o recursos. «Personalizar tu Varsity» está retirada; Parches permanece independiente.
 
+## Evolución integral «Hilván» · 18-12-2026
+- **Archivos:**
+  - `src/styles/*` (`tokens.css`, `base.css`, `components.css`, `pages/home.css`, `pages/interior.css`)
+  - `src/pages/*`
+  - `src/components/garments/*`, `src/components/ui/*`
+  - `src/data/{garmentNotes,siteMap,stages,decisions,archive}.ts`
+  - las 15 entradas HTML
+- **Cambio:** nueva dirección creativa y sistema de diseño, con todas las páginas reconstruidas.
+- **Retirado:**
+  - el configurador y su store;
+  - `PageHero` y `pageHeroes`;
+  - los estilos antiguos (`index.css`, `home-page.css`, `design-system.css`, `assets/gallery.css`, `assets/visual-polish.css`);
+  - las fotos de modelos generados con IA del hero de Inicio.
+- **Motivo:** el brief IPTCH-EVOLUCION-INTEGRAL pide una identidad propia, no presentar propuestas como hechos y no construir la experiencia alrededor de renders.
+
 ## Arquitectura multipágina
 - **Archivos:** `src/app/RouteApp.tsx`, `src/app/PageFrame.tsx`, `src/main.tsx`, entradas HTML y `vite.config.ts`.
 - **Cambio:** Inicio breve y páginas independientes para Colección, Polo, Varsity, Hoodie, Materiales, Parches, Configurador, Proceso, Identidad, Herramientas, Fabricante y Transparencia.

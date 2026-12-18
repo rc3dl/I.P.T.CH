@@ -37,6 +37,7 @@ Estos archivos describen cómo trabajar en el repositorio actual mediante Claude
 
 - [Informe de rendimiento de imágenes](tecnico/INFORME-IMAGENES-RENDIMIENTO.md): mediciones históricas; no asumir que son métricas actuales.
 - [Distribución antigua de insignias Varsity](varsity-placement.md): archivo histórico del configurador retirado.
+- [Sistema de diseño «Hilván»](tecnico/SISTEMA-DISENO-HILVAN.md): tokens, componentes y movimiento vigentes desde el 18-12-2026.
 - [Contexto técnico histórico de Claude](gestion/CLAUDE-HISTORICO.md).
 - [Antiguo sistema operativo de Claude Code](gestion/historico/CLAUDE-CODE-OPERATIVO-ANTERIOR.md).
 - [Especificación y assets](../assets/).

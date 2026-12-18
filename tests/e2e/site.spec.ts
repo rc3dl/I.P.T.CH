@@ -1,76 +1,138 @@
-import{expect,test}from"@playwright/test";
-test("home is a short entry point and each section has its own URL",async({page})=>{await page.goto("/");await expect(page.getByRole("heading",{name:/THREE PIECES/i})).toBeVisible();await expect(page.locator("#materiales")).toHaveCount(0);await expect(page.locator("#parches")).toHaveCount(0);for(const p of ["coleccion.html","polo.html","varsity.html","hoodie.html","materiales.html","parches.html","configurador.html","proceso.html","identidad.html","herramientas.html","fabricante.html","transparencia.html","galerias.html"]){const res=await page.request.get(p);expect(res.ok(),p).toBeTruthy();}});
-test("academic patches identify their programme and open its Varsity preview",async({page})=>{await page.goto("parches.html");await expect(page.getByText("Bachiller en Electrónica").first()).toBeVisible();await expect(page.getByText("Bachiller en Tecnología Mecánica").first()).toBeVisible();await expect(page.getByText("Bachiller en Refrigeración").first()).toBeVisible();await expect(page.getByText("Bachiller Marítimo").first()).toBeVisible();await expect(page.getByText("Bachiller en Informática").first()).toBeVisible();await expect(page.getByText(/Asamblea Nacional · 04-02-2025/).first()).toBeVisible();await page.locator('a[href="configurador.html?program=tecnologia-mecanica"]').click();await expect(page).toHaveURL(/configurador.html\?program=tecnologia-mecanica/);await expect(page.getByText("Bachiller en Tecnología Mecánica").first()).toBeVisible();});
-test("configurator keeps the student name and academic choice",async({page})=>{await page.goto("configurador.html");await page.locator("#student-name").fill("ANA IPTCH");await expect(page.locator("#student-name")).toHaveValue("ANA IPTCH");});
-test("patch selections remain available across Front, Back and Sleeve Details",async({page})=>{
- await page.goto("configurador.html?program=electronica&personal=personal-07");
- const stage=page.locator(".varsity-technical-stage");
- await expect(stage).toHaveAttribute("data-active-academic","academic-electronica");
- await expect(stage).toHaveAttribute("data-active-personal","personal-07");
- await page.getByRole("tab",{name:"BACK"}).click();
- await expect(page.getByRole("tab",{name:"BACK"})).toHaveAttribute("aria-selected","true");
- await page.getByRole("tab",{name:"FRONT"}).click();
- await expect(stage).toHaveAttribute("data-active-academic","academic-electronica");
- await expect(stage).toHaveAttribute("data-active-personal","personal-07");
- await page.getByRole("tab",{name:"SLEEVE DETAILS"}).click();
- await expect(page.getByRole("tab",{name:"SLEEVE DETAILS"})).toHaveAttribute("aria-selected","true");
- await page.getByRole("tab",{name:"FRONT"}).click();
- await expect(stage).toHaveAttribute("data-active-academic","academic-electronica");
- await expect(stage).toHaveAttribute("data-active-personal","personal-07");
+import { expect, test, type Page } from "@playwright/test";
+
+/*
+ * Regla del proyecto: las imágenes de assets/galeria/ no se abren ni se analizan.
+ * Todas las pruebas bloquean esa carpeta antes de navegar.
+ */
+const pages = [
+  "index.html", "coleccion.html", "polo.html", "varsity.html", "hoodie.html",
+  "materiales.html", "parches.html", "comunidad.html", "proceso.html", "identidad.html",
+  "transparencia.html", "fabricante.html", "herramientas.html", "galerias.html"
+];
+
+const errors = new WeakMap<Page, string[]>();
+
+test.beforeEach(async ({ page }) => {
+  await page.route("**/assets/galeria/**", (route) => route.abort());
+  const list: string[] = [];
+  errors.set(page, list);
+  page.on("pageerror", (e) => list.push(e.message));
+  page.on("console", (m) => {
+    if (m.type() === "error" && !/assets\/galeria|ERR_FAILED|Failed to load resource/.test(m.text() + m.location().url)) list.push(m.text());
+  });
 });
 
-test("reset button restores the configurator defaults",async({page})=>{
- await page.goto("configurador.html?program=electronica&personal=personal-07");
- await page.locator("#student-name").fill("ANA IPTCH");
- await page.getByRole("button",{name:/REINICIAR CONFIGURACIÓN/i}).click();
- await expect(page.locator("#student-name")).toHaveValue("");
- await expect(page.locator(".config-option").nth(0)).toContainText("—");
- await expect(page.locator(".config-option").nth(1)).toContainText("—");
- await expect(page.getByRole("tab",{name:"FRONT"})).toHaveAttribute("aria-selected","true");
+test("cada página carga con un h1, sin errores y sin desbordar en horizontal", async ({ page }) => {
+  test.setTimeout(120000);
+  for (const url of pages) {
+    await page.goto(url);
+    await expect(page.locator("h1"), url).toHaveCount(1);
+    await expect(page.locator("main#contenido"), url).toBeVisible();
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow, `${url} desborda ${overflow}px`).toBeLessThanOrEqual(1);
+  }
+  expect(errors.get(page)).toEqual([]);
 });
 
-test("patch artwork renders textile backing and unique SVG definitions",async({page})=>{
- await page.goto("parches.html");
- const artwork=page.locator(".patch-symbol");
- await expect(artwork).toHaveCount(15);
- await expect(artwork.first().locator(".patch-fabric-base")).toHaveCount(1);
- await expect(artwork.first().locator(".patch-stitch-line")).toHaveCount(1);
- const ids=await page.locator("linearGradient[id^='patch-gradient-']").evaluateAll(nodes=>nodes.map(node=>node.id));
- expect(ids.length).toBe(15);
- expect(new Set(ids).size).toBe(ids.length);
+test("ningún enlace interno está roto", async ({ page, request }) => {
+  const seen = new Set<string>();
+  for (const url of pages) {
+    await page.goto(url);
+    const hrefs = await page.locator("a[href]").evaluateAll((as) => as.map((a) => a.getAttribute("href") ?? ""));
+    for (const href of hrefs) {
+      if (/^(https?:|mailto:|#)/.test(href)) continue;
+      const file = href.split("#")[0];
+      if (!file || seen.has(file)) continue;
+      seen.add(file);
+      const res = await request.get(file);
+      expect(res.ok(), `${url} → ${href}`).toBeTruthy();
+    }
+  }
+  expect([...seen].some((h) => h.includes("configurador"))).toBe(false);
 });
 
-test("gallery clearly explains conceptual status",async({page})=>{await page.goto("galerias.html");await expect(page.getByRole("heading",{name:/ARTE CONCEPTUAL/i})).toBeVisible();await expect(page.getByText(/no representan necesariamente prendas fabricadas/i)).toBeVisible();});
-test("mobile navigation has no horizontal overflow",async({page})=>{
- await page.setViewportSize({width:390,height:844});
- await page.goto("/");
- await page.getByRole("button",{name:"Abrir menú"}).click();
- await expect(page.getByRole("navigation",{name:"Navegación móvil"})).toBeVisible();
- const diagnostic=await page.evaluate(()=>{
-  const width=document.documentElement.clientWidth;
-  const describe=(el)=>{const r=el.getBoundingClientRect(),s=getComputedStyle(el);return {tag:el.tagName,className:typeof el.className==="string"?el.className:"",id:el.id,left:+r.left.toFixed(2),right:+r.right.toFixed(2),width:+r.width.toFixed(2),position:s.position,transform:s.transform,overflowX:s.overflowX,marginRight:s.marginRight,paddingRight:s.paddingRight};};
-  return {innerWidth,clientWidth:width,htmlScrollWidth:document.documentElement.scrollWidth,bodyScrollWidth:document.body.scrollWidth,html:describe(document.documentElement),body:describe(document.body),bodyInlineStyle:document.body.getAttribute("style"),scrollLocked:document.body.getAttribute("data-scroll-locked"),overflowing:[...document.querySelectorAll("body *")].map(describe).filter(x=>x.right>width+.5||x.left<-.5).sort((a,b)=>b.right-a.right).slice(0,30)};
- });
- expect(await page.locator("body").evaluate(el=>el.scrollWidth),JSON.stringify(diagnostic,null,2)).toBe(diagnostic.clientWidth);
+test("Inicio presenta las tres prendas y abre cada ficha", async ({ page }) => {
+  await page.goto("index.html");
+  const rail = page.locator(".hero__rail");
+  for (const [name, file] of [["Polo IPTCH", "polo.html"], ["Varsity Jacket", "varsity.html"], ["Hoodie IPTCH", "hoodie.html"]]) {
+    await expect(rail.getByText(name)).toBeVisible();
+    await expect(rail.locator(`a[href="${file}"]`)).toHaveCount(1);
+  }
+  await rail.locator('a[href="varsity.html"]').click();
+  await expect(page).toHaveURL(/varsity\.html$/);
+  await expect(page.locator("h1")).toContainText("Varsity");
 });
 
-test("quality checklist tolerates malformed browser storage and persists valid checks",async({page})=>{
- await page.addInitScript(()=>{if(!sessionStorage.getItem("iptch-quality-seeded")){localStorage.setItem("iptch-quality-v2",JSON.stringify({invalid:true}));sessionStorage.setItem("iptch-quality-seeded","1");}});
- await page.goto("herramientas.html");
- await page.getByRole("tab",{name:"CALIDAD"}).click();
- await expect(page.getByText("0 / 13")).toBeVisible();
- await page.getByLabel("Composición y gramaje verificados con proveedor").check();
- await expect(page.getByText("1 / 13")).toBeVisible();
- await page.reload();
- await page.getByRole("tab",{name:"CALIDAD"}).click();
- await expect(page.getByText("1 / 13")).toBeVisible();
- await expect(page.getByLabel("Composición y gramaje verificados con proveedor")).toBeChecked();
+test("el lector de prendas cambia de prenda con las pestañas", async ({ page }) => {
+  await page.goto("index.html");
+  await page.getByRole("tab", { name: "Hoodie IPTCH" }).click();
+  await expect(page.getByRole("tab", { name: "Hoodie IPTCH" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator(".reader__panel:not([hidden]) svg[role=img]")).toHaveAttribute("aria-label", /Hoodie/);
 });
 
-test("budget ignores negative amounts and keeps student count integral",async({page})=>{
- await page.goto("herramientas.html");
- await page.getByRole("tab",{name:/PRESUPUESTO/i}).click();
- await page.getByLabel("VARSITY · USD").fill("-25");
- await expect(page.getByText(/Dentro del límite de referencia/)).toBeVisible();
- await expect(page.getByText(/Base editable: 1,500 estudiantes/)).toBeVisible();
+test("el configurador retirado redirige a la Varsity", async ({ page }) => {
+  await page.goto("configurador.html");
+  await expect(page.getByText("Esta función se retiró")).toBeVisible();
+  await page.waitForURL(/varsity\.html$/, { timeout: 8000 });
+});
+
+test("Parches es una galería: 15 parches, filtros y detalle, sin configurador", async ({ page }) => {
+  await page.goto("parches.html");
+  await expect(page.locator(".patch-grid .patch-symbol")).toHaveCount(15);
+  await page.getByRole("button", { name: /^Programas académicos/ }).click();
+  await expect(page.locator(".patch-grid .patch-symbol")).toHaveCount(5);
+  await page.locator(".patch-grid").getByRole("button", { name: /Informática/ }).click();
+  await expect(page.getByRole("complementary", { name: "Parche seleccionado" })).toContainText("Informática");
+  await expect(page.locator('a[href*="configurador"]')).toHaveCount(0);
+});
+
+test("Comunidad fija el grado en 12° y deja el grupo como texto libre", async ({ page }) => {
+  await page.goto("comunidad.html");
+  await expect(page.getByTestId("community-grade")).toHaveText(/12°/);
+  await expect(page.locator("select")).toHaveCount(0);
+  const group = page.getByLabel(/Grupo o sección/i);
+  await group.fill("Informática B");
+  await expect(group).toHaveValue("Informática B");
+  await expect(page.getByText("No publicada")).toBeVisible();
+});
+
+test("el índice del sitio se abre, lista todas las secciones y se cierra con Escape", async ({ page }) => {
+  await page.goto("materiales.html");
+  await page.getByRole("button", { name: "Índice" }).click();
+  const sheet = page.getByRole("dialog", { name: "Índice del proyecto" });
+  await expect(sheet).toBeVisible();
+  await expect(sheet.locator("a")).toHaveCount(14);
+  await page.keyboard.press("Escape");
+  await expect(sheet).toBeHidden();
+});
+
+test("el archivo visual abre el visor y avanza con el teclado", async ({ page }) => {
+  await page.goto("galerias.html");
+  await page.locator(".archive-item").first().click();
+  const viewer = page.getByRole("dialog");
+  await expect(viewer).toBeVisible();
+  const first = await viewer.locator(".viewer__title").textContent();
+  await page.keyboard.press("ArrowRight");
+  await expect(viewer.locator(".viewer__title")).not.toHaveText(first ?? "");
+  await page.keyboard.press("Escape");
+  await expect(viewer).toBeHidden();
+});
+
+test("ninguna página pide imágenes de assets/galeria fuera del archivo", async ({ page }) => {
+  const hits: string[] = [];
+  page.on("request", (r) => { if (r.url().includes("/assets/galeria/")) hits.push(r.url()); });
+  for (const url of pages.filter((p) => p !== "galerias.html")) await page.goto(url);
+  expect(hits).toEqual([]);
+});
+
+test.describe("movimiento reducido", () => {
+  test.use({ reducedMotion: "reduce" });
+  test("el dibujo del hero no se anima y el índice no se desliza", async ({ page }) => {
+    await page.goto("index.html");
+    const drawing = await page.locator(".flat--draw .f-seam").first().evaluate((el) => getComputedStyle(el).animationName);
+    expect(drawing === "none" || drawing === "").toBeTruthy();
+    await page.getByRole("button", { name: "Índice" }).click();
+    const anim = await page.locator(".index-sheet").evaluate((el) => getComputedStyle(el).animationName);
+    expect(anim).not.toContain("sheet-in");
+  });
 });

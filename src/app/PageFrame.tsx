@@ -1,91 +1,49 @@
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { SiteHeader } from "../components/layout/SiteHeader";
-import { PageHero } from "../components/layout/PageHero";
-import { getPageHero } from "../data/pageHeroes";
+import { siteGroups } from "../data/siteMap";
 
-interface FooterGroup {
-  title: string;
-  links: readonly (readonly [label: string, href: string])[];
+export function SiteFooter() {
+  return (
+    <footer className="site-footer theme-melton-deep">
+      <div className="wrap">
+        <div className="site-footer__top">
+          <div className="site-footer__brand">
+            <p className="site-footer__mark" aria-label="IPTCH, Promoción 2027">IPTCH<span>Clase 27</span></p>
+          </div>
+          {siteGroups.map((group) => (
+            <nav key={group.title} aria-label={group.title}>
+              <h2>{group.title}</h2>
+              <ul>
+                {group.pages.map((page) => <li key={page.href}><a href={page.href}>{page.label}</a></li>)}
+              </ul>
+            </nav>
+          ))}
+        </div>
+        <div className="site-footer__note">
+          <p>Proyecto creativo de estudiantes de la Promoción 2027 del Instituto Profesional y Técnico de La Chorrera, Panamá. No es la web oficial del instituto ni una tienda: aquí no se vende ni se reserva nada.</p>
+          <p>Ninguna prenda está fabricada ni aprobada todavía.</p>
+        </div>
+      </div>
+    </footer>
+  );
 }
 
-const footerGroups: readonly FooterGroup[] = [
-  {
-    title: "Colección",
-    links: [
-      ["Colección", "coleccion.html"],
-      ["Polo", "polo.html"],
-      ["Varsity", "varsity.html"],
-      ["Hoodie", "hoodie.html"],
-      ["Configurador", "configurador.html"]
-    ]
-  },
-  {
-    title: "Explorar",
-    links: [
-      ["Inicio", "index.html"],
-      ["Materiales", "materiales.html"],
-      ["Galería", "galerias.html"],
-      ["Parches", "parches.html"],
-      ["Proceso", "proceso.html"],
-      ["Identidad", "identidad.html"]
-    ]
-  },
-  {
-    title: "Proyecto",
-    links: [
-      ["Mi Kit", "herramientas.html"],
-      ["Fabricante", "fabricante.html"],
-      ["Transparencia", "transparencia.html"],
-      ["Comunidad", "comunidad.html"]
-    ]
-  }
-];
+interface PageFrameProps {
+  title: string;
+  children: ReactNode;
+}
 
-export function PageFrame({ children, title }: { children: ReactNode; title: string }) {
-  const current = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
-  const isHome = title === "Inicio";
-  const hero = isHome ? undefined : getPageHero(current);
-  const mainClass = "route-page" + (isHome ? " route-home" : "") + (hero ? " route-page--hero" : "");
-
+export function PageFrame({ title, children }: PageFrameProps) {
+  useEffect(() => {
+    document.title = title === "Inicio" ? "IPTCH · Promoción 2027" : `${title} · IPTCH Promoción 2027`;
+  }, [title]);
   return (
     <>
+      <a className="skip-link" href="#contenido">Saltar al contenido</a>
       <SiteHeader />
-      <main id="main-content" className={mainClass}>
-        {hero ? <PageHero config={hero} /> : null}
-        <div className="route-breadcrumb">
-          <a href="index.html">IPTCH</a>
-          <span>/</span>
-          <span>{title}</span>
-        </div>
-        {children}
-      </main>
-      <footer className="ip-footer">
-        <div className="ip-footer__inner">
-          <div className="ip-footer__brand">
-            <p className="ip-footer__name">IPTCH · Promoción 2027</p>
-            <p className="ip-footer__school">Instituto Profesional y Técnico de La Chorrera</p>
-            <p className="ip-footer__motto">IPTCH... soy yo.</p>
-            <p className="ip-footer__values">Cultura · Trabajo · Progreso</p>
-          </div>
-          <nav className="ip-footer__nav" aria-label="Navegación secundaria">
-            {footerGroups.map((group) => (
-              <div className="ip-footer__group" key={group.title}>
-                <h2 className="ip-footer__group-title">{group.title}</h2>
-                <ul>
-                  {group.links.map(([label, href]) => (
-                    <li key={href}>
-                      <a href={href} aria-current={current === href ? "page" : undefined}>{label}</a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </nav>
-        </div>
-        <p className="ip-footer__legal">
-          Catálogo conceptual · Prendas aún no fabricadas · Materiales y acabados por validar.
-        </p>
-      </footer>
+      <main id="contenido" tabIndex={-1}>{children}</main>
+      <div className="rib" aria-hidden="true" />
+      <SiteFooter />
     </>
   );
 }
