@@ -22,7 +22,7 @@
   - Build y `probar-lossless` pasan.
   - Playwright: 27 pruebas superadas y 1 omitida a propósito (la de la barra inferior, que solo corre en móvil), con `assets/galeria/` bloqueado.
   - Lighthouse: accesibilidad, buenas prácticas y SEO a 100 en las cuatro páginas medidas.
-- **Rendimiento:** las cifras de rendimiento de Lighthouse en este equipo no son fiables hoy. El commit anterior, que dio 91 en móvil, dio 49 en la misma sesión.
+- **Rendimiento (Lighthouse móvil, este equipo):** Inicio 46–48, ficha Varsity 55, Identidad 61, Parches 66. El commit anterior (`b31b628`), medido en la misma sesión, dio 49 en Inicio: el bloqueo del hilo principal viene sobre todo de trabajo que Lighthouse no atribuye a ningún script. En escritorio, el LCP queda por debajo de 1,1 s.
 - **Pendiente:**
   - recibir los recursos reales (lista REAL-01…08);
   - revisar en un teléfono real la barra inferior, las zonas seguras y los gestos de `Stack`/`TiltedCard`;
