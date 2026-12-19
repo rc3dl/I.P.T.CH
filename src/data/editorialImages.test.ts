@@ -29,3 +29,19 @@ describe("registro de fotografías editoriales", () => {
     }
   });
 });
+
+describe("ubicación de las fotos", () => {
+  const sources = Object.values(
+    import.meta.glob(["../pages/*.tsx", "../components/**/*.tsx"], { query: "?raw", import: "default", eager: true }) as Record<string, string>
+  ).join("\n");
+
+  it("cada foto registrada se usa en alguna página (ninguna foto de relleno)", () => {
+    const unused = Object.keys(editorialImages).filter((slot) => !sources.includes(`"${slot}"`) && !slot.startsWith("render-"));
+    expect(unused).toEqual([]);
+  });
+
+  it("hay al menos 15 fotos externas con licencia en uso", () => {
+    const external = Object.entries(editorialImages).filter(([, img]) => img.credit);
+    expect(external.length).toBeGreaterThanOrEqual(15);
+  });
+});

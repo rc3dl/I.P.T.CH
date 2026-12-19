@@ -27,6 +27,8 @@ export function TransparencyPage() {
   return (
     <PageFrame title="Transparencia">
       <PageHead
+        image="transparencia"
+        theme="melton-deep"
         eyebrow="Transparencia"
         title={<>Qué es real<em>y qué falta.</em></>}
         intro={
@@ -90,7 +92,7 @@ export function TransparencyPage() {
             <a className="link-arrow" href="fabricante.html">Revisión del fabricante candidato <ArrowRight size={18} aria-hidden="true" /></a>
           </div>
           <ul className="source-list">
-            {sourceRecords.map((s) => (
+            {sourceRecords.filter((s) => s.sourceType !== "academic" && s.sourceType !== "historical").map((s) => (
               <li key={s.id}>
                 <a href={s.url} target="_blank" rel="noreferrer">{s.title}</a>
                 <span className="source-list__pub">{s.publisher}. Consultado el {s.accessedOn}.</span>

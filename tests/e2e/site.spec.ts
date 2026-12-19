@@ -6,7 +6,7 @@ import { expect, test, type Page } from "@playwright/test";
  */
 const pages = [
   "index.html", "coleccion.html", "polo.html", "varsity.html", "hoodie.html",
-  "materiales.html", "parches.html", "comunidad.html", "proceso.html", "identidad.html",
+  "materiales.html", "parches.html", "comunidad.html", "identidad.html",
   "transparencia.html", "fabricante.html", "herramientas.html", "galerias.html"
 ];
 
@@ -67,7 +67,10 @@ test("el lector de prendas cambia de prenda con las pestañas", async ({ page })
   await page.goto("index.html");
   await page.getByRole("tab", { name: "Hoodie IPTCH" }).click();
   await expect(page.getByRole("tab", { name: "Hoodie IPTCH" })).toHaveAttribute("aria-selected", "true");
-  await expect(page.locator(".reader__panel:not([hidden]) svg[role=img]")).toHaveAttribute("aria-label", /Hoodie/);
+  await expect(page.locator(".reader__panel:not([hidden]) .annotated__media img")).toHaveAttribute("alt", /Hoodie/);
+  // Los puntos sobre la foto y las notas se resaltan juntos.
+  await page.locator(".reader__panel:not([hidden]) .hotspot").first().click();
+  await expect(page.locator(".reader__panel:not([hidden]) .notes__btn").first()).toHaveAttribute("aria-pressed", "true");
 });
 
 test("el configurador retirado redirige a la Varsity", async ({ page }) => {
@@ -78,9 +81,10 @@ test("el configurador retirado redirige a la Varsity", async ({ page }) => {
 
 test("Parches es una galería: 15 parches, filtros y detalle, sin configurador", async ({ page }) => {
   await page.goto("parches.html");
-  await expect(page.locator(".patch-grid .patch-symbol")).toHaveCount(15);
-  await page.getByRole("button", { name: /^Programas académicos/ }).click();
-  await expect(page.locator(".patch-grid .patch-symbol")).toHaveCount(5);
+  await expect(page.locator(".patch-grid .patch-tile")).toHaveCount(15);
+  await expect(page.locator(".patch-grid svg")).toHaveCount(0);
+  await page.getByRole("button", { name: /^Bachilleres/ }).click();
+  await expect(page.locator(".patch-grid .patch-tile")).toHaveCount(5);
   await page.locator(".patch-grid").getByRole("button", { name: /Informática/ }).click();
   await expect(page.getByRole("complementary", { name: "Parche seleccionado" })).toContainText("Informática");
   await expect(page.locator('a[href*="configurador"]')).toHaveCount(0);
@@ -101,7 +105,8 @@ test("el índice del sitio se abre, lista todas las secciones y se cierra con Es
   await page.getByRole("button", { name: "Índice" }).click();
   const sheet = page.getByRole("dialog", { name: "Índice del proyecto" });
   await expect(sheet).toBeVisible();
-  await expect(sheet.locator("a")).toHaveCount(14);
+  // Inicio + 12 páginas (Proceso se retiró en la fase 3).
+  await expect(sheet.locator("a")).toHaveCount(13);
   await page.keyboard.press("Escape");
   await expect(sheet).toBeHidden();
 });
@@ -129,24 +134,29 @@ test.describe("movimiento reducido", () => {
   test.use({ reducedMotion: "reduce" });
   test("sin desplazamientos: titular, prendas, parallax y revelados quedan quietos", async ({ page }) => {
     await page.goto("index.html");
+    await page.locator(".opening__arch").waitFor();
     const names = await page.evaluate(() => {
       const pick = (sel: string) => { const el = document.querySelector(sel); return el ? getComputedStyle(el).animationName : "missing"; };
       return {
-        line: pick(".opening__line > span"),
-        frame: pick(".opening__frame"),
-        bg: pick(".opening__bg"),
+        arch: pick(".opening__arch"),
+        photo: pick(".opening__arch img"),
+        visual: pick(".opening__visual"),
+        trio: pick(".trio__item"),
         interlude: pick(".interlude__media")
       };
     });
     for (const [key, name] of Object.entries(names)) expect(["none", ""], key).toContain(name);
+    // BlurText (React Bits) deja el titular como texto fijo, sin piezas animadas.
+    await expect(page.locator(".opening__title")).toHaveText(/Tres prendas\.\s*Una generación\./);
+    expect(await page.locator(".opening__title [aria-hidden=true]").count()).toBe(0);
     await page.getByRole("button", { name: "Índice" }).click();
     const anim = await page.locator(".index-sheet").evaluate((el) => getComputedStyle(el).animationName);
-    expect(anim).not.toContain("sheet-in");
+    expect(anim).not.toContain("sheet-up");
   });
 });
 
 test("las fotos editoriales cargan, tienen crédito y reservan su tamaño", async ({ page }) => {
-  for (const url of ["index.html", "coleccion.html", "materiales.html", "proceso.html", "comunidad.html"]) {
+  for (const url of ["index.html", "coleccion.html", "materiales.html", "comunidad.html", "identidad.html", "parches.html", "varsity.html", "transparencia.html"]) {
     await page.goto(url);
     const imgs = page.locator("main img");
     const count = await imgs.count();
@@ -164,4 +174,30 @@ test("las fotos editoriales cargan, tienen crédito y reservan su tamaño", asyn
   }
   await page.goto("transparencia.html");
   await expect(page.getByRole("heading", { name: "Créditos fotográficos" })).toBeVisible();
+});
+
+test("Proceso ya no existe: ningún enlace ni mención en la navegación", async ({ page }) => {
+  for (const url of pages) {
+    await page.goto(url);
+    await expect(page.locator('a[href*="proceso"]'), url).toHaveCount(0);
+  }
+  await page.getByRole("button", { name: "Índice" }).click();
+  await expect(page.getByRole("dialog", { name: "Índice del proyecto" })).not.toContainText("Proceso");
+});
+
+test("en móvil, la barra inferior lleva a las secciones y abre el índice", async ({ page }, info) => {
+  test.skip(info.project.name !== "movil", "solo en el proyecto móvil");
+  await page.goto("index.html");
+  const bar = page.getByRole("navigation", { name: "Accesos rápidos" });
+  await expect(bar).toBeVisible();
+  await expect(bar.getByRole("link", { name: "Inicio" })).toHaveAttribute("aria-current", "page");
+  for (const link of await bar.getByRole("link").all()) {
+    const box = await link.boundingBox();
+    expect(box!.height).toBeGreaterThanOrEqual(44);
+  }
+  await bar.getByRole("button", { name: "Índice" }).click();
+  await expect(page.getByRole("dialog", { name: "Índice del proyecto" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await bar.getByRole("link", { name: "Parches" }).click();
+  await expect(page).toHaveURL(/parches\.html$/);
 });

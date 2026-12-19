@@ -1,139 +1,184 @@
 /* Inicio */
 
-/* ---------- Apertura: foto de fondo, titular serif y las tres prendas ---------- */
+/* ---------- Apertura: titular serif + fotografía de la propuesta en arco ---------- */
 .opening {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  min-height: min(100svh - var(--header-h), 980px);
-  padding-top: clamp(48px, 7vw, 112px);
-  padding-bottom: clamp(150px, 15vw, 220px); /* espacio para que las tarjetas se solapen */
-  background: var(--color-melton-975);
+  padding-block: clamp(40px, 6vw, 96px) var(--space-6);
+  background: var(--color-melton-950);
 }
-.opening__bg { position: absolute; inset: -8% 0 0; z-index: -2; }
-.opening__bg img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(0.25) sepia(0.15) contrast(1.08) brightness(0.86); }
-/* Velo funcional para leer el titular: tinte melton plano + sombra solo del lado del texto. */
+/* Luz ambiental plana: un halo verde muy suave detrás del arco, nada metálico. */
 .opening::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    linear-gradient(90deg, rgb(5 15 10 / 0.9) 0%, rgb(5 15 10 / 0.66) 36%, rgb(5 15 10 / 0.12) 68%, rgb(5 15 10 / 0.3) 100%),
-    rgb(12 45 28 / 0.38);
+  background: radial-gradient(60% 70% at 78% 40%, rgb(43 95 71 / 0.45), transparent 70%);
 }
 .opening__grid {
   display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
-  gap: var(--space-6);
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: clamp(32px, 5vw, 88px);
   align-items: center;
+  min-height: min(100svh - var(--header-h) - 120px, 820px);
 }
-.opening__title { font-size: clamp(3rem, 1.2rem + 5.4vw, 6.5rem); line-height: 0.98; margin-bottom: var(--space-6); }
-.opening__line { white-space: nowrap; }
-@media (max-width: 420px) { .opening__line { white-space: normal; } }
-.opening__line { display: block; overflow: hidden; padding-bottom: 0.06em; }
-.opening__line > span { display: block; }
+.opening__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-thread-300);
+}
+.opening__title { font-size: var(--step-5); line-height: 0.98; letter-spacing: -0.02em; margin-bottom: var(--space-6); }
+.opening__line { display: block; padding-bottom: 0.06em; }
+.opening__line .blur-text { display: inline-flex; flex-wrap: wrap; }
 .opening__sub { font-size: var(--step-1); line-height: 1.5; color: var(--color-chalk); max-width: 40ch; }
 .opening__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
-.opening__actions .btn--solid { background: var(--color-sleeve-100); border-color: var(--color-sleeve-100); border-radius: 999px; padding-inline: 26px; }
-.opening__actions .btn { border-radius: 999px; padding-inline: 26px; }
+.opening__actions .btn { border-radius: 999px; padding-inline: 26px; min-height: 48px; }
+.opening__visual { display: grid; gap: var(--space-4); justify-items: center; }
+.opening__arch {
+  position: relative;
+  width: min(100%, 560px);
+  aspect-ratio: 1 / 1.06;
+  border-radius: 999px 999px 4px 4px;
+  overflow: hidden;
+  background: var(--color-melton-900);
+  outline: 1px solid rgb(220 189 112 / 0.7);
+  outline-offset: 12px;
+  margin-top: 12px;
+  box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.8);
+}
+.opening__arch img { width: 100%; height: 100%; object-fit: cover; object-position: 58% 30%; }
+.opening__note { max-width: 46ch; font-size: 0.875rem; font-style: italic; line-height: 1.45; color: var(--color-chalk-soft); text-align: center; margin-top: var(--space-3); }
 .opening__cue {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: var(--space-3);
   min-height: 44px;
-  margin-top: var(--space-8);
-  padding-top: var(--space-5);
-  border-top: 1px solid rgb(220 189 112 / 0.45);
+  margin-top: var(--space-6);
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 1.0625rem;
   text-decoration: none;
   color: var(--color-chalk-soft);
 }
-
-/* Las tres prendas: alturas escalonadas como un retrato de grupo. La Varsity, al centro y delante. */
-.opening__trio {
-  list-style: none;
-  display: grid;
-  grid-template-columns: 1fr 1.18fr 1fr;
-  align-items: end;
-  gap: 0;
-  margin-right: calc(var(--page-gutter) * -0.5);
-}
-.opening__piece { position: relative; }
-.opening__piece--polo { z-index: 1; translate: 6% 2%; }
-.opening__piece--varsity { z-index: 3; }
-.opening__piece--hoodie { z-index: 2; translate: -6% 6%; }
-.opening__piece a { display: block; text-decoration: none; color: inherit; }
-.opening__frame {
-  display: block;
-  overflow: hidden;
-  aspect-ratio: 3 / 4.2;
-  background: var(--color-melton-900);
-  box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.65);
-  outline: 1px solid rgb(220 189 112 / 0.35);
-  outline-offset: -1px;
-}
-.opening__piece--varsity .opening__frame { aspect-ratio: 3 / 4.6; }
-.opening__frame img { width: 100%; height: 100%; object-fit: cover; transition: scale 600ms var(--ease-out); }
-.opening__label { display: grid; gap: 2px; padding: var(--space-4) 4px 0; }
-.opening__label strong { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; letter-spacing: 0.02em; }
-.opening__label > span { font-style: italic; font-size: 0.9375rem; color: var(--color-chalk-soft); }
-@media (hover: hover) and (pointer: fine) {
-  .opening__piece a:hover .opening__frame img { scale: 1.04; }
-  .opening__piece a:hover .opening__label strong { color: var(--color-thread-300); }
-}
-.opening__note {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 4px var(--space-6);
-  margin-top: var(--space-7);
-  font-size: 0.875rem;
-  font-style: italic;
-  color: var(--color-chalk-soft);
-}
-.opening__note a { color: inherit; }
+.opening__cue::after { content: ""; flex: 1; height: 1px; background: rgb(220 189 112 / 0.35); }
 
 @media (max-width: 1020px) {
-  .opening__grid { grid-template-columns: 1fr; }
-  .opening__trio { margin-right: 0; max-width: 720px; }
-  .opening { padding-bottom: clamp(120px, 20vw, 180px); }
+  .opening__grid { grid-template-columns: 1fr; min-height: 0; }
+  .opening__visual { order: -1; }
+  .opening__arch { width: min(100%, 520px); aspect-ratio: 4 / 4.4; }
 }
-@media (max-width: 560px) {
-  .opening__label > span { display: none; }
-  .opening__label strong { font-size: 1rem; }
-  .opening__piece--polo { translate: 4% 4%; }
-  .opening__piece--hoodie { translate: -4% 8%; }
-  .opening__cue { margin-top: var(--space-6); }
+/* Móvil: la foto en vertical abre la página y el titular se apoya sobre su parte baja (los pantalones), sin tapar caras ni prendas. */
+@media (max-width: 640px) {
+  .opening { padding-top: var(--space-4); }
+  .opening__grid { gap: 0; }
+  .opening__visual { margin-inline: calc(var(--page-gutter) * -1 + 10px); }
+  .opening__arch { width: 100%; aspect-ratio: 4 / 5.2; outline-offset: 6px; margin-top: 6px; }
+  .opening__arch img { object-position: 50% 22%; }
+  .opening__arch::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(180deg, rgb(8 27 18 / 0), rgb(8 27 18 / 0.92) 80%); }
+  .opening__note { font-size: 0.8125rem; padding-inline: var(--space-4); }
+  .opening__copy { margin-top: -72px; position: relative; z-index: 1; }
+  .opening__eyebrow { display: none; }
+  .opening__title { font-size: clamp(2.6rem, 11.5vw, 3.6rem); margin-bottom: var(--space-4); }
+  .opening__sub { font-size: 1.0625rem; }
+  .opening__actions .btn { flex: 1 1 100%; justify-content: center; }
+  .opening__visual .opening__note { display: none; }
+  .opening__copy::after { content: "Fotografías de la propuesta: modelos y prendas generados digitalmente. Ninguna prenda está fabricada todavía."; display: block; margin-top: var(--space-5); font-size: 0.8125rem; font-style: italic; color: var(--color-chalk-soft); }
 }
 
-/* Entrada cinematográfica (una sola vez, al cargar): el fondo se asienta, el titular sube desde su máscara
-   y las prendas se revelan de abajo arriba, escalonadas. Con movimiento reducido: solo un fundido. */
+/* Entrada (una sola vez): el arco se abre de abajo arriba y su filete dorado se separa de la foto;
+   el titular lo revela BlurText (React Bits) palabra a palabra. Con movimiento reducido no hay desplazamientos. */
 @media (prefers-reduced-motion: no-preference) {
-  .opening__bg img { animation: settle 1800ms var(--ease-out) backwards; }
-  .opening__line > span { animation: rise 900ms var(--ease-out) backwards; }
-  .opening__line:nth-child(2) > span { animation-delay: 120ms; }
-  .opening .eyebrow, .opening__sub, .opening__actions, .opening__cue { animation: fade-up 700ms var(--ease-out) backwards; animation-delay: 380ms; }
-  .opening__frame { animation: unveil 1100ms var(--ease-in-out) backwards; }
-  .opening__piece--varsity .opening__frame { animation-delay: 240ms; }
-  .opening__piece--polo .opening__frame { animation-delay: 420ms; }
-  .opening__piece--hoodie .opening__frame { animation-delay: 560ms; }
-  .opening__label { animation: fade-up 600ms var(--ease-out) backwards; animation-delay: 900ms; }
+  .opening__arch { animation: unveil 1200ms var(--ease-in-out) backwards, outline-in 1400ms var(--ease-out) 500ms backwards; }
+  .opening__arch img { animation: settle 1800ms var(--ease-out) backwards; }
+  .opening__eyebrow { animation: fade-up 700ms var(--ease-out) backwards; }
+  .opening__sub, .opening__actions { animation: fade-up 700ms var(--ease-out) backwards; animation-delay: 520ms; }
+  .opening__note, .opening__cue { animation: fade-in 900ms ease backwards; animation-delay: 900ms; }
+  .opening__eyebrow .laurel__branch i { animation: leaf-in 500ms var(--ease-out) backwards; animation-delay: calc(200ms + var(--i) * 70ms); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .opening__copy, .opening__trio { animation: fade-in 300ms ease backwards; }
-}
-@keyframes rise { from { translate: 0 105%; } }
-
-/* Parallax del fondo del hero (scroll-driven, sin JavaScript): la foto baja más despacio que la página. */
+/* Parallax discreto del arco al bajar (scroll-driven, sin JavaScript). */
 @supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .opening__bg { animation: drift linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+  @media (prefers-reduced-motion: no-preference) and (min-width: 1021px) {
+    .opening__visual { animation: arch-drift linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
   }
 }
-@keyframes drift { to { translate: 0 18%; } }
+@keyframes arch-drift { to { translate: 0 10%; } }
+
+/* ---------- La colección: tres arcos con inclinación sutil (TiltedCard de React Bits) ---------- */
+.trio__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-4) var(--space-7); align-items: end; margin-bottom: var(--space-8); }
+.trio__head .flourish { grid-column: 1 / -1; }
+.trio__row {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 48px);
+  align-items: start;
+}
+.trio__item--varsity { margin-top: clamp(0px, 4vw, 64px); }
+.trio__item > a { display: grid; gap: var(--space-5); text-decoration: none; color: inherit; }
+.trio__card { aspect-ratio: 4 / 5; padding: 9px; }
+.trio__card::before { content: ""; position: absolute; inset: 0; border: 1px solid rgb(185 142 59 / 0.55); border-radius: 999px 999px 8px 8px; pointer-events: none; }
+.trio__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; pointer-events: none; }
+.trio__item--varsity .trio__img { object-position: 50% 30%; }
+.trio__label { display: grid; gap: 2px; text-align: center; }
+.trio__label strong { font-family: var(--font-serif); font-variation-settings: "opsz" 60; font-weight: 400; font-size: clamp(1.6rem, 1.2rem + 1vw, 2.1rem); letter-spacing: -0.015em; line-height: 1.05; }
+.trio__label > span { font-style: italic; color: var(--fg-soft); }
+.trio__note { margin-top: var(--space-7); font-size: 0.875rem; font-style: italic; color: var(--fg-soft); text-align: center; }
+@media (hover: hover) and (pointer: fine) {
+  .trio__item > a:hover .trio__label strong { color: var(--color-thread-700); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .trio__item { animation: fade-up linear backwards; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+    .trio__item--varsity { animation-range: entry 8% cover 34%; }
+    .trio__item--hoodie { animation-range: entry 14% cover 38%; }
+  }
+}
+/* Móvil: carrusel horizontal con imán, una prenda y un asomo de la siguiente. */
+@media (max-width: 860px) {
+  .trio__head { grid-template-columns: 1fr; margin-bottom: var(--space-6); }
+  .trio__row {
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: 76vw;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--page-gutter);
+    margin-inline: calc(var(--page-gutter) * -1);
+    padding: 4px var(--page-gutter) var(--space-4);
+    scrollbar-width: none;
+  }
+  .trio__row::-webkit-scrollbar { display: none; }
+  .trio__item { scroll-snap-align: start; }
+  .trio__item--varsity { margin-top: 0; }
+}
+
+/* ---------- Bachilleres ---------- */
+.bach__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 112px); align-items: center; }
+.bach__copy { display: grid; gap: var(--space-5); justify-items: start; }
+.bach__copy .laurel { --r: 15px; }
+.bach__list { list-style: none; display: grid; width: 100%; border-top: 1px solid rgb(220 189 112 / 0.35); }
+.bach__list li { display: grid; grid-template-columns: 52px 1fr; align-items: baseline; padding-block: var(--space-4); border-bottom: 1px solid rgb(220 189 112 / 0.2); }
+.bach__num { font-family: var(--font-display); font-weight: 700; color: var(--color-thread-300); letter-spacing: 0.08em; }
+.bach__name { font-family: var(--font-serif); font-variation-settings: "opsz" 48; font-size: clamp(1.35rem, 1.05rem + 1vw, 1.9rem); line-height: 1.15; }
+.bach__photo img { filter: saturate(0.9) brightness(0.92); }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .bach__list li { animation: fade-up linear backwards; animation-timeline: view(); animation-range: entry 0% cover 25%; }
+  }
+}
+@media (max-width: 860px) {
+  .bach__grid { grid-template-columns: 1fr; }
+  .bach__photo { max-width: 420px; justify-self: center; width: 100%; }
+}
 
 /* ---------- Puertas: tarjetas fotográficas que se solapan sobre la banda crema ---------- */
 .doors { padding-bottom: clamp(56px, 7vw, 104px); }
@@ -142,7 +187,6 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(16px, 2vw, 28px);
-  margin-top: clamp(-200px, -14vw, -110px);
   position: relative;
   z-index: 2;
 }
@@ -265,80 +309,13 @@
 
 .annotated {
   display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   gap: clamp(24px, 5vw, 80px);
   align-items: start;
-}
-.annotated__drawing {
-  position: sticky;
-  top: calc(var(--header-h) + 24px);
-  padding: clamp(16px, 3vw, 40px);
-  background: var(--color-melton-800);
-  color: var(--color-chalk);
-  border-radius: 2px;
-  background-image:
-    linear-gradient(rgb(244 239 225 / 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(244 239 225 / 0.05) 1px, transparent 1px);
-  background-size: 24px 24px;
 }
 @media (max-width: 860px) {
   .reader__head { grid-template-columns: 1fr; gap: var(--space-4); }
   .annotated { grid-template-columns: 1fr; }
-  .annotated__drawing { position: relative; top: 0; }
-}
-
-/* ---------- Progreso ---------- */
-.progress__head {
-  display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
-  gap: var(--space-7);
-  align-items: end;
-  margin-bottom: var(--space-8);
-}
-.track {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  position: relative;
-}
-.track__stage {
-  position: relative;
-  display: grid;
-  gap: 6px;
-  padding: 28px 16px 0 0;
-}
-/* hilván entre etapas; la etapa actual va cosida */
-.track__stage::before {
-  content: "";
-  position: absolute;
-  left: 0; right: 0; top: 0;
-  height: 2px;
-  background: repeating-linear-gradient(90deg, var(--color-chalk-soft) 0 8px, transparent 8px 14px);
-  opacity: 0.7;
-}
-.track__stage.is-current::before { background: var(--color-thread-300); opacity: 1; height: 4px; top: -1px; }
-.track__stage::after {
-  content: "";
-  position: absolute;
-  left: 0; top: -7px;
-  width: 16px; height: 16px;
-  border-radius: 50%;
-  border: 2px dashed var(--color-chalk-soft);
-  background: var(--surface-melton-deep);
-}
-.track__stage.is-current::after { border: 0; background: var(--color-thread-300); box-shadow: 0 0 0 5px rgb(220 189 112 / 0.25); }
-.track__num { font-family: var(--font-display); font-weight: 700; font-size: 1rem; color: var(--color-chalk-soft); }
-.track__name { font-family: var(--font-serif); font-variation-settings: "opsz" 60; font-weight: 400; letter-spacing: -0.015em; font-size: clamp(1.25rem, 0.9rem + 1vw, 1.75rem); line-height: 1.02; }
-.track__state { font-style: italic; font-size: 0.9375rem; color: var(--color-chalk-soft); }
-.track__stage.is-current .track__state { color: var(--color-thread-300); font-style: normal; font-family: var(--font-display); font-weight: 700; font-size: 1.0625rem; }
-.progress__links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin-top: var(--space-8); }
-@media (max-width: 860px) {
-  .progress__head { grid-template-columns: 1fr; gap: var(--space-4); margin-bottom: var(--space-6); }
-  .track { grid-template-columns: 1fr; padding-left: 8px; }
-  .track__stage { padding: 0 0 28px 32px; }
-  .track__stage::before { left: 0; right: auto; top: 6px; bottom: 0; width: 2px; height: auto; background: repeating-linear-gradient(180deg, var(--color-chalk-soft) 0 8px, transparent 8px 14px); }
-  .track__stage.is-current::before { width: 4px; left: -1px; height: auto; top: 6px; }
-  .track__stage::after { left: -7px; top: 0; }
 }
 
 /* ---------- Muestrario ---------- */
@@ -392,33 +369,47 @@
   margin-block: var(--space-6);
 }
 .split__marks li { display: grid; justify-items: center; gap: 6px; text-align: center; }
-.split__marks svg { width: 100%; max-width: 96px; }
-.split__marks span { font-size: 0.875rem; color: var(--fg-soft); line-height: 1.2; }
+.split__marks .patch-tile { width: 100%; max-width: 132px; }
 .split__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-6); }
 .split__community {
   position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: end;
+  min-height: clamp(420px, 40vw, 560px);
   padding: clamp(28px, 4vw, 48px);
-  border-radius: 2px;
+  border-radius: 999px 999px 6px 6px / 260px 260px 6px 6px;
   overflow: hidden;
+  outline: 1px solid rgb(220 189 112 / 0.5);
+  outline-offset: -10px;
 }
+.split__community-media { position: absolute; inset: 0; z-index: -1; }
+.split__community-media img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.85) brightness(0.62); }
+.split__community-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(8 27 18 / 0.1) 0%, rgb(8 27 18 / 0.85) 62%); }
+.split__credit { margin-top: var(--space-4); font-size: 0.8125rem; font-style: italic; color: var(--color-chalk-soft); }
 .split__community .h2 { margin-bottom: var(--space-4); position: relative; }
 .split__community p { position: relative; }
 .split__community .btn { margin-top: var(--space-5); position: relative; }
 .split__grade {
   position: absolute;
-  right: -0.06em;
-  bottom: -0.2em;
+  right: 0.1em;
+  top: 0.35em;
   margin: 0;
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: clamp(9rem, 16vw, 15rem);
+  font-size: clamp(6rem, 11vw, 10rem);
   line-height: 1;
   color: transparent;
-  -webkit-text-stroke: 1.5px rgb(17 34 26 / 0.16);
+  -webkit-text-stroke: 1.5px rgb(220 189 112 / 0.35);
   pointer-events: none;
   user-select: none;
 }
 @media (max-width: 960px) {
   .split__grid { grid-template-columns: 1fr; gap: var(--space-8); }
   .split__marks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.split__community .btn--solid { background: var(--color-thread-300); border-color: var(--color-thread-300); color: var(--color-ink); justify-self: start; }
+.opening__eyebrow .laurel { --r: 10px; }
+@media (max-width: 480px) {
+  .reader__tab { flex: 1 1 auto; padding: 0 8px; font-size: 1.0625rem; }
 }

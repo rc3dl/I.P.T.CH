@@ -1,5 +1,5 @@
 import * as Dialog from "@radix-ui/react-dialog";
-import { X } from "lucide-react";
+import { Home, Menu, Shirt, Sparkles, Users, X } from "lucide-react";
 import { primaryNav, siteGroups } from "../../data/siteMap";
 
 export function currentPage(): string {
@@ -8,10 +8,18 @@ export function currentPage(): string {
   return name || "index.html";
 }
 
+const tabs = [
+  { href: "index.html", label: "Inicio", Icon: Home },
+  { href: "coleccion.html", label: "Colección", Icon: Shirt },
+  { href: "parches.html", label: "Parches", Icon: Sparkles },
+  { href: "comunidad.html", label: "Comunidad", Icon: Users }
+];
+
 export function SiteHeader() {
   const here = currentPage();
   const isHere = (href: string) => (href === here ? "page" : undefined);
   return (
+    <Dialog.Root>
     <header className="site-header">
       <div className="rib rib--thin" aria-hidden="true" />
       <div className="wrap site-header__bar">
@@ -24,7 +32,6 @@ export function SiteHeader() {
             <a key={page.href} href={page.href} aria-current={isHere(page.href)}>{page.label}</a>
           ))}
         </nav>
-        <Dialog.Root>
           <Dialog.Trigger className="index-toggle">
             <span className="index-toggle__lines" aria-hidden="true"><i /><i /><i /></span>
             Índice
@@ -54,8 +61,21 @@ export function SiteHeader() {
               ))}
             </Dialog.Content>
           </Dialog.Portal>
-        </Dialog.Root>
       </div>
     </header>
+    {/* Navegación con el pulgar en móvil: las cuatro secciones más visitadas y el índice completo. */}
+    <nav className="tabbar" aria-label="Accesos rápidos">
+      {tabs.map(({ href, label, Icon }) => (
+        <a key={href} href={href} aria-current={isHere(href)}>
+          <Icon size={22} strokeWidth={1.75} aria-hidden="true" />
+          {label}
+        </a>
+      ))}
+      <Dialog.Trigger>
+        <Menu size={22} strokeWidth={1.75} aria-hidden="true" />
+        Índice
+      </Dialog.Trigger>
+    </nav>
+    </Dialog.Root>
   );
 }

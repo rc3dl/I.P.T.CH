@@ -6,6 +6,30 @@
 >
 > Las entradas sobre el antiguo configurador Varsity, la distribución de insignias, SVG y arquitectura multipágina documentan decisiones pasadas. No son órdenes para restaurar funciones o recursos. «Personalizar tu Varsity» está retirada; Parches permanece independiente.
 
+## Evolución académico-institucional y móvil · 19-12-2026 (fase 3)
+- **Nuevo:**
+  - `src/styles/ornament.css`;
+  - `src/components/ui/{Laurel,Lookbook}.tsx`;
+  - `src/components/reactbits/{BlurText,TiltedCard,Stack}.tsx` y `LICENSE.md`;
+  - `assets/modelos/` (8 fotos × 3 anchos);
+  - 11 fotos nuevas en `assets/editorial/`.
+- **Eliminado:**
+  - `proceso.html`, `ProcessPage.tsx` y `stages.ts`;
+  - `GarmentFlat.tsx` y `PatchArtwork.tsx`;
+  - 5 fotos de la fase 2 y la entrada sin uso `textil-rib`.
+- **Cambiado:**
+  - Inicio (hero en arco, colección, bachilleres);
+  - Parches (teselas, filtro «Bachilleres», sin tabla de fuentes);
+  - Identidad (capa «Bachilleres»);
+  - Transparencia (sin fuentes académicas);
+  - fichas (cabecera con modelos, lookbook, puntos sobre el render);
+  - `SiteHeader` (barra inferior móvil);
+  - las HTML (`viewport-fit=cover`), con precarga de la foto del hero en `index.html`;
+  - `RouteApp` (Inicio bajo demanda).
+- **Pruebas:**
+  - e2e: hero, movimiento reducido, parches, índice (13 enlaces), ausencia de Proceso y barra móvil;
+  - Vitest: fotos sin uso y mínimo de 15 fotos externas.
+
 ## Evolución visual editorial · 18-12-2026 (segunda fase)
 - **Nuevo:**
   - `src/data/editorialImages.ts` con su prueba;

@@ -3,7 +3,7 @@ import { PageFrame } from "../app/PageFrame";
 import { EditorialPhoto } from "../components/ui/EditorialPhoto";
 import type { EditorialSlot } from "../data/editorialImages";
 import { PageHead } from "../components/ui/PageHead";
-import { GarmentFlat } from "../components/garments/GarmentFlat";
+import { PhotoInterlude } from "../components/ui/PhotoInterlude";
 import { StatusLegend, StatusTag } from "../components/ui/StatusTag";
 import { products } from "../data/products";
 
@@ -20,8 +20,8 @@ export function CollectionPage() {
   return (
     <PageFrame title="Colección">
       <PageHead
-        layout="cover"
-        image="coleccion"
+        image="modelo-varsity-frente-espalda"
+        arch
         eyebrow="La colección"
         title={<>Tres prendas,<em>una promoción.</em></>}
         intro={<p>Polo, Varsity y Hoodie comparten paleta, insignia y lenguaje. Cada una resuelve un momento distinto del año. Todas están en diseño: nada de esto se ha fabricado.</p>}
@@ -36,7 +36,6 @@ export function CollectionPage() {
                   <EditorialPhoto slot={`render-${product.id}` as EditorialSlot} ratio="4 / 5" sizes="(min-width: 860px) 31vw, 92vw" credit="none" />
                   <span className="lineup__head">
                     <span className="lineup__name">{product.name}</span>
-                    <span className="lineup__drawing" aria-hidden="true"><GarmentFlat garment={product.id} variant="line" /></span>
                   </span>
                   <span className="lineup__tagline">{product.tagline}</span>
                   <span className="lineup__summary">{product.summary}</span>
@@ -48,6 +47,11 @@ export function CollectionPage() {
           <p className="lineup__note">Imágenes: renders conceptuales del proyecto. No son fotografías de prendas fabricadas.</p>
         </div>
       </section>
+      <PhotoInterlude
+        slot="coleccion-clima"
+        title={<>Pensadas para el calor <em>de Panamá.</em></>}
+        text="El Polo es la prenda ligera de todos los días. La Varsity se reserva para ceremonias, noches, fotografías y espacios con aire acondicionado."
+      />
       <section className="theme-sleeve-deep section" aria-labelledby="compare-title">
         <div className="wrap">
           <div className="section-head">

@@ -170,3 +170,11 @@ table { border-collapse: collapse; }
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- Base táctil (mobile-native) ----------
+   Sin destello gris al tocar (cada control tiene su propio :active), sin retraso de doble toque,
+   sin selección accidental del texto de los controles y sin zoom de iOS en los campos. */
+html { -webkit-tap-highlight-color: transparent; }
+a, button, [role="button"], summary, label { touch-action: manipulation; }
+button, [role="button"], .btn, .tabbar a { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+input, textarea, select { font-size: max(16px, 1em); }

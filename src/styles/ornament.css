@@ -1,0 +1,266 @@
+/*
+  Ornamento institucional — solo CSS, sin ilustraciones vectoriales.
+  · Laurel: dos ramas de hojas hechas con cajas redondeadas (distintivo; se usa con moderación).
+  · Floritura: dos arcos finos que suben hacia un laurel pequeño (separador de secciones clave).
+  · Arco: marco de foto con cabecera de medio punto y filete dorado separado.
+  Los dorados son planos (sin degradados metálicos).
+*/
+
+/* ---------- Laurel ---------- */
+.laurel {
+  --r: 13px;
+  position: relative;
+  display: inline-block;
+  width: calc(var(--r) * 3.6);
+  height: calc(var(--r) * 3.4);
+  color: var(--laurel-color, var(--accent, var(--color-thread-300)));
+  vertical-align: middle;
+  flex: none;
+}
+.laurel--sm { --r: 10px; }
+.laurel--lg { --r: 20px; }
+.laurel__branch { position: absolute; inset: 0; }
+.laurel__branch--r { scale: -1 1; }
+/* Tallo: arco fino de la parte baja a la alta, recortado con una máscara cónica. */
+.laurel__branch::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--r) * 2.3);
+  height: calc(var(--r) * 2.3);
+  translate: -50% -50%;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  -webkit-mask: conic-gradient(transparent 0 200deg, #000 200deg 326deg, transparent 326deg);
+  mask: conic-gradient(transparent 0 200deg, #000 200deg 326deg, transparent 326deg);
+}
+/* Hoja: un cuadrado con dos esquinas redondeadas (forma de hoja puntiaguda) puesto sobre el arco. */
+.laurel__branch i {
+  position: absolute;
+  left: calc(50% + cos(var(--a)) * var(--r) * 1.15);
+  top: calc(50% + sin(var(--a)) * var(--r) * 1.15);
+  width: calc(var(--r) * 0.52 * var(--s));
+  height: calc(var(--r) * 0.52 * var(--s));
+  background: currentColor;
+  border-radius: 0 100%;
+  transform: translate(-50%, -50%) rotate(calc(var(--a) + 180deg + var(--t))) translateY(-42%) rotate(45deg);
+}
+.laurel__branch i:nth-child(n + 6) { opacity: 0.8; }
+/* Sobre fondos claros, el dorado se oscurece para mantener contraste. */
+.theme-sleeve .laurel, .theme-sleeve-deep .laurel { --laurel-color: var(--color-thread-500); }
+
+/* ---------- Floritura ---------- */
+.flourish {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--space-2);
+  color: var(--color-thread-300);
+  margin-inline: auto;
+}
+.theme-sleeve .flourish, .theme-sleeve-deep .flourish { color: var(--color-thread-500); }
+/* Arcos que nacen finos en los extremos y suben hacia el laurel. */
+.flourish__arc {
+  width: clamp(56px, 12vw, 160px);
+  height: 18px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid currentColor;
+  border-bottom-right-radius: 100% 100%;
+  opacity: 0.8;
+}
+.flourish__arc--r { border-bottom-right-radius: 0; border-bottom-left-radius: 100% 100%; }
+.flourish--start { justify-content: flex-start; margin-inline: 0; }
+
+/* Las ramas crecen hoja a hoja y los arcos se trazan cuando la floritura entra en pantalla. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .flourish .laurel__branch i { animation: leaf-in linear backwards; animation-timeline: view(); animation-range: entry calc(10% + var(--i) * 6%) cover 40%; }
+    .flourish__arc { animation: arc-draw linear backwards; animation-timeline: view(); animation-range: entry 0% cover 35%; transform-origin: right center; }
+    .flourish__arc--r { transform-origin: left center; }
+  }
+}
+@keyframes leaf-in { from { opacity: 0; scale: 0.4; } }
+@keyframes arc-draw { from { scale: 0 1; opacity: 0; } }
+
+/* ---------- Foto en arco ---------- */
+.photo--arch .photo__frame {
+  border-radius: 999px 999px 4px 4px;
+  outline: 1px solid rgb(220 189 112 / 0.6);
+  outline-offset: clamp(6px, 0.9vw, 12px);
+  overflow: hidden;
+}
+.photo--arch { padding: clamp(6px, 0.9vw, 12px); padding-bottom: 0; }
+.photo--arch .photo__credit { margin-top: clamp(6px, 0.9vw, 12px); }
+@media (prefers-reduced-motion: no-preference) {
+  .photo--arch .photo__frame { transition: outline-offset 600ms var(--ease-out), outline-color 400ms ease; }
+}
+@media (hover: hover) and (pointer: fine) {
+  a:hover .photo--arch .photo__frame { outline-color: var(--color-thread-300); outline-offset: 4px; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal.photo--arch .photo__frame { animation-name: reveal-mask, outline-in; }
+  }
+}
+@keyframes outline-in { from { outline-offset: 0; outline-color: rgb(220 189 112 / 0); } }
+
+/* ---------- Puntos sobre la prenda ---------- */
+.annotated__figure { position: sticky; top: calc(var(--header-h) + 24px); display: grid; gap: var(--space-3); }
+.annotated__media {
+  position: relative;
+  background: var(--color-sleeve-100);
+  border-radius: 999px 999px 4px 4px;
+  outline: 1px solid rgb(185 142 59 / 0.45);
+  outline-offset: 8px;
+  overflow: visible;
+  max-height: min(78vh, 760px);
+  margin: 8px auto 0;
+  width: 100%;
+}
+.annotated__media img { width: 100%; height: 100%; object-fit: contain; border-radius: inherit; }
+.annotated__caption { font-size: 0.875rem; font-style: italic; color: var(--fg-soft); padding-top: 8px; }
+.hotspot {
+  position: absolute;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.hotspot span {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-melton-900);
+  color: var(--color-thread-300);
+  box-shadow: 0 0 0 1.5px var(--color-thread-300), 0 6px 14px -4px rgb(5 15 10 / 0.6);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.9375rem;
+  transition: scale 160ms var(--ease-out), background-color 160ms ease, color 160ms ease;
+}
+.hotspot[data-status="pendiente"] span { box-shadow: 0 0 0 1.5px var(--color-thread-300), 0 0 0 4px rgb(220 189 112 / 0.28), 0 6px 14px -4px rgb(5 15 10 / 0.6); }
+.hotspot.is-active span, .hotspot:focus-visible span { background: var(--color-thread-300); color: var(--color-ink); scale: 1.15; }
+.hotspot:active span { scale: 0.94; }
+@media (prefers-reduced-motion: no-preference) {
+  .reader__body .hotspot span { animation: fade-up 420ms var(--ease-out) backwards; }
+  .reader__body .hotspot:nth-of-type(2) span { animation-delay: 50ms; }
+  .reader__body .hotspot:nth-of-type(3) span { animation-delay: 90ms; }
+  .reader__body .hotspot:nth-of-type(4) span { animation-delay: 120ms; }
+  .reader__body .hotspot:nth-of-type(5) span { animation-delay: 150ms; }
+  .reader__body .hotspot:nth-of-type(n + 6) span { animation-delay: 170ms; }
+}
+@media (max-width: 860px) {
+  .annotated__figure { position: relative; top: 0; }
+  .annotated__media { max-width: 460px; }
+}
+
+/* ---------- Teselas provisionales de parches (sin arte inventado) ---------- */
+.patch-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 4px;
+  aspect-ratio: 1;
+  padding: 14%;
+  border-radius: 50%;
+  border: 1.5px dashed color-mix(in srgb, currentColor 45%, transparent);
+  text-align: center;
+  color: inherit;
+}
+.patch-tile::before {
+  content: "";
+  position: absolute;
+  inset: 7%;
+  border-radius: 50%;
+  border: 1px solid rgb(185 142 59 / 0.55);
+}
+.patch-tile__num { font-family: var(--font-display); font-weight: 800; font-size: 0.8125rem; letter-spacing: 0.14em; color: var(--accent); }
+.patch-tile__name { font-family: var(--font-serif); font-variation-settings: "opsz" 40; font-size: clamp(0.95rem, 0.8rem + 0.6vw, 1.25rem); line-height: 1.1; }
+.patch-tile__state { font-size: 0.75rem; font-style: italic; color: var(--fg-soft); }
+.patch-tile--academic { border-radius: 14px 14px 50% 50% / 14px 14px 38% 38%; }
+.patch-tile--academic::before { border-radius: 10px 10px 50% 50% / 10px 10px 38% 38%; }
+
+/* ---------- Barra de pestañas inferior (móvil) ---------- */
+.tabbar { display: none; }
+@media (max-width: 860px) {
+  .tabbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding: 6px max(6px, env(safe-area-inset-left, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(6px, env(safe-area-inset-right, 0px));
+    background: rgb(8 27 18 / 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid rgb(220 189 112 / 0.28);
+    color: var(--color-chalk-soft);
+  }
+  .tabbar a, .tabbar button {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 3px;
+    min-height: 52px;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 12px;
+    color: inherit;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.8125rem;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transition: color 140ms ease, background-color 140ms ease;
+  }
+  .tabbar a:active, .tabbar button:active { background: rgb(244 239 225 / 0.08); }
+  .tabbar [aria-current="page"] { color: var(--color-thread-300); }
+  .tabbar [aria-current="page"] svg { stroke-width: 2.25; }
+  body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+  .index-toggle { display: none !important; }
+}
+
+/* ---------- Índice como hoja inferior en móvil (alcance con una mano) ---------- */
+@media (max-width: 860px) {
+  .index-sheet {
+    inset: auto 0 0 0;
+    width: 100%;
+    max-height: min(86dvh, 760px);
+    border-radius: 22px 22px 0 0;
+    overscroll-behavior: contain;
+    padding-bottom: calc(var(--space-7) + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -24px 60px rgb(8 27 18 / 0.35);
+  }
+  .index-sheet::before {
+    content: "";
+    display: block;
+    width: 44px;
+    height: 4px;
+    margin: 10px auto 0;
+    border-radius: 2px;
+    background: rgb(17 34 26 / 0.25);
+  }
+  .index-sheet__head { height: 56px; position: sticky; top: 0; background: var(--surface-sleeve); z-index: 1; }
+  .index-group a strong { font-size: 1.5rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    .index-sheet[data-state="open"] { animation: sheet-up 420ms var(--ease-drawer); }
+    .index-sheet[data-state="closed"] { animation: sheet-down 240ms var(--ease-out) forwards; }
+  }
+}
+@keyframes sheet-up { from { translate: 0 100%; } }
+@keyframes sheet-down { to { translate: 0 100%; } }
+.site-header { padding-top: env(safe-area-inset-top, 0px); }
+@keyframes fade-in { from { opacity: 0; } }
+.section-head .flourish { grid-column: 1 / -1; }

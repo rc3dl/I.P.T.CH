@@ -2,29 +2,33 @@ import { useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { PageFrame } from "../app/PageFrame";
 import { PageHead } from "../components/ui/PageHead";
-import { PatchArtwork } from "../components/layout/PatchArtwork";
+import { EditorialPhoto } from "../components/ui/EditorialPhoto";
+import { PhotoInterlude } from "../components/ui/PhotoInterlude";
 import { StatusTag } from "../components/ui/StatusTag";
 import { academicEmblems, personalPatches, type PatchOption } from "../data/patches";
-import { academicPrograms, type AcademicProgramStatus } from "../data/academicPrograms";
-import { sourceRecords } from "../data/sources";
-import type { Status } from "../data/garmentNotes";
 
 type Filter = "todos" | "personal" | "academic";
 
-const programStatus: Record<AcademicProgramStatus, { label: string; status: Status }> = {
-  "recently-reported": { label: "Mención pública 2025", status: "referencia" },
-  "pending-school-confirmation": { label: "Por confirmar con el plantel", status: "pendiente" },
-  "historical-unconfirmed": { label: "Histórico no confirmado", status: "pendiente" },
-  "officially-confirmed": { label: "Confirmado por el instituto", status: "confirmado" }
-};
-
-/** El dibujo académico se identifica por programa (PatchArtwork). */
-const artId = (patch: PatchOption) => (patch.type === "academic" ? patch.programId ?? patch.id : patch.id);
+const kindLabel = (patch: PatchOption) => (patch.type === "academic" ? "Bachiller" : "Motivo personal");
 
 function placementFor(patch: PatchOption) {
   return patch.type === "academic"
     ? "Varsity, manga derecha. Distribución provisional."
     : "Varsity, pecho derecho, tamaño pequeño. Distribución provisional.";
+}
+
+/**
+ * Marcador provisional: número y nombre dentro de un contorno. No dibuja el parche:
+ * el arte lo entregará el equipo y sustituirá a esta tesela.
+ */
+function PatchTile({ patch, large = false }: { patch: PatchOption; large?: boolean }) {
+  return (
+    <span className={`patch-tile${patch.type === "academic" ? " patch-tile--academic" : ""}${large ? " patch-tile--lg" : ""}`} data-patch-id={patch.id}>
+      <span className="patch-tile__num">{patch.type === "academic" ? "BACHILLER" : `Nº ${patch.number}`}</span>
+      <span className="patch-tile__name">{patch.type === "academic" ? patch.label.replace(/^Bachiller (en )?/, "") : patch.label}</span>
+      <span className="patch-tile__state">Arte por entregar</span>
+    </span>
+  );
 }
 
 export function PatchesPage() {
@@ -34,11 +38,10 @@ export function PatchesPage() {
   const all = useMemo(() => [...personalPatches, ...academicEmblems], []);
   const visible = all.filter((p) => filter === "todos" || p.type === filter);
   const selected = all.find((p) => p.id === selectedId) ?? all[0];
-  const historical = academicPrograms.filter((p) => !p.visible);
   const filters: { id: Filter; label: string; count: number }[] = [
     { id: "todos", label: "Todos", count: all.length },
     { id: "personal", label: "Motivos personales", count: personalPatches.length },
-    { id: "academic", label: "Programas académicos", count: academicEmblems.length }
+    { id: "academic", label: "Bachilleres", count: academicEmblems.length }
   ];
 
   return (
@@ -46,11 +49,11 @@ export function PatchesPage() {
       <PageHead
         image="parches"
         eyebrow="Parches"
-        title={<>Motivos y programas<em>para la Varsity.</em></>}
+        title={<>Motivos y bachilleres<em>para la Varsity.</em></>}
         intro={
           <>
-            <p>Una galería de propuestas para la identidad de la promoción: diez motivos personales y cinco programas académicos.</p>
-            <p className="soft">Ningún parche está aprobado. Los nombres de programas salen de fuentes públicas y debe confirmarlos el instituto. Esta página no personaliza prendas.</p>
+            <p>Una galería de propuestas para la identidad de la promoción: diez motivos personales y un parche por cada bachiller.</p>
+            <p className="soft">Ningún parche está aprobado y el arte final todavía no existe: mientras llega, cada parche se muestra solo con su nombre. Esta página no personaliza prendas.</p>
           </>
         }
       />
@@ -77,56 +80,42 @@ export function PatchesPage() {
                     transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
                   >
                     <button type="button" className="patch-card" aria-pressed={selected.id === patch.id} onClick={() => setSelectedId(patch.id)}>
-                      <PatchArtwork id={artId(patch)} kind={patch.type} />
-                      <span className="patch-card__name">{patch.type === "academic" ? academicPrograms.find((a) => a.id === patch.programId)?.shortName : patch.label}</span>
-                      <span className="patch-card__kind">{patch.type === "academic" ? "Programa académico" : "Motivo personal"}</span>
+                      <span aria-hidden="true" className="patch-card__art"><PatchTile patch={patch} /></span>
+                      <span className="sr-only">{patch.label}, {kindLabel(patch)}</span>
                     </button>
                   </motion.li>
                 ))}
               </AnimatePresence>
             </ul>
             <aside className="patch-detail" aria-live="polite" aria-label="Parche seleccionado">
-              <div className="patch-detail__art"><PatchArtwork id={artId(selected)} kind={selected.type} /></div>
-              <p className="patch-detail__kind">{selected.type === "academic" ? "Programa académico" : `Motivo personal ${selected.number}`}</p>
+              <div className="patch-detail__art"><PatchTile patch={selected} large /></div>
+              <p className="patch-detail__kind">{selected.type === "academic" ? "Bachiller" : `Motivo personal ${selected.number}`}</p>
               <h3 className="patch-detail__name">{selected.label}</h3>
               <dl className="patch-detail__data">
                 <div><dt>Arte</dt><dd><StatusTag status="pendiente" label="Diseño pendiente" /></dd></div>
-                {selected.type === "academic" && selected.programStatus && (
-                  <div><dt>Programa</dt><dd><StatusTag status={programStatus[selected.programStatus].status} label={programStatus[selected.programStatus].label} /><span className="patch-detail__source">Fuente: {selected.sourceLabel}</span></dd></div>
-                )}
                 <div><dt>Ubicación</dt><dd>{placementFor(selected)}</dd></div>
               </dl>
-              <p className="soft patch-detail__note">El dibujo es un marcador conceptual. El arte final necesita vector, tamaño mínimo de bordado y aprobación del instituto.</p>
+              <p className="soft patch-detail__note">La tesela es un marcador provisional, no el diseño. El arte final necesita vector, tamaño mínimo de bordado y aprobación del instituto.</p>
             </aside>
           </div>
         </div>
       </section>
-      <section className="theme-sleeve-deep section" aria-labelledby="programs-title">
-        <div className="wrap">
-          <div className="section-head">
-            <h2 id="programs-title" className="h2">De dónde salen los programas</h2>
-            <p className="soft">Ninguna fuente confirma por sí sola la oferta académica de 2026/2027. Los nombres exactos debe confirmarlos el plantel.</p>
+      <PhotoInterlude
+        slot="bachilleres"
+        title={<>Un parche <em>por bachiller.</em></>}
+        text="La propuesta reserva la manga derecha de la Varsity para el parche del bachiller de cada estudiante."
+      />
+      <section className="theme-melton section" aria-labelledby="where-title">
+        <div className="wrap patches-where">
+          <EditorialPhoto slot="modelo-varsity-frente-espalda" shape="arch" ratio="1 / 1" sizes="(min-width: 860px) 44vw, 92vw" className="patches-where__photo" />
+          <div className="patches-where__copy">
+            <h2 id="where-title" className="h2">Dónde irían <em>en la Varsity.</em></h2>
+            <p className="lede">El motivo personal, pequeño, en el pecho derecho. El parche del bachiller, en la manga derecha.</p>
+            <p className="soft">La distribución es provisional y necesita aprobación. Los parches que se ven en la foto con modelos son una visualización digital, no el arte definitivo.</p>
+            <ul className="patches-where__list" aria-label="Bachilleres">
+              {academicEmblems.map((p) => <li key={p.id}>{p.label}</li>)}
+            </ul>
           </div>
-          <div className="table-wrap">
-            <table className="table">
-              <caption>Programas académicos mencionados en fuentes públicas y su estado.</caption>
-              <thead><tr><th scope="col">Programa</th><th scope="col">Estado</th><th scope="col">Fuente</th></tr></thead>
-              <tbody>
-                {[...academicPrograms.filter((p) => p.visible), ...historical].map((p) => (
-                  <tr key={p.id}>
-                    <th scope="row">{p.officialName}</th>
-                    <td><StatusTag status={programStatus[p.status].status} label={programStatus[p.status].label} /></td>
-                    <td>{p.sourceLabel}{p.historicalNames ? `. Denominación anterior: ${p.historicalNames.join(", ")}.` : ""}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <ul className="source-links">
-            {sourceRecords.filter((s) => s.sourceType === "academic" || s.sourceType === "historical").map((s) => (
-              <li key={s.id}><a href={s.url} target="_blank" rel="noreferrer">{s.title}</a> <span className="soft">{s.publisher}, {s.publicationDate}. {s.limitations}</span></li>
-            ))}
-          </ul>
         </div>
       </section>
     </PageFrame>

@@ -8,7 +8,6 @@ import { HomePage } from "../pages/HomePage";
 import { CollectionPage } from "../pages/CollectionPage";
 import { ProductPage } from "../pages/ProductPage";
 import { MaterialsPage } from "../pages/MaterialsPage";
-import { ProcessPage } from "../pages/ProcessPage";
 import { IdentityPage } from "../pages/IdentityPage";
 import { TransparencyPage } from "../pages/TransparencyPage";
 import { ManufacturerPage } from "../pages/ManufacturerPage";
@@ -17,7 +16,7 @@ import { ArchivePage } from "../pages/ArchivePage";
 
 const root = resolve(__dirname, "../..");
 const viteConfig = readFileSync(resolve(root, "vite.config.ts"), "utf8");
-const pages = [HomePage, CollectionPage, () => <ProductPage id="polo" />, () => <ProductPage id="varsity" />, () => <ProductPage id="hoodie" />, MaterialsPage, ProcessPage, IdentityPage, TransparencyPage, ManufacturerPage, WorkshopPage, ArchivePage];
+const pages = [HomePage, CollectionPage, () => <ProductPage id="polo" />, () => <ProductPage id="varsity" />, () => <ProductPage id="hoodie" />, MaterialsPage, IdentityPage, TransparencyPage, ManufacturerPage, WorkshopPage, ArchivePage];
 
 describe("Rutas y navegación", () => {
   it("cada página del mapa tiene ruta y entrada HTML en Vite", () => {

@@ -2,6 +2,7 @@ import { useEffect, useId, useState, type ChangeEvent, type FormEvent } from "re
 import { ImagePlus, X } from "lucide-react";
 import { PageFrame } from "../app/PageFrame";
 import { PageHead } from "../components/ui/PageHead";
+import { EditorialPhoto } from "../components/ui/EditorialPhoto";
 import { StatusTag } from "../components/ui/StatusTag";
 
 /** Decisión de producto: Comunidad es solo para 12°. El grado no es editable. */
@@ -68,7 +69,10 @@ export function CommunityPage() {
 
       <section className="theme-sleeve section" aria-labelledby="steps-title">
         <div className="wrap">
-          <h2 id="steps-title" className="h2 community-steps-title">Cómo preparar tu propuesta</h2>
+          <div className="community-steps-head">
+            <h2 id="steps-title" className="h2 community-steps-title">Cómo preparar <em>tu propuesta.</em></h2>
+            <EditorialPhoto slot="comunidad-propuesta" ratio="16 / 9" sizes="(min-width: 860px) 40vw, 100vw" />
+          </div>
           <ol className="steps">
             <li><strong>Elige la imagen</strong><span>Un dibujo, boceto o montaje de tu idea, desde el teléfono o la computadora.</span></li>
             <li><strong>Decide cómo apareces</strong><span>Con tu nombre o sin él. El grado es siempre 12°; el grupo lo escribes tú.</span></li>

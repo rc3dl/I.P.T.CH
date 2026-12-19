@@ -13,7 +13,7 @@ export function MaterialsPage() {
     <PageFrame title="Materiales">
       <PageHead
         layout="cover"
-        image="materiales"
+        image="textil-melton"
         eyebrow="Materiales"
         title={<>El muestrario<em>de la colección.</em></>}
         intro={

@@ -23,7 +23,7 @@ Añade una entrada cuando reserves un espacio para una imagen futura o utilices 
 
 | ID | Ubicación | Imagen definitiva necesaria | Formato / encuadre | Uso provisional | Estado |
 |---|---|---|---|---|---|
-| HERO-INICIO-01 | Inicio · hero (`src/pages/HomePage.tsx`, `.opening` en `src/styles/pages/home.css`, entrada `hero-fondo` del registro) | Fotografía auténtica de estudiantes reales de la promoción 2027 con las prendas, con autorización escrita de cada persona (y de su representante si es menor). Luz natural, campus del IPTCH. | Horizontal 16:9, mínimo 2400 px de ancho; grupo a la derecha para dejar el titular a la izquierda. | Renders de las tres prendas sobre foto de ambiente temporal (FOTO-T01). | Pendiente: depende de prendas fabricadas y autorizaciones |
+| HERO-INICIO-01 | Inicio · hero (`src/pages/HomePage.tsx`, `.opening` en `src/styles/pages/home.css`, entrada `hero-fondo` del registro) | Fotografía auténtica de estudiantes reales de la promoción 2027 con las prendas, con autorización escrita de cada persona (y de su representante si es menor). Luz natural, campus del IPTCH. | Horizontal 16:9, mínimo 2400 px de ancho; grupo a la derecha para dejar el titular a la izquierda. | Foto de la propuesta con modelos generados digitalmente (`modelo-varsity-frente-espalda-b`), rotulada como tal. | Pendiente: depende de prendas fabricadas y autorizaciones |
 | PRENDA-FOTO-01 | Fichas Polo / Varsity / Hoodie (`src/pages/ProductPage.tsx`) | Fotografía de la muestra física de cada prenda: frente, espalda y detalle de costura. | Vertical 4:5, fondo neutro. | Render conceptual etiquetado como tal (`site_image_008`–`013`). | Pendiente: no existen muestras |
 | COMUNIDAD-01 | Comunidad · muro (`src/pages/CommunityPage.tsx`) | Fotos enviadas por estudiantes de 12° con consentimiento. | Libre; se recorta a 4:5. | Estado vacío sin ejemplos inventados. | Pendiente: requiere moderación y almacenamiento |
 
@@ -46,19 +46,36 @@ Ninguna página tiene rutas de foto propias.
 
 **Qué no son:** ninguna muestra el IPTCH, a sus estudiantes ni prendas de la colección. Los pies de foto y `role` lo dicen en cada caso. Todas son **TEMPORALES**.
 
-| ID | Entrada | Uso | Archivo publicado | Autor | Licencia | Fuente | Descargado |
-|---|---|---|---|---|---|---|---|
-| FOTO-T01 | `hero-fondo` | Fondo del hero de Inicio | `assets/editorial/arquitectura-columnas-cupula-{800,1400,2200}.webp` | Pixel.la Free Stock Photos | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Greenwich_Hospital_-_Royal_Naval_College_(23698680824).jpg) | original 3456 px |
-| FOTO-T02 | `materiales` | Portada de Materiales y tarjeta | `punto-lana-verde-*` | Auckland War Memorial Museum (AM 1982.276-7) | CC BY 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Pullover_(AM_1982.276-7).jpg) | 3840 px |
-| FOTO-T03 | `parches` | Cabecera de Parches | `bordado-hilo-oro-*` | Ineffablebookkeeper | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Japanese_gold_and_silver_embroidery.jpg) | 3840 px |
-| FOTO-T04 | `proceso` | Cabecera de Proceso | `maniqui-sastre-cinta-*` | Igor Ovsyannykov (Unsplash) | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Igor_Ovsyannykov_2017-05-08_(Unsplash).jpg) | 3840 px |
-| FOTO-T05 | `taller` | Cabecera de Fabricante | `maquina-de-coser-*` | Théotime (Unsplash) | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Sewing_machine_(Unsplash).jpg) | original 3456 px |
-| FOTO-T06 | `comunidad` | Portada de Comunidad y tarjeta | `graduacion-birretes-*` | AKS.9955 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Square_academic_cap_(graduation_hats).JPG) | 3840 px |
-| FOTO-T07 | `territorio` | Banda «Desde La Chorrera» en Inicio | `la-chorrera-atardecer-*` | George Lou | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Dusk_in_Costa_Verde_area_of_La_Chorrera,_Panama_West.jpg) | 3840 px |
-| FOTO-T08 | `coleccion` | Portada de Colección | `chaquetas-perchero-*` | Igor Ovsyannykov (Unsplash) | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Blazer_Jackets_on_Rack_(Unsplash).jpg) | 3840 px |
-| FOTO-T09 | `identidad` | Cabecera de Identidad | `biblioteca-clasica-*` | Gabriel Ghnassia (Unsplash) | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Chantilly_library_study_(Unsplash).jpg) | 3840 px |
+> Actualizado el 19-12-2026 (fase 3). Licencia, autor y tamaño comprobados en la API de Commons; descargas en la miniatura de 3840 px (o el original cuando era menor).
 
-**Atribución:** CC BY y CC BY-SA exigen crédito. Cada foto lo muestra en su pie o superpuesto, y todas aparecen en Transparencia → «Créditos fotográficos», que se genera desde el registro. Las fotos no se modificaron salvo recorte, escala y un ajuste de tono por CSS en FOTO-T03.
+| ID | Entrada | Uso | Archivo publicado (`assets/editorial/`) | Autor | Licencia | Fuente |
+|---|---|---|---|---|---|---|
+| FOTO-T07 | `territorio` | Banda «Desde La Chorrera» (Inicio) | `la-chorrera-atardecer-{800,1400,2200}.webp` | George Lou | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Dusk_in_Costa_Verde_area_of_La_Chorrera,_Panama_West.jpg) |
+| FOTO-T10 | `inicio-comunidad` | Tarjeta de Comunidad (Inicio) | `bosque-luz-{800,1400,2200}.webp` | Mahbub Hasan Mreedul | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Sunbeams_Filtering_Through_the_Forest_Canopy_at_National_Botanical_Garden,_Bangladesh.jpg) |
+| FOTO-T11 | `bachilleres-inicio` | Sección «Cinco bachilleres» (Inicio) | `libros-estanteria-{800,1400,2200}.webp` | Clem Onojeghuo (Unsplash) | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Old_books_on_bookshelf._(Unsplash).jpg) |
+| FOTO-T12 | `bachilleres` | Banda «Un parche por bachiller» (Parches) | `libro-abierto-{800,1400,2200}.webp` | Shixart1985 | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:An_open_book_is_placed_in_front_of_a_library_shelf.jpg) |
+| FOTO-T13 | `parches` | Cabecera de Parches (laurel natural) | `laurel-hojas-{800,1400,2200}.webp` | Petro Stelte | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Laurus-nobilis-Sitia-Crete.jpg) |
+| FOTO-T09 | `identidad` | Cabecera de Identidad | `biblioteca-clasica-{800,1400,2200}.webp` | Gabriel Ghnassia (Unsplash) | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Chantilly_library_study_(Unsplash).jpg) |
+| FOTO-T14 | `identidad-claustro` | Banda «Tradición académica» (Identidad) | `claustro-gotico-{800,1400,2200}.webp` | Michael Gaylard | CC BY 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Sunlit_Gothic_Cloister_Walkway_with_Visitors_(55248518427).jpg) |
+| FOTO-T15 | `identidad-verde` | Paleta (Identidad) | `helecho-{800,1400,2200}.webp` | larsjuh | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Fern_(5165279802).jpg) |
+| FOTO-T06 | `comunidad` | Portada de Comunidad y tarjeta de Inicio | `graduacion-birretes-{800,1400,2200}.webp` | AKS.9955 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Square_academic_cap_(graduation_hats).JPG) |
+| FOTO-T16 | `comunidad-propuesta` | «Cómo preparar tu propuesta» (Comunidad) | `cuaderno-pinceles-{800,1400,2200}.webp` | Tim Arterbury | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:A_notebook_with_paint_brushes.jpg) |
+| FOTO-T17 | `transparencia` | Cabecera de Transparencia | `cajas-archivo-{800,1400,2200}.webp` | The National Archives (Reino Unido) | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Boxes_of_documents_on_repository_shelving_at_The_National_Archives.jpg) |
+| FOTO-T18 | `archivo` | Cabecera del Archivo visual | `papel-antiguo-{800,1400,2200}.webp` | Pink Sherbet Photography | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Dark_Damaged_Old_Vintage_Book_Paper_Pages_Free_High_Resolution_Wallpaper_Texture_Creative_Commons_(8077075546).jpg) |
+| FOTO-T05 | `fabricante` | Cabecera de Fabricante | `maquina-de-coser-{800,1400,2200}.webp` | Théotime (Unsplash) | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Sewing_machine_(Unsplash).jpg) |
+| FOTO-T19 | `herramientas` | Cabecera del Taller | `carretes-hilo-{800,1400,2200}.webp` | W.carter | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Wooden_spools_of_sewing_thread_in_different_colors_4.jpg) |
+| FOTO-T20 | `coleccion-clima` | Banda «Pensadas para el calor de Panamá» (Colección) | `calzada-amador-{800,1400,2200}.webp` | Edwinosb | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Causeway_de_Amador_17-12-14.jpg) |
+
+**Retiradas en la fase 3** (archivos borrados de `assets/editorial/`):
+- FOTO-T01 Greenwich (`hero-fondo`): el hero de Inicio usa ahora la foto de la propuesta con modelos.
+- FOTO-T02 pullover del Auckland Museum (`materiales`): Materiales usa la referencia textil real del Melton.
+- FOTO-T03 bordado japonés (`parches`): sustituida por el laurel natural (FOTO-T13).
+- FOTO-T04 maniquí (`proceso`): la página Proceso se eliminó.
+- FOTO-T08 chaquetas en perchero (`coleccion`): mostraba prendas de otras marcas.
+
+**Candidatas que no se usaron:** capitel corintio (Pompeya), madera de veta, telar (OSU, «No restrictions» sin licencia estándar y con una persona identificable), cuaderno de bocetos (en realidad mariposas y auriculares) y mármol: no encajaban o su licencia no era clara. Sin candidata válida: escalera de biblioteca y bordado dorado.
+
+**Atribución:** CC BY y CC BY-SA exigen crédito. Cada foto lo muestra en su pie o superpuesto, y todas aparecen en Transparencia → «Créditos fotográficos», que se genera desde el registro. Las fotos no se modificaron salvo recorte, escala y ajustes de tono por CSS.
 
 **Sustitutos ideales** (material del usuario, con autorización):
 - fachada o patio del IPTCH al atardecer (FOTO-T01);
@@ -66,6 +83,36 @@ Ninguna página tiene rutas de foto propias.
 - telas reales recibidas (FOTO-T02);
 - parches bordados de muestra (FOTO-T03);
 - taller del fabricante elegido (FOTO-T05).
+
+## Fotografías de la propuesta con modelos (19-12-2026)
+
+Aportadas por el equipo. Modelos y prendas **generados digitalmente**: se usan tal cual (sin retocar caras ni prendas) y cada uso lo dice en el pie. Registro: `src/data/editorialImages.ts` (`modelo-*`, `temporary: false`); archivos en `assets/modelos/` (640/960/máx. px); originales en `recursos/fotografia-original/modelos/` (ignorado por Git).
+
+| Entrada | Archivo | Dónde se usa |
+|---|---|---|
+| `modelo-varsity-frente-espalda-b` | `varsity-frente-espalda-b-*` | Hero de Inicio (arco) |
+| `modelo-varsity-pareja` | `varsity-pareja-*` | Colección de Inicio, cabecera de la ficha Varsity, lookbook |
+| `modelo-varsity-frente-espalda` | `varsity-frente-espalda-*` | Cabecera de Colección, «Dónde irían» en Parches, lookbook |
+| `modelo-polo-de-pie` | `polo-de-pie-*` | Colección de Inicio, cabecera de la ficha Polo, lookbook |
+| `modelo-polo-sentados` | `polo-sentados-*` | Lookbook del Polo |
+| `modelo-hoodie-nombres` | `hoodie-nombres-*` | Colección de Inicio, lookbook del Hoodie |
+| `modelo-hoodie-boina` | `hoodie-boina-*` | Cabecera de la ficha Hoodie, lookbook |
+| `modelo-hoodie-pareja` | `hoodie-pareja-*` | Lookbook del Hoodie |
+
+## Imágenes reales que debe proporcionar el usuario (19-12-2026)
+
+Recursos institucionales y de prendas que **no** se buscan ni se dibujan. Hasta que lleguen, la web usa marcadores provisionales claramente rotulados.
+
+| ID | Qué debe mostrar | Dónde | Orientación y resolución | Prioridad |
+|---|---|---|---|---|
+| REAL-01 | Insignia institucional del IPTCH en archivo vectorial (SVG/PDF/AI) o PNG transparente | Identidad, fichas (insignia en la manga) | Cuadrada, ≥ 2000 px o vector | Imprescindible |
+| REAL-02 | Arte de los 10 parches personales (Laurel, Estrella, Engranaje, Libro, Átomo, Llave inglesa, Rueda alada, Martillo, Compás, Antorcha) | Parches (sustituye las teselas «Arte por entregar»), Inicio | Cuadrada, fondo transparente, ≥ 1500 px | Imprescindible |
+| REAL-03 | Arte de los 5 parches de bachiller (Electrónica, Tecnología Mecánica, Refrigeración, Marítimo, Informática) | Parches, Inicio | Escudo vertical 4:5, fondo transparente, ≥ 1500 px | Imprescindible |
+| REAL-04 | Fachada principal del IPTCH a la luz del día, sin personas identificables | Inicio (banda de La Chorrera) e Identidad | Horizontal 16:9, ≥ 2400 px | Imprescindible |
+| REAL-05 | Patio, pasillos o talleres del IPTCH (instalaciones) | Identidad (banda «Tradición académica»), Bachilleres | Horizontal 3:2, ≥ 2400 px | Complementaria |
+| REAL-06 | Logotipo de la promoción 2027 o «Class of 27» definitivos | Inicio, Identidad | Vector o PNG transparente | Complementaria |
+| REAL-07 | Fotos de muestras físicas de cada prenda: frente, espalda y detalle de bordado | Fichas Polo, Varsity y Hoodie | Vertical 4:5, fondo neutro, ≥ 2000 px de alto | Imprescindible cuando existan |
+| REAL-08 | Telas recibidas (Melton, PU, rib, French Terry, piqué) en primer plano con luz natural | Materiales | Cuadrada, ≥ 1600 px | Complementaria |
 
 ## Investigación en Instagram (18-12-2026)
 
@@ -100,7 +147,7 @@ Se consultaron con el navegador integrado de Claude, **sin iniciar sesión, sin 
 |---|---|---|---|---|---|---|---|
 | IG-01 | @iptch (cuenta informativa «IPTCH SOY YO 2026», ~13 mil seguidores) | https://www.instagram.com/iptch/ | Biografía: «Cultura - Trabajo - Progreso», La Chorrera, Panamá Oeste. Historias destacadas: IPTCH, Especialidades, Misión y Visión, Folclor, BandaMusica. | Identidad: fuente para confirmar lema y especialidades | — | Sin autorización | Pedir permiso a la administración de la cuenta |
 | IG-02 | @iptch, publicación propia del 16-09-2025 | https://www.instagram.com/iptch/p/DOsRzN-jYOW/ | Solo se registró la fecha y el autor (texto alternativo genérico); el contenido no se analizó. | Por decidir | — | Sin autorización | — |
-| IG-03 | @iptdelachorrera (~5,5 mil seguidores, 629 publicaciones) | https://www.instagram.com/iptdelachorrera/ | Perfil público del IPT de La Chorrera. | Identidad / Proceso | — | Sin autorización | Pedir permiso |
+| IG-03 | @iptdelachorrera (~5,5 mil seguidores, 629 publicaciones) | https://www.instagram.com/iptdelachorrera/ | Perfil público del IPT de La Chorrera. | Identidad | — | Sin autorización | Pedir permiso |
 | IG-04 | @bmiptchsoyyo, Banda de Música (~5,4 mil seguidores) | https://www.instagram.com/bmiptchsoyyo/ | Perfil público; publicaciones de 2025 (p. ej. /p/DKhPu3Nuy3W/, 05-06-2025). | Comunidad: ambiente escolar, solo con permiso | — | Sin autorización | Pedir permiso a la banda y a las personas que salen |
 | IG-05 | @maritima_iptch_, Bachiller Marítimo (~1,6 mil seguidores) | https://www.instagram.com/maritima_iptch_/ | Perfil público del bachillerato marítimo. | Parches: confirmar nombre y símbolos del programa | — | Sin autorización | Confirmar con el plantel |
 | IG-06 | @bf.iptch, Ballet folclórico (533 seguidores) | https://www.instagram.com/bf.iptch/ | Perfil público del ballet folclórico. | Comunidad, solo con permiso | — | Sin autorización | Pedir permiso |

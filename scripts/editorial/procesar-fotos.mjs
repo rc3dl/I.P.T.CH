@@ -2,6 +2,7 @@
 // Uso: node scripts/editorial/procesar-fotos.mjs <original> <nombre> [anchos]
 //   original: ruta del archivo descargado o entregado (se conserva intacto).
 //   nombre:   nombre descriptivo en kebab-case, p. ej. arquitectura-columnas-atardecer.
+//             Con carpeta («modelos/varsity-pareja») se guarda en assets/<carpeta>/; sin ella, en assets/editorial/.
 //   anchos:   lista separada por comas (por defecto 800,1400,2200).
 // Genera assets/editorial/<nombre>-<ancho>.webp sin ampliar nunca la imagen, y muestra lo que hay
 // que copiar en src/data/editorialImages.ts. Nunca uses fotos de assets/galeria/ con este script.
@@ -19,16 +20,18 @@ if (input.replaceAll("\\", "/").includes("assets/galeria/")) {
   process.exit(1);
 }
 
-const outDir = path.resolve("assets/editorial");
+const folder = name.includes("/") ? path.dirname(name) : "editorial";
+const base = path.basename(name);
+const outDir = path.resolve("assets", folder);
 await mkdir(outDir, { recursive: true });
 const meta = await sharp(input).rotate().metadata();
 const widths = [...new Set(list.split(",").map(Number).map((w) => Math.min(w, meta.width)))].sort((a, b) => a - b);
 
 for (const w of widths) {
-  const out = path.join(outDir, `${name}-${w}.webp`);
+  const out = path.join(outDir, `${base}-${w}.webp`);
   const info = await sharp(input).rotate().resize({ width: w, withoutEnlargement: true }).webp({ quality: 78, effort: 6 }).toFile(out);
   console.log(`${path.relative(process.cwd(), out)}  ${info.width}x${info.height}  ${(info.size / 1024).toFixed(0)} KB`);
 }
 const largest = widths.at(-1);
 const height = Math.round((meta.height * largest) / meta.width);
-console.log(`\nRegistro: src: "editorial/${name}-${largest}.webp", widths: [${widths.join(", ")}], width: ${largest}, height: ${height}`);
+console.log(`\nRegistro: src: "${folder}/${base}-${largest}.webp", widths: [${widths.join(", ")}], width: ${largest}, height: ${height}`);

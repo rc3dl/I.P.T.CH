@@ -2,6 +2,9 @@ import { PageFrame } from "../app/PageFrame";
 import { PageHead } from "../components/ui/PageHead";
 import { StatusTag } from "../components/ui/StatusTag";
 import { assetUrl } from "../data/products";
+import { EditorialPhoto } from "../components/ui/EditorialPhoto";
+import { PhotoInterlude } from "../components/ui/PhotoInterlude";
+import { Flourish } from "../components/ui/Laurel";
 import { academicEmblems, personalPatches } from "../data/patches";
 
 const palette = [
@@ -14,7 +17,7 @@ const palette = [
 const layers = [
   { title: "Promoción", mark: "2027", body: "La generación: «Class of 27» y «Promoción 2027» en espalda y pecho. El arte final está pendiente." },
   { title: "Institucional", mark: "IPTCH", body: "La insignia del instituto, siempre la original. Su digitalización para bordado está por validar." },
-  { title: "Académica", mark: `${academicEmblems.length}`, body: `${academicEmblems.length} programas mencionados en fuentes públicas. La oferta de 2027 debe confirmarla el plantel.` },
+  { title: "Bachilleres", mark: `${academicEmblems.length}`, body: `Un parche por bachiller en la manga de la Varsity: ${academicEmblems.map((p) => p.label.replace(/^Bachiller (en )?/, "")).join(", ")}. Su arte necesita aprobación.` },
   { title: "Personal", mark: `${personalPatches.length}`, body: `${personalPatches.length} motivos personales en propuesta. Su arte necesita aprobación.` }
 ];
 
@@ -28,7 +31,7 @@ export function IdentityPage() {
         title={<>Cultura, Trabajo,<em>Progreso.</em></>}
         intro={
           <>
-            <p>Los símbolos que comparten las tres prendas: la insignia del instituto, la promoción, los programas y los motivos personales.</p>
+            <p>Los símbolos que comparten las tres prendas: la insignia del instituto, la promoción, los bachilleres y los motivos personales.</p>
             <p className="soft">Ninguno se presenta como oficial sin confirmación. No se dibujan escudos ni insignias nuevas.</p>
           </>
         }
@@ -54,7 +57,8 @@ export function IdentityPage() {
       <section className="theme-melton section" aria-labelledby="layers-title">
         <div className="wrap">
           <div className="section-head">
-            <h2 id="layers-title" className="h2">Cuatro capas de identidad</h2>
+            <Flourish className="flourish--start" />
+            <h2 id="layers-title" className="h2">Cuatro capas <em>de identidad.</em></h2>
             <p className="soft">La Varsity las reúne todas. El Polo y el Hoodie no llevan parches académicos ni personales.</p>
           </div>
           <ol className="layers">
@@ -68,11 +72,21 @@ export function IdentityPage() {
           </ol>
         </div>
       </section>
+      <PhotoInterlude
+        slot="identidad-claustro"
+        align="end"
+        title={<>Tradición académica, <em>lenguaje propio.</em></>}
+        text="La colección toma recursos clásicos de la vida escolar —el laurel, el arco, la serifa— y los cuenta con los colores de la promoción."
+      />
       <section className="theme-sleeve-deep section" aria-labelledby="palette-title">
         <div className="wrap">
           <div className="section-head">
             <h2 id="palette-title" className="h2">Paleta</h2>
             <p className="soft">Valores digitales para pantalla. Los tonos físicos dependen de pruebas de color (lab dips) con el proveedor.</p>
+          </div>
+          <div className="palette-intro">
+            <EditorialPhoto slot="identidad-verde" ratio="16 / 7" sizes="(min-width: 860px) 60vw, 100vw" />
+            <p className="soft">El verde bosque guía toda la paleta, igual que el paño Melton guía las prendas.</p>
           </div>
           <ul className="palette">
             {palette.map((c) => (

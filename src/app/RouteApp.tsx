@@ -1,17 +1,16 @@
 import { lazy, Suspense, type ComponentType } from "react";
-import { HomePage } from "../pages/HomePage";
 import { currentPage } from "../components/layout/SiteHeader";
 
 /* Cada .html de entrada (vite.config.ts) monta esta app; aquí se elige la página.
-   Inicio se carga de inmediato; el resto, bajo demanda. */
+   Todas las páginas se cargan bajo demanda; la foto del hero de Inicio se precarga desde index.html. */
 const named = <K extends string>(load: () => Promise<Record<K, ComponentType>>, key: K) =>
   lazy(() => load().then((m) => ({ default: m[key] })));
 
+const HomePage = named(() => import("../pages/HomePage"), "HomePage");
 const CollectionPage = named(() => import("../pages/CollectionPage"), "CollectionPage");
 const MaterialsPage = named(() => import("../pages/MaterialsPage"), "MaterialsPage");
 const PatchesPage = named(() => import("../pages/PatchesPage"), "PatchesPage");
 const CommunityPage = named(() => import("../pages/CommunityPage"), "CommunityPage");
-const ProcessPage = named(() => import("../pages/ProcessPage"), "ProcessPage");
 const IdentityPage = named(() => import("../pages/IdentityPage"), "IdentityPage");
 const TransparencyPage = named(() => import("../pages/TransparencyPage"), "TransparencyPage");
 const ManufacturerPage = named(() => import("../pages/ManufacturerPage"), "ManufacturerPage");
@@ -28,7 +27,6 @@ export const routes: Record<string, () => React.JSX.Element> = {
   "materiales.html": () => <MaterialsPage />,
   "parches.html": () => <PatchesPage />,
   "comunidad.html": () => <CommunityPage />,
-  "proceso.html": () => <ProcessPage />,
   "identidad.html": () => <IdentityPage />,
   "transparencia.html": () => <TransparencyPage />,
   "fabricante.html": () => <ManufacturerPage />,

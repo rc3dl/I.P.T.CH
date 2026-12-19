@@ -4,6 +4,31 @@
 
 > Resumen de continuidad. Verifica siempre este registro contra GitHub y las herramientas de la sesión antes de decidir.
 
+## Evolución académico-institucional y móvil (19-12-2026, fase 3)
+
+- **Encargo:** `IPTCH_PROMPT_DEFINITIVO.md`. Skills usadas: `design-taste-frontend`, `mobile-native` y `emil-design-eng`. Un solo subagente (Haiku) investigó las fotos y React Bits; todas sus fuentes se volvieron a verificar.
+- **Fotos con modelos:** 8 fotos de la propuesta (prendas y modelos generados digitalmente) protagonizan Inicio, Colección y las fichas. Sin retoques.
+- **Fotos externas:** 15 en uso con licencia libre verificada (Wikimedia Commons). Se retiraron 5 fotos de la fase 2. Detalle en [IMAGENES-PENDIENTES.md](IMAGENES-PENDIENTES.md).
+- **Sin SVG de contenido real:** se eliminaron `GarmentFlat` y `PatchArtwork`. Las notas van sobre el render y los parches son teselas «Arte por entregar».
+- **Identidad:** laurel, floritura y arcos hechos solo con CSS. React Bits: `BlurText`, `TiltedCard` y `Stack`, con su licencia.
+- **Móvil:** barra inferior, índice en hoja inferior, hero vertical, carrusel con imán y zonas seguras.
+- **Contenido:**
+  - **Proceso eliminado** (página, ruta, enlaces y datos).
+  - La parte académica muestra solo los cinco bachilleres, sin fuentes ni instituciones de origen.
+  - Transparencia ya no lista las fuentes académicas.
+- **Pruebas** (19-12-2026):
+  - `tsc` pasa.
+  - Vitest: 28 pruebas.
+  - Build y `probar-lossless` pasan.
+  - Playwright: 27 pruebas superadas y 1 omitida a propósito (la de la barra inferior, que solo corre en móvil), con `assets/galeria/` bloqueado.
+  - Lighthouse: accesibilidad, buenas prácticas y SEO a 100 en las cuatro páginas medidas.
+- **Rendimiento:** las cifras de rendimiento de Lighthouse en este equipo no son fiables hoy. El commit anterior, que dio 91 en móvil, dio 49 en la misma sesión.
+- **Pendiente:**
+  - recibir los recursos reales (lista REAL-01…08);
+  - revisar en un teléfono real la barra inferior, las zonas seguras y los gestos de `Stack`/`TiltedCard`;
+  - corregir el CLS de unos 0,12 por cambio de fuente en la cabecera de Identidad;
+  - incoherencia previa: la nota de la insignia del Polo dice «manga izquierda», pero el render la muestra en la derecha del portador.
+
 ## Evolución visual editorial (18-12-2026, segunda fase)
 
 - **Dirección:** se interpreta la referencia del usuario: hero verde con fotografía, titulares serif con itálica dorada y tarjetas fotográficas solapadas. Detalle en [SISTEMA-DISENO-HILVAN.md](../tecnico/SISTEMA-DISENO-HILVAN.md).
@@ -11,7 +36,7 @@
   - hero fotográfico con las tres prendas;
   - tarjetas a Materiales, Parches y Comunidad;
   - banda de La Chorrera.
-- **Páginas interiores:** cabeceras con foto (`split` o `cover`) en Colección, Materiales, Parches, Comunidad, Proceso, Identidad, Fabricante y las tres fichas.
+- **Páginas interiores:** cabeceras con foto (`split` o `cover`) en Colección, Materiales, Parches, Comunidad, Proceso (eliminada en la fase 3), Identidad, Fabricante y las tres fichas.
 - **Fotografías:** nueve temporales con licencia libre (Wikimedia Commons), registradas en [IMAGENES-PENDIENTES.md](IMAGENES-PENDIENTES.md) y acreditadas en Transparencia.
 - **Movimiento:** dos efectos de scroll CSS (parallax suave y revelado de fotos) y la entrada del hero. Motion ya no se carga en Inicio.
 - **Componentes de código abierto:** no se instaló ninguno. Se descartó React Bits (MIT + Commons Clause) y no hizo falta shadcn/ui. Se siguen usando Radix Dialog/Tabs (MIT) y Motion (MIT).

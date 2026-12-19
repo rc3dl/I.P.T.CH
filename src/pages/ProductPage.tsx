@@ -6,7 +6,20 @@ import { StatusTag } from "../components/ui/StatusTag";
 import { products, assetUrl, type ProductId } from "../data/products";
 import { materials } from "../data/materials";
 import type { EditorialSlot } from "../data/editorialImages";
+import { Lookbook } from "../components/ui/Lookbook";
 import { varsityPatchSlots, varsityDistributionNote } from "../data/garment-placement";
+
+const headPhoto: Record<ProductId, EditorialSlot> = {
+  polo: "modelo-polo-de-pie",
+  varsity: "modelo-varsity-pareja",
+  hoodie: "modelo-hoodie-boina"
+};
+
+const lookbook: Record<ProductId, EditorialSlot[]> = {
+  polo: ["modelo-polo-sentados", "modelo-polo-de-pie"],
+  varsity: ["modelo-varsity-frente-espalda", "modelo-varsity-frente-espalda-b", "modelo-varsity-pareja"],
+  hoodie: ["modelo-hoodie-nombres", "modelo-hoodie-pareja", "modelo-hoodie-boina"]
+};
 
 const roles: Record<ProductId, string> = {
   polo: "La prenda del día a día.",
@@ -25,18 +38,21 @@ export function ProductPage({ id }: { id: ProductId }) {
     <PageFrame title={product.name}>
       <PageHead
         crumb={{ href: "coleccion.html", label: "Colección" }}
-        image={`render-${id}` as EditorialSlot}
+        image={headPhoto[id]}
+        arch
         theme="melton-deep"
         eyebrow={`Prenda ${index + 1} de ${products.length}`}
         title={<>{product.name}<em>{roles[id]}</em></>}
         intro={<><p>{product.tagline}</p><p className="soft">{product.intendedUse}</p></>}
       />
 
+      <Lookbook slots={lookbook[id]} name={product.name} />
+
       <section className="theme-sleeve section" aria-labelledby="drawing-title">
         <div className="wrap">
           <div className="section-head">
-            <h2 id="drawing-title" className="h2">Dibujo técnico anotado</h2>
-            <p className="soft">Vista frontal. Toca o pasa el puntero por cada nota para ubicarla en la prenda.</p>
+            <h2 id="drawing-title" className="h2">La prenda, <em>punto por punto.</em></h2>
+            <p className="soft">Render frontal del diseño. Toca un número o una nota para ubicarla en la prenda.</p>
           </div>
           <AnnotatedGarment garment={id} />
         </div>

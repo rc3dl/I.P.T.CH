@@ -104,6 +104,7 @@ export function WorkshopPage() {
     <PageFrame title="Taller">
       <PageHead
         theme="sleeve"
+        image="herramientas"
         eyebrow="Taller"
         title={<>Herramientas<em>del equipo.</em></>}
         intro={

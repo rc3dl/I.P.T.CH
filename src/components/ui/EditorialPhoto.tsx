@@ -15,17 +15,19 @@ interface EditorialPhotoProps {
   credit?: "below" | "overlay" | "none";
   /** Revela la foto con una máscara al entrar en pantalla (CSS, sin JavaScript). */
   reveal?: boolean;
+  /** arch: marco en arco con un filete dorado fino alrededor (fotografías de la propuesta y aperturas). */
+  shape?: "rect" | "arch";
 }
 
 /**
  * Foto editorial con crédito. La ruta, el texto alternativo y la licencia viven en
  * src/data/editorialImages.ts: para sustituir una foto temporal por la definitiva solo se edita ese registro.
  */
-export function EditorialPhoto({ slot, ratio, className = "", sizes = "100vw", priority = false, credit = "below", reveal = true }: EditorialPhotoProps) {
+export function EditorialPhoto({ slot, ratio, className = "", sizes = "100vw", priority = false, credit = "below", reveal = true, shape = "rect" }: EditorialPhotoProps) {
   const image = editorialImages[slot];
   const style = { aspectRatio: ratio ?? `${image.width} / ${image.height}`, ["--focus" as string]: image.focus ?? "50% 50%" } as CSSProperties;
   return (
-    <figure className={`photo ${reveal && !priority ? "reveal" : ""} ${className}`.trim()} data-slot={slot}>
+    <figure className={`photo ${shape === "arch" ? "photo--arch" : ""} ${reveal && !priority ? "reveal" : ""} ${className}`.replace(/\s+/g, " ").trim()} data-slot={slot}>
       <div className="photo__frame" style={style}>
         <img
           src={assetUrl(image.src)}
