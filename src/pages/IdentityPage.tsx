@@ -17,7 +17,7 @@ const palette = [
 const layers = [
   { title: "Promoción", mark: "2027", body: "La generación: «Class of 27» y «Promoción 2027» en espalda y pecho. El arte final está pendiente." },
   { title: "Institucional", mark: "IPTCH", body: "La insignia del instituto, siempre la original. Su digitalización para bordado está por validar." },
-  { title: "Bachilleres", mark: `${academicEmblems.length}`, body: `Un parche por bachiller en la manga de la Varsity: ${academicEmblems.map((p) => p.label.replace(/^Bachiller (en )?/, "")).join(", ")}. Su arte necesita aprobación.` },
+  { title: "Especialidades", mark: `${academicEmblems.length}`, body: "Un parche por especialidad en la manga de la Varsity. Su arte necesita aprobación." },
   { title: "Personal", mark: `${personalPatches.length}`, body: `${personalPatches.length} motivos personales en propuesta. Su arte necesita aprobación.` }
 ];
 
@@ -31,7 +31,7 @@ export function IdentityPage() {
         title={<>Cultura, Trabajo,<em>Progreso.</em></>}
         intro={
           <>
-            <p>Los símbolos que comparten las tres prendas: la insignia del instituto, la promoción, los bachilleres y los motivos personales.</p>
+            <p>Los símbolos que comparten las tres prendas: la insignia del instituto, la promoción, las especialidades y los motivos personales.</p>
             <p className="soft">Ninguno se presenta como oficial sin confirmación. No se dibujan escudos ni insignias nuevas.</p>
           </>
         }

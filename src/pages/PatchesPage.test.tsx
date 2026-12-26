@@ -3,24 +3,24 @@ import { fireEvent, render, screen, waitFor, within } from "@testing-library/rea
 import { PatchesPage } from "./PatchesPage";
 
 describe("Parches", () => {
-  it("es una galería de 10 motivos personales y 5 bachilleres", () => {
+  it("es una galería de 10 motivos personales y 12 especialidades", () => {
     render(<PatchesPage />);
     const grid = screen.getByRole("list", { name: "Parches propuestos" });
-    expect(within(grid).getAllByRole("button")).toHaveLength(15);
+    expect(within(grid).getAllByRole("button")).toHaveLength(22);
   });
 
   it("filtra por tipo sin personalizar ninguna prenda", async () => {
     const { container } = render(<PatchesPage />);
-    fireEvent.click(screen.getByRole("button", { name: /^Bachilleres/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^Especialidades/ }));
     const grid = screen.getByRole("list", { name: "Parches propuestos" });
-    await waitFor(() => expect(within(grid).getAllByRole("button")).toHaveLength(5));
+    await waitFor(() => expect(within(grid).getAllByRole("button")).toHaveLength(12));
     expect(container.querySelector('a[href*="configurador"]')).toBeNull();
     expect(screen.queryByRole("button", { name: /personaliza|añadir a mi|aplicar a la chaqueta/i })).toBeNull();
   });
 
-  it("al elegir un bachiller muestra su ubicación, sin fuentes ni dibujos inventados", () => {
+  it("al elegir una especialidad muestra su ubicación, sin fuentes ni dibujos inventados", () => {
     const { container } = render(<PatchesPage />);
-    fireEvent.click(screen.getByRole("button", { name: /Bachiller en Informática/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^Informática/ }));
     const detail = screen.getByRole("complementary", { name: "Parche seleccionado" });
     expect(within(detail).getByText(/manga derecha/)).toBeInTheDocument();
     expect(detail.querySelector('[data-patch-id="academic-informatica"]')).not.toBeNull();

@@ -136,11 +136,13 @@ El repertorio conceptual actual incluye diez motivos: laurel, estrella, engranaj
 
 La investigación documental encontró una noticia de la Asamblea Nacional del 4 de febrero de 2025 que menciona áreas como Electrónica, Tecnología Mecánica, Refrigeración, Marítimo e Informática, entre otras. No es una lista exhaustiva ni confirma por sí sola la oferta del año lectivo 2026/2027.
 
-El catálogo de datos del repositorio clasifica:
+**Actualización del 26-12-2026:** el usuario confirma que siguen activas las doce especialidades de esta lista; Tapicería no está activa. La web muestra las doce por su nombre corto y las llama «especialidades», porque cuatro son de perito. No es una lista oficial del instituto.
+
+Evidencia pública de cada una:
 - Electrónica, Tecnología Mecánica, Refrigeración y Marítimo como **mencionados en fuente pública reciente (2025)**.
 - Informática como **pendiente de confirmación del plantel**, por diferencias de denominación entre la noticia de 2025 y el Decreto Ejecutivo 39 de 2023 (“Tecnología e Informática”).
-- Electricidad, Construcción y Autotrónica como referencias **históricas no confirmadas** basadas en una publicación del IPTCH de 2017.
-- Fontanería, Soldadura, Ebanistería y Chapistería como modalidades de perito históricas; no mezclarlas automáticamente con bachilleratos.
+- Electricidad, Construcción y Autotrónica con evidencia pública antigua: una publicación del IPTCH de 2017.
+- Fontanería, Soldadura, Ebanistería y Chapistería como modalidades de perito en esa misma publicación; no mezclarlas automáticamente con bachilleratos.
 
 Ninguna de estas referencias convierte un programa en oferta oficial confirmada para la Promoción 2027. Los nombres exactos, la oferta vigente, los peritos y las artes de parches deben confirmarse con el instituto. Las tarjetas conceptuales deben llevar etiquetas como “Referencia pública 2025”, “Histórico no confirmado”, “Por confirmar” o “Diseño del parche pendiente”.
 

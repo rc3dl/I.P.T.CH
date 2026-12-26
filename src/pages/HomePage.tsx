@@ -122,7 +122,7 @@ function Collection() {
 
 const doors: { href: string; slot: EditorialSlot; title: string; text: string }[] = [
   { href: "materiales.html", slot: "textil-melton", title: "Materiales", text: "Nueve telas de referencia, de la lana Melton al punto tricolor." },
-  { href: "parches.html", slot: "parches", title: "Parches", text: "Diez motivos personales y un parche por bachiller." },
+  { href: "parches.html", slot: "parches", title: "Parches", text: "Diez motivos personales y un parche por especialidad." },
   { href: "comunidad.html", slot: "comunidad", title: "Comunidad", text: "Propuestas de la promoción de 12°, con vista previa local." }
 ];
 
@@ -184,16 +184,17 @@ function GarmentReader() {
   );
 }
 
-/** Los bachilleres del instituto: solo sus nombres, tal como figuran en el registro del proyecto. */
-function Bachilleres() {
+/** Las especialidades del instituto: solo sus nombres, tal como figuran en el registro del proyecto. */
+function Especialidades() {
   return (
     <section className="bach theme-melton section" aria-labelledby="bach-title">
       <div className="wrap bach__grid">
         <EditorialPhoto slot="bachilleres-inicio" shape="arch" ratio="4 / 5" sizes="(min-width: 860px) 38vw, 90vw" className="bach__photo" />
         <div className="bach__copy">
           <Laurel size="md" />
-          <h2 id="bach-title" className="h2">Cinco bachilleres, <em>una promoción.</em></h2>
-          <p className="lede">La propuesta de la Varsity lleva un parche académico en la manga derecha: uno por cada bachiller.</p>
+          <h2 id="bach-title" className="h2">Doce especialidades, <em>una promoción.</em></h2>
+          <p className="lede">La propuesta de la Varsity lleva un parche académico en la manga derecha: uno por cada especialidad.</p>
+          <p className="soft">Los nombres exactos los confirmará el instituto.</p>
           <ol className="bach__list">
             {academicEmblems.map((program) => (
               <li key={program.id}>
@@ -202,7 +203,7 @@ function Bachilleres() {
               </li>
             ))}
           </ol>
-          <a className="link-arrow" href="parches.html">Ver los parches por bachiller <ArrowRight size={18} aria-hidden="true" /></a>
+          <a className="link-arrow" href="parches.html">Ver los parches por especialidad <ArrowRight size={18} aria-hidden="true" /></a>
         </div>
       </div>
     </section>
@@ -241,7 +242,7 @@ function PatchesAndCommunity() {
       <div className="wrap split__grid">
         <article className="split__patches">
           <h2 className="h2">Parches <em>que se eligen.</em></h2>
-          <p className="soft">Diez motivos personales para el pecho de la Varsity y un parche por bachiller para la manga. El arte final todavía no existe: hasta que llegue, cada parche se muestra solo con su nombre.</p>
+          <p className="soft">Diez motivos personales para el pecho de la Varsity y un parche por especialidad para la manga. El arte final todavía no existe: hasta que llegue, cada parche se muestra solo con su nombre.</p>
           <ul className="split__marks" aria-label="Motivos personales propuestos">
             {personalPatches.slice(0, 6).map((patch) => (
               <li key={patch.id}>
@@ -281,7 +282,7 @@ export function HomePage() {
       <Doors />
       <GarmentReader />
       <PhotoInterlude slot="territorio" title={<>Desde La Chorrera, <em>Panamá Oeste.</em></>} text="La colección nace en el instituto técnico de la ciudad y se piensa para quienes se gradúan en 2027." />
-      <Bachilleres />
+      <Especialidades />
       <MaterialsStrip />
       <PatchesAndCommunity />
     </PageFrame>

@@ -119,6 +119,10 @@
 }
 .patch-card__art { display: grid; justify-items: center; width: 100%; }
 .patch-card .patch-tile { width: 100%; max-width: 132px; }
+/* Nombres largos (Refrigeración, Construcción): caben dentro del contorno interior. */
+.patch-card .patch-tile--academic { padding-inline: 8%; }
+.patch-card .patch-tile--academic .patch-tile__num { font-size: 0.75rem; letter-spacing: 0.08em; }
+.patch-card .patch-tile--academic .patch-tile__name { font-size: 1rem; }
 @media (hover: hover) and (pointer: fine) { .patch-card:hover { background: var(--surface-sleeve-deep); } }
 .patch-card:active, .filter-bar__btn:active, .archive-item:active { transform: scale(0.97); }
 .patch-card[aria-pressed="true"] { border-color: var(--color-ink); background: var(--surface-sleeve-deep); }
@@ -351,4 +355,10 @@
   .patch-card .patch-tile { padding: 10%; }
   .patch-card .patch-tile__state { display: none; }
   .patch-card .patch-tile__name { font-size: 0.9375rem; }
+  .patch-card .patch-tile--academic .patch-tile__name { font-size: 0.8125rem; }
+}
+
+/* Teléfonos muy estrechos: dos parches por fila para que quepa el nombre. */
+@media (max-width: 360px) {
+  .patch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

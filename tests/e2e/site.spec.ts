@@ -79,12 +79,12 @@ test("el configurador retirado redirige a la Varsity", async ({ page }) => {
   await page.waitForURL(/varsity\.html$/, { timeout: 8000 });
 });
 
-test("Parches es una galería: 15 parches, filtros y detalle, sin configurador", async ({ page }) => {
+test("Parches es una galería: 22 parches, filtros y detalle, sin configurador", async ({ page }) => {
   await page.goto("parches.html");
-  await expect(page.locator(".patch-grid .patch-tile")).toHaveCount(15);
+  await expect(page.locator(".patch-grid .patch-tile")).toHaveCount(22);
   await expect(page.locator(".patch-grid svg")).toHaveCount(0);
-  await page.getByRole("button", { name: /^Bachilleres/ }).click();
-  await expect(page.locator(".patch-grid .patch-tile")).toHaveCount(5);
+  await page.getByRole("button", { name: /^Especialidades/ }).click();
+  await expect(page.locator(".patch-grid .patch-tile")).toHaveCount(12);
   await page.locator(".patch-grid").getByRole("button", { name: /Informática/ }).click();
   await expect(page.getByRole("complementary", { name: "Parche seleccionado" })).toContainText("Informática");
   await expect(page.locator('a[href*="configurador"]')).toHaveCount(0);

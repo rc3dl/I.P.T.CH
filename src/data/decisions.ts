@@ -19,7 +19,7 @@ export const decisionItems: DecisionItem[] = [
   { label: "Composición textil", detail: "Pendiente de fichas y muestras identificadas del proveedor.", status: "pendiente" },
   { label: "Prototipos físicos", detail: "Hace falta una muestra de cada prenda antes de fabricar.", status: "pendiente" },
   { label: "Diez motivos personales", detail: "Hay conceptos provisionales; falta aprobar el arte textil.", status: "pendiente" },
-  { label: "Oferta académica y parches", detail: "Cinco programas aparecen en fuentes recientes; el plantel debe confirmar la oferta 2027 y sus nombres.", status: "pendiente" },
+  { label: "Oferta académica y parches", detail: "Doce especialidades activas según el equipo de la promoción; el instituto debe confirmar la lista y los nombres exactos.", status: "pendiente" },
   { label: "Pruebas de calidad", detail: "Encogimiento, lavado, solidez, pilling, costuras y adornos.", status: "pendiente" },
   { label: "Cotizaciones y precios", detail: "No hay precios comerciales confirmados.", status: "pendiente" },
   { label: "Producción masiva", detail: "Referencia de 1.500 unidades. No se autoriza hasta aprobar muestras y prototipos por escrito.", status: "no-aprobado" }
