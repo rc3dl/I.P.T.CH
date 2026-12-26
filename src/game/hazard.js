@@ -11,13 +11,14 @@ export function reduction(cards) {
 }
 
 // Intervalo de avance en ticks de peligro:
-// max(intervalMin, (base − 2·(n−1)) · compensación · zona · (1 − ceniza))
+// max(intervalMin, (base − 2·(n−1)) · compensación · zona · (1 − ceniza) / velocidad)
 export function interval(L, cards, slow = 1, haste = 0) {
   const c = CONFIG.hazard;
   const comp = c.levelCompensation[L.n - 1] || 1;
   const zone = c.zoneMult[L.zone] || 1;
   const base = c.intervalBase - c.intervalPerLevel * (L.n - 1);
-  const raw = base * comp * zone * (1 - reduction(cards)) * slow * (1 - haste);
+  // `slow` representa velocidad: un factor menor que 1 debe alargar el intervalo.
+  const raw = (base * comp * zone * (1 - reduction(cards)) / slow) * (1 - haste);
   return Math.max(c.intervalMin, Math.round(raw));
 }
 
