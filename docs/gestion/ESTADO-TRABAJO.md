@@ -27,7 +27,7 @@
   - recibir los recursos reales (lista REAL-01…08);
   - revisar en un teléfono real la barra inferior, las zonas seguras y los gestos de `Stack`/`TiltedCard`;
   - corregir el CLS de unos 0,12 por cambio de fuente en la cabecera de Identidad;
-  - incoherencia previa: la nota de la insignia del Polo dice «manga izquierda», pero el render la muestra en la derecha del portador.
+  - ~~incoherencia de la insignia del Polo~~: corregida el 26-12-2026; va en la manga derecha de quien lo viste.
 
 ## Evolución visual editorial (18-12-2026, segunda fase)
 
@@ -347,10 +347,10 @@ No se abrieron individualmente los 134 archivos completos ni todas sus miniatura
 | `assets/material-lab/03-melton-forest-green.webp` | 0.10 MiB | Melton forest · cuerpo Varsity. | Referencia visual; no muestra física aprobada. |
 | `assets/material-lab/04-twill-cream.webp` | 0.09 MiB | Sarga crema · referencia de mangas Varsity. | Referencia visual; no muestra física aprobada. |
 | `assets/material-lab/05-chenille-green-gold-cream.webp` | 1.10 MiB | Chenille verde/oro/marfil; inspección visual: parche con letra sobre base textil. | Referencia visual; no muestra física aprobada. |
-| `assets/material-lab/06-tackle-twill.jpg` | 0.23 MiB | Tackle Twill; inspección visual: letras aplicadas sobre tejido. | Referencia visual; no muestra física aprobada. |
+| `assets/material-lab/06-render-class-of-27.webp` | 0.03 MiB | Detalle de `site_image_002.webp`, render propio de la Varsity. | Render; no es una foto de tela. |
 | `assets/material-lab/07-rib-green-cream-gold.jpg` | 0.28 MiB | Rib tricolor · cuello, puños y cintura. | Referencia visual; no muestra física aprobada. |
 | `assets/material-lab/08-single-jersey-ochre.jpg` | 0.10 MiB | Single Jersey dorado · referencia para forro. | Referencia visual; no muestra física aprobada. |
-| `assets/material-lab/09-gold-laurel-embroidery.webp` | 0.69 MiB | Bordado de laurel dorado. | Referencia visual; no muestra física aprobada. |
+| `assets/material-lab/09-render-laurel.webp` | 0.02 MiB | Detalle de `site_image_002.webp`, render propio de la Varsity. | Render; no es una foto de tela. |
 
 Se inspeccionaron visualmente los archivos 05 (chenille) y 06 (tackle twill). La ficha de procedencia cubre los nueve nombres y usos; no se verificaron físicamente los tejidos ni sus parámetros.
 

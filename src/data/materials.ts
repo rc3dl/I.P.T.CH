@@ -110,10 +110,10 @@ export const materials: MaterialReference[] = [
     application: "CLASS OF 27 y letras aplicadas",
     target: "Capas, contorno y puntada por validar",
     composition: "Tejido de aplicación y soporte por especificar.",
-    image: "material-lab/06-tackle-twill.jpg",
-    sourceName: "06.jpg · referencia aportada",
+    image: "material-lab/06-render-class-of-27.webp",
+    sourceName: "Detalle del render de la Varsity · diseño propio",
     construction: "Piezas de tejido cortadas y aplicadas por capas, con contornos cosidos.",
-    note: "Tackle Twill no es Chenille: no presenta el mismo pelo elevado ni la misma construcción."
+    note: "La imagen es un detalle del render de la Varsity: enseña dónde van las letras y cómo se superponen las capas, no la textura real del twill. Tackle Twill no es Chenille: no tiene el mismo pelo elevado."
   },
   {
     code: "07",
@@ -158,9 +158,9 @@ export const materials: MaterialReference[] = [
     application: "Laureles dorados del Polo y la Varsity",
     target: "Prueba de puntada y legibilidad pendiente",
     composition: "Tipo de hilo, título, soporte y entretela por confirmar.",
-    image: "material-lab/09-gold-laurel-embroidery.webp",
-    sourceName: "09.webp · referencia aportada",
+    image: "material-lab/09-render-laurel.webp",
+    sourceName: "Detalle del render de la Varsity · diseño propio",
     construction: "Bordado dorado sobre tejido verde; evaluar densidad, dirección de puntada, relieve y reverso.",
-    note: "La foto no demuestra composición de hilo, solidez de color ni aprobación de fabricación."
+    note: "La imagen es un detalle del render de la Varsity, no un bordado hecho. El hilo, el color y la puntada dependen de una prueba."
   }
 ];

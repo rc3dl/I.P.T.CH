@@ -122,7 +122,7 @@ function Collection() {
 
 const doors: { href: string; slot: EditorialSlot; title: string; text: string }[] = [
   { href: "materiales.html", slot: "textil-melton", title: "Materiales", text: "Nueve telas de referencia, de la lana Melton al punto tricolor." },
-  { href: "parches.html", slot: "textil-laurel", title: "Parches", text: "Diez motivos personales y un parche por bachiller." },
+  { href: "parches.html", slot: "parches", title: "Parches", text: "Diez motivos personales y un parche por bachiller." },
   { href: "comunidad.html", slot: "comunidad", title: "Comunidad", text: "Propuestas de la promoción de 12°, con vista previa local." }
 ];
 
@@ -214,7 +214,7 @@ function MaterialsStrip() {
     <section className="strip theme-sleeve-deep section" aria-labelledby="strip-title">
       <div className="wrap strip__head">
         <h2 id="strip-title" className="h2">Nueve telas <em>de referencia.</em></h2>
-        <p className="soft">Fotografías aportadas para orientar el diseño. No son muestras recibidas: la composición y el gramaje se confirmarán con fichas técnicas.</p>
+        <p className="soft">Siete fotografías y dos detalles de nuestros renders para orientar el diseño. No son muestras recibidas: la composición y el gramaje se confirmarán con fichas técnicas.</p>
         <a className="link-arrow" href="materiales.html">Ver el muestrario <ArrowRight size={18} aria-hidden="true" /></a>
       </div>
       <ul className="strip__row" aria-label="Referencias textiles">

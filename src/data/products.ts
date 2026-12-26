@@ -50,14 +50,14 @@ export const products: Product[] = [
       "Cuerpo de poliéster 100%, interlock o piqué fino apto para sublimación; tipo y gramaje por confirmar.",
       "Jaguar de gran formato sublimado sobre poliéster; solicitar strike-off de color y estabilidad.",
       "Mangas negras con franja dorada en puños; cuello rib rayado verde/dorado y botones dorado antiguo.",
-      "IPTCH y laureles en bordado plano; una insignia institucional fija en manga izquierda."
+      "IPTCH y laureles en bordado plano; una insignia institucional fija en manga derecha."
     ],
     construction: [
       { label: "Composición", value: "Poliéster 100%; interlock o piqué fino compatible con sublimación. Confirmar construcción y gramaje de 160–220 g/m²." },
       { label: "Jaguar", value: "Sublimación de gran formato sobre poliéster. Solicitar strike-off de color, definición y estabilidad tras lavado." },
       { label: "Bordado", value: "Hilo poliéster, relleno tatami, contornos satinados y entretela adecuada. Sin chenille grueso." },
       { label: "Espalda", value: "PROMOCIÓN 2027 dorado mediante aplicación ligera o impresión con contorno definido, sujeto a muestra física." },
-      { label: "Insignia", value: "Una insignia IPTCH fija en manga izquierda. No añadir parches personales ni académicos al Polo." }
+      { label: "Insignia", value: "Una insignia IPTCH fija en manga derecha. No añadir parches personales ni académicos al Polo." }
     ]
   },
   {

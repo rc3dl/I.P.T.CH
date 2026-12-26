@@ -17,7 +17,6 @@ const TARGETS = [
   "Chaquetas universitarias promoción 2027/Retrato escolar de promoción 2027.png",
 
   // JPG del laboratorio: se comprueba si WebP lossless ahorra espacio.
-  "assets/material-lab/06-tackle-twill.jpg",
   "assets/material-lab/07-rib-green-cream-gold.jpg",
   "assets/material-lab/08-single-jersey-ochre.jpg"
 ];

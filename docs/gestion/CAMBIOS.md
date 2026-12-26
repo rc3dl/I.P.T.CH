@@ -6,6 +6,12 @@
 >
 > Las entradas sobre el antiguo configurador Varsity, la distribución de insignias, SVG y arquitectura multipágina documentan decisiones pasadas. No son órdenes para restaurar funciones o recursos. «Personalizar tu Varsity» está retirada; Parches permanece independiente.
 
+## Correcciones tras la auditoría · 26-12-2026
+- **Marcas ajenas:** se retiraron de `assets/material-lab/` las fotos 06 («Delaware Valley University») y 09 (laurel parecido al de Fred Perry). Las sustituyen dos detalles del render propio de la Varsity; el acceso a Parches de Inicio usa la foto de laurel natural ya acreditada.
+- **Polo:** la insignia va en la manga derecha de quien lo viste, como en el render y en la decisión del usuario.
+- **Enlaces compartidos:** `scripts/compartir/etiquetas.ts` añade en el build las etiquetas `og:` y `twitter:` a cada página. Las cuatro imágenes de `assets/compartir/` se generan con `node scripts/compartir/generar-imagenes.mjs`.
+- **Descripciones** de las tres prendas: ya no dicen «Dibujo técnico anotado».
+
 ## Evolución académico-institucional y móvil · 19-12-2026 (fase 3)
 - **Nuevo:**
   - `src/styles/ornament.css`;

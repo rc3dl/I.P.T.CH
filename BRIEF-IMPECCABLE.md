@@ -52,7 +52,7 @@ Las especificaciones que siguen son **la intención de diseño y objetivos técn
 - Mangas negras con franja dorada en los puños.
 - Cuello rib rayado verde/dorado y botones dorado antiguo.
 - IPTCH y laureles resueltos con bordado plano.
-- Insignia institucional fija en la manga izquierda.
+- Insignia institucional fija en la manga derecha de quien lo viste.
 - No se prevén parches personales ni académicos en el Polo.
 - Gramaje objetivo de referencia: 160–220 GSM; composición exacta, construcción, gramaje, tono y resultado de impresión pendientes de ficha técnica y muestra.
 
@@ -92,7 +92,7 @@ Las especificaciones que siguen son **la intención de diseño y objetivos técn
 
 ## 4. Materiales: nueve referencias visuales
 
-El repositorio contiene nueve imágenes aportadas para el Material Lab. Son referencias visuales, **no muestras físicas recibidas ni aprobadas**. No inferir composición, gramaje, calidad, proveedor o solidez del color mirando una fotografía.
+El repositorio contiene nueve imágenes en el Material Lab: siete fotos aportadas y dos detalles de renders propios (06 y 09). Son referencias visuales, **no muestras físicas recibidas ni aprobadas**. No inferir composición, gramaje, calidad, proveedor o solidez del color mirando una fotografía.
 
 | Ref. | Material / técnica | Relación con la colección | Límite de interpretación |
 |---|---|---|---|

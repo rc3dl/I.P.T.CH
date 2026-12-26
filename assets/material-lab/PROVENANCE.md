@@ -13,10 +13,14 @@ Los nueve archivos originales se subieron al directorio raíz del repositorio en
 | 03 | `03-melton-forest-green.webp` | `/3.webp` | Melton forest · cuerpo Varsity |
 | 04 | `04-twill-cream.webp` | `/4.webp` | Sarga crema · mangas Varsity |
 | 05 | `05-chenille-green-gold-cream.png` | `/5.png` | Chenille · letra gótica I |
-| 06 | `06-tackle-twill.jpg` | `/6.jpg` | Tackle Twill · CLASS OF 27 |
+| 06 | `06-render-class-of-27.webp` | recorte de `assets/site_image_002.webp` | Render propio de la Varsity · CLASS OF 27 |
 | 07 | `07-rib-green-cream-gold.jpg` | `/7.jpg` | Rib 2×2 tricolor · cuello, puños y cintura |
 | 08 | `08-single-jersey-ochre.jpg` | `/8.jpg` | Single Jersey dorado · solo forro de capucha |
-| 09 | `09-gold-laurel-embroidery.webp` | `/9.webp` | Bordado de laurel dorado · decoración |
+| 09 | `09-render-laurel.webp` | recorte de `assets/site_image_002.webp` | Render propio de la Varsity · laurel dorado |
+
+## Sustitución del 26-12-2026
+
+Las fotos aportadas 06 y 09 se retiraron de la web: la primera mostraba el nombre «Delaware Valley University» y la segunda un laurel parecido al logotipo de Fred Perry. No volver a publicarlas. Las sustituyen dos detalles de un render del propio proyecto, que no documentan la textura real de la técnica. Las notas siguientes describen las siete fotos que quedan.
 
 ## Integridad y límites
 

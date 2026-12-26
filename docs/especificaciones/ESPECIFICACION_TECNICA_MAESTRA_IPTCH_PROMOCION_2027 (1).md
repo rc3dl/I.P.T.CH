@@ -618,7 +618,7 @@ El jaguar de gran formato que aparece en la visualización requiere **sublimaci�
 | Cuello | Rib rayado verde y dorado, tejido. | Decidido | El rayado debe ser tejido en el rib, no simulado como una línea impresa en un render. |
 | Botones | Poliéster dorado antiguo. | Decidido | Mantener el acabado dorado antiguo, no amarillo brillante. |
 | «IPTCH» y laurel | Bordado plano de alta densidad. | Decidido | Usar topping/estabilización compatible con la superficie del tejido cuando el fabricante lo confirme. |
-| Insignia institucional | Parche tejido en manga izquierda. | Decidido provisional | No añadir una insignia no oficial en la otra manga. |
+| Insignia institucional | Parche tejido en manga derecha de quien lo viste. | Decidido provisional | No añadir una insignia no oficial en la otra manga. |
 
 ### Plan B
 
@@ -643,10 +643,10 @@ La versión actual contiene nueve referencias textiles. Son contexto disponible,
 | 03 | `03-melton-forest-green.webp` | Referencia Melton verde para Varsity |
 | 04 | `04-twill-cream.webp` | Referencia de twill crema, no muestra de PU tipo gamuza |
 | 05 | `05-chenille-green-gold-cream.png` | Referencia de textura Chenille; contiene una letra S y no es arte final de la colección |
-| 06 | `06-tackle-twill.jpg` | Referencia de Tackle Twill |
+| 06 | `06-render-class-of-27.webp` | Detalle del render de la Varsity; sustituye desde el 26-12-2026 a una foto con una marca ajena |
 | 07 | `07-rib-green-cream-gold.jpg` | Referencia de Rib tricolor |
 | 08 | `08-single-jersey-ochre.jpg` | Referencia Single Jersey para forro interior de capucha |
-| 09 | `09-gold-laurel-embroidery.webp` | Referencia de bordado de laurel dorado |
+| 09 | `09-render-laurel.webp` | Detalle del render de la Varsity; sustituye desde el 26-12-2026 a una foto con un laurel de marca ajena |
 
 Claude puede reutilizar, sustituir, ampliar o retirar cualquiera de estos recursos cuando una nueva solución visual sea mejor. No es obligatorio conservar el número de nueve, sus nombres, formatos, orden, disposición ni tratamiento actual. Si usa otra imagen para explicar un material, debe describirla con honestidad y no hacerla pasar por muestra física propia.
 

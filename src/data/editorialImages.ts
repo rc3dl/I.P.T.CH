@@ -43,8 +43,7 @@ export type EditorialSlot =
   | "render-polo"
   | "render-varsity"
   | "render-hoodie"
-  | "textil-melton"
-  | "textil-laurel";
+  | "textil-melton";
 
 export interface EditorialImage {
   src: string;
@@ -121,10 +120,6 @@ export const editorialImages: Record<EditorialSlot, EditorialImage> = {
   "textil-melton": {
     src: "material-lab/03-melton-forest-green.webp", width: 1312, height: 1199, temporary: false,
     alt: "Paño Melton verde bosque en primer plano.", role: "Referencia textil aportada"
-  },
-  "textil-laurel": {
-    src: "material-lab/09-gold-laurel-embroidery.webp", width: 1312, height: 1199, temporary: false,
-    alt: "Bordado de laurel en hilo dorado sobre tela verde.", role: "Referencia textil aportada"
   },
   // Fotografías externas de AMBIENTE (temporales, licencia verificada en la API de Commons el 18 y el 19-12-2026).
   // No muestran el IPTCH, a sus estudiantes ni prendas: complementan, nunca sustituyen, los recursos propios.
