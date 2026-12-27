@@ -6,6 +6,12 @@
 >
 > Las entradas sobre el antiguo configurador Varsity, la distribución de insignias, SVG y arquitectura multipágina documentan decisiones pasadas. No son órdenes para restaurar funciones o recursos. «Personalizar tu Varsity» está retirada; Parches permanece independiente.
 
+## Portada resistente y textos por confirmar · 27-12-2026
+- **Carga:** la prenda se ve desde el principio y el lienzo aparece cuando ya dibujó. Primero se carga la hora visible; las otras, después.
+- **Fallos:** si falta el decorado o el frente de una prenda, la portada pasa al modo sencillo; si falta una sombra o una espalda, sigue sin ella. Si el teléfono descarta el lienzo, se crea otro (hasta tres veces).
+- **Teléfonos pequeños:** la prenda termina donde empiezan las miniaturas.
+- **Textos:** Participar presenta el proceso como propuesta; Selmond deja de figurar como responsable porque no está contratado; Transparencia incluye el permiso pendiente de la insignia.
+
 ## Estabilidad, contraste y equipos lentos · 27-12-2026
 - **Saltos al cargar:** el contenido reserva la altura de la pantalla; el pie ya no aparece arriba y baja de golpe (CLS de 0,51 a 0 con los scripts retrasados, en Inicio y las fichas).
 - **Contraste y nombres accesibles:** verde de acento `#086B47` sobre crema, texto blanco en las etiquetas sobre raso, y puntos y fotos del Archivo con el mismo nombre que se ve. La tabla de Transparencia se recorre con teclado.

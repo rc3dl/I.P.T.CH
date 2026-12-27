@@ -84,6 +84,22 @@ test("la portada cambia de prenda y se puede pausar; la pausa se recuerda", asyn
   await expect(page.locator("body")).toHaveClass(/quieto/);
 });
 
+test("si falta una imagen de la portada, la prenda se ve igual", async ({ page }) => {
+  await page.route("**/vivo/decorado/manana-*", (r) => r.abort());
+  await page.goto("index.html");
+  await expect(page.locator(".escena.sin-gl .prenda.activa img").first()).toBeVisible();
+  await page.locator('[data-elige="hoodie"]').click();
+  await expect(page.locator('.prenda.activa[data-id="hoodie"]')).toBeVisible();
+});
+
+test("si el equipo descarta el lienzo de la portada, vuelve a dibujarse", async ({ page }) => {
+  await page.goto("index.html");
+  await page.locator(".calle.pintado").waitFor();
+  await page.locator(".calle").evaluate((c: HTMLCanvasElement) => c.getContext("webgl")!.getExtension("WEBGL_lose_context")!.loseContext());
+  await expect(page.locator(".espera")).toBeVisible();
+  await expect(page.locator(".calle.pintado")).toHaveCount(1);
+});
+
 test("Participar avisa de que está en preparación y no ofrece votar", async ({ page }) => {
   await page.goto("index.html#participar");
   await expect(page.locator("main")).toContainText("Todavía no se recibe ni se guarda nada");

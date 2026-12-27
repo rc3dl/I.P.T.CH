@@ -18,7 +18,7 @@ export const siteGroups: SiteGroup[] = [
       { href: "index.html#polo", label: "Polo IPTCH", description: "La prenda diaria, con el jaguar como protagonista." },
       { href: "index.html#varsity", label: "Varsity Jacket", description: "La pieza insignia de la promoción." },
       { href: "index.html#hoodie", label: "Hoodie IPTCH", description: "Pullover cómodo con capucha forrada en dorado." },
-      { href: "index.html#participar", label: "Participar", description: "Cómo se elegirá el nombre de la promoción." }
+      { href: "index.html#participar", label: "Participar", description: "Cómo proponemos elegir el nombre de la promoción." }
     ]
   },
   {

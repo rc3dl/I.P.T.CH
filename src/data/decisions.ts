@@ -15,7 +15,7 @@ export const decisionItems: DecisionItem[] = [
   { label: "Dirección collegiate y editorial", detail: "Lenguaje universitario, urbano y editorial para la colección.", status: "propuesta" },
   { label: "Paleta cromática", detail: "Verde, dorado antiguo y crema en pantalla; los tonos físicos dependen de lab dips.", status: "propuesta" },
   { label: "Láminas de diseño de las prendas", detail: "Renders conservados como referencia del diseño vigente.", status: "referencia" },
-  { label: "Insignia institucional", detail: "Archivo original disponible; su digitalización para bordado está por validar.", status: "referencia" },
+  { label: "Insignia institucional", detail: "Archivo original disponible. Faltan el permiso del colegio para usarla y validar su digitalización para bordado.", status: "referencia" },
   { label: "Composición textil", detail: "Pendiente de fichas y muestras identificadas del proveedor.", status: "pendiente" },
   { label: "Prototipos físicos", detail: "Hace falta una muestra de cada prenda antes de fabricar.", status: "pendiente" },
   { label: "Diez motivos personales", detail: "Hay conceptos provisionales; falta aprobar el arte textil.", status: "pendiente" },

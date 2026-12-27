@@ -37,7 +37,7 @@ const jugar = () => `<section class="w seccion"><h2>La promoción la hacemos ent
 <article class="ficha-j pano" data-mundo="hoodie">${RASO}<span class="dias">${dias()}</span><p><strong>días para empezar 12.º</strong><br>Las clases empiezan el 1 de marzo de 2027.</p></article></div></section>`;
 
 const vistas = {
-  inicio: () => ['Inicio', `<section class="escena" data-mundo="polo" aria-roledescription="carrusel" aria-label="Las tres prendas"><canvas class="calle" role="img" aria-label="${PRENDAS.polo.largo} de frente"></canvas><div class="sitio-prenda"></div>
+  inicio: () => ['Inicio', `<section class="escena" data-mundo="polo" aria-roledescription="carrusel" aria-label="Las tres prendas"><canvas class="calle" role="img" aria-label="${PRENDAS.polo.largo} de frente"></canvas><div class="sitio-prenda"><img class="espera" src="vivo/img/polo-frente.webp" width="864" height="1105" alt="" fetchpriority="high"></div>
 <div class="w escena-pie"><div class="placa-h"><h1 tabindex="-1">La promoción que se lleva puesta</h1><p>Tres diseños originales de Cristhian para la Promoción 2027.</p><div class="bts"><a class="saltarin" href="#coleccion">Ver las tres</a><a class="saltarin saltarin--claro" href="#participar">Participar</a></div></div>
 <div class="elige" role="group" aria-label="Elegir prenda">${IDS.map((id, i) => `<button type="button" data-elige="${id}" aria-label="Mostrar ${PRENDAS[id].nombre}" aria-pressed="${!i}">${recorte(id, 'frente', '', '')}</button>`).join('')}${PARO}</div></div></section>
 <div class="cintas">${cinta(['Polo', 'Varsity', 'Hoodie', 'Promoción 2027'], 'style="--fondo-cinta:#0B7A52;--texto-cinta:#fff"')}${cinta(['IPTCH ¡soy yo!', 'La Chorrera', 'Ipetechistas'], 'data-sentido="derecha" data-velocidad="95" style="--fondo-cinta:#fff;--texto-cinta:#0A4A33"')}</div>
@@ -67,40 +67,70 @@ IDS.forEach((id, n) => vistas[id] = () => {
 });
 /* Votar y proponer todavía no guardan nada: aquí solo se explica, sin nombres ni resultados de ejemplo. */
 vistas.participar = () => ['Participar', `<section class="p-cab" data-mundo="polo" data-luz="cartel">${LUZ}<div class="sitio-luz"></div><div class="w"><h1 tabindex="-1">Participar</h1><p>Votar y enviar propuestas está en preparación. Todavía no se recibe ni se guarda nada.</p></div></section>
-<section class="w seccion prep"><div><h2>Así vamos a elegir el nombre</h2><ol class="pasos"><li><h3>Se proponen nombres</h3><p>La promoción todavía no tiene nombre. Saldrá de lo que propongan los estudiantes.</p></li><li><h3>Se revisan</h3><p>Nada aparece en público sin que alguien lo lea antes.</p></li><li><h3>Se vota</h3><p>Una vez por persona, entrando con cuenta de Google. Las reglas y las fechas se publicarán aquí antes de abrir.</p></li></ol></div>
+<section class="w seccion prep"><div><h2>Así proponemos elegir el nombre</h2><p>Es una propuesta: las reglas todavía no están aprobadas. Lo único decidido es que se entrará con cuenta de Google.</p><ol class="pasos"><li><h3>Se proponen nombres</h3><p>La promoción todavía no tiene nombre. Saldrá de lo que propongan los estudiantes.</p></li><li><h3>Se revisan</h3><p>Alguien leería cada idea antes de que aparezca en público.</p></li><li><h3>Se vota</h3><p>Sería una vez por persona. Las reglas y las fechas se publicarán aquí antes de abrir.</p></li></ol></div>
 <article class="ficha-j pano" data-mundo="oro">${RASO}<h3>¿Ya tienes una idea?</h3><p>Puedes ver cómo quedaría la tarjeta de tu prenda o parche. La imagen no sale de tu dispositivo.</p><a class="saltarin" href="comunidad.html">Preparar mi idea</a></article></section>`];
 
 /* ───────── Portada: una jornada. Pasa solo por las tres prendas ───────── */
 function escena(el) {
-  let actual = 0, reloj = 0, vista = true, vuelta = false;
-  const lienzo = $('.calle', el), calle = Jornada(lienzo, { prenda: $('.sitio-prenda', el), horas: HORAS, quieto: Vivo.quieto });
-  if (!calle) { /* sin WebGL: las prendas sobre el color de su pancarta */
-    lienzo.remove(); el.classList.add('sin-gl'); el.insertAdjacentHTML('afterbegin', `<div class="prendas">${IDS.map((id, i) => cuerpo(id, !i)).join('')}</div>`);
-  }
+  let actual = 0, reloj = 0, vista = true, vuelta = false, calle = null, lienzo = $('.calle', el), caidas = 0, turno = 0;
+  const espera = $('.espera', el), fuera = () => !el.isConnected;
   const nombrar = () => lienzo.setAttribute('aria-label', `${PRENDAS[IDS[actual]].largo} ${vuelta ? 'de espaldas' : 'de frente'}`);
-  function girar(si) { vuelta = si; calle ? calle.girar(si) : $('.activa .giro', el).classList.toggle('vuelta', si); nombrar(); }
-  function mostrar(i, dir = 1) {
-    if (i === actual) return;
+  /* Sin WebGL, o si falta una imagen: las prendas sobre la foto del decorado */
+  function sencilla() {
+    if (el.classList.contains('sin-gl')) return;
+    calle?.salir(); calle = null; vuelta = false; lienzo.remove(); espera.remove(); el.classList.add('sin-gl');
+    el.insertAdjacentHTML('afterbegin', `<div class="prendas">${IDS.map((id, i) => cuerpo(id, i === actual)).join('')}</div>`);
+  }
+  function encender() {
+    try { calle = Jornada(lienzo, { prenda: $('.sitio-prenda', el), horas: HORAS, quieto: Vivo.quieto, primera: actual, pierde: repetir }); } catch { calle = null; }
+    if (!calle) return sencilla();
+    const esta = calle; esta.listo.catch(() => { if (calle === esta && !fuera()) sencilla(); });
+  }
+  /* El teléfono puede descartar el lienzo para ahorrar memoria: se ve la prenda quieta y se crea otro */
+  function repetir() {
+    const viejo = calle; calle = null; vuelta = false; viejo?.salir();
+    const nuevo = lienzo.cloneNode(); nuevo.classList.remove('pintado'); lienzo.replaceWith(nuevo); lienzo = nuevo; poner(); nombrar();
+    if (++caidas > 3) return sencilla();
+    setTimeout(() => { if (!fuera() && !calle) encender(); }, 600);
+  }
+  const poner = () => { espera.src = `vivo/img/${IDS[actual]}-frente.webp`; };
+  function girar(si) {
+    if (calle ? calle.girar(si) === false : !$('.prendas', el)) return false;
+    if (!calle) $('.activa .giro', el).classList.toggle('vuelta', si);
+    vuelta = si; nombrar();
+  }
+  async function mostrar(i, dir = 1) {
+    if (i === actual) { turno++; return; }
+    const mio = ++turno;
+    if (calle && !calle.tiene(i)) {
+      const esta = calle; let bien = true;
+      try { await esta.pedir(i); } catch { bien = false; }
+      if (mio !== turno || fuera()) return;
+      if (!bien && calle === esta) sencilla();
+    }
     actual = i; vuelta = false; el.dataset.mundo = IDS[i];
     $$('[data-elige]', el).forEach((b, j) => b.setAttribute('aria-pressed', j === i));
-    calle ? calle.ir(i, dir) : $$('.prenda', el).forEach((c, j) => c.classList.toggle('activa', j === i));
+    if (calle) calle.ir(i, dir); else if (el.classList.contains('sin-gl')) $$('.prenda', el).forEach((c, j) => c.classList.toggle('activa', j === i));
+    if (espera.isConnected && !lienzo.classList.contains('pintado')) poner();
     nombrar(); seguir(4600);
   }
   /* Frente, espalda y siguiente. El Polo solo enseña el frente. */
   function seguir(espera = 4200) {
     clearTimeout(reloj);
-    if (!el.isConnected || !vista || Vivo.quieto() || document.hidden) return;
-    reloj = setTimeout(() => { if (IDS[actual] !== 'polo' && !vuelta) { girar(true); seguir(3000); } else mostrar((actual + 1) % 3); }, espera);
+    if (fuera() || !vista || Vivo.quieto() || document.hidden) return;
+    reloj = setTimeout(() => { if (IDS[actual] !== 'polo' && !vuelta && girar(true) !== false) seguir(3000); else mostrar((actual + 1) % 3); }, espera);
   }
   $$('[data-elige]', el).forEach((b, i) => b.addEventListener('click', () => { mostrar(i, i > actual ? 1 : -1); seguir(8000); }));
   let x0 = null, y0;
   el.addEventListener('pointerdown', e => { x0 = e.target.closest('a,button') ? null : e.clientX; y0 = e.clientY; });
   el.addEventListener('pointerup', e => { if (x0 === null) return; const d = e.clientX - x0; x0 = null; if (Math.abs(d) > 45 && Math.abs(d) > Math.abs(e.clientY - y0)) { mostrar((actual + (d < 0 ? 1 : 2)) % 3, d < 0 ? 1 : -1); seguir(8000); } });
-  if (calle) el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); calle.mira((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2); }, { passive: true });
+  el.addEventListener('pointermove', e => { if (!calle) return; const r = el.getBoundingClientRect(); calle.mira((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2); }, { passive: true });
   new IntersectionObserver(([e]) => { vista = e.isIntersecting; seguir(); }).observe(el);
   alAquietar = () => { calle?.revisar(); seguir(); };
-  alSalir = () => { clearTimeout(reloj); calle?.salir(); };
-  seguir();
+  alSalir = () => { clearTimeout(reloj); calle?.salir(); calle = null; };
+  /* En móvil la prenda termina donde empiezan las miniaturas, ocupe lo que ocupe el texto */
+  const pie = $('.escena-pie', el), hueco = () => el.style.setProperty('--pie', `${pie.offsetHeight + 8}px`); hueco(); new ResizeObserver(hueco).observe(pie);
+  encender(); seguir();
 }
 /* La prenda se inclina hacia el puntero. */
 function inclinar(el) {

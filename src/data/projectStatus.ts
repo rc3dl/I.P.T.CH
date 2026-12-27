@@ -43,10 +43,18 @@ export const projectStatusRecords: ProjectStatusRecord[] = [
     updated: "7 de diciembre de 2026 · revisión documental"
   },
   {
+    id: "badge-permission",
+    subject: "Permiso para usar la insignia del colegio en esta web",
+    status: "Por confirmar",
+    responsible: "Instituto",
+    evidence: "Autorización escrita del instituto y archivo vigente de la insignia.",
+    updated: "27 de diciembre de 2026 · revisión de la web"
+  },
+  {
     id: "textiles",
     subject: "Composición, gramaje y tono de textiles",
     status: "Pendiente de muestra",
-    responsible: "Selmond e Instituto",
+    responsible: "Proveedor por elegir e Instituto",
     evidence: "Fichas técnicas, muestras identificadas, lab dips y pruebas físicas.",
     updated: "7 de diciembre de 2026 · revisión documental"
   },
@@ -54,7 +62,7 @@ export const projectStatusRecords: ProjectStatusRecord[] = [
     id: "garment-samples",
     subject: "Prototipos físicos de Polo, Varsity y Hoodie",
     status: "Pendiente de muestra",
-    responsible: "Selmond",
+    responsible: "Proveedor por elegir",
     evidence: "Una muestra física por prenda, ficha de construcción y controles posteriores al lavado.",
     updated: "7 de diciembre de 2026 · revisión documental"
   },
@@ -62,7 +70,7 @@ export const projectStatusRecords: ProjectStatusRecord[] = [
     id: "size-chart",
     subject: "Tabla graduada de tallas",
     status: "Por confirmar",
-    responsible: "Selmond",
+    responsible: "Proveedor por elegir",
     evidence: "Hoja oficial de medidas por talla, con unidad, tolerancias y fecha.",
     updated: "7 de diciembre de 2026 · revisión documental"
   },
@@ -70,7 +78,7 @@ export const projectStatusRecords: ProjectStatusRecord[] = [
     id: "supplier-audit",
     subject: "Identidad legal, fábrica y certificaciones del proveedor",
     status: "Declaración del proveedor",
-    responsible: "Selmond y equipo del proyecto",
+    responsible: "Equipo del proyecto, con documentos de Selmond (candidato)",
     evidence: "Razón social, registro, dirección de planta, certificados completos y referencias verificables.",
     updated: "7 de diciembre de 2026 · revisión documental"
   }

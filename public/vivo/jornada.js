@@ -2,9 +2,11 @@
  * sobre el muro y la prenda, y un raso con fleco que cruza la cámara para cambiar de hora.
  * WebGL sin dependencias. La prenda se dibuja con su propia imagen: la luz la baña, el dibujo no cambia.
  *   const j = Jornada(canvas, { prenda: elemento, horas, quieto });
+ *   j.listo falla si no llega la primera hora · j.pedir(i) trae otra · j.tiene(i) dice si ya está
+ *   pierde() avisa de que el equipo descartó el lienzo: hay que crear otro
  *   j.ir(i, dir) · j.girar(bool) · j.mira(x, y) · j.revisar() · j.salir()
  */
-function Jornada(canvas, { prenda, horas, quieto }) {
+function Jornada(canvas, { prenda, horas, quieto, primera = 0, pierde }) {
   const gl = canvas.getContext('webgl', { alpha: false, antialias: true, depth: false, powerPreference: 'low-power' });
   if (!gl) return null;
   const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
@@ -77,7 +79,7 @@ void main(){vec4 k=texture2D(im,uv);float nx=(uv.x-.5)*1.7,cs=cos(yaw)<0.?-1.:1.
   /* La silueta de la prenda, pequeña y desenfocada, es la que da sombra en el muro */
   const silueta = img => { const c = document.createElement('canvas'); c.width = 96; c.height = 128; const x = c.getContext('2d'); x.filter = 'blur(2px)'; x.drawImage(img, 8, 8, 80, 112); return textura(c); };
   let asp = 1, H = 1, W = 1, res = Math.min(devicePixelRatio || 1, 1.5), lente = -.1, lista = false;
-  let i = 0, girada = 0, yaw = 0, t = 3, relevo = null, entra = 1, ancha = true, enc = [1, 1, 0, 0], bucle = 0, antes = 0, visible = true, helada = false, px = 0, py = 0, sx = 0, sy = 0, cu = 0, su = 0, activo = true;
+  let i = primera, girada = 0, yaw = 0, t = 3, relevo = null, entra = 1, ancha = true, enc = [1, 1, 0, 0], bucle = 0, antes = 0, visible = true, helada = false, px = 0, py = 0, sx = 0, sy = 0, cu = 0, su = 0, activo = true;
   const tex = horas.map(() => ({}));
   const caja = (el, d) => { const r = el.getBoundingClientRect(), k = canvas.getBoundingClientRect(); const cx = (r.left + r.width / 2 - k.left) / k.width * 2 - 1, top = 1 - (r.top - k.top) / k.height * 2; return { x: cx * d * TF * asp, y: OJO + (top - lente) * d * TF, w: r.width / k.width * 2 * d * TF * asp, h: r.height / k.height * 2 * d * TF }; };
   let cp;
@@ -144,21 +146,31 @@ void main(){vec4 k=texture2D(im,uv);float nx=(uv.x-.5)*1.7,cs=cos(yaw)<0.?-1.:1.
     if (!andar && lista) { if (relevo) { i = relevo.a; relevo.hecho || relevo.mitad?.(); relevo = null; } yaw = girada * Math.PI; entra = 1; dibujar(); }
   }
   const imagen = src => { const m = new Image(); m.src = src; return m.decode().then(() => m); };
-  /* Se carga solo el tamaño que toca; la hora visible primero */
-  const pedidos = {};
-  const cargar = an => { const q = an ? 'c' : 'm', nombre = an ? 'computadora' : 'movil'; return pedidos[q] ||= Promise.all(horas.map(async (m, j) => {
-    const [x, s] = await Promise.all([imagen(`vivo/decorado/${m.hora}-${nombre}.webp`), m.noche ? null : imagen(`vivo/decorado/${m.hora}-${nombre}-sombra.webp`)]);
-    if (!activo) return; tex[j][q] = { x: textura(x), s: s && textura(s) }; if (lista) dibujar(); })); };
-  const prendas = horas.map(async (m, j) => { const a = await imagen(m.frente); tex[j].a = { x: textura(a), s: silueta(a), r: a.width / a.height }; if (m.espalda) { const b = await imagen(m.espalda); tex[j].b = { x: textura(b), s: silueta(b), r: b.width / b.height }; } });
+  const opcional = src => imagen(src).catch(() => null);
+  /* Cada hora se carga por su cuenta y solo en el tamaño que toca. Sin decorado o sin frente, esa hora falla;
+     sin sombra o sin espalda, se ve igual, solo que sin ellas. */
+  const pedidos = {}, vestidas = {};
+  const decorado = (j, an) => { const q = an ? 'c' : 'm', nombre = an ? 'computadora' : 'movil', m = horas[j]; return pedidos[q + j] ||= Promise.all([imagen(`vivo/decorado/${m.hora}-${nombre}.webp`), m.noche ? null : opcional(`vivo/decorado/${m.hora}-${nombre}-sombra.webp`)])
+    .then(([x, s]) => { if (activo) { tex[j][q] = { x: textura(x), s: s && textura(s) }; if (lista) dibujar(); } }); };
+  const vestir = j => vestidas[j] ||= imagen(horas[j].frente).then(a => { if (activo) tex[j].a = { x: textura(a), s: silueta(a), r: a.width / a.height }; });
+  const espalda = j => horas[j].espalda ? opcional(horas[j].espalda).then(b => { if (b && activo) tex[j].b = { x: textura(b), s: silueta(b), r: b.width / b.height }; }) : null;
+  const pedir = j => Promise.all([decorado(j, ancha), vestir(j)]).then(() => activo);
+  const tiene = j => !!(tex[j].a && (tex[j].c || tex[j].m));
+  const cargar = an => { horas.forEach((_, j) => { if (tiene(j)) decorado(j, an).catch(() => {}); }); };
   medir();
-  const listo = Promise.all([cargar(ancha), ...prendas]).then(() => { if (!activo) return; lista = true; medir(); dibujar(); revisar(); });
+  /* Primero la hora que se ve; las demás, cuando ya hay algo en pantalla */
+  const listo = pedir(i).then(async () => {
+    if (!activo) return; lista = true; medir(); dibujar(); canvas.classList.add('pintado'); revisar();
+    await espalda(i); for (let n = 1; n < horas.length; n++) { const j = (primera + n) % horas.length; await pedir(j).catch(() => {}); if (tiene(j)) await espalda(j); }
+  });
+  canvas.addEventListener('webglcontextlost', e => { if (!activo) return; e.preventDefault(); lista = false; revisar(); pierde?.(); });
   const ro = new ResizeObserver(() => { medir(); dibujar(); }); ro.observe(canvas); ro.observe(prenda);
   const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; revisar(); }); io.observe(canvas);
   document.addEventListener('visibilitychange', revisar);
   return {
-    listo, revisar, dibujar, avanza,
+    listo, revisar, dibujar, avanza, pedir, tiene,
     mira(x, y) { px = x; py = y; },
-    girar(si) { girada = si ? 1 : 0; if (quieto() || helada) revisar(); },
+    girar(si) { if (si && !tex[i].b) return false; girada = si ? 1 : 0; if (quieto() || helada) revisar(); },
     ir(a, dir = 1, mitad) { if (a === i && !relevo) return; if (quieto() || helada || !lista || !visible) { i = a; girada = 0; relevo = null; mitad?.(); revisar(); return; } relevo = { a, dir, k: 0, mitad }; },
     salir() { activo = false; revisar(); ro.disconnect(); io.disconnect(); document.removeEventListener('visibilitychange', revisar); gl.getExtension('WEBGL_lose_context')?.loseContext(); }
   };
