@@ -53,7 +53,7 @@ export function ArchivePage() {
             <ul className="archive-grid">
               {section.items.map((item, i) => (
                 <li key={item.thumb + i}>
-                  <button type="button" className="archive-item" onClick={() => setOpen({ section: si, index: i })} aria-label={`Ampliar: ${item.caption}`}>
+                  <button type="button" className="archive-item" onClick={() => setOpen({ section: si, index: i })} aria-label={`${item.ref} ${item.caption}. Ampliar`}>
                     <img src={url(item.thumb)} alt={item.alt} loading="lazy" decoding="async" width={item.width ?? undefined} height={item.height ?? undefined} />
                     <span className="archive-item__cap"><span className="numerals">{item.ref}</span> {item.caption}</span>
                   </button>

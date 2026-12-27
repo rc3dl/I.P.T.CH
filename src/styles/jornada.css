@@ -86,3 +86,8 @@ body { background: var(--color-sleeve-50); color: var(--color-ink); font-variant
 .layers__mark { font-size: clamp(2.75rem, 5.6vw, 5.25rem); }
 .identity-badge__figure img { background: none; max-width: 340px; }
 @media (max-width: 360px) { .page-head__title, .page-head--split .page-head__title { font-size: 1.9rem; } }
+
+/* Contraste del texto pequeño: oro solo en títulos grandes; sobre raso, blanco */
+.eyebrow { font-size: 1.1875rem; }
+.theme-melton .tag--pendiente, .page-head--split .tag--pendiente { color: #fff; }
+.preview__image { color: #fff; }

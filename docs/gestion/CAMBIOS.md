@@ -6,6 +6,11 @@
 >
 > Las entradas sobre el antiguo configurador Varsity, la distribución de insignias, SVG y arquitectura multipágina documentan decisiones pasadas. No son órdenes para restaurar funciones o recursos. «Personalizar tu Varsity» está retirada; Parches permanece independiente.
 
+## Estabilidad, contraste y equipos lentos · 27-12-2026
+- **Saltos al cargar:** el contenido reserva la altura de la pantalla; el pie ya no aparece arriba y baja de golpe (CLS de 0,51 a 0 con los scripts retrasados, en Inicio y las fichas).
+- **Contraste y nombres accesibles:** verde de acento `#086B47` sobre crema, texto blanco en las etiquetas sobre raso, y puntos y fotos del Archivo con el mismo nombre que se ve. La tabla de Transparencia se recorre con teclado.
+- **Portada:** si el equipo sigue por debajo de unos 14 cuadros por segundo con la resolución mínima, la escena se queda quieta y solo se redibuja al cambiar de prenda.
+
 ## Diseño «Jornada» en la web pública · 27-12-2026
 - **Encargo:** «sube todo en main del repo de iptch» (Cristhian).
 - **Nuevo:** `public/vivo/` (Inicio, Colección, tres fichas y Participar), `src/styles/jornada.css`, `scripts/decorado/` y [SISTEMA-DISENO-JORNADA.md](../tecnico/SISTEMA-DISENO-JORNADA.md).

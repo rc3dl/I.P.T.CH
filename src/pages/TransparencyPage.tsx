@@ -66,7 +66,7 @@ export function TransparencyPage() {
             <h2 id="register-title" className="h2">Quién debe confirmar qué</h2>
             <p className="soft">No se asignan fechas límite que no hayan sido confirmadas.</p>
           </div>
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0} role="region" aria-label="Tabla de decisiones pendientes">
             <table className="table">
               <caption>Estado, responsable y evidencia necesaria para cada decisión pendiente.</caption>
               <thead><tr><th scope="col">Tema</th><th scope="col">Estado</th><th scope="col">Responsable</th><th scope="col">Evidencia requerida</th></tr></thead>

@@ -77,7 +77,7 @@ void main(){vec4 k=texture2D(im,uv);float nx=(uv.x-.5)*1.7,cs=cos(yaw)<0.?-1.:1.
   /* La silueta de la prenda, pequeña y desenfocada, es la que da sombra en el muro */
   const silueta = img => { const c = document.createElement('canvas'); c.width = 96; c.height = 128; const x = c.getContext('2d'); x.filter = 'blur(2px)'; x.drawImage(img, 8, 8, 80, 112); return textura(c); };
   let asp = 1, H = 1, W = 1, res = Math.min(devicePixelRatio || 1, 1.5), lente = -.1, lista = false;
-  let i = 0, girada = 0, yaw = 0, t = 3, relevo = null, entra = 1, ancha = true, enc = [1, 1, 0, 0], bucle = 0, antes = 0, visible = true, px = 0, py = 0, sx = 0, sy = 0, cu = 0, su = 0, activo = true;
+  let i = 0, girada = 0, yaw = 0, t = 3, relevo = null, entra = 1, ancha = true, enc = [1, 1, 0, 0], bucle = 0, antes = 0, visible = true, helada = false, px = 0, py = 0, sx = 0, sy = 0, cu = 0, su = 0, activo = true;
   const tex = horas.map(() => ({}));
   const caja = (el, d) => { const r = el.getBoundingClientRect(), k = canvas.getBoundingClientRect(); const cx = (r.left + r.width / 2 - k.left) / k.width * 2 - 1, top = 1 - (r.top - k.top) / k.height * 2; return { x: cx * d * TF * asp, y: OJO + (top - lente) * d * TF, w: r.width / k.width * 2 * d * TF * asp, h: r.height / k.height * 2 * d * TF }; };
   let cp;
@@ -122,8 +122,14 @@ void main(){vec4 k=texture2D(im,uv);float nx=(uv.x-.5)*1.7,cs=cos(yaw)<0.?-1.:1.
   }
   function cuadro(ahora) {
     bucle = requestAnimationFrame(cuadro); const real = ahora - antes; if (real < 15) return; antes = ahora;
-    /* si el equipo no da abasto, baja la resolución; antes de dibujar, porque cambiarla borra el lienzo */
-    if (real < 250) { cu++; su += real; } if (cu === 40) { if (su / cu > 34 && res > .6) { res *= .75; medir(); } cu = su = 0; }
+    /* Si el equipo no da abasto, baja la resolución (antes de dibujar, porque cambiarla borra el lienzo).
+       Si con la mínima sigue muy lento, la escena se queda quieta y solo se redibuja al cambiar de prenda. */
+    if (real < 1000) { cu++; su += real; }
+    if (cu === 40 || su > 2500) {
+      const media = su / cu; cu = su = 0;
+      if (media > 34 && res > .6) { res = media > 70 ? .6 : Math.max(.6, res * .75); medir(); }
+      else if (media > 70) { helada = true; revisar(); return; }
+    }
     avanza(Math.min(real, 50) / 1000); dibujar();
   }
   function avanza(dt) {
@@ -132,7 +138,7 @@ void main(){vec4 k=texture2D(im,uv);float nx=(uv.x-.5)*1.7,cs=cos(yaw)<0.?-1.:1.
     if (relevo) { relevo.k += dt / 1.15; if (!relevo.hecho && relevo.k >= .5) { relevo.hecho = true; i = relevo.a; yaw = girada = 0; entra = 0; relevo.mitad?.(); } if (relevo.k >= 1) relevo = null; }
   }
   function revisar() {
-    const andar = activo && lista && visible && !quieto() && !document.hidden;
+    const andar = activo && lista && visible && !quieto() && !helada && !document.hidden;
     if (andar && !bucle) { antes = performance.now(); bucle = requestAnimationFrame(cuadro); }
     if (!andar && bucle) { cancelAnimationFrame(bucle); bucle = 0; }
     if (!andar && lista) { if (relevo) { i = relevo.a; relevo.hecho || relevo.mitad?.(); relevo = null; } yaw = girada * Math.PI; entra = 1; dibujar(); }
@@ -152,8 +158,8 @@ void main(){vec4 k=texture2D(im,uv);float nx=(uv.x-.5)*1.7,cs=cos(yaw)<0.?-1.:1.
   return {
     listo, revisar, dibujar, avanza,
     mira(x, y) { px = x; py = y; },
-    girar(si) { girada = si ? 1 : 0; if (quieto()) revisar(); },
-    ir(a, dir = 1, mitad) { if (a === i && !relevo) return; if (quieto() || !lista || !visible) { i = a; girada = 0; relevo = null; mitad?.(); revisar(); return; } relevo = { a, dir, k: 0, mitad }; },
+    girar(si) { girada = si ? 1 : 0; if (quieto() || helada) revisar(); },
+    ir(a, dir = 1, mitad) { if (a === i && !relevo) return; if (quieto() || helada || !lista || !visible) { i = a; girada = 0; relevo = null; mitad?.(); revisar(); return; } relevo = { a, dir, k: 0, mitad }; },
     salir() { activo = false; revisar(); ro.disconnect(); io.disconnect(); document.removeEventListener('visibilitychange', revisar); gl.getExtension('WEBGL_lose_context')?.loseContext(); }
   };
 }
