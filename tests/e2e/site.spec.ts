@@ -24,6 +24,8 @@ test.beforeEach(async ({ page }) => {
 
 test("cada página carga con un h1, sin errores y sin desbordar en horizontal", async ({ page }) => {
   test.setTimeout(120000);
+  const missing: string[] = [];
+  page.on("response", (r) => { if (r.status() >= 400) missing.push(r.url()); });
   for (const url of pages) {
     await page.goto("about:blank");
     await page.goto(url);
@@ -33,6 +35,7 @@ test("cada página carga con un h1, sin errores y sin desbordar en horizontal", 
     expect(overflow, `${url} desborda ${overflow}px`).toBeLessThanOrEqual(1);
   }
   expect(errors.get(page)).toEqual([]);
+  expect(missing).toEqual([]);
 });
 
 test("ningún enlace interno está roto", async ({ page, request }) => {

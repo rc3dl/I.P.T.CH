@@ -12,7 +12,7 @@ const recorte = (id, lado, extra = '', alt = `${PRENDAS[id].largo} ${lado === 'f
   return `<img src="vivo/img/${id}-${lado}${marco ? '-marco' : ''}.webp" width="${w}" height="${h}" alt="${alt}" ${extra.includes('class=') ? extra : `${extra} class="${marco ? 'marco' : ''}"`}>`;
 };
 /* La prenda de una ficha: flota, se da la vuelta y recibe el sol. El Polo no gira: su espalda sale cortada en la imagen original. */
-const cara = (id, lado, alt) => `<div class="cara" style="--silueta:url(vivo/img/${id}-${lado}.webp)">${recorte(id, lado, '', alt)}<span class="bano"><i></i></span></div>`;
+const cara = (id, lado, alt) => `<div class="cara" style="--silueta:url(${new URL(`vivo/img/${id}-${lado}.webp`, document.baseURI).href})">${recorte(id, lado, '', alt)}<span class="bano"><i></i></span></div>`;
 const cuerpo = (id, activa = true) => `<div class="prenda ${activa ? 'activa' : ''}" data-id="${id}"><div class="flota" style="height:100%"><div class="giro">${cara(id, 'frente')}${id === 'polo' ? '' : cara(id, 'espalda', '')}</div></div></div>`;
 const lados = quien => `<div class="seg" role="group" aria-label="Lado de ${quien}"><button type="button" data-lado="frente" aria-pressed="true">Frente</button><button type="button" data-lado="espalda" aria-pressed="false">Espalda</button></div>`;
 const cinta = (palabras, extra = '') => `<div class="cinta cinta--cruzada" aria-hidden="true" ${extra}><div class="cinta__pista"><p>${palabras.map(p => `<span>${p}</span>`).join('')}</p></div></div>`;
