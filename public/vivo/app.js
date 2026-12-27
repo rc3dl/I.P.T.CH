@@ -13,6 +13,8 @@ const recorte = (id, lado, extra = '', alt = `${PRENDAS[id].largo} ${lado === 'f
 };
 /* La prenda de una ficha: flota, se da la vuelta y recibe el sol. El Polo no gira: su espalda sale cortada en la imagen original. */
 const cara = (id, lado, alt) => `<div class="cara" style="--silueta:url(${new URL(`vivo/img/${id}-${lado}.webp`, document.baseURI).href})">${recorte(id, lado, '', alt)}<span class="bano"><i></i></span></div>`;
+/* Miniaturas de la portada: ancho de cada una a 168 px de alto */
+const MINI = {polo: 131, varsity: 150, hoodie: 146};
 const cuerpo = (id, activa = true) => `<div class="prenda ${activa ? 'activa' : ''}" data-id="${id}"><div class="flota" style="height:100%"><div class="giro">${cara(id, 'frente')}${id === 'polo' ? '' : cara(id, 'espalda', '')}</div></div></div>`;
 const lados = quien => `<div class="seg" role="group" aria-label="Lado de ${quien}"><button type="button" data-lado="frente" aria-pressed="true">Frente</button><button type="button" data-lado="espalda" aria-pressed="false">Espalda</button></div>`;
 const cinta = (palabras, extra = '') => `<div class="cinta cinta--cruzada" aria-hidden="true" ${extra}><div class="cinta__pista"><p>${palabras.map(p => `<span>${p}</span>`).join('')}</p></div></div>`;
@@ -39,7 +41,7 @@ const jugar = () => `<section class="w seccion"><h2>La promoción la hacemos ent
 const vistas = {
   inicio: () => ['Inicio', `<section class="escena" data-mundo="polo" aria-roledescription="carrusel" aria-label="Las tres prendas"><canvas class="calle" role="img" aria-label="${PRENDAS.polo.largo} de frente"></canvas><div class="sitio-prenda"><img class="espera" src="vivo/img/polo-frente.webp" width="864" height="1105" alt="" fetchpriority="high"></div>
 <div class="w escena-pie"><div class="placa-h"><h1 tabindex="-1">La promoción que se lleva puesta</h1><p>Tres diseños originales de Cristhian para la Promoción 2027.</p><div class="bts"><a class="saltarin" href="#coleccion">Ver las tres</a><a class="saltarin saltarin--claro" href="#participar">Participar</a></div></div>
-<div class="elige" role="group" aria-label="Elegir prenda">${IDS.map((id, i) => `<button type="button" data-elige="${id}" aria-label="Mostrar ${PRENDAS[id].nombre}" aria-pressed="${!i}">${recorte(id, 'frente', '', '')}</button>`).join('')}${PARO}</div></div></section>
+<div class="elige" role="group" aria-label="Elegir prenda">${IDS.map((id, i) => `<button type="button" data-elige="${id}" aria-label="Mostrar ${PRENDAS[id].nombre}" aria-pressed="${!i}"><img src="vivo/img/${id}-mini.webp" width="${MINI[id]}" height="168" alt=""></button>`).join('')}${PARO}</div></div></section>
 <div class="cintas">${cinta(['Polo', 'Varsity', 'Hoodie', 'Promoción 2027'], 'style="--fondo-cinta:#0B7A52;--texto-cinta:#fff"')}${cinta(['IPTCH ¡soy yo!', 'La Chorrera', 'Ipetechistas'], 'data-sentido="derecha" data-velocidad="95" style="--fondo-cinta:#fff;--texto-cinta:#0A4A33"')}</div>
 <section class="w tuyas"><h2>Tres prendas, dibujadas desde cero</h2><p>Las diseñó Cristhian para su promoción. Son una propuesta estudiantil, no uniformes oficiales del colegio.</p></section>
 <div class="pila3">${IDS.map(id => `<article class="lamina3 pano ${id}" data-mundo="${id}">${RASO}<div class="w"><div class="dice"><h3>${PRENDAS[id].nombre}</h3><p>${PRENDAS[id].corto}</p><ul class="rasgos">${RASGOS[id].map(r => `<li>${r}</li>`).join('')}</ul><a class="saltarin" href="#${id}">Ver ${PRENDAS[id].nombre} de cerca</a></div><div class="flota">${recorte(id, id === 'varsity' ? 'espalda' : 'frente', 'class="recorte" loading="lazy"')}</div><div class="polaroid">${foto(id === 'varsity' ? PRENDAS[id].foto2 : PRENDAS[id].hero, '(min-width:861px) 26vw, 104px', 'loading="lazy"')}</div></div></article>`).join('')}</div>
@@ -84,7 +86,8 @@ function escena(el) {
   function encender() {
     try { calle = Jornada(lienzo, { prenda: $('.sitio-prenda', el), horas: HORAS, quieto: Vivo.quieto, primera: actual, pierde: repetir }); } catch { calle = null; }
     if (!calle) return sencilla();
-    const esta = calle; esta.listo.catch(() => { if (calle === esta && !fuera()) sencilla(); });
+    const esta = calle; esta.listo.catch(() => { if (calle === esta && !fuera()) { sencilla(); soltar(main); seguir(); } });
+    esta.pintada.then(() => { if (calle === esta) seguir(); }, () => {});
   }
   /* El teléfono puede descartar el lienzo para ahorrar memoria: se ve la prenda quieta y se crea otro */
   function repetir() {
@@ -117,7 +120,7 @@ function escena(el) {
   /* Frente, espalda y siguiente. El Polo solo enseña el frente. */
   function seguir(espera = 4200) {
     clearTimeout(reloj);
-    if (fuera() || !vista || Vivo.quieto() || document.hidden) return;
+    if (fuera() || !vista || Vivo.quieto() || document.hidden || (calle && !lienzo.classList.contains('pintado'))) return;
     reloj = setTimeout(() => { if (IDS[actual] !== 'polo' && !vuelta && girar(true) !== false) seguir(3000); else mostrar((actual + 1) % 3); }, espera);
   }
   $$('[data-elige]', el).forEach((b, i) => b.addEventListener('click', () => { mostrar(i, i > actual ? 1 : -1); seguir(8000); }));
@@ -130,6 +133,9 @@ function escena(el) {
   alSalir = () => { clearTimeout(reloj); calle?.salir(); calle = null; };
   /* En móvil la prenda termina donde empiezan las miniaturas, ocupe lo que ocupe el texto */
   const pie = $('.escena-pie', el), hueco = () => el.style.setProperty('--pie', `${pie.offsetHeight + 8}px`); hueco(); new ResizeObserver(hueco).observe(pie);
+  const ya = () => soltar(main);
+  if (espera.complete) ya(); else ['load', 'error'].forEach(e => espera.addEventListener(e, ya, { once: true }));
+  addEventListener('scroll', ya, { once: true, passive: true });
   encender(); seguir();
 }
 /* La prenda se inclina hacia el puntero. */
@@ -171,6 +177,10 @@ function montar(id) {
   const esc = $('.apertura:not(.baja)', main); if (esc) inclinar(esc);
   if ($('[data-ficha]')) marcar(0);
 }
+/* Con internet lento el navegador pide pronto hasta las fotos «lazy». En Inicio esperan a que se vea la prenda
+   de la portada, o a que alguien baje. */
+const aplazar = html => html.replace(/<img [^>]*loading="lazy"[^>]*>/g, i => i.replace(/ (src|srcset)=/g, ' data-$1='));
+function soltar(el) { $$('img[data-src]', el).forEach(i => { if (i.dataset.srcset) i.srcset = i.dataset.srcset; i.src = i.dataset.src; delete i.dataset.src; delete i.dataset.srcset; }); }
 function pintar(primera) {
   const id = vistas[location.hash.slice(1)] ? location.hash.slice(1) : location.hash === '#participa' ? 'participar' : 'inicio';
   if (id === actual) return;
@@ -178,7 +188,7 @@ function pintar(primera) {
   const [titulo, html] = vistas[id]();
   const cambia = () => {
     alSalir?.(); alSalir = null;
-    main.innerHTML = html; document.title = id === 'inicio' ? 'IPTCH · Promoción 2027' : `${titulo} · IPTCH Promoción 2027`;
+    main.innerHTML = id === 'inicio' ? aplazar(html) : html; document.title = id === 'inicio' ? 'IPTCH · Promoción 2027' : `${titulo} · IPTCH Promoción 2027`;
     const grupo = IDS.includes(id) ? 'coleccion' : id;
     $$('[data-ir]').forEach(a => a.dataset.ir === id || a.dataset.ir === grupo ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     $('meta[name=theme-color]').content = COLOR[$('[data-mundo]', main)?.dataset.mundo] || '#0B7A52';

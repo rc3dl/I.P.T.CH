@@ -195,7 +195,7 @@ main{overflow-x:clip;min-height:100svh}
   .sigue{min-height:220px}.sigue .w{min-height:200px}.sigue img{height:215px;right:-12%;top:20px}.sigue b{font-size:14.5vw}
   .tabla thead{display:none}.tabla,.tabla tbody{display:block}.tabla tr{display:block;padding:12px 0}.tabla tbody :is(th,td){display:block;width:auto;padding:3px 0}.tabla td{display:grid!important;grid-template-columns:84px 1fr}.tabla td::before{content:attr(data-p);font-weight:700}
 }
-@media (max-width:860px) and (max-height:780px){.sitio-prenda{top:12.5%;height:min(50%,87.5% - var(--pie,300px))}.escena.sin-gl .prendas{top:12.5%}.escena-pie{gap:10px;padding-bottom:12px}.escena-pie h1{font-size:1.5rem}.placa-h{padding:12px 14px 14px;gap:8px}.escena-pie p{font-size:.9375rem;line-height:1.35}.escena-pie .saltarin{min-height:48px;padding-inline:20px}.elige button{width:48px;height:48px}.elige button img{height:37px}}
+@media (max-width:860px) and (max-height:780px){.escena{min-height:max(calc(100svh - 64px),560px)}.sitio-prenda{top:12.5%;height:min(50%,87.5% - var(--pie,300px))}.escena.sin-gl .prendas{top:12.5%}.escena-pie{gap:10px;padding-bottom:12px}.escena-pie h1{font-size:1.5rem}.placa-h{padding:12px 14px 14px;gap:8px}.escena-pie p{font-size:.9375rem;line-height:1.35}.escena-pie .saltarin{min-height:48px;padding-inline:20px}.elige button{width:48px;height:48px}.elige button img{height:37px}}
 @media (min-width:861px){.pasar{display:none}}
 
 /* Movimiento sin fin. Se detiene con «Pausar movimiento» y con movimiento reducido. */

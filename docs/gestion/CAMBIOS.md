@@ -9,6 +9,7 @@
 ## Portada resistente y textos por confirmar · 27-12-2026
 - **Carga:** la prenda se ve desde el principio y el lienzo aparece cuando ya dibujó. Primero se carga la hora visible; las otras, después.
 - **Fallos:** si falta el decorado o el frente de una prenda, la portada pasa al modo sencillo; si falta una sombra o una espalda, sigue sin ella. Si el teléfono descarta el lienzo, se crea otro (hasta tres veces).
+- **Internet lento:** la portada usa miniaturas propias (`*-mini.webp`) y las fotos de más abajo esperan a que se vea la prenda.
 - **Teléfonos pequeños:** la prenda termina donde empiezan las miniaturas.
 - **Textos:** Participar presenta el proceso como propuesta; Selmond deja de figurar como responsable porque no está contratado; Transparencia incluye el permiso pendiente de la insignia.
 

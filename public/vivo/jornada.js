@@ -159,8 +159,9 @@ void main(){vec4 k=texture2D(im,uv);float nx=(uv.x-.5)*1.7,cs=cos(yaw)<0.?-1.:1.
   const cargar = an => { horas.forEach((_, j) => { if (tiene(j)) decorado(j, an).catch(() => {}); }); };
   medir();
   /* Primero la hora que se ve; las demás, cuando ya hay algo en pantalla */
-  const listo = pedir(i).then(async () => {
-    if (!activo) return; lista = true; medir(); dibujar(); canvas.classList.add('pintado'); revisar();
+  const pintada = pedir(i).then(() => { if (!activo) return; lista = true; medir(); dibujar(); canvas.classList.add('pintado'); revisar(); });
+  const listo = pintada.then(async () => {
+    if (!activo) return;
     await espalda(i); for (let n = 1; n < horas.length; n++) { const j = (primera + n) % horas.length; await pedir(j).catch(() => {}); if (tiene(j)) await espalda(j); }
   });
   canvas.addEventListener('webglcontextlost', e => { if (!activo) return; e.preventDefault(); lista = false; revisar(); pierde?.(); });
@@ -168,7 +169,7 @@ void main(){vec4 k=texture2D(im,uv);float nx=(uv.x-.5)*1.7,cs=cos(yaw)<0.?-1.:1.
   const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; revisar(); }); io.observe(canvas);
   document.addEventListener('visibilitychange', revisar);
   return {
-    listo, revisar, dibujar, avanza, pedir, tiene,
+    listo, pintada, revisar, dibujar, avanza, pedir, tiene,
     mira(x, y) { px = x; py = y; },
     girar(si) { if (si && !tex[i].b) return false; girada = si ? 1 : 0; if (quieto() || helada) revisar(); },
     ir(a, dir = 1, mitad) { if (a === i && !relevo) return; if (quieto() || helada || !lista || !visible) { i = a; girada = 0; relevo = null; mitad?.(); revisar(); return; } relevo = { a, dir, k: 0, mitad }; },
