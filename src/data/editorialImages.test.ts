@@ -40,8 +40,8 @@ describe("ubicación de las fotos", () => {
     expect(unused).toEqual([]);
   });
 
-  it("hay al menos 15 fotos externas con licencia en uso", () => {
+  it("hay al menos 9 fotos externas con licencia en uso", () => {
     const external = Object.entries(editorialImages).filter(([, img]) => img.credit);
-    expect(external.length).toBeGreaterThanOrEqual(15);
+    expect(external.length).toBeGreaterThanOrEqual(9);
   });
 });

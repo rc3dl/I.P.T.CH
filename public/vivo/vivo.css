@@ -1,0 +1,62 @@
+/* Piezas de movimiento. Colores: --mundo (color de la prenda), --tinta y --papel. */
+:root {
+  /* Muelle de verdad: pasa de largo un poco y vuelve. */
+  --muelle: linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1);
+  --salida: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Tela */
+.tela { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* Cintas */
+.cinta { overflow: hidden; background: var(--fondo-cinta, var(--tinta)); color: var(--texto-cinta, var(--papel)); }
+.cinta__pista { display: flex; width: max-content; will-change: transform; }
+.cinta__pista > * { display: flex; flex: none; align-items: center; margin: 0; white-space: nowrap; font: 900 clamp(1.75rem, 6vw, 3.5rem)/1 Aleo, sans-serif; font-stretch: 125%; padding-block: 0.32em; }
+.cinta__pista > * > span { padding-inline: 0.35em; }
+.cinta--cruzada { rotate: -2.5deg; margin-inline: -4vw; }
+.cinta--cruzada + .cinta--cruzada { rotate: 2deg; margin-top: 0.5rem; }
+
+/* Letras */
+.letras { display: flex; font-family: Aleo, sans-serif; font-weight: 900; line-height: 0.8; }
+.letras__leer { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.letras span { flex: 1 1 0; min-width: 0; text-align: center; font-stretch: 70%; transition: flex-grow 700ms var(--muelle), font-stretch 700ms var(--muelle); }
+.letras:has(.ancha) span { font-stretch: 58%; flex-grow: 0.84; }
+.letras span.ancha { font-stretch: 112% !important; flex-grow: 1.48 !important; }
+
+/* Carrusel con profundidad: scroll nativo; la inclinación la calcula el navegador según la posición. */
+.hondo__riel { display: flex; gap: 14px; margin: 0; padding: 28px max(16vw, calc(50% - 190px)); list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+.hondo__riel > * { position: relative; flex: 0 0 min(68vw, 380px); scroll-snap-align: center; }
+.hondo__pieza { display: block; border-radius: 22px; overflow: hidden; background: var(--mundo); }
+.hondo__pieza img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.hondo__mando { display: flex; justify-content: center; align-items: center; gap: 20px; font-variant-numeric: tabular-nums; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    body:not(.quieto) .hondo__riel > * { view-timeline: --pieza inline; }
+    body:not(.quieto) .hondo__pieza { animation: hondo linear both; animation-timeline: --pieza; }
+  }
+}
+@keyframes hondo {
+  0% { transform: perspective(900px) rotateY(-26deg) scale(0.86); }
+  50% { transform: perspective(900px) rotateY(0) scale(1); }
+  100% { transform: perspective(900px) rotateY(26deg) scale(0.86); }
+}
+
+/* Respuesta elástica */
+.saltarin { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 28px; border: 0; border-radius: 28px; background: var(--tinta); color: var(--papel); font: 700 1.0625rem/1 "Hanken Grotesk", system-ui, sans-serif; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: transform 600ms var(--muelle); }
+.saltarin:active:not(:disabled) { transform: scale(0.93, 0.86); transition: transform 90ms var(--salida); }
+.saltarin:disabled { opacity: 0.35; cursor: default; }
+.saltarin--redondo { width: 56px; padding: 0; font-size: 1.5rem; }
+@media (hover: hover) and (pointer: fine) { .saltarin:hover:not(:disabled, :active) { transform: scale(1.05) rotate(-1.5deg); } }
+
+.papeleta { position: relative; display: block; cursor: pointer; touch-action: manipulation; }
+.papeleta input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.papeleta__cara { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 84px; padding: 12px 24px; border-radius: 24px; background: var(--papel); color: var(--tinta); border: 3px solid var(--tinta); font: 800 clamp(1.5rem, 7vw, 2.25rem)/1 Aleo, sans-serif; font-stretch: 90%; transition: transform 600ms var(--muelle), background-color 160ms ease; }
+.papeleta:active .papeleta__cara { transform: scale(0.96); transition-duration: 90ms, 160ms; }
+.papeleta input:checked + .papeleta__cara { background: var(--mundo); transform: rotate(-1.5deg) scale(1.02); }
+.papeleta__sello { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: var(--tinta); color: var(--papel); font: 700 1.375rem/1 "Hanken Grotesk", sans-serif; transform: scale(0.5) rotate(-90deg); opacity: 0; transition: transform 650ms var(--muelle), opacity 100ms ease; }
+.papeleta input:checked + .papeleta__cara .papeleta__sello { transform: none; opacity: 1; }
+.papeleta:has(:focus-visible) { outline: 4px solid var(--tinta); outline-offset: 4px; border-radius: 26px; }
+
+/* Quieto: mismos estados, sin recorrido. */
+.quieto :is(.saltarin, .papeleta__cara, .papeleta__sello, .letras span) { transition: none; }
+@media (prefers-reduced-motion: reduce) { .saltarin, .papeleta__cara, .papeleta__sello, .letras span { transition: none; } }

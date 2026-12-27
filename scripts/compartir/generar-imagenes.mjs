@@ -14,21 +14,22 @@ const cards = [
   { file: "hoodie", photo: "hoodie-pareja-1199", title: "Hoodie<em>IPTCH</em>", text: "Promoción 2027" }
 ];
 
+const aleo = (await readFile("public/vivo/fuentes/aleo.woff2")).toString("base64");
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM });
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 for (const card of cards) {
   const photo = (await readFile(`assets/modelos/${card.photo}.webp`)).toString("base64");
   await page.setContent(`<!doctype html><html lang="es"><meta charset="utf-8">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..600&display=block">
     <style>
+      @font-face{font-family:Aleo;font-weight:100 900;src:url(data:font/woff2;base64,${aleo})}
       *{margin:0;box-sizing:border-box}
-      body{width:1200px;height:630px;display:flex;background:#0c2519;color:#f7f2e6;font-family:"Source Serif 4",Georgia,serif}
+      body{width:1200px;height:630px;display:flex;background:repeating-linear-gradient(97deg,#0B7A52 0 5%,#0a6a47 9%,#0B7A52 14%,#0f8259 17%,#0B7A52 21%);color:#fff;font-family:Aleo,Georgia,serif}
       div{flex:1;padding:56px 24px 52px 56px;display:flex;flex-direction:column}
-      .brand{font-size:30px;font-weight:600;color:#d9b56a}
-      h1{margin-top:auto;font-size:92px;line-height:.98;font-weight:400;letter-spacing:-.02em}
-      em{display:block;color:#d9b56a}
+      .brand{font-size:30px;font-weight:900}
+      h1{margin-top:auto;font-size:92px;line-height:.98;font-weight:900;letter-spacing:-.02em}
+      em{display:block;font-style:normal;color:#F8CE0E}
       .text{margin-top:24px;font-size:34px}
-      .note{margin-top:auto;font-size:22px;color:#cdbb93}
+      .note{margin-top:auto;font-size:22px;color:#E4F0E9}
       img{height:630px;width:auto;display:block}
     </style>
     <div><p class="brand">IPTCH</p><h1>${card.title}</h1><p class="text">${card.text}</p><p class="note">Propuesta de diseño con modelos digitales</p></div>

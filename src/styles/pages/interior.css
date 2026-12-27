@@ -362,3 +362,30 @@
 @media (max-width: 360px) {
   .patch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ---------- Foto a sangre con texto ---------- */
+.interlude {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(420px, 62vw, 760px);
+  display: grid;
+  align-content: end;
+  padding-block: clamp(64px, 8vw, 120px) var(--space-6);
+  color: var(--color-chalk);
+  background: var(--color-melton-950);
+}
+.interlude__media { position: absolute; inset: -12% 0; z-index: -2; }
+.interlude__media img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.85) brightness(0.78); }
+.interlude::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgb(5 15 10 / 0.88) 0%, rgb(5 15 10 / 0.35) 55%, rgb(5 15 10 / 0.1) 100%); }
+.interlude__copy { --accent-em: var(--color-thread-300); }
+.interlude--end .interlude__copy { display: grid; justify-items: end; text-align: right; }
+.interlude .h2 { max-width: 16ch; margin-bottom: var(--space-4); }
+.interlude__text { font-size: var(--step-1); max-width: 42ch; color: var(--color-sleeve-100); }
+.interlude__credit { margin-top: var(--space-7); }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .interlude__media { animation: interlude-drift linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+  }
+}
+@keyframes interlude-drift { from { translate: 0 -8%; } to { translate: 0 8%; } }

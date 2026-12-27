@@ -1,35 +1,33 @@
 /*
-  IPTCH · Promoción 2027 — tokens del sistema «Hilván».
-  La paleta sale de los materiales especificados de la Varsity:
-  Melton verde (cuerpo), PU crema (mangas), hilo dorado antiguo (bordado)
-  y el negro de las mangas del Polo. Solo existe este juego de tokens.
+  IPTCH · Promoción 2027 — tokens de «Jornada» para las páginas del registro.
+  Mismos colores y letras que public/vivo/estilo.css. Los nombres (melton, sleeve, thread)
+  vienen del sistema anterior y se conservan para no reescribir cada regla.
 */
 @theme {
-  --color-melton-975: #050f0a;
-  --color-melton-950: #081b12;
-  --color-melton-900: #0c2519;
-  --color-melton-800: #123526;
-  --color-melton-700: #1b4a35;
-  --color-melton-600: #2b5f47;
-  --color-sleeve-50: #f7f2e6;
-  --color-sleeve-100: #eee5cf;
-  --color-sleeve-200: #e2d5b6;
+  --color-melton-975: #061F15;
+  --color-melton-950: #08271B;
+  --color-melton-900: #0A3A29;
+  --color-melton-800: #0A4A33;
+  --color-melton-700: #0B7A52;
+  --color-melton-600: #2A8F69;
+  --color-sleeve-50: #FFFFFF;
+  --color-sleeve-100: #F1EAD8;
+  --color-sleeve-200: #E4DAC0;
   --color-sleeve-300: #cdbb93;
-  --color-thread-300: #dcbd70;
-  --color-thread-500: #b98e3b;
-  --color-thread-700: #7f5d1d;
-  --color-ink: #11221a;
+  --color-thread-300: #F8CE0E;
+  --color-thread-500: #C9A02A;
+  --color-thread-700: #0B7A52;
+  --color-ink: #08271B;
   --color-ink-soft: #435349;
-  --color-chalk: #f4efe1;
-  --color-chalk-soft: #bcc5b6;
-  --color-jersey: #171918;
+  --color-chalk: #FFFFFF;
+  --color-chalk-soft: #D3E2D9;
+  --color-jersey: #2B3236;
   /* Acento complementario (rojo de la pollera y de la bandera, apagado): solo para estados «no aprobado» y detalles mínimos. */
   --color-oxblood: #8a2e22;
 
-  --font-display: "Big Shoulders Display", "Arial Narrow", "Roboto Condensed", sans-serif;
-  --font-text: "Source Serif 4", "Iowan Old Style", Georgia, serif;
-  /* Titulares editoriales: la misma familia en su tamaño óptico de display (opsz 60). */
-  --font-serif: "Source Serif 4", "Iowan Old Style", Georgia, serif;
+  --font-display: Aleo, Rockwell, Georgia, serif;
+  --font-text: "Hanken Grotesk", system-ui, sans-serif;
+  --font-serif: Aleo, Rockwell, Georgia, serif;
 }
 
 :root {

@@ -1,6 +1,8 @@
 > **CONTEXTO PARA RECONSTRUCCIÓN DESDE CERO:** la fuente principal para entender I.P.T.CH · Promoción 2027 y crear una web nueva es [BRIEF-IMPECCABLE.md](../../BRIEF-IMPECCABLE.md). Este archivo aporta: Registro de briefs visuales pendientes de la implementación documentada. Es útil para conocer fotografías deseadas y placeholders, pero una nueva dirección de arte puede redefinir o sustituir esos briefs. La implementación actual que acompaña el ZIP es referencia de contenido y recursos, no una plantilla visual o arquitectura obligatoria.
 
 # Registro de imágenes pendientes
+
+> **27-12-2026:** con el diseño «Jornada» dejaron de mostrarse `territorio`, `inicio-comunidad`, `bachilleres-inicio`, `coleccion-clima`, `identidad` e `identidad-claustro`. Los archivos y sus créditos siguen aquí. La lista de fotos en uso es `src/data/editorialImages.ts`.
 ## IPTCH · Promoción 2027
 
 Este documento reúne las fotografías y recursos definitivos que el usuario proporcionará más adelante. **No es una lista de bloqueos:** Claude debe continuar el desarrollo con recursos provisionales y sustituirlos cuando las imágenes reales estén disponibles.

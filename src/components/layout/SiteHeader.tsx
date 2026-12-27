@@ -1,5 +1,5 @@
 import * as Dialog from "@radix-ui/react-dialog";
-import { Home, Menu, Shirt, Sparkles, Users, X } from "lucide-react";
+import { Home, Menu, Shirt, Vote, X } from "lucide-react";
 import { primaryNav, siteGroups } from "../../data/siteMap";
 
 export function currentPage(): string {
@@ -10,9 +10,8 @@ export function currentPage(): string {
 
 const tabs = [
   { href: "index.html", label: "Inicio", Icon: Home },
-  { href: "coleccion.html", label: "Colección", Icon: Shirt },
-  { href: "parches.html", label: "Parches", Icon: Sparkles },
-  { href: "comunidad.html", label: "Comunidad", Icon: Users }
+  { href: "index.html#coleccion", label: "Colección", Icon: Shirt },
+  { href: "index.html#participar", label: "Participar", Icon: Vote }
 ];
 
 export function SiteHeader() {
@@ -21,19 +20,14 @@ export function SiteHeader() {
   return (
     <Dialog.Root>
     <header className="site-header">
-      <div className="rib rib--thin" aria-hidden="true" />
       <div className="wrap site-header__bar">
-        <a className="wordmark" href="index.html">
-          <span className="wordmark__name">IPTCH</span>
-          <span className="wordmark__year">Promoción 2027</span>
-        </a>
+        <a className="wordmark" href="index.html" aria-label="IPTCH 2027, inicio">IPTCH 2027</a>
         <nav className="site-nav" aria-label="Principal">
           {primaryNav.map((page) => (
             <a key={page.href} href={page.href} aria-current={isHere(page.href)}>{page.label}</a>
           ))}
         </nav>
           <Dialog.Trigger className="index-toggle">
-            <span className="index-toggle__lines" aria-hidden="true"><i /><i /><i /></span>
             Índice
           </Dialog.Trigger>
           <Dialog.Portal>
@@ -63,7 +57,7 @@ export function SiteHeader() {
           </Dialog.Portal>
       </div>
     </header>
-    {/* Navegación con el pulgar en móvil: las cuatro secciones más visitadas y el índice completo. */}
+    {/* Navegación con el pulgar en móvil: las secciones principales y el índice completo. */}
     <nav className="tabbar" aria-label="Accesos rápidos">
       {tabs.map(({ href, label, Icon }) => (
         <a key={href} href={href} aria-current={isHere(href)}>

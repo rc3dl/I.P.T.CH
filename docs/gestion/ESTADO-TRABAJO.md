@@ -4,6 +4,13 @@
 
 > Resumen de continuidad. Verifica siempre este registro contra GitHub y las herramientas de la sesión antes de decidir.
 
+## Diseño «Jornada» (27-12-2026, vigente)
+
+- **En la web:** diseño nuevo en todas las páginas. Reparto de archivos en [SISTEMA-DISENO-JORNADA.md](../tecnico/SISTEMA-DISENO-JORNADA.md).
+- **Pruebas:** Vitest, build, `probar-lossless` y Playwright en escritorio y móvil (Chromium), con `assets/galeria/` bloqueado.
+- **Sin probar:** teléfono real, Safari, Firefox y lector de pantalla.
+- **Pendiente:** permiso del colegio para la insignia, año de fundación, imagen real de la espalda del Polo y servidor de votaciones y propuestas.
+
 ## Evolución académico-institucional y móvil (19-12-2026, fase 3)
 
 - **Encargo:** `IPTCH_PROMPT_DEFINITIVO.md`. Skills usadas: `design-taste-frontend`, `mobile-native` y `emil-design-eng`. Un solo subagente (Haiku) investigó las fotos y React Bits; todas sus fuentes se volvieron a verificar.

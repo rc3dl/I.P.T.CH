@@ -1,3 +1,5 @@
+> **Histórico.** Lo sustituye [«Jornada»](SISTEMA-DISENO-JORNADA.md) desde el 27-12-2026.
+
 # Sistema de diseño «Hilván» · I.P.T.CH Promoción 2027
 
 > Vigente desde el 18-12-2026. El código manda: `src/styles/tokens.css` es la única fuente de tokens.

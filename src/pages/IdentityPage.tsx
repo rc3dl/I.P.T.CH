@@ -1,17 +1,16 @@
 import { PageFrame } from "../app/PageFrame";
 import { PageHead } from "../components/ui/PageHead";
 import { StatusTag } from "../components/ui/StatusTag";
-import { assetUrl } from "../data/products";
 import { EditorialPhoto } from "../components/ui/EditorialPhoto";
-import { PhotoInterlude } from "../components/ui/PhotoInterlude";
-import { Flourish } from "../components/ui/Laurel";
 import { academicEmblems, personalPatches } from "../data/patches";
 
 const palette = [
-  { name: "Verde Melton", hex: "#123526", use: "Cuerpos de las tres prendas y superficie principal de la web." },
-  { name: "Crema manga", hex: "#EEE5CF", use: "Mangas de la Varsity, rib y fondos de lectura." },
-  { name: "Oro antiguo", hex: "#B98E3B", use: "Bordados, botones, vivos y detalles." },
-  { name: "Negro Polo", hex: "#171918", use: "Mangas del Polo." }
+  { name: "Esmeralda", hex: "#0B7A52", use: "Raso de los estandartes, títulos y la hora del Polo." },
+  { name: "Verde profundo", hex: "#0A4A33", use: "Marca, botones y navegación." },
+  { name: "Oro amarillo", hex: "#F8CE0E", use: "Botón principal, filos y piezas pequeñas." },
+  { name: "Crema de paño", hex: "#F1E6CC", use: "Las mangas de la Varsity." },
+  { name: "Celeste", hex: "#C9E6FC", use: "La camisa de todos los días." },
+  { name: "Marino", hex: "#16304F", use: "Texto y botones sobre celeste." }
 ];
 
 const layers = [
@@ -25,7 +24,7 @@ export function IdentityPage() {
   return (
     <PageFrame title="Identidad">
       <PageHead
-        image="identidad"
+        image="modelo-hoodie-pareja"
         theme="melton-deep"
         eyebrow="Identidad"
         title={<>Cultura, Trabajo,<em>Progreso.</em></>}
@@ -39,7 +38,7 @@ export function IdentityPage() {
       <section className="theme-sleeve section" aria-labelledby="badge-title">
         <div className="wrap identity-badge">
           <figure className="identity-badge__figure">
-            <img src={assetUrl("site_image_005.webp")} alt="Insignia del IPT de La Chorrera con el lema Cultura, Trabajo, Progreso" width={1200} height={896} loading="lazy" decoding="async" />
+            <img src="vivo/img/insignia-iptch.webp" alt="Insignia del IPT de La Chorrera con el lema Cultura, Trabajo, Progreso" width={960} height={960} loading="lazy" decoding="async" />
             <figcaption>Archivo de referencia de la insignia institucional.</figcaption>
           </figure>
           <div>
@@ -57,7 +56,6 @@ export function IdentityPage() {
       <section className="theme-melton section" aria-labelledby="layers-title">
         <div className="wrap">
           <div className="section-head">
-            <Flourish className="flourish--start" />
             <h2 id="layers-title" className="h2">Cuatro capas <em>de identidad.</em></h2>
             <p className="soft">La Varsity las reúne todas. El Polo y el Hoodie no llevan parches académicos ni personales.</p>
           </div>
@@ -72,12 +70,6 @@ export function IdentityPage() {
           </ol>
         </div>
       </section>
-      <PhotoInterlude
-        slot="identidad-claustro"
-        align="end"
-        title={<>Tradición académica, <em>lenguaje propio.</em></>}
-        text="La colección toma recursos clásicos de la vida escolar —el laurel, el arco, la serifa— y los cuenta con los colores de la promoción."
-      />
       <section className="theme-sleeve-deep section" aria-labelledby="palette-title">
         <div className="wrap">
           <div className="section-head">
@@ -86,7 +78,7 @@ export function IdentityPage() {
           </div>
           <div className="palette-intro">
             <EditorialPhoto slot="identidad-verde" ratio="16 / 7" sizes="(min-width: 860px) 60vw, 100vw" />
-            <p className="soft">El verde bosque guía toda la paleta, igual que el paño Melton guía las prendas.</p>
+            <p className="soft">El color sale de lo que se lleva y se cuelga: el raso del estandarte, el paño de la Varsity y la camisa diaria.</p>
           </div>
           <ul className="palette">
             {palette.map((c) => (
@@ -100,12 +92,12 @@ export function IdentityPage() {
           </ul>
           <div className="type-specimen">
             <div>
-              <p className="type-specimen__big">Source Serif 4 <em>Display</em></p>
-              <p className="soft">Titulares. La misma serifa del texto en su tamaño óptico grande; la segunda línea va en cursiva dorada.</p>
+              <p className="type-specimen__big">Aleo</p>
+              <p className="soft">Títulos y nombres. Una letra de bloque, como la de un rótulo de colegio o el número de una camiseta.</p>
             </div>
             <div>
-              <p className="type-specimen__athletic">Big Shoulders Display</p>
-              <p className="soft">Etiquetas, navegación, botones y números. Tiene el corte de las letras atléticas de las chaquetas universitarias.</p>
+              <p className="type-specimen__text">Hanken Grotesk</p>
+              <p className="soft">Texto, botones y formularios. Se lee bien en el teléfono.</p>
             </div>
           </div>
         </div>

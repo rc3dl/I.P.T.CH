@@ -1,5 +1,4 @@
 import { useMemo, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { PageFrame } from "../app/PageFrame";
 import { PageHead } from "../components/ui/PageHead";
 import { EditorialPhoto } from "../components/ui/EditorialPhoto";
@@ -34,7 +33,6 @@ function PatchTile({ patch, large = false }: { patch: PatchOption; large?: boole
 export function PatchesPage() {
   const [filter, setFilter] = useState<Filter>("todos");
   const [selectedId, setSelectedId] = useState<string>(personalPatches[0].id);
-  const reduce = useReducedMotion();
   const all = useMemo(() => [...personalPatches, ...academicEmblems], []);
   const visible = all.filter((p) => filter === "todos" || p.type === filter);
   const selected = all.find((p) => p.id === selectedId) ?? all[0];
@@ -69,23 +67,14 @@ export function PatchesPage() {
           </div>
           <div className="patch-layout">
             <ul className="patch-grid" aria-label="Parches propuestos">
-              <AnimatePresence initial={false}>
-                {visible.map((patch) => (
-                  <motion.li
-                    key={patch.id}
-                    layout={!reduce}
-                    initial={reduce ? false : { opacity: 0, scale: 0.96 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={reduce ? undefined : { opacity: 0, scale: 0.96 }}
-                    transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                  >
-                    <button type="button" className="patch-card" aria-pressed={selected.id === patch.id} onClick={() => setSelectedId(patch.id)}>
-                      <span aria-hidden="true" className="patch-card__art"><PatchTile patch={patch} /></span>
-                      <span className="sr-only">{patch.label}, {kindLabel(patch)}</span>
-                    </button>
-                  </motion.li>
-                ))}
-              </AnimatePresence>
+              {visible.map((patch) => (
+                <li key={patch.id} className="patch-grid__item">
+                  <button type="button" className="patch-card" aria-pressed={selected.id === patch.id} onClick={() => setSelectedId(patch.id)}>
+                    <span aria-hidden="true" className="patch-card__art"><PatchTile patch={patch} /></span>
+                    <span className="sr-only">{patch.label}, {kindLabel(patch)}</span>
+                  </button>
+                </li>
+              ))}
             </ul>
             <aside className="patch-detail" aria-live="polite" aria-label="Parche seleccionado">
               <div className="patch-detail__art"><PatchTile patch={selected} large /></div>

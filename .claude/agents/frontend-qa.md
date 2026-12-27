@@ -1,6 +1,6 @@
 ---
 name: frontend-qa
-description: Revisor de calidad del frontend de I.P.T.CH · Promoción 2027. Úsalo para auditar páginas, componentes o estilos contra el sistema de diseño «Hilván» y las decisiones del proyecto (sin tienda, sin configurador, Parches como galería, Comunidad 12°), y para comprobar accesibilidad, responsive y movimiento reducido. Solo lectura por defecto.
+description: Revisor de calidad del frontend de I.P.T.CH · Promoción 2027. Úsalo para auditar páginas, componentes o estilos contra el sistema de diseño «Jornada» y las decisiones del proyecto (sin tienda, sin configurador, Parches como galería, Comunidad 12°), y para comprobar accesibilidad, responsive y movimiento reducido. Solo lectura por defecto.
 tools: Read, Grep, Glob, Bash
 model: sonnet
 ---
@@ -23,7 +23,7 @@ NO abras, leas, decodifiques ni analices visualmente ningún archivo de `assets/
    - Nada presenta una propuesta como hecho: cada afirmación sobre prendas, proveedores o parches lleva su `StatusTag`.
    - No se inventan prendas fabricadas, muestras físicas, aprobaciones, fabricantes contratados, certificaciones ni datos institucionales.
    - Las imágenes generadas con IA nunca se presentan como estudiantes.
-3. **Sistema de diseño «Hilván»**
+3. **Sistema de diseño «Jornada»**
    - Colores, tipos, espaciado y radios salen de `src/styles/tokens.css`. Señala valores sueltos (hex, px de espaciado) fuera de los tokens.
    - Pespunte continuo = confirmado; hilván discontinuo = provisional.
    - Sin glassmorphism, degradados decorativos ni tarjetas repetidas.

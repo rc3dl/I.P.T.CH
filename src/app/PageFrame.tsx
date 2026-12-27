@@ -4,12 +4,10 @@ import { siteGroups } from "../data/siteMap";
 
 export function SiteFooter() {
   return (
-    <footer className="site-footer theme-melton-deep">
+    <footer className="site-footer theme-jersey">
       <div className="wrap">
+        <div className="site-footer__road" aria-hidden="true"><p>2027</p></div>
         <div className="site-footer__top">
-          <div className="site-footer__brand">
-            <p className="site-footer__mark" aria-label="IPTCH, Promoción 2027">IPTCH<span>Clase 27</span></p>
-          </div>
           {siteGroups.map((group) => (
             <nav key={group.title} aria-label={group.title}>
               <h2>{group.title}</h2>
@@ -42,7 +40,7 @@ export function PageFrame({ title, children }: PageFrameProps) {
       <a className="skip-link" href="#contenido">Saltar al contenido</a>
       <SiteHeader />
       <main id="contenido" tabIndex={-1}>{children}</main>
-      <div className="rib" aria-hidden="true" />
+      <div className="calado" aria-hidden="true" />
       <SiteFooter />
     </>
   );

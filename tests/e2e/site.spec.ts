@@ -5,7 +5,7 @@ import { expect, test, type Page } from "@playwright/test";
  * Todas las pruebas bloquean esa carpeta antes de navegar.
  */
 const pages = [
-  "index.html", "coleccion.html", "polo.html", "varsity.html", "hoodie.html",
+  "index.html", "index.html#coleccion", "index.html#polo", "index.html#varsity", "index.html#hoodie", "index.html#participar",
   "materiales.html", "parches.html", "comunidad.html", "identidad.html",
   "transparencia.html", "fabricante.html", "herramientas.html", "galerias.html"
 ];
@@ -25,6 +25,7 @@ test.beforeEach(async ({ page }) => {
 test("cada página carga con un h1, sin errores y sin desbordar en horizontal", async ({ page }) => {
   test.setTimeout(120000);
   for (const url of pages) {
+    await page.goto("about:blank");
     await page.goto(url);
     await expect(page.locator("h1"), url).toHaveCount(1);
     await expect(page.locator("main#contenido"), url).toBeVisible();
@@ -51,32 +52,45 @@ test("ningún enlace interno está roto", async ({ page, request }) => {
   expect([...seen].some((h) => h.includes("configurador"))).toBe(false);
 });
 
-test("Inicio presenta las tres prendas y abre cada ficha", async ({ page }) => {
+test("Inicio presenta las tres prendas, firmadas, y abre cada ficha", async ({ page }) => {
   await page.goto("index.html");
-  const rail = page.locator(".opening__trio");
-  for (const [name, file] of [["Polo IPTCH", "polo.html"], ["Varsity Jacket", "varsity.html"], ["Hoodie IPTCH", "hoodie.html"]]) {
-    await expect(rail.getByText(name)).toBeVisible();
-    await expect(rail.locator(`a[href="${file}"]`)).toHaveCount(1);
-  }
-  await rail.locator('a[href="varsity.html"]').click();
-  await expect(page).toHaveURL(/varsity\.html$/);
-  await expect(page.locator("h1")).toContainText("Varsity");
+  await expect(page.locator(".escena")).toContainText("Cristhian");
+  for (const id of ["polo", "varsity", "hoodie"]) await expect(page.locator(`.lamina3 a[href="#${id}"]`)).toHaveCount(1);
+  await page.locator('.lamina3 a[href="#varsity"]').click();
+  await expect(page).toHaveURL(/#varsity$/);
+  await expect(page.locator("h1")).toHaveText("Varsity");
+  await page.getByRole("button", { name: "Tu nombre" }).first().click();
+  await expect(page.locator(".explica")).toContainText("cursiva");
 });
 
-test("el lector de prendas cambia de prenda con las pestañas", async ({ page }) => {
+test("las direcciones anteriores abren la vista nueva", async ({ page }) => {
+  for (const id of ["coleccion", "polo", "varsity", "hoodie"]) {
+    await page.goto(`${id}.html`);
+    await page.waitForURL(new RegExp(`index\\.html#${id}$`));
+    await expect(page.locator("h1")).toHaveCount(1);
+  }
+});
+
+test("la portada cambia de prenda y se puede pausar; la pausa se recuerda", async ({ page }) => {
   await page.goto("index.html");
-  await page.getByRole("tab", { name: "Hoodie IPTCH" }).click();
-  await expect(page.getByRole("tab", { name: "Hoodie IPTCH" })).toHaveAttribute("aria-selected", "true");
-  await expect(page.locator(".reader__panel:not([hidden]) .annotated__media img")).toHaveAttribute("alt", /Hoodie/);
-  // Los puntos sobre la foto y las notas se resaltan juntos.
-  await page.locator(".reader__panel:not([hidden]) .hotspot").first().click();
-  await expect(page.locator(".reader__panel:not([hidden]) .notes__btn").first()).toHaveAttribute("aria-pressed", "true");
+  await page.locator('[data-elige="hoodie"]').click();
+  await expect(page.locator('[data-elige="hoodie"]')).toHaveAttribute("aria-pressed", "true");
+  await page.locator(".paro").click();
+  await expect(page.locator("body")).toHaveClass(/quieto/);
+  await page.reload();
+  await expect(page.locator("body")).toHaveClass(/quieto/);
+});
+
+test("Participar avisa de que está en preparación y no ofrece votar", async ({ page }) => {
+  await page.goto("index.html#participar");
+  await expect(page.locator("main")).toContainText("Todavía no se recibe ni se guarda nada");
+  await expect(page.locator("main form, main input")).toHaveCount(0);
 });
 
 test("el configurador retirado redirige a la Varsity", async ({ page }) => {
   await page.goto("configurador.html");
   await expect(page.getByText("Esta función se retiró")).toBeVisible();
-  await page.waitForURL(/varsity\.html$/, { timeout: 8000 });
+  await page.waitForURL(/#varsity$/, { timeout: 8000 });
 });
 
 test("Parches es una galería: 22 parches, filtros y detalle, sin configurador", async ({ page }) => {
@@ -105,8 +119,8 @@ test("el índice del sitio se abre, lista todas las secciones y se cierra con Es
   await page.getByRole("button", { name: "Índice" }).click();
   const sheet = page.getByRole("dialog", { name: "Índice del proyecto" });
   await expect(sheet).toBeVisible();
-  // Inicio + 12 páginas (Proceso se retiró en la fase 3).
-  await expect(sheet.locator("a")).toHaveCount(13);
+  // Inicio + 13 páginas.
+  await expect(sheet.locator("a")).toHaveCount(14);
   await page.keyboard.press("Escape");
   await expect(sheet).toBeHidden();
 });
@@ -132,23 +146,14 @@ test("ninguna página pide imágenes de assets/galeria fuera del archivo", async
 
 test.describe("movimiento reducido", () => {
   test.use({ reducedMotion: "reduce" });
-  test("sin desplazamientos: titular, prendas, parallax y revelados quedan quietos", async ({ page }) => {
+  test("nada se mueve solo en la portada", async ({ page }) => {
     await page.goto("index.html");
-    await page.locator(".opening__arch").waitFor();
-    const names = await page.evaluate(() => {
-      const pick = (sel: string) => { const el = document.querySelector(sel); return el ? getComputedStyle(el).animationName : "missing"; };
-      return {
-        arch: pick(".opening__arch"),
-        photo: pick(".opening__arch img"),
-        visual: pick(".opening__visual"),
-        trio: pick(".trio__item"),
-        interlude: pick(".interlude__media")
-      };
-    });
-    for (const [key, name] of Object.entries(names)) expect(["none", ""], key).toContain(name);
-    // BlurText (React Bits) deja el titular como texto fijo, sin piezas animadas.
-    await expect(page.locator(".opening__title")).toHaveText(/Tres prendas\.\s*Una generación\./);
-    expect(await page.locator(".opening__title [aria-hidden=true]").count()).toBe(0);
+    await page.locator(".lamina3").first().waitFor();
+    const running = await page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running").length);
+    expect(running).toBe(0);
+  });
+  test("el índice de las páginas interiores aparece sin deslizarse", async ({ page }) => {
+    await page.goto("materiales.html");
     await page.getByRole("button", { name: "Índice" }).click();
     const anim = await page.locator(".index-sheet").evaluate((el) => getComputedStyle(el).animationName);
     expect(anim).not.toContain("sheet-up");
@@ -156,7 +161,7 @@ test.describe("movimiento reducido", () => {
 });
 
 test("las fotos editoriales cargan, tienen crédito y reservan su tamaño", async ({ page }) => {
-  for (const url of ["index.html", "coleccion.html", "materiales.html", "comunidad.html", "identidad.html", "parches.html", "varsity.html", "transparencia.html"]) {
+  for (const url of ["index.html", "materiales.html", "comunidad.html", "identidad.html", "parches.html", "transparencia.html"]) {
     await page.goto(url);
     const imgs = page.locator("main img");
     const count = await imgs.count();
@@ -196,8 +201,10 @@ test("en móvil, la barra inferior lleva a las secciones y abre el índice", asy
     expect(box!.height).toBeGreaterThanOrEqual(44);
   }
   await bar.getByRole("button", { name: "Índice" }).click();
-  await expect(page.getByRole("dialog", { name: "Índice del proyecto" })).toBeVisible();
-  await page.keyboard.press("Escape");
-  await bar.getByRole("link", { name: "Parches" }).click();
+  const sheet = page.getByRole("dialog", { name: "Índice" });
+  await expect(sheet).toBeVisible();
+  await sheet.getByRole("link", { name: /^Parches/ }).click();
   await expect(page).toHaveURL(/parches\.html$/);
+  await page.getByRole("navigation", { name: "Accesos rápidos" }).getByRole("link", { name: "Participar" }).click();
+  await expect(page.locator("h1")).toHaveText("Participar");
 });

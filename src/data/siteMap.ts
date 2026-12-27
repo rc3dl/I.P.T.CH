@@ -14,10 +14,11 @@ export const siteGroups: SiteGroup[] = [
   {
     title: "La colección",
     pages: [
-      { href: "coleccion.html", label: "Colección", description: "Las tres prendas juntas, comparadas punto por punto." },
-      { href: "polo.html", label: "Polo IPTCH", description: "La prenda diaria, con el jaguar como protagonista." },
-      { href: "varsity.html", label: "Varsity Jacket", description: "La pieza insignia de la promoción." },
-      { href: "hoodie.html", label: "Hoodie IPTCH", description: "Pullover cómodo con capucha forrada en dorado." }
+      { href: "index.html#coleccion", label: "Colección", description: "Las tres prendas juntas, comparadas punto por punto." },
+      { href: "index.html#polo", label: "Polo IPTCH", description: "La prenda diaria, con el jaguar como protagonista." },
+      { href: "index.html#varsity", label: "Varsity Jacket", description: "La pieza insignia de la promoción." },
+      { href: "index.html#hoodie", label: "Hoodie IPTCH", description: "Pullover cómodo con capucha forrada en dorado." },
+      { href: "index.html#participar", label: "Participar", description: "Cómo se elegirá el nombre de la promoción." }
     ]
   },
   {
@@ -40,12 +41,9 @@ export const siteGroups: SiteGroup[] = [
   }
 ];
 
-export const primaryNav: SitePage[] = [
-  siteGroups[0].pages[0],
-  siteGroups[1].pages[0],
-  siteGroups[1].pages[1],
-  siteGroups[1].pages[2],
-  siteGroups[1].pages[3]
-];
+export const primaryNav: SitePage[] = ["polo", "varsity", "hoodie", "participar"].map((id) => ({
+  ...siteGroups[0].pages.find((page) => page.href === `index.html#${id}`)!,
+  label: id[0].toUpperCase() + id.slice(1)
+}));
 
 export const allPages: SitePage[] = siteGroups.flatMap((group) => group.pages);

@@ -6,6 +6,15 @@
 >
 > Las entradas sobre el antiguo configurador Varsity, la distribución de insignias, SVG y arquitectura multipágina documentan decisiones pasadas. No son órdenes para restaurar funciones o recursos. «Personalizar tu Varsity» está retirada; Parches permanece independiente.
 
+## Diseño «Jornada» en la web pública · 27-12-2026
+- **Encargo:** «sube todo en main del repo de iptch» (Cristhian).
+- **Nuevo:** `public/vivo/` (Inicio, Colección, tres fichas y Participar), `src/styles/jornada.css`, `scripts/decorado/` y [SISTEMA-DISENO-JORNADA.md](../tecnico/SISTEMA-DISENO-JORNADA.md).
+- **Eliminado:** las páginas React de Inicio, Colección y fichas; `Lookbook`, `AnnotatedGarment`, `Laurel`, React Bits, Motion y Radix Tabs.
+- **Cambiado:** colores, letra, cabecera, barra móvil y pie de las demás páginas; las imágenes para compartir; Identidad usa la insignia auténtica recortada y una foto del Hoodie, sin la biblioteca del castillo de Chantilly ni el claustro.
+- **Direcciones:** `coleccion.html`, `polo.html`, `varsity.html`, `hoodie.html` y `configurador.html` redirigen a la vista nueva.
+- **Participar:** «en preparación»; no guarda ni simula votos.
+- **Pruebas:** el mínimo de fotos externas baja de 15 a 9 a propósito: las páginas principales usan las prendas y los modelos, no fotos de banco.
+
 ## Correcciones tras la auditoría · 26-12-2026
 - **Marcas ajenas:** se retiraron de `assets/material-lab/` las fotos 06 («Delaware Valley University») y 09 (laurel parecido al de Fred Perry). Las sustituyen dos detalles del render propio de la Varsity; el acceso a Parches de Inicio usa la foto de laurel natural ya acreditada.
 - **Polo:** la insignia va en la manga derecha de quien lo viste, como en el render y en la decisión del usuario.
