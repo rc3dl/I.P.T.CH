@@ -13,7 +13,7 @@ const kindLabel = (patch: PatchOption) => (patch.type === "academic" ? "Especial
 
 function placementFor(patch: PatchOption) {
   return patch.type === "academic"
-    ? "Varsity, en una manga. Falta decidir cuál."
+    ? "Varsity, en una manga. El lado está por decidir."
     : "Varsity, pecho derecho, tamaño pequeño. Distribución provisional.";
 }
 
@@ -123,7 +123,7 @@ export function PatchesPage() {
           <EditorialPhoto slot="modelo-varsity-frente-espalda" shape="arch" ratio="1 / 1" sizes="(min-width: 860px) 44vw, 92vw" className="patches-where__photo" />
           <div className="patches-where__copy">
             <h2 id="where-title" className="h2">Dónde irían <em>en la Varsity.</em></h2>
-            <p className="lede">El motivo personal, pequeño, en el pecho derecho. El parche de la especialidad, en una manga: arriba de esta página se ve en la izquierda, bajo «Promoción 2027».</p>
+            <p className="lede">El motivo personal, pequeño, en el pecho derecho. El parche de la especialidad, en una manga. La imagen de arriba es solo un ejemplo de cómo se vería.</p>
             <p className="soft">La distribución es provisional: falta decidir qué lleva cada manga. La foto con modelos es anterior a estos parches y muestra otros.</p>
             <ul className="patches-where__list" aria-label="Especialidades">
               {academicEmblems.map((p) => <li key={p.id}>{p.label}</li>)}

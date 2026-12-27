@@ -11,7 +11,7 @@
 - **Imágenes:** `assets/parches/`, 320 y 640 px, con fondo transparente. Son renders propios con aspecto de bordado; el proceso está en Central Brain (`PROJECTS/IPTCH/PARCHES.md`).
 - **Parches:** las especialidades van primero y con su imagen; los diez motivos personales siguen sin dibujo. La cabecera muestra el parche de Soldadura en la manga y sale la banda con la foto del libro.
 - **Inicio:** al tocar una especialidad aparece su parche. La imagen se descarga solo entonces.
-- **Ubicación:** «en una manga, falta decidir cuál». El montaje la muestra en la izquierda.
+- **Ubicación:** «en una manga, falta decidir cuál». El montaje es solo un ejemplo (Cristhian, 26-12-2026).
 - **Rótulo:** propuesta digital, sin fabricar ni aprobar.
 
 ## Portada resistente y textos por confirmar · 27-12-2026

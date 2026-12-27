@@ -60,7 +60,7 @@ export const editorialImages: Record<EditorialSlot, EditorialImage> = {
   "parches": {
     src: "parches/en-la-varsity-1200.webp", widths: [640, 1200], width: 1200, height: 1200, focus: "60% 60%", temporary: false,
     alt: "Detalle de la Varsity: la inicial gótica en el pecho y, en la manga, el escudo «Promoción 2027» sobre el parche de Soldadura.",
-    role: "Montaje digital de la propuesta; ni la prenda ni el parche están fabricados"
+    role: "Ejemplo de cómo se vería en una manga. Montaje digital: ni la prenda ni el parche están fabricados"
   },
   "modelo-hoodie-pareja": {
     src: "modelos/hoodie-pareja-1199.webp", widths: [640, 960, 1199], width: 1199, height: 1312, focus: "50% 30%", temporary: false,
