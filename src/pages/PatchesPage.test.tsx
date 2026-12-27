@@ -18,13 +18,22 @@ describe("Parches", () => {
     expect(screen.queryByRole("button", { name: /personaliza|añadir a mi|aplicar a la chaqueta/i })).toBeNull();
   });
 
-  it("al elegir una especialidad muestra su ubicación, sin fuentes ni dibujos inventados", () => {
+  it("al elegir una especialidad muestra su ubicación, su propuesta digital y sin fuentes", () => {
     const { container } = render(<PatchesPage />);
     fireEvent.click(screen.getByRole("button", { name: /^Informática/ }));
     const detail = screen.getByRole("complementary", { name: "Parche seleccionado" });
-    expect(within(detail).getByText(/manga derecha/)).toBeInTheDocument();
-    expect(detail.querySelector('[data-patch-id="academic-informatica"]')).not.toBeNull();
+    expect(within(detail).getByText(/en una manga/)).toBeInTheDocument();
+    expect(detail.querySelector('img[data-patch-id="academic-informatica"]')).not.toBeNull();
+    expect(within(detail).getByText("Propuesta digital")).toBeInTheDocument();
     expect(container.querySelector("svg[data-artwork-id]")).toBeNull();
     expect(screen.queryByText(/Fuente:/)).toBeNull();
+  });
+
+  it("los motivos personales siguen sin dibujo y lo dicen", () => {
+    render(<PatchesPage />);
+    fireEvent.click(screen.getByRole("button", { name: /^Antorcha/ }));
+    const detail = screen.getByRole("complementary", { name: "Parche seleccionado" });
+    expect(within(detail).getByText("Diseño pendiente")).toBeInTheDocument();
+    expect(detail.querySelector("img")).toBeNull();
   });
 });

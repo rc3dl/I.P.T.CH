@@ -1,9 +1,10 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { PageFrame } from "../app/PageFrame";
 import { PageHead } from "../components/ui/PageHead";
 import { EditorialPhoto } from "../components/ui/EditorialPhoto";
-import { PhotoInterlude } from "../components/ui/PhotoInterlude";
 import { StatusTag } from "../components/ui/StatusTag";
+import { imageSrcSet } from "../data/editorialImages";
+import { assetUrl } from "../data/products";
 import { academicEmblems, personalPatches, type PatchOption } from "../data/patches";
 
 type Filter = "todos" | "personal" | "academic";
@@ -12,18 +13,32 @@ const kindLabel = (patch: PatchOption) => (patch.type === "academic" ? "Especial
 
 function placementFor(patch: PatchOption) {
   return patch.type === "academic"
-    ? "Varsity, manga derecha. Distribución provisional."
+    ? "Varsity, en una manga. Falta decidir cuál."
     : "Varsity, pecho derecho, tamaño pequeño. Distribución provisional.";
 }
 
-/**
- * Marcador provisional: número y nombre dentro de un contorno. No dibuja el parche:
- * el arte lo entregará el equipo y sustituirá a esta tesela.
- */
+/** El arte del parche o, si todavía no existe, una tesela con su número y su nombre. */
 function PatchTile({ patch, large = false }: { patch: PatchOption; large?: boolean }) {
+  if (patch.art) {
+    return (
+      <img
+        key={patch.id}
+        className="patch-art"
+        data-patch-id={patch.id}
+        src={assetUrl(patch.art.src)}
+        srcSet={imageSrcSet(patch.art)}
+        sizes={large ? "(min-width: 960px) 300px, 70vw" : "(min-width: 960px) 150px, 28vw"}
+        width={640}
+        height={640}
+        alt={large ? `Parche de ${patch.label}: ${patch.art.motif.toLowerCase()}, dentro de un engranaje con laurel y el año 2027.` : ""}
+        loading={large ? "eager" : "lazy"}
+        decoding="async"
+      />
+    );
+  }
   return (
-    <span className={`patch-tile${patch.type === "academic" ? " patch-tile--academic" : ""}${large ? " patch-tile--lg" : ""}`} data-patch-id={patch.id}>
-      <span className="patch-tile__num">{patch.type === "academic" ? "ESPECIALIDAD" : `Nº ${patch.number}`}</span>
+    <span className={`patch-tile${large ? " patch-tile--lg" : ""}`} data-patch-id={patch.id}>
+      <span className="patch-tile__num">Nº {patch.number}</span>
       <span className="patch-tile__name">{patch.label}</span>
       <span className="patch-tile__state">Arte por entregar</span>
     </span>
@@ -32,14 +47,21 @@ function PatchTile({ patch, large = false }: { patch: PatchOption; large?: boole
 
 export function PatchesPage() {
   const [filter, setFilter] = useState<Filter>("todos");
-  const [selectedId, setSelectedId] = useState<string>(personalPatches[0].id);
-  const all = useMemo(() => [...personalPatches, ...academicEmblems], []);
+  const [selectedId, setSelectedId] = useState<string>(academicEmblems[0].id);
+  const detail = useRef<HTMLElement>(null);
+  /* En pantallas estrechas la ficha queda encima de la galería: se lleva la vista hasta ella */
+  const choose = (id: string) => {
+    setSelectedId(id);
+    const box = detail.current?.getBoundingClientRect();
+    if (box && box.top < 0) detail.current?.scrollIntoView?.({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
+  const all = useMemo(() => [...academicEmblems, ...personalPatches], []);
   const visible = all.filter((p) => filter === "todos" || p.type === filter);
   const selected = all.find((p) => p.id === selectedId) ?? all[0];
   const filters: { id: Filter; label: string; count: number }[] = [
     { id: "todos", label: "Todos", count: all.length },
-    { id: "personal", label: "Motivos personales", count: personalPatches.length },
-    { id: "academic", label: "Especialidades", count: academicEmblems.length }
+    { id: "academic", label: "Especialidades", count: academicEmblems.length },
+    { id: "personal", label: "Motivos personales", count: personalPatches.length }
   ];
 
   return (
@@ -47,11 +69,11 @@ export function PatchesPage() {
       <PageHead
         image="parches"
         eyebrow="Parches"
-        title={<>Motivos y especialidades<em>para la Varsity.</em></>}
+        title={<>Un parche para cada<em>especialidad.</em></>}
         intro={
           <>
-            <p>Una galería de propuestas para la identidad de la promoción: diez motivos personales y un parche por cada especialidad.</p>
-            <p className="soft">Ningún parche está aprobado y el arte final todavía no existe: mientras llega, cada parche se muestra solo con su nombre. Esta página no personaliza prendas.</p>
+            <p>Doce parches para la manga de la Varsity, con su mismo verde, oro y crema. El engranaje tiene doce dientes y cada especialidad lleva el suyo en crema: juntas completan la rueda.</p>
+            <p className="soft">Son una propuesta digital: no están fabricados ni son oficiales, y el colegio debe confirmar los nombres de las especialidades.</p>
           </>
         }
       />
@@ -69,38 +91,40 @@ export function PatchesPage() {
             <ul className="patch-grid" aria-label="Parches propuestos">
               {visible.map((patch) => (
                 <li key={patch.id} className="patch-grid__item">
-                  <button type="button" className="patch-card" aria-pressed={selected.id === patch.id} onClick={() => setSelectedId(patch.id)}>
+                  <button type="button" className="patch-card" aria-pressed={selected.id === patch.id} onClick={() => choose(patch.id)}>
                     <span aria-hidden="true" className="patch-card__art"><PatchTile patch={patch} /></span>
-                    <span className="sr-only">{patch.label}, {kindLabel(patch)}</span>
+                    {patch.art
+                      ? <span className="patch-card__name">{patch.label}</span>
+                      : <span className="sr-only">{patch.label}, {kindLabel(patch)}</span>}
                   </button>
                 </li>
               ))}
             </ul>
-            <aside className="patch-detail" aria-live="polite" aria-label="Parche seleccionado">
+            <aside ref={detail} className="patch-detail" aria-live="polite" aria-label="Parche seleccionado">
               <div className="patch-detail__art"><PatchTile patch={selected} large /></div>
               <p className="patch-detail__kind">{selected.type === "academic" ? "Especialidad" : `Motivo personal ${selected.number}`}</p>
               <h3 className="patch-detail__name">{selected.label}</h3>
               <dl className="patch-detail__data">
-                <div><dt>Arte</dt><dd><StatusTag status="pendiente" label="Diseño pendiente" /></dd></div>
+                <div><dt>Arte</dt><dd><StatusTag status={selected.art ? "propuesta" : "pendiente"} label={selected.status} /></dd></div>
+                {selected.art && <div><dt>Motivo</dt><dd>{selected.art.motif}</dd></div>}
                 <div><dt>Ubicación</dt><dd>{placementFor(selected)}</dd></div>
               </dl>
-              <p className="soft patch-detail__note">La tesela es un marcador provisional, no el diseño. El arte final necesita vector, tamaño mínimo de bordado y aprobación del instituto.</p>
+              <p className="soft patch-detail__note">
+                {selected.art
+                  ? "Imagen digital con aspecto de bordado, pensada para unos 9 cm. Antes de fabricarlo hacen falta una muestra y la aprobación del instituto."
+                  : "Este motivo todavía no tiene dibujo: solo se muestra su nombre."}
+              </p>
             </aside>
           </div>
         </div>
       </section>
-      <PhotoInterlude
-        slot="bachilleres"
-        title={<>Un parche <em>por especialidad.</em></>}
-        text="La propuesta reserva la manga derecha de la Varsity para el parche de la especialidad de cada estudiante."
-      />
       <section className="theme-melton section" aria-labelledby="where-title">
         <div className="wrap patches-where">
           <EditorialPhoto slot="modelo-varsity-frente-espalda" shape="arch" ratio="1 / 1" sizes="(min-width: 860px) 44vw, 92vw" className="patches-where__photo" />
           <div className="patches-where__copy">
             <h2 id="where-title" className="h2">Dónde irían <em>en la Varsity.</em></h2>
-            <p className="lede">El motivo personal, pequeño, en el pecho derecho. El parche de la especialidad, en la manga derecha.</p>
-            <p className="soft">La distribución es provisional y necesita aprobación. Los parches que se ven en la foto con modelos son una visualización digital, no el arte definitivo.</p>
+            <p className="lede">El motivo personal, pequeño, en el pecho derecho. El parche de la especialidad, en una manga: arriba de esta página se ve en la izquierda, bajo «Promoción 2027».</p>
+            <p className="soft">La distribución es provisional: falta decidir qué lleva cada manga. La foto con modelos es anterior a estos parches y muestra otros.</p>
             <ul className="patches-where__list" aria-label="Especialidades">
               {academicEmblems.map((p) => <li key={p.id}>{p.label}</li>)}
             </ul>

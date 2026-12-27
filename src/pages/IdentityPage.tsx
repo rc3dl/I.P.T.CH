@@ -16,7 +16,7 @@ const palette = [
 const layers = [
   { title: "Promoción", mark: "2027", body: "La generación: «Class of 27» y «Promoción 2027» en espalda y pecho. El arte final está pendiente." },
   { title: "Institucional", mark: "IPTCH", body: "La insignia del instituto, siempre la original. Su digitalización para bordado está por validar." },
-  { title: "Especialidades", mark: `${academicEmblems.length}`, body: "Un parche por especialidad en la manga de la Varsity. Su arte necesita aprobación." },
+  { title: "Especialidades", mark: `${academicEmblems.length}`, body: "Un parche por especialidad en la manga de la Varsity. Hay una propuesta digital de cada uno; falta aprobarla." },
   { title: "Personal", mark: `${personalPatches.length}`, body: `${personalPatches.length} motivos personales en propuesta. Su arte necesita aprobación.` }
 ];
 

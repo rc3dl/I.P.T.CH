@@ -114,13 +114,24 @@ test("el configurador retirado redirige a la Varsity", async ({ page }) => {
 
 test("Parches es una galería: 22 parches, filtros y detalle, sin configurador", async ({ page }) => {
   await page.goto("parches.html");
-  await expect(page.locator(".patch-grid .patch-tile")).toHaveCount(22);
+  await expect(page.locator(".patch-grid .patch-card")).toHaveCount(22);
   await expect(page.locator(".patch-grid svg")).toHaveCount(0);
   await page.getByRole("button", { name: /^Especialidades/ }).click();
-  await expect(page.locator(".patch-grid .patch-tile")).toHaveCount(12);
+  await expect(page.locator(".patch-grid .patch-art")).toHaveCount(12);
   await page.locator(".patch-grid").getByRole("button", { name: /Informática/ }).click();
   await expect(page.getByRole("complementary", { name: "Parche seleccionado" })).toContainText("Informática");
+  await expect(page.locator(".patch-detail .patch-art")).toBeInViewport();
   await expect(page.locator('a[href*="configurador"]')).toHaveCount(0);
+});
+
+test("en Inicio, tocar una especialidad muestra su parche", async ({ page }) => {
+  await page.goto("index.html");
+  for (const name of ["Tecnología Mecánica", "Chapistería"]) {
+    await page.locator(`[data-oficio="${name}"]`).click();
+    const patch = page.locator(".mia img");
+    await expect(patch).toHaveAttribute("alt", `Parche propuesto de ${name}`);
+    await expect.poll(() => patch.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
+  }
 });
 
 test("Comunidad fija el grado en 12° y deja el grupo como texto libre", async ({ page }) => {

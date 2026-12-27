@@ -6,6 +6,14 @@
 >
 > Las entradas sobre el antiguo configurador Varsity, la distribución de insignias, SVG y arquitectura multipágina documentan decisiones pasadas. No son órdenes para restaurar funciones o recursos. «Personalizar tu Varsity» está retirada; Parches permanece independiente.
 
+## Parches de las doce especialidades · 27-12-2026
+- **Encargo:** «colócalas en la web» (Cristhian, tras ver los doce parches).
+- **Imágenes:** `assets/parches/`, 320 y 640 px, con fondo transparente. Son renders propios con aspecto de bordado; el proceso está en Central Brain (`PROJECTS/IPTCH/PARCHES.md`).
+- **Parches:** las especialidades van primero y con su imagen; los diez motivos personales siguen sin dibujo. La cabecera muestra el parche de Soldadura en la manga y sale la banda con la foto del libro.
+- **Inicio:** al tocar una especialidad aparece su parche. La imagen se descarga solo entonces.
+- **Ubicación:** «en una manga, falta decidir cuál». El montaje la muestra en la izquierda.
+- **Rótulo:** propuesta digital, sin fabricar ni aprobar.
+
 ## Portada resistente y textos por confirmar · 27-12-2026
 - **Carga:** la prenda se ve desde el principio y el lienzo aparece cuando ya dibujó. Primero se carga la hora visible; las otras, después.
 - **Fallos:** si falta el decorado o el frente de una prenda, la portada pasa al modo sencillo; si falta una sombra o una espalda, sigue sin ella. Si el teléfono descarta el lienzo, se crea otro (hasta tres veces).

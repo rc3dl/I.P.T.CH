@@ -29,6 +29,7 @@ const PUESTAS = [
 const NOMBRES = ['hoodie-nombres', 1199, 1312, 'Dos modelos digitales con el Hoodie y un nombre de muestra bordado junto al bolsillo'];
 const carrusel = fotos => `<div class="hondo"><ul class="hondo__riel" tabindex="0" aria-label="Fotos: desliza o usa las flechas">${fotos.map(([id, f]) => `<li data-mundo="${id}"><span class="hondo__pieza">${foto(f, '(min-width:600px) 380px, 68vw', 'loading="lazy"')}</span></li>`).join('')}</ul><div class="hondo__mando"><button class="saltarin saltarin--redondo" type="button" aria-label="Foto anterior">←</button><output aria-live="polite"></output><button class="saltarin saltarin--redondo" type="button" aria-label="Foto siguiente">→</button></div><p class="nota">${NOTA}</p></div>`;
 /* Activas según la promoción. Son nombres cortos: los oficiales los confirma el colegio. */
+const PARCHE = nombre => nombre.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ /g, '-');
 const ESPECIALIDADES = ['Electrónica', 'Tecnología Mecánica', 'Refrigeración', 'Marítimo', 'Informática', 'Electricidad', 'Construcción', 'Autotrónica', 'Fontanería', 'Soldadura', 'Ebanistería', 'Chapistería'];
 const dias = () => Math.max(0, Math.ceil((new Date(2027, 2, 1) - new Date()) / 864e5));
 
@@ -214,7 +215,8 @@ document.addEventListener('click', e => {
   if (b.dataset.oficio) {
     const era = b.getAttribute('aria-pressed') === 'true';
     $$('[data-oficio]').forEach(x => x.setAttribute('aria-pressed', x === b && !era));
-    $('.mia').innerHTML = era ? 'Toca la tuya.' : `Soy de ${b.dataset.oficio}. <b>IPTCH ¡soy yo!</b>`;
+    $('.mia').innerHTML = era ? 'Toca la tuya.' : `<img src="assets/parches/${PARCHE(b.dataset.oficio)}-320.webp" width="320" height="320" alt="Parche propuesto de ${b.dataset.oficio}"><span>Soy de ${b.dataset.oficio}. <b>IPTCH ¡soy yo!</b> <a href="parches.html">Ver los doce parches</a></span>`;
+    $('.mia').classList.toggle('con-parche', !era);
   }
   if (b.matches('[data-gira]')) $('.apertura .giro').classList.toggle('vuelta');
   if (b.matches('[data-abre]')) indice.showModal();

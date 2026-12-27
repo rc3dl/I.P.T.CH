@@ -15,7 +15,6 @@ export type ModelSlot =
   | "modelo-hoodie-pareja";
 
 export type AmbientSlot =
-  | "bachilleres"
   | "parches"
   | "comunidad"
   | "comunidad-propuesta"
@@ -58,17 +57,10 @@ export const editorialImages: Record<EditorialSlot, EditorialImage> = {
   },
   // Fotografías externas de AMBIENTE (temporales, licencia verificada en la API de Commons el 18 y el 19-12-2026).
   // No muestran el IPTCH, a sus estudiantes ni prendas: complementan, nunca sustituyen, los recursos propios.
-  "bachilleres": {
-    src: "editorial/libro-abierto-2200.webp", widths: [800, 1400, 2200], width: 2200, height: 1469, focus: "50% 55%", temporary: true,
-    alt: "Libro abierto delante de una estantería de biblioteca.",
-    role: "Imagen de ambiente",
-    credit: { author: "Shixart1985", source: "Wikimedia Commons", license: "CC BY 2.0", page: "https://commons.wikimedia.org/wiki/File:An_open_book_is_placed_in_front_of_a_library_shelf.jpg" }
-  },
   "parches": {
-    src: "editorial/laurel-hojas-2200.webp", widths: [800, 1400, 2200], width: 2200, height: 1467, focus: "45% 45%", temporary: true,
-    alt: "Rama de laurel con hojas verdes y frutos oscuros.",
-    role: "Imagen de ambiente: laurel natural (Laurus nobilis), no es un parche del proyecto",
-    credit: { author: "Petro Stelte", source: "Wikimedia Commons", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Laurus-nobilis-Sitia-Crete.jpg" }
+    src: "parches/en-la-varsity-1200.webp", widths: [640, 1200], width: 1200, height: 1200, focus: "60% 60%", temporary: false,
+    alt: "Detalle de la Varsity: la inicial gótica en el pecho y, en la manga, el escudo «Promoción 2027» sobre el parche de Soldadura.",
+    role: "Montaje digital de la propuesta; ni la prenda ni el parche están fabricados"
   },
   "modelo-hoodie-pareja": {
     src: "modelos/hoodie-pareja-1199.webp", widths: [640, 960, 1199], width: 1199, height: 1312, focus: "50% 30%", temporary: false,
@@ -119,7 +111,7 @@ export const editorialImages: Record<EditorialSlot, EditorialImage> = {
   },
 };
 
-export function imageSrcSet(image: EditorialImage): string | undefined {
+export function imageSrcSet(image: Pick<EditorialImage, "src" | "widths">): string | undefined {
   if (!image.widths?.length) return undefined;
   const base = (import.meta.env.BASE_URL ?? "/") + "assets/";
   const stem = image.src.replace(/-\d+\.webp$/, "");

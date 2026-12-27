@@ -91,3 +91,21 @@ body { background: var(--color-sleeve-50); color: var(--color-ink); font-variant
 .eyebrow { font-size: 1.1875rem; }
 .theme-melton .tag--pendiente, .page-head--split .tag--pendiente { color: #fff; }
 .preview__image { color: #fff; }
+
+/* Parches con arte: la imagen manda, el nombre debajo */
+.patch-art { display: block; width: 100%; height: auto; aspect-ratio: 1; filter: drop-shadow(0 5px 6px rgb(0 20 12 / 0.3)); }
+.patch-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.patch-card { gap: 10px; padding: var(--space-3) var(--space-2) var(--space-4); align-content: start; height: 100%; }
+.patch-card__name { font-size: 1.0625rem; }
+.patch-detail__art:has(.patch-art) { max-width: 300px; }
+.patch-detail { scroll-margin-top: calc(var(--header-h) + 12px); }
+.patch-detail .patch-art { animation: parche 260ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* gira un diente, como un engranaje */
+  .patch-card .patch-art { transition: rotate 420ms var(--ease-out); }
+  .patch-card:hover .patch-art { rotate: 30deg; }
+}
+@media (prefers-reduced-motion: reduce) { .patch-detail .patch-art { animation: none; } }
+@media (max-width: 960px) { .patch-detail__art:has(.patch-art) { max-width: 240px; } }
+@media (max-width: 700px) { .patch-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .patch-card { gap: 6px; padding: 6px 2px 10px; } .patch-card__name { font-size: 0.875rem; overflow-wrap: anywhere; } }
+@media (max-width: 360px) { .patch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

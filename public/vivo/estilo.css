@@ -123,6 +123,7 @@ main{overflow-x:clip;min-height:100svh}
 
 /* Doce especialidades: doce gallardetes que marcan el paso */
 .cabeza{display:flex;flex-wrap:wrap;gap:18px 60px;align-items:end;justify-content:space-between}
+.mia.con-parche{grid-template-columns:132px minmax(0,1fr);gap:18px;align-items:center;align-content:center}.mia img{width:132px;height:132px;filter:drop-shadow(0 5px 6px rgb(0 20 12/.3));animation:parche 420ms var(--salida)}.mia span b{display:block}.mia a{font-size:1rem;font-weight:600}@keyframes parche{from{opacity:0;rotate:-30deg}}
 .oficios .cabeza h2{max-width:14ch}.mia{font-size:1.25rem;min-height:3.4em;display:grid;align-content:end}.mia b{font:900 2rem/1.1 var(--rotulo);color:var(--esmeralda)}
 .muro{display:grid;grid-template-columns:repeat(6,1fr);gap:44px 14px;margin-top:52px}
 .muro button{position:relative;isolation:isolate;width:100%;height:clamp(150px,15vw,210px);padding:0 6px var(--fleco);color:var(--sobre);font:900 clamp(1rem,1.42vw,1.3125rem)/1.1 var(--rotulo);letter-spacing:-.02em;transition:scale 600ms var(--muelle)}
@@ -186,7 +187,7 @@ main{overflow-x:clip;min-height:100svh}
   .hoja{grid-template:minmax(0,1fr) auto/minmax(0,1fr);min-height:0;height:calc(100svh - 84px)}.hoja>img{order:-1}.hoja[data-mundo=varsity]>img{object-position:6% 20%}
   .hoja-t{gap:8px;padding:20px 22px 24px}.hoja h3{font-size:clamp(2.125rem,10vw,2.75rem)}.hoja-t p:last-child{font-size:1.0625rem}
   .colegio .w,.juego,.lector,.hecho{grid-template-columns:minmax(0,1fr)}.estandarte{width:min(100%,320px)}
-  .oficios .cabeza h2{max-width:none}.mia{min-height:3.6em;align-content:start}.muro{grid-template-columns:repeat(2,1fr);gap:26px 18px;margin-top:34px}.muro button{height:112px;font-size:1.1875rem}
+  .oficios .cabeza h2{max-width:none}.mia{min-height:152px;align-content:center}.muro{grid-template-columns:repeat(2,1fr);gap:26px 18px;margin-top:34px}.muro button{height:112px;font-size:1.1875rem}
   .etapas{grid-template-columns:minmax(0,1fr);gap:8px}.ficha-j{min-height:0}.ficha-j.alta{min-height:360px}
   .apertura:not(.baja){--alto:max(270px,calc(100svh - 64px - 112px - 292px));min-height:max(calc(100svh - 64px),660px)}.apertura .palabra{inset:70px 0 auto}
   .apertura .prendas{inset:112px 0 auto;height:var(--alto)}.apertura .prenda{height:min(var(--alto),112vw)}.apertura .w{padding-bottom:20px;gap:12px}.apertura .t{gap:8px;max-width:none;padding:14px 16px}
