@@ -11,6 +11,7 @@ import type { Session, User } from "@supabase/supabase-js";
 import { supabase } from "../lib/supabase";
 
 type SignInResponse = Awaited<ReturnType<typeof supabase.auth.signInWithPassword>>;
+type GoogleSignInResponse = Awaited<ReturnType<typeof supabase.auth.signInWithOAuth>>;
 type SignUpResponse = Awaited<ReturnType<typeof supabase.auth.signUp>>;
 type SignOutResponse = Awaited<ReturnType<typeof supabase.auth.signOut>>;
 
@@ -19,6 +20,7 @@ type AuthContextValue = {
   user: User | null;
   loading: boolean;
   signIn: (email: string, password: string) => Promise<SignInResponse>;
+  signInWithGoogle: () => Promise<GoogleSignInResponse>;
   signUp: (email: string, password: string) => Promise<SignUpResponse>;
   signOut: () => Promise<SignOutResponse>;
 };
@@ -57,6 +59,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
+  const signInWithGoogle = useCallback(() => {
+    return supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: getAuthRedirectUrl(),
+      },
+    });
+  }, []);
+
   const signUp = useCallback((email: string, password: string) => {
     return supabase.auth.signUp({
       email: email.trim(),
@@ -75,10 +86,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       user: session?.user ?? null,
       loading,
       signIn,
+      signInWithGoogle,
       signUp,
       signOut,
     }),
-    [session, loading, signIn, signUp, signOut]
+    [session, loading, signIn, signInWithGoogle, signUp, signOut]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
