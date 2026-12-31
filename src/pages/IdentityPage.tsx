@@ -9,7 +9,7 @@ const palette = [
   { name: "Verde profundo", hex: "#0A4A33", use: "Marca, botones y navegación." },
   { name: "Oro amarillo", hex: "#F8CE0E", use: "Botón principal, filos y piezas pequeñas." },
   { name: "Crema de paño", hex: "#F1E6CC", use: "Las mangas de la Varsity." },
-  { name: "Celeste", hex: "#C9E6FC", use: "La camisa de todos los días." },
+  { name: "Celeste", hex: "#C9E6FC", use: "La camisa de 7.º a 9.º y la hora del Hoodie." },
   { name: "Marino", hex: "#16304F", use: "Texto y botones sobre celeste." }
 ];
 
@@ -76,7 +76,7 @@ export function IdentityPage() {
             <h2 id="palette-title" className="h2">Paleta</h2>
             <p className="soft">Valores digitales para pantalla. Los tonos físicos dependen de pruebas de color (lab dips) con el proveedor.</p>
           </div>
-          <p className="soft palette-lead">El color sale de lo que se lleva y se cuelga: el raso del estandarte, el paño de la Varsity y la camisa diaria.</p>
+          <p className="soft palette-lead">El color sale de lo que se lleva y se cuelga: el raso del estandarte, el paño de la Varsity y la camisa del colegio.</p>
           <ul className="palette">
             {palette.map((c) => (
               <li key={c.hex} className="palette__item">
