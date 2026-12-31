@@ -1,4 +1,9 @@
 node_modules/
+
+# Configuración local: mantener solo el ejemplo de variables versionado.
+.env
+.env.*
+!.env.example
 dist/
 playwright-report/
 test-results/
