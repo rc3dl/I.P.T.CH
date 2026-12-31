@@ -11,7 +11,7 @@ const PRENDAS = {
       [69.9, 32.0, 'IPTCH y laureles', 'Bordado plano en el pecho.'],
       [50.7, 17.9, 'Cuello y botones', 'Cuello tejido en verde y dorado, con botones en dorado antiguo.'],
       [89.2, 45.0, 'Mangas negras', 'Terminan en una franja dorada.'],
-      [8.3, 28.8, 'Sello en la manga derecha', 'El lado ya está decidido. El Polo no lleva parches personales ni de especialidad.', 1]
+      [8.3, 28.8, 'Sello en la manga derecha', 'El lado ya está decidido. El Polo no lleva parches de especialidad.', 1]
     ],
     datos: [['Tela', 'Poliéster 100 %, para poder imprimir el jaguar. Falta elegir entre interlock y piqué fino.'], ['Peso', 'Entre 160 y 220 g/m². Se confirma con la ficha de la tela.'], ['Espalda', 'El jaguar empieza abajo, sube por la espalda y sale al frente por el hombro derecho. Encima va «Promoción 2027» en dorado, sujeto a una muestra.'], ['Sin probar todavía', 'Color, encogimiento y resistencia al lavado.']]
   },
@@ -60,7 +60,7 @@ const COMPARA = [
 /* Páginas del registro del proyecto, fuera de esta experiencia. */
 const PAGINAS = [
   ['comunidad.html', 'Comunidad', 'Las propuestas están cerradas por ahora.'],
-  ['parches.html', 'Parches', 'Los motivos personales y las doce especialidades.'],
+  ['parches.html', 'Parches', 'Las doce especialidades.'],
   ['materiales.html', 'Materiales', 'Las telas de referencia y lo que falta probar.'],
   ['identidad.html', 'Identidad', 'Los símbolos de la promoción.'],
   ['transparencia.html', 'Transparencia', 'Qué está decidido y qué no.'],

@@ -7,20 +7,13 @@ export interface PatchOption {
   id: string;
   number: string;
   label: string;
-  type: "personal" | "academic";
-  status: "Diseño pendiente" | "Propuesta digital";
-  art?: PatchArt;
+  type: "academic";
+  status: "Propuesta digital";
+  art: PatchArt;
   programId?: string;
   programStatus?: AcademicProgramStatus;
   sourceLabel?: string;
 }
-
-const personalMotifs = ["Laurel", "Estrella", "Engranaje", "Libro", "Átomo", "Llave inglesa", "Rueda alada", "Martillo", "Compás", "Antorcha"];
-
-export const personalPatches: PatchOption[] = personalMotifs.map((label, i) => {
-  const number = String(i + 1).padStart(2, "0");
-  return { id: `personal-${number}`, number, label, type: "personal", status: "Diseño pendiente" };
-});
 
 /** Motivo de cada parche, por id de academicPrograms. */
 const motifs: Record<string, string> = {

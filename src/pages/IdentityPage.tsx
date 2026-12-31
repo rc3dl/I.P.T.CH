@@ -2,7 +2,7 @@ import { PageFrame } from "../app/PageFrame";
 import { PageHead } from "../components/ui/PageHead";
 import { StatusTag } from "../components/ui/StatusTag";
 import { assetUrl } from "../data/products";
-import { academicEmblems, personalPatches } from "../data/patches";
+import { academicEmblems } from "../data/patches";
 
 const palette = [
   { name: "Esmeralda", hex: "#0B7A52", use: "Raso de los estandartes, títulos y la hora del Polo." },
@@ -16,8 +16,7 @@ const palette = [
 const layers = [
   { title: "Promoción", mark: "2027", body: "«Class of 27» y «Promoción 2027» en espalda y pecho. El arte final está pendiente." },
   { title: "Institucional", mark: "IPTCH", body: "La insignia del instituto, siempre la original. El diseño del Polo y el del Hoodie la llevan; en la Varsity está por decidir." },
-  { title: "Especialidades", mark: `${academicEmblems.length}`, body: "Un parche por especialidad en la manga de la Varsity. Hay una propuesta digital de cada uno; falta aprobarla." },
-  { title: "Personal", mark: `${personalPatches.length}`, body: `${personalPatches.length} motivos personales en propuesta. Su arte necesita aprobación.` }
+  { title: "Especialidades", mark: `${academicEmblems.length}`, body: "Un parche por especialidad en la manga de la Varsity. Hay una propuesta digital de cada uno; falta aprobarla." }
 ];
 
 export function IdentityPage() {
@@ -30,7 +29,7 @@ export function IdentityPage() {
         title={<>Cultura, Trabajo,<em>Progreso.</em></>}
         intro={
           <>
-            <p>La insignia del colegio, el año, las especialidades y los motivos que elige cada quien.</p>
+            <p>La insignia del colegio, el año y las especialidades.</p>
             <p className="soft">Ninguno se presenta como oficial sin confirmación.</p>
           </>
         }
@@ -53,7 +52,7 @@ export function IdentityPage() {
         <div className="wrap">
           <div className="section-head">
             <h2 id="layers-title" className="h2">Lo que va <em>en cada prenda.</em></h2>
-            <p className="soft">Los parches de especialidad y los personales se proponen solo para la Varsity. El Polo y el Hoodie no los llevan.</p>
+            <p className="soft">Los parches de especialidad se proponen solo para la Varsity. El Polo y el Hoodie no los llevan.</p>
           </div>
           <ol className="layers">
             {layers.map((layer) => (

@@ -27,19 +27,11 @@ export const projectStatusRecords: ProjectStatusRecord[] = [
     updated: "31 de diciembre de 2026 · revisión documental"
   },
   {
-    id: "personal-patches",
-    subject: "Diez motivos personales",
-    status: "Pendiente de aprobación",
-    responsible: "Instituto y equipo de promoción",
-    evidence: "Vector final, tamaño mínimo de bordado y aprobación institucional.",
-    updated: "31 de diciembre de 2026 · revisión documental"
-  },
-  {
     id: "varsity-placements",
     subject: "Ubicación de insignia y parches Varsity",
     status: "Pendiente de aprobación",
     responsible: "Instituto y equipo de promoción",
-    evidence: "Aprobación escrita de lo que lleva cada manga y del lugar del parche personal.",
+    evidence: "Aprobación escrita de lo que lleva cada manga.",
     updated: "31 de diciembre de 2026 · revisión documental"
   },
   {

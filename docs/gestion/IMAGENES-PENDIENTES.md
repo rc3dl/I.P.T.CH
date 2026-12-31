@@ -110,7 +110,6 @@ Recursos institucionales y de prendas que **no** se buscan ni se dibujan. Hasta 
 | ID | Qué debe mostrar | Dónde | Orientación y resolución | Prioridad |
 |---|---|---|---|---|
 | REAL-01 | Insignia institucional del IPTCH en archivo vectorial (SVG/PDF/AI) o PNG transparente | Identidad, fichas (insignia en la manga) | Cuadrada, ≥ 2000 px o vector | Imprescindible |
-| REAL-02 | Arte de los 10 parches personales (Laurel, Estrella, Engranaje, Libro, Átomo, Llave inglesa, Rueda alada, Martillo, Compás, Antorcha) | Parches (sustituye las teselas «Arte por entregar»), Inicio | Cuadrada, fondo transparente, ≥ 1500 px | Imprescindible |
 | REAL-03 | Arte de los 5 parches de bachiller (Electrónica, Tecnología Mecánica, Refrigeración, Marítimo, Informática) | Parches, Inicio | Escudo vertical 4:5, fondo transparente, ≥ 1500 px | Imprescindible |
 | REAL-04 | Fachada principal del IPTCH a la luz del día, sin personas identificables | Inicio (banda de La Chorrera) e Identidad | Horizontal 16:9, ≥ 2400 px | Imprescindible |
 | REAL-05 | Patio, pasillos o talleres del IPTCH (instalaciones) | Identidad (banda «Tradición académica»), Bachilleres | Horizontal 3:2, ≥ 2400 px | Complementaria |

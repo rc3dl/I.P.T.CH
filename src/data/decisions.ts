@@ -18,7 +18,6 @@ export const decisionItems: DecisionItem[] = [
   { label: "Insignia institucional", detail: "Archivo original disponible. Faltan el permiso del colegio para usarla y validar su digitalización para bordado.", status: "referencia" },
   { label: "Composición textil", detail: "Pendiente de fichas y muestras identificadas del proveedor.", status: "pendiente" },
   { label: "Prototipos físicos", detail: "Hace falta una muestra de cada prenda antes de fabricar.", status: "pendiente" },
-  { label: "Diez motivos personales", detail: "Hay conceptos provisionales; falta aprobar el arte textil.", status: "pendiente" },
   { label: "Oferta académica y parches", detail: "Doce especialidades activas según el equipo de la promoción; el instituto debe confirmar la lista y los nombres exactos. Cada una tiene una propuesta digital de parche, sin fabricar.", status: "pendiente" },
   { label: "Pruebas de calidad", detail: "Encogimiento, lavado, solidez, pilling, costuras y adornos.", status: "pendiente" },
   { label: "Cotizaciones y precios", detail: "No hay precios comerciales confirmados.", status: "pendiente" },

@@ -45,7 +45,7 @@ export const garmentNotes: Record<ProductId, GarmentNote[]> = {
     { x: 93, y: 45, title: "Mangas negras con franja dorada", detail: "Franja dorada en los puños.", status: "propuesta" },
     { x: 53, y: 20, title: "Cuello rib rayado y botones dorados", detail: "Rib verde y dorado; botones en dorado antiguo.", status: "propuesta" },
     { x: 73, y: 33, title: "IPTCH y laureles bordados", detail: "Bordado plano con relleno tatami y contornos satinados.", status: "propuesta" },
-    { x: 9, y: 30, title: "Insignia institucional", detail: "Fija en la manga derecha de quien lo viste. El Polo no lleva parches personales ni académicos.", status: "propuesta" }
+    { x: 9, y: 30, title: "Insignia institucional", detail: "Fija en la manga derecha de quien lo viste. El Polo no lleva parches académicos.", status: "propuesta" }
   ],
   varsity: [
     { x: 62, y: 66, title: "Cuerpo en Melton verde bosque", detail: "Referencia principal: lana/nylon 80/20 (24 oz comercial). Falta su equivalencia en g/m².", status: "propuesta" },

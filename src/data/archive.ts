@@ -916,7 +916,7 @@ export const archiveSections: ArchiveSection[] = [
  {
   "id": "parches",
   "title": "Parches, insignias y detalles",
-  "intro": "Detalles recortados de los diseños vigentes, la insignia de referencia y hojas de activos. Los parches personales y los emblemas de especialidad siguen pendientes de sus archivos originales.",
+  "intro": "Detalles recortados de los diseños vigentes, la insignia de referencia y hojas de activos. Los emblemas de especialidad siguen pendientes de sus archivos originales.",
   "items": [
    {
     "ref": "V01",

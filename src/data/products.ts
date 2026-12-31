@@ -57,7 +57,7 @@ export const products: Product[] = [
       { label: "Jaguar", value: "Sublimación de gran formato sobre poliéster. Solicitar strike-off de color, definición y estabilidad tras lavado." },
       { label: "Bordado", value: "Hilo poliéster, relleno tatami, contornos satinados y entretela adecuada. Sin chenille grueso." },
       { label: "Espalda", value: "PROMOCIÓN 2027 dorado mediante aplicación ligera o impresión con contorno definido, sujeto a muestra física." },
-      { label: "Insignia", value: "Una insignia IPTCH fija en manga derecha. No añadir parches personales ni académicos al Polo." }
+      { label: "Insignia", value: "Una insignia IPTCH fija en manga derecha. No añadir parches académicos al Polo." }
     ]
   },
   {
@@ -86,7 +86,7 @@ export const products: Product[] = [
       "Cuerpo Melton 80% lana / 20% nylon; solicitar gramaje exacto en g/m² y base de medición de la referencia 24 oz.",
       "Mangas PU mate tipo gamuza crema, espesor de referencia 0.8 mm; alternativa a muestrear: Melton crema. No es cuero genuino ni sarga.",
       "I gótica en chenille con borde satinado; CLASS OF 27 y espalda en Tackle Twill / appliqué.",
-      "Insignia institucional en manga izquierda, parche académico en manga derecha y parche personal pequeño en un lugar por decidir; distribución provisional."
+      "Insignia institucional en manga izquierda, parche académico en manga derecha; distribución provisional."
     ],
     construction: [
       { label: "Cuerpo principal", value: "Melton 80% lana / 20% nylon. Solicitar gramaje en g/m² y base de medición de la referencia comercial 24 oz." },

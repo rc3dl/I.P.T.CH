@@ -25,7 +25,7 @@ export const siteGroups: SiteGroup[] = [
     title: "El proyecto",
     pages: [
       { href: "materiales.html", label: "Materiales", description: "Nueve referencias textiles y lo que todavía hay que probar." },
-      { href: "parches.html", label: "Parches", description: "Motivos personales y programas académicos en propuesta." },
+      { href: "parches.html", label: "Parches", description: "Un parche propuesto por especialidad." },
       { href: "comunidad.html", label: "Comunidad", description: "Propuestas de compañeros de 12°." },
       { href: "identidad.html", label: "Identidad", description: "Los símbolos de la promoción y cómo se usan." }
     ]
