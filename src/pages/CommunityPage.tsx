@@ -11,7 +11,8 @@ type ShareMode = "nombre" | "anonimo";
 const MAX_BYTES = 12 * 1024 * 1024;
 const ACCEPTED = ["image/png", "image/jpeg", "image/webp", "image/avif"];
 
-export function CommunityPage() {
+/** `open` se activa cuando inicie el año escolar; hasta entonces el formulario queda bloqueado. */
+export function CommunityPage({ open = false }: { open?: boolean }) {
   const formId = useId();
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState("");
@@ -61,7 +62,8 @@ export function CommunityPage() {
         intro={
           <>
             <p>Un espacio para las propuestas de compañeros de 12°: otra idea para una prenda, un parche o un detalle de la promoción.</p>
-            <p className="soft">Es independiente de la colección principal. Hoy solo puedes preparar una vista previa en tu dispositivo: todavía no se publica ni se envía nada.</p>
+            <p className="soft">Es independiente de la colección principal.</p>
+            {!open && <p><strong>Votar y proponer están cerrados. Abrirán cuando inicie el año escolar.</strong></p>}
           </>
         }
       />
@@ -77,6 +79,7 @@ export function CommunityPage() {
 
           <div className="community-work">
             <form className="community-form" onSubmit={onSubmit} aria-describedby={`${formId}-privacy`} noValidate>
+              <fieldset className="community-lock" disabled={!open}>
               <label className="upload" htmlFor={`${formId}-file`}>
                 {previewUrl
                   ? <img src={previewUrl} alt="Imagen elegida para la propuesta" className="upload__img" />
@@ -121,8 +124,9 @@ export function CommunityPage() {
               </label>
 
               {error && <p className="form-error" role="alert">{error}</p>}
-              <button type="submit" className="btn btn--solid">Preparar vista previa</button>
-              <p className="field__hint" id={`${formId}-privacy`}>Nada de lo que escribas se guarda ni se envía. Al cerrar o recargar la página, desaparece.</p>
+              <button type="submit" className="btn btn--solid">{open ? "Preparar vista previa" : "Propuestas cerradas"}</button>
+              <p className="field__hint" id={`${formId}-privacy`}>{open ? "Nada de lo que escribas se guarda ni se envía. Al cerrar o recargar la página, desaparece." : "Votar y proponer están cerrados. Abrirán cuando inicie el año escolar."}</p>
+              </fieldset>
             </form>
 
             <aside className="preview" aria-live="polite" aria-label="Vista previa de la tarjeta">
@@ -141,7 +145,7 @@ export function CommunityPage() {
                 </div>
               </article>
               <p className="soft preview__status">
-                {ready ? "Así se vería tu tarjeta cuando la galería de compañeros esté activa." : "Elige una imagen y prepara la vista previa para revisar tu tarjeta."}
+                {!open ? "Aquí se verá tu tarjeta cuando abran las propuestas." : ready ? "Así se vería tu tarjeta cuando la galería de compañeros esté activa." : "Elige una imagen y prepara la vista previa para revisar tu tarjeta."}
               </p>
             </aside>
           </div>
@@ -156,7 +160,7 @@ export function CommunityPage() {
           </div>
           <div className="community-board__empty">
             <p>Para publicar propuestas de forma real hacen falta permisos del instituto, una persona que modere y una revisión de privacidad. Por eso todavía está vacía.</p>
-            <a className="btn" href="#steps-title">Preparar mi propuesta</a>
+            {open && <a className="btn" href="#steps-title">Preparar mi propuesta</a>}
           </div>
         </div>
       </section>

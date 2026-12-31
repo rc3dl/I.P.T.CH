@@ -33,9 +33,10 @@ const ESPECIALIDADES = ['Electrónica', 'Tecnología Mecánica', 'Refrigeración
 const dias = () => Math.max(0, Math.ceil((new Date(2027, 2, 1) - new Date()) / 864e5));
 
 /* ───────── Vistas ───────── */
+const CERRADO = 'Votar y proponer están cerrados. Abrirán cuando inicie el año escolar.';
 const jugar = () => `<section class="w seccion"><h2>Lo que falta decidir</h2><div class="juego">
-<article class="ficha-j pano alta" data-mundo="polo">${RASO}<span class="hueco-n" aria-hidden="true">Promo <i></i></span><div style="display:grid;gap:16px;justify-items:start"><h3>¿Cómo nos vamos a llamar?</h3><p>Todavía no tenemos nombre. Aquí se propondrá y se votará entre todos.</p><a class="saltarin" href="#participar">Cómo se elegirá</a></div></article>
-<article class="ficha-j pano" data-mundo="oro">${RASO}<h3>¿Tienes otra idea?</h3><p>Mira cómo quedaría tu diseño. Todavía no se envía ni se publica.</p><a class="saltarin" href="comunidad.html">Preparar mi idea</a></article>
+<article class="ficha-j pano alta" data-mundo="polo">${RASO}<span class="hueco-n" aria-hidden="true">Promo <i></i></span><div style="display:grid;gap:16px;justify-items:start"><h3>¿Cómo nos vamos a llamar?</h3><p>Todavía no tenemos nombre. ${CERRADO}</p><a class="saltarin" href="#participar">Cómo se elegirá</a></div></article>
+<article class="ficha-j pano" data-mundo="oro">${RASO}<h3>¿Tienes otra idea?</h3><p>${CERRADO}</p><button type="button" class="saltarin" disabled>Propuestas cerradas</button></article>
 <article class="ficha-j pano" data-mundo="hoodie">${RASO}<span class="dias">${dias()}</span><p><strong>días para empezar 12.º</strong><br>Las clases empiezan el 1 de marzo de 2027.</p></article></div></section>`;
 
 const vistas = {
@@ -67,10 +68,10 @@ IDS.forEach((id, n) => vistas[id] = () => {
 <section class="w hecho"><div><h2>De qué estará hecho</h2><dl class="datos">${p.datos.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl><p class="nota">Todo lo de esta lista es una propuesta. Se confirma con fichas técnicas y muestras. ${NOTA}</p></div><div class="duo"><div class="polaroid">${foto(p.hero, '(min-width:861px) 26vw, 56vw', 'loading="lazy"')}</div><div class="polaroid">${foto(id === 'hoodie' ? NOMBRES : p.foto2, '(min-width:861px) 26vw, 56vw', 'loading="lazy"')}</div></div></section>
 <a class="sigue pano" data-mundo="${s}" href="#${s}">${RASO}<span class="w"><b><small>Siguiente prenda</small>${PRENDAS[s].nombre}</b></span>${recorte(s, 'frente', 'loading="lazy"', '')}</a>`];
 });
-/* Votar y proponer todavía no guardan nada: aquí solo se explica, sin nombres ni resultados de ejemplo. */
-vistas.participar = () => ['Participar', `<section class="p-cab" data-mundo="polo" data-luz="cartel">${LUZ}<div class="sitio-luz"></div><div class="w"><h1 tabindex="-1">Participar</h1><p>Votar y enviar propuestas está en preparación. Todavía no se recibe ni se guarda nada.</p></div></section>
+/* Votar y proponer están cerrados: aquí solo se explica, sin nombres ni resultados de ejemplo. */
+vistas.participar = () => ['Participar', `<section class="p-cab" data-mundo="polo" data-luz="cartel">${LUZ}<div class="sitio-luz"></div><div class="w"><h1 tabindex="-1">Participar</h1><p>${CERRADO}</p></div></section>
 <section class="w seccion prep"><div><h2>Así proponemos elegir el nombre</h2><p>Es una propuesta: las reglas todavía no están aprobadas. Lo único decidido es que se entrará con cuenta de Google.</p><ol class="pasos"><li><h3>Se proponen nombres</h3><p>La promoción todavía no tiene nombre. Saldrá de lo que propongan los estudiantes.</p></li><li><h3>Se revisan</h3><p>Alguien leería cada idea antes de que aparezca en público.</p></li><li><h3>Se vota</h3><p>Sería una vez por persona. Las reglas y las fechas se publicarán aquí antes de abrir.</p></li></ol></div>
-<article class="ficha-j pano" data-mundo="oro">${RASO}<h3>¿Ya tienes una idea?</h3><p>Puedes ver cómo quedaría la tarjeta de tu prenda o parche. La imagen no sale de tu dispositivo.</p><a class="saltarin" href="comunidad.html">Preparar mi idea</a></article></section>`];
+<article class="ficha-j pano" data-mundo="oro">${RASO}<h3>¿Ya tienes una idea?</h3><p>${CERRADO}</p><button type="button" class="saltarin" disabled>Propuestas cerradas</button></article></section>`];
 
 /* ───────── Portada: una jornada. Pasa solo por las tres prendas ───────── */
 function escena(el) {

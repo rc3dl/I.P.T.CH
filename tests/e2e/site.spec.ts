@@ -111,10 +111,11 @@ test("si el equipo descarta el lienzo de la portada, vuelve a dibujarse", async 
   await expect(page.locator(".calle.pintado")).toHaveCount(1);
 });
 
-test("Participar avisa de que está en preparación y no ofrece votar", async ({ page }) => {
+test("Participar avisa de que está cerrado y no ofrece votar ni proponer", async ({ page }) => {
   await page.goto("index.html#participar");
-  await expect(page.locator("main")).toContainText("Todavía no se recibe ni se guarda nada");
+  await expect(page.locator("main")).toContainText("Abrirán cuando inicie el año escolar");
   await expect(page.locator("main form, main input")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Propuestas cerradas" })).toBeDisabled();
 });
 
 test("el configurador retirado redirige a la Varsity", async ({ page }) => {
@@ -145,13 +146,13 @@ test("en Inicio, tocar una especialidad muestra su parche", async ({ page }) => 
   }
 });
 
-test("Comunidad fija el grado en 12° y deja el grupo como texto libre", async ({ page }) => {
+test("Comunidad fija el grado en 12° y tiene las propuestas cerradas", async ({ page }) => {
   await page.goto("comunidad.html");
   await expect(page.getByTestId("community-grade")).toHaveText(/12°/);
   await expect(page.locator("select")).toHaveCount(0);
   const group = page.getByLabel(/Grupo o sección/i);
-  await group.fill("Informática B");
-  await expect(group).toHaveValue("Informática B");
+  await expect(group).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Propuestas cerradas" })).toBeDisabled();
   await expect(page.getByText("No publicada")).toBeVisible();
 });
 

@@ -59,7 +59,7 @@ const COMPARA = [
 ];
 /* Páginas del registro del proyecto, fuera de esta experiencia. */
 const PAGINAS = [
-  ['comunidad.html', 'Preparar una propuesta', 'Mira cómo quedaría tu idea, sin enviarla.'],
+  ['comunidad.html', 'Comunidad', 'Las propuestas están cerradas por ahora.'],
   ['parches.html', 'Parches', 'Los motivos personales y las doce especialidades.'],
   ['materiales.html', 'Materiales', 'Las telas de referencia y lo que falta probar.'],
   ['identidad.html', 'Identidad', 'Los símbolos de la promoción.'],

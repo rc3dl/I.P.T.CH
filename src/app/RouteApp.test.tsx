@@ -47,9 +47,9 @@ describe("Rutas y navegación", () => {
     expect(app).toContain("Diseño original de Cristhian");
   });
 
-  it("Participar no simula votos: avisa de que está en preparación", () => {
+  it("Participar no simula votos: avisa de que está cerrado", () => {
     const app = readFileSync(resolve(root, "public/vivo/app.js"), "utf8");
-    expect(app).toContain("está en preparación. Todavía no se recibe ni se guarda nada");
+    expect(app).toContain("están cerrados. Abrirán cuando inicie el año escolar");
     expect(app).not.toMatch(/#votar|#proponer/);
   });
 

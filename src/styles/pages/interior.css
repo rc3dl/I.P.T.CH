@@ -361,3 +361,8 @@
 @media (max-width: 360px) {
   .patch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Propuestas cerradas: el formulario se ve, pero nada parece pulsable. */
+.community-lock { display: contents; }
+.community-lock:disabled > * { opacity: 0.55; filter: grayscale(1); cursor: not-allowed; pointer-events: none; }
+.community-lock:disabled > p { opacity: 1; }
