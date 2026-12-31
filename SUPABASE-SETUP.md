@@ -22,7 +22,7 @@ El navegador restaura la sesión persistida, mantiene la renovación automática
 ```tsx
 import { useAuth } from "./contexts/AuthContext";
 
-const { user, session, loading, signIn, signUp, signOut } = useAuth();
+const { user, session, loading, signIn, signInWithGoogle, signUp, signOut } = useAuth();
 ```
 
 Las funciones `signIn`, `signUp` y `signOut` devuelven la respuesta de Supabase, incluyendo `error`; la interfaz que las utilice debe mostrar esos errores de forma controlada. En la portada clásica, el singleton queda disponible como `window.iptchSupabase`; los scripts que necesiten esperar su carga pueden escuchar `iptch:supabase-ready`.
@@ -33,7 +33,22 @@ Copia `.env.example` a `.env.local` y conserva los valores del proyecto I.P.T.CH
 
 La publishable key es una clave pública para clientes. **No añadas** `service_role`, `sb_secret` ni credenciales de base de datos a archivos `VITE_*`, al frontend o al repositorio.
 
+## Google OAuth
+
+Se creó un cliente OAuth independiente para IPTCH en Google Cloud:
+
+- Proyecto de Google Cloud existente: `FiaoDerekGrupal` (`fiaoderekgrupal`). No se modificó el cliente `FIAO Web Client`.
+- Cliente nuevo: `IPTCH GitHub Pages Web` (tipo Web application).
+- Client ID: `1029087485842-8si51pn4bfpa52oe34jp6ed06fmudre8.apps.googleusercontent.com`
+- Orígenes autorizados: `https://rc3dl.github.io` y `http://localhost:5173`.
+- Callback de Google hacia Supabase: `https://dizsatxbchtouuznmeik.supabase.co/auth/v1/callback`.
+- Scopes solicitados por defecto: `openid`, `email` y `profile`; no se solicitan permisos adicionales de Google.
+
+El método `signInWithGoogle()` del contexto inicia OAuth con PKCE y vuelve a la URL base de la aplicación. La sesión la restaura el mismo cliente Supabase. El Client Secret debe guardarse únicamente en **Supabase Dashboard → Authentication → Sign In / Providers → Google**; nunca en el repositorio, `.env` de Vite ni código del navegador.
+
 ## Configuración pendiente en Supabase Dashboard
+
+En **Authentication → Sign In / Providers → Google**, activar el proveedor y guardar el Client ID anterior y su Client Secret recién generado. En el callback de Google Cloud ya está registrada la URL de callback indicada arriba.
 
 En **Authentication → URL Configuration**, verificar y dejar:
 
@@ -43,7 +58,7 @@ En **Authentication → URL Configuration**, verificar y dejar:
   - `http://localhost:5173/**`
   - `http://localhost:5173/I.P.T.CH/**`
 
-Estas URLs permiten el retorno del correo de confirmación al origen correcto en producción y desarrollo. Esta parte debe revisarse en el Dashboard; el conector disponible permitió verificar el proyecto y su base, pero no modificar la lista de redirects de Auth.
+Estas URLs permiten que Google OAuth y los correos de confirmación regresen a la aplicación en producción y desarrollo. Deben añadirse también como Redirect URLs permitidas.
 
 ## Estado actual de la base
 
