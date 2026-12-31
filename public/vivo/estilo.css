@@ -250,3 +250,6 @@ main{overflow-x:clip;min-height:100svh}
 .pasos{counter-reset:p;display:grid;gap:22px;margin-top:32px}.pasos li{counter-increment:p;display:grid;grid-template-columns:52px 1fr;gap:4px 16px;border-top:2px solid #D8D2BF;padding-top:20px}.pasos li::before{content:counter(p);grid-row:span 2;font:900 2.75rem/1 var(--rotulo);color:var(--esmeralda)}.pasos p{max-width:52ch}
 .prep .ficha-j{min-height:0}
 @media (max-width:860px){.prep{grid-template-columns:minmax(0,1fr)}}
+/* Teléfonos de 320 px: la placa entera cabe por encima de la barra */
+@media (max-width:350px){.escena-pie .bts{gap:8px}.escena-pie .saltarin{padding-inline:14px}}
+@media (max-width:350px) and (max-height:780px){.escena{min-height:max(calc(100svh - 64px),500px)}}

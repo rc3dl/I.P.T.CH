@@ -16,6 +16,7 @@
 - **Parches:** tres parches grandes en la cabecera y la Varsity completa con el de Soldadura, como ejemplo.
 - **Materiales:** 04 y 05 son ahora detalles de la Varsity (manga crema e I gótica). Antes se veían una sarga que no es el material y una letra S ajena.
 - **Fabricante, Herramientas y Archivo:** sin foto.
+- **Portada a 320 px:** la placa y sus dos botones caben enteros por encima de la barra inferior.
 
 ## Parches de las doce especialidades · 27-12-2026
 - **Encargo:** «colócalas en la web» (Cristhian, tras ver los doce parches).

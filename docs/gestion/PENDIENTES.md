@@ -2,6 +2,8 @@
 
 # Hoja de ruta de evolución · IPTCH Promoción 2027
 
+> **31-12-2026 · documento histórico:** describe la web anterior al diseño «Jornada». Los pendientes vigentes están en Central Brain, `PROJECTS/IPTCH/PROJECT.md`.
+
 > **Directriz vigente:** consulta [CLAUDE-WEB.md](../../CLAUDE-WEB.md) y el [índice portable de reglas](../claude-web/README.md). Esta hoja de ruta orienta oportunidades, no impone un orden cerrado ni limita la autonomía creativa o técnica. La implementación actual es una base, no una obligación.
 
 ## A0. Objetivo prioritario: evolucionar la web
