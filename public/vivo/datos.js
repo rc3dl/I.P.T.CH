@@ -5,7 +5,7 @@ const PRENDAS = {
     intro: 'Cuerpo verde con un jaguar que se descubre de cerca, mangas negras y filo dorado. Está pensado para usarse a diario.',
     hero: ['polo-de-pie', 1199, 1312, 'Dos modelos digitales de pie con el Polo verde de jaguar'], op: '50% 18%',
     foto2: ['polo-sentados', 1199, 1312, 'Dos modelos digitales sentados con el Polo verde de jaguar'],
-    frente: [864, 1105], espalda: [512, 1199],
+    frente: [864, 1105], espalda: [805, 1105],
     puntos: [
       [45.9, 63.5, 'Jaguar en el cuerpo', 'Va impreso en la tela, verde sobre verde. El color y la definición dependen de una prueba de impresión.'],
       [69.9, 32.0, 'IPTCH y laureles', 'Bordado plano en el pecho.'],
@@ -13,7 +13,7 @@ const PRENDAS = {
       [89.2, 45.0, 'Mangas negras', 'Terminan en una franja dorada.'],
       [8.3, 28.8, 'Sello en la manga derecha', 'El lado ya está decidido. El Polo no lleva parches personales ni de especialidad.', 1]
     ],
-    datos: [['Tela', 'Poliéster 100 %, para poder imprimir el jaguar. Falta elegir entre interlock y piqué fino.'], ['Peso', 'Entre 160 y 220 g/m². Se confirma con la ficha de la tela.'], ['Espalda', '«Promoción 2027» en dorado, sujeto a una muestra.'], ['Sin probar todavía', 'Color, encogimiento y resistencia al lavado.']]
+    datos: [['Tela', 'Poliéster 100 %, para poder imprimir el jaguar. Falta elegir entre interlock y piqué fino.'], ['Peso', 'Entre 160 y 220 g/m². Se confirma con la ficha de la tela.'], ['Espalda', 'El jaguar empieza abajo, sube por la espalda y sale al frente por el hombro derecho. Encima va «Promoción 2027» en dorado, sujeto a una muestra.'], ['Sin probar todavía', 'Color, encogimiento y resistencia al lavado.']]
   },
   varsity: {
     nombre: 'Varsity', largo: 'Varsity Jacket', corto: 'La pieza insignia: paño verde, mangas crema y laurel bordado.',

@@ -6,6 +6,11 @@
 >
 > Las entradas sobre el antiguo configurador Varsity, la distribución de insignias, SVG y arquitectura multipágina documentan decisiones pasadas. No son órdenes para restaurar funciones o recursos. «Personalizar tu Varsity» está retirada; Parches permanece independiente.
 
+## Espalda del Polo · 31-12-2026
+- **Decisión:** Cristhian eligió la espalda hecha con Google Flow frente a otra de Hugging Face (FLUX.2).
+- **Diseño:** un solo jaguar que empieza en la parte baja de la espalda y sale al frente por el hombro derecho. La manga lleva la misma insignia del frente. Es una imagen generada, no una prenda fabricada.
+- **En la web:** `public/vivo/img/polo-espalda.webp`. El Polo ya gira en la portada y en su ficha, como las otras dos prendas. Sale `polo-espalda-marco.webp`.
+
 ## Imágenes con sentido · 31-12-2026
 - **Encargo:** cambiar, modificar o quitar las imágenes que no tienen sentido (Cristhian).
 - **Regla:** una imagen entra si enseña algo de la propuesta. Sin nada propio que mostrar, la página va sin foto.

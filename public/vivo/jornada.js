@@ -177,7 +177,7 @@ void main(){vec4 k=texture2D(im,uv);float nx=(uv.x-.5)*1.7,cs=cos(yaw)<0.?-1.:1.
   };
 }
 const HORAS = [
-  { hora: 'manana', frente: 'vivo/img/polo-frente.webp', tela: '#0E9464', filete: '#F8CE0E', luz: '#FFE9BD', ambi: '#C4E0FF', canto: '#FFF6DC', dir: [-.6, .41, .69], noche: 0 },
+  { hora: 'manana', frente: 'vivo/img/polo-frente.webp', espalda: 'vivo/img/polo-espalda.webp', tela: '#0E9464', filete: '#F8CE0E', luz: '#FFE9BD', ambi: '#C4E0FF', canto: '#FFF6DC', dir: [-.6, .41, .69], noche: 0 },
   { hora: 'tarde', frente: 'vivo/img/varsity-frente.webp', espalda: 'vivo/img/varsity-espalda.webp', tela: '#0E9464', filete: '#F8CE0E', luz: '#FFC890', ambi: '#A8B6E4', canto: '#FFD9A0', dir: [.79, .3, .56], noche: 0 },
   { hora: 'noche', frente: 'vivo/img/hoodie-frente.webp', espalda: 'vivo/img/hoodie-espalda.webp', tela: '#0E9464', filete: '#F8CE0E', luz: '#FFD08A', ambi: '#7C8FC0', canto: '#7FB2FF', dir: [0, .62, .78], noche: 1 }
 ];

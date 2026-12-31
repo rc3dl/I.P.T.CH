@@ -66,6 +66,17 @@ test("Inicio presenta las tres prendas, firmadas, y abre cada ficha", async ({ p
   await expect(page.locator(".explica")).toContainText("cursiva");
 });
 
+test("el Polo también se da la vuelta y enseña su espalda", async ({ page }) => {
+  await page.goto("index.html#polo");
+  await page.getByRole("button", { name: "Darle la vuelta" }).click();
+  await expect(page.locator(".apertura .giro")).toHaveClass(/vuelta/);
+  await page.locator('[data-ficha="polo"] [data-lado="espalda"]').click();
+  const espalda = page.locator('[data-render="polo"] img');
+  await expect(espalda).toHaveAttribute("src", /polo-espalda\.webp$/);
+  await expect.poll(() => espalda.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBe(805);
+  await expect(page.locator(".explica")).toContainText("hombro derecho");
+});
+
 test("las direcciones anteriores abren la vista nueva", async ({ page }) => {
   for (const id of ["coleccion", "polo", "varsity", "hoodie"]) {
     await page.goto(`${id}.html`);

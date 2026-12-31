@@ -8,14 +8,14 @@ const RASGOS = { polo: ['Jaguar tono sobre tono', 'Filo dorado', 'Para todos los
 /* ───────── Piezas ───────── */
 const foto = ([n, w, h, alt], sizes, extra = '') => `<img src="assets/modelos/${n}-960.webp" srcset="assets/modelos/${n}-640.webp 640w,assets/modelos/${n}-960.webp 960w,assets/modelos/${n}-${w}.webp ${w}w" sizes="${sizes}" width="${w}" height="${h}" alt="${alt}" ${extra}>`;
 const recorte = (id, lado, extra = '', alt = `${PRENDAS[id].largo} ${lado === 'frente' ? 'de frente' : 'de espaldas'}`) => {
-  const marco = id === 'polo' && lado === 'espalda', [w, h] = PRENDAS[id][lado];
-  return `<img src="vivo/img/${id}-${lado}${marco ? '-marco' : ''}.webp" width="${w}" height="${h}" alt="${alt}" ${extra.includes('class=') ? extra : `${extra} class="${marco ? 'marco' : ''}"`}>`;
+  const [w, h] = PRENDAS[id][lado];
+  return `<img src="vivo/img/${id}-${lado}.webp" width="${w}" height="${h}" alt="${alt}" ${extra}>`;
 };
-/* La prenda de una ficha: flota, se da la vuelta y recibe el sol. El Polo no gira: su espalda sale cortada en la imagen original. */
+/* La prenda de una ficha: flota, se da la vuelta y recibe el sol. */
 const cara = (id, lado, alt) => `<div class="cara" style="--silueta:url(${new URL(`vivo/img/${id}-${lado}.webp`, document.baseURI).href})">${recorte(id, lado, '', alt)}<span class="bano"><i></i></span></div>`;
 /* Miniaturas de la portada: ancho de cada una a 168 px de alto */
 const MINI = {polo: 131, varsity: 150, hoodie: 146};
-const cuerpo = (id, activa = true) => `<div class="prenda ${activa ? 'activa' : ''}" data-id="${id}"><div class="flota" style="height:100%"><div class="giro">${cara(id, 'frente')}${id === 'polo' ? '' : cara(id, 'espalda', '')}</div></div></div>`;
+const cuerpo = (id, activa = true) => `<div class="prenda ${activa ? 'activa' : ''}" data-id="${id}"><div class="flota" style="height:100%"><div class="giro">${cara(id, 'frente')}${cara(id, 'espalda', '')}</div></div></div>`;
 const lados = quien => `<div class="seg" role="group" aria-label="Lado de ${quien}"><button type="button" data-lado="frente" aria-pressed="true">Frente</button><button type="button" data-lado="espalda" aria-pressed="false">Espalda</button></div>`;
 const cinta = (palabras, extra = '') => `<div class="cinta cinta--cruzada" aria-hidden="true" ${extra}><div class="cinta__pista"><p>${palabras.map(p => `<span>${p}</span>`).join('')}</p></div></div>`;
 const LUZ = '<canvas class="luz" aria-hidden="true"></canvas>', RASO = '<i class="raso" aria-hidden="true"></i>';
@@ -61,7 +61,7 @@ ${jugar()}
 IDS.forEach((id, n) => vistas[id] = () => {
   const p = PRENDAS[id], s = IDS[(n + 1) % 3];
   return [p.largo, `<section class="apertura" data-mundo="${id}" data-luz="calado">${LUZ}<h1 class="leer" tabindex="-1">${p.nombre}</h1><div class="palabra ${id}" aria-hidden="true">${p.nombre}</div><div class="prendas">${cuerpo(id, true)}</div>
-<div class="w"><div class="t"><p>${p.intro}</p><p class="firma">${p.nombre}, ${AUTOR[0].toLowerCase() + AUTOR.slice(1)}</p></div>${id === 'polo' ? '' : '<button type="button" class="saltarin" data-gira>Darle la vuelta</button>'}</div></section>
+<div class="w"><div class="t"><p>${p.intro}</p><p class="firma">${p.nombre}, ${AUTOR[0].toLowerCase() + AUTOR.slice(1)}</p></div><button type="button" class="saltarin" data-gira>Darle la vuelta</button></div></section>
 <section class="w seccion" data-ficha="${id}" data-mundo="${id}"><div class="cabeza"><h2>De cerca</h2>${lados(p.largo)}</div>
 <div class="lector"><div class="campo-l pano">${RASO}<div class="lamina"><div data-render="${id}">${recorte(id, 'frente')}</div>${p.puntos.map(([x, y, t], i) => `<button type="button" class="punto" data-i="${i}" style="left:${x}%;top:${y}%;--n:${i}" aria-label="${i + 1}. ${t}"><span>${i + 1}</span></button>`).join('')}</div></div>
 <div><div class="explica" aria-live="polite"></div><div class="pasar"><button type="button" class="saltarin" data-paso="-1">Anterior</button><button type="button" class="saltarin" data-paso="1">Siguiente</button></div><ol class="indice-p">${p.puntos.map(([, , t], i) => `<li><button type="button" data-i="${i}"><i>${i + 1}</i>${t}</button></li>`).join('')}</ol></div></div></section>
@@ -118,11 +118,11 @@ function escena(el) {
     if (espera.isConnected && !lienzo.classList.contains('pintado')) poner();
     nombrar(); seguir(4600);
   }
-  /* Frente, espalda y siguiente. El Polo solo enseña el frente. */
+  /* Frente, espalda y siguiente. */
   function seguir(espera = 4200) {
     clearTimeout(reloj);
     if (fuera() || !vista || Vivo.quieto() || document.hidden || (calle && !lienzo.classList.contains('pintado'))) return;
-    reloj = setTimeout(() => { if (IDS[actual] !== 'polo' && !vuelta && girar(true) !== false) seguir(3000); else mostrar((actual + 1) % 3); }, espera);
+    reloj = setTimeout(() => { if (!vuelta && girar(true) !== false) seguir(3000); else mostrar((actual + 1) % 3); }, espera);
   }
   $$('[data-elige]', el).forEach((b, i) => b.addEventListener('click', () => { mostrar(i, i > actual ? 1 : -1); seguir(8000); }));
   let x0 = null, y0;

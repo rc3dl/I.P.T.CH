@@ -9,7 +9,7 @@
 - **En la web:** diseño nuevo en todas las páginas. Reparto de archivos en [SISTEMA-DISENO-JORNADA.md](../tecnico/SISTEMA-DISENO-JORNADA.md).
 - **Pruebas:** Vitest, build, `probar-lossless` y Playwright en escritorio y móvil (Chromium), con `assets/galeria/` bloqueado.
 - **Sin probar:** teléfono real, Safari, Firefox y lector de pantalla.
-- **Pendiente:** permiso del colegio para la insignia, año de fundación, imagen real de la espalda del Polo y servidor de votaciones y propuestas.
+- **Pendiente:** permiso del colegio para la insignia, año de fundación y servidor de votaciones y propuestas.
 
 ## Evolución académico-institucional y móvil (19-12-2026, fase 3)
 
