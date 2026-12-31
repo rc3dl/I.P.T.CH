@@ -13,7 +13,8 @@ El cliente usa `@supabase/supabase-js@2.121.0`, fijado sin rango flotante en `pa
 
 - `src/lib/supabase.ts`: instancia única del cliente.
 - `src/contexts/AuthContext.tsx`: sesión, usuario, estado de carga y operaciones de autenticación.
-- `src/main.tsx`: `AuthProvider` envuelve la aplicación completa.
+- `src/main.tsx`: `AuthProvider` envuelve las páginas React.
+- `src/site-client.ts`: inicializa la misma instancia en la portada clásica y la expone como `window.iptchSupabase`, además de emitir el evento `iptch:supabase-ready`.
 - `.env.example`: variables públicas para desarrollo local.
 
 El navegador restaura la sesión persistida, mantiene la renovación automática y procesa el retorno de Auth con PKCE. Para consumir la sesión desde un componente:
@@ -24,7 +25,7 @@ import { useAuth } from "./contexts/AuthContext";
 const { user, session, loading, signIn, signUp, signOut } = useAuth();
 ```
 
-Las funciones `signIn`, `signUp` y `signOut` devuelven la respuesta de Supabase, incluyendo `error`; la interfaz que las utilice debe mostrar esos errores de forma controlada.
+Las funciones `signIn`, `signUp` y `signOut` devuelven la respuesta de Supabase, incluyendo `error`; la interfaz que las utilice debe mostrar esos errores de forma controlada. En la portada clásica, el singleton queda disponible como `window.iptchSupabase`; los scripts que necesiten esperar su carga pueden escuchar `iptch:supabase-ready`.
 
 ## Variables locales
 
