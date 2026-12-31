@@ -93,9 +93,9 @@ main{overflow-x:clip;min-height:100svh}
 .tuyas{padding-block:var(--hueco) clamp(40px,5vw,64px)}.tuyas p{max-width:52ch;margin-top:20px;font-size:1.1875rem}
 .pila3{display:grid;gap:24px;padding-inline:clamp(12px,2vw,24px)}
 .lamina3{position:sticky;top:8px;min-height:calc(100svh - 8px);display:grid;align-items:center}
-.lamina3 .w{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3.2fr);gap:clamp(20px,3vw,48px);align-items:center;padding-block:40px calc(30px + var(--fleco))}
+.lamina3 .w{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(20px,3vw,48px);align-items:center;padding-block:40px calc(30px + var(--fleco))}
 .lamina3 h3{font-size:clamp(3.5rem,8vw,7.5rem);line-height:.86;letter-spacing:-.04em}
-.lamina3 .dice{display:grid;gap:20px;justify-items:start}.rasgos{display:flex;flex-wrap:wrap;gap:8px}.rasgos li{border:2px solid currentColor;border-radius:6px;padding:4px 12px;font-weight:700;font-size:.9375rem}
+.lamina3 .dice{display:grid;gap:20px;justify-items:start}
 .lamina3 .recorte{height:min(74svh,680px);width:auto;margin-inline:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 26px 22px rgb(0 18 10/.38))}
 .polaroid{background:#fff;padding:10px 10px 34px;rotate:4deg;box-shadow:0 14px 30px rgb(0 20 12/.28)}.polaroid img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%}.varsity .polaroid img{object-position:12% 20%}.varsity .duo img{object-position:20% 20%}
 
@@ -183,8 +183,7 @@ main{overflow-x:clip;min-height:100svh}
   .escena-pie{padding-bottom:20px;gap:14px}.escena-pie h1{font-size:1.75rem}.placa-h{gap:10px;max-width:none;width:100%;padding:16px 18px 18px}.escena-pie p{font-size:1rem;line-height:1.4}
   .elige{order:-1;width:100%;flex-direction:row;justify-content:center;gap:12px}.elige button{width:54px;height:54px}.elige button img{height:42px}.elige .paro{width:48px;height:48px;margin:0}
   .lamina3{min-height:calc(100svh - 76px)}.lamina3 .w{grid-template-columns:minmax(0,1fr);gap:10px;padding-block:26px calc(16px + var(--fleco));align-content:center}
-  .lamina3 .recorte{height:min(41svh,100vw)}.lamina3 .flota{display:grid;place-items:center}.lamina3 .dice{gap:12px}.lamina3 .dice>p{max-width:calc(100% - 128px);min-height:3em}.lamina3 h3{font-size:clamp(3rem,16vw,4.5rem)}
-  .lamina3 .polaroid{position:absolute;right:16px;top:22px;width:106px;padding:5px 5px 16px}.rasgos li{padding:3px 10px}
+  .lamina3 .recorte{height:min(41svh,100vw)}.lamina3 .flota{display:grid;place-items:center}.lamina3 .dice{gap:12px}.lamina3 h3{font-size:clamp(3rem,16vw,4.5rem)}
   .hoja{grid-template:minmax(0,1fr) auto/minmax(0,1fr);min-height:0;height:calc(100svh - 84px)}.hoja>img{order:-1}.hoja[data-mundo=varsity]>img{object-position:6% 20%}
   .hoja-t{gap:8px;padding:20px 22px 24px}.hoja h3{font-size:clamp(2.125rem,10vw,2.75rem)}.hoja-t p:last-child{font-size:1.0625rem}
   .colegio .w,.juego,.lector,.hecho{grid-template-columns:minmax(0,1fr)}.estandarte{width:min(100%,320px)}
@@ -214,7 +213,6 @@ main{overflow-x:clip;min-height:100svh}
   .indice[open]{animation:lado 380ms cubic-bezier(.32,.72,0,1)}@media (max-width:860px){.indice[open]{animation-name:sube}}
   @supports (animation-timeline:view()){
     body:not(.quieto) .polaroid{animation:pola linear both;animation-timeline:view()}
-    @media (max-width:860px){body:not(.quieto) .lamina3 .polaroid{animation-name:pola-m}}
     /* Las tres hojas comparten sitio: la siguiente entra desde la derecha, con corte en diagonal como la banda. */
     body:not(.quieto) .pliego{view-timeline:--pliego;height:320svh}
     body:not(.quieto) .hoja{grid-area:1/1;align-self:start;position:sticky;top:10px;height:calc(100svh - 20px - var(--barra));min-height:0}

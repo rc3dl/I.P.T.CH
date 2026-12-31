@@ -31,8 +31,8 @@ export const materials: MaterialReference[] = [
     composition: "Poliéster 100%; interlock o piqué fino apto para sublimación. Confirmar construcción exacta.",
     image: "material-lab/01-pique-forest-green.avif",
     sourceName: "01.avif · referencia aportada",
-    construction: "Referencia de superficie. El Polo requiere poliéster 100% compatible con sublimación; validar si el proveedor ofrece interlock o piqué fino.",
-    note: "No describir el Polo como piqué de algodón sublimado. La sublimación de la propuesta requiere sustrato de poliéster."
+    construction: "Falta preguntar al proveedor si tiene interlock o piqué fino de poliéster.",
+    note: "El jaguar va sublimado, y eso solo funciona en poliéster, no en algodón."
   },
   {
     code: "02",
@@ -95,7 +95,7 @@ export const materials: MaterialReference[] = [
     composition: "Hilos, respaldo y entretela por especificar.",
     image: "material-lab/05-render-chenille.webp",
     sourceName: "Detalle del render de la Varsity",
-    construction: "Aplicación de chenille de superficie elevada, con contorno bordado. Técnica decorativa distinta de Tackle Twill.",
+    construction: "Aplicación de chenille de superficie elevada, con contorno bordado.",
     note: "La imagen es un detalle del render de la Varsity, no una aplicación hecha. El pelo y el borde dependen de una prueba."
   },
   {
@@ -144,7 +144,7 @@ export const materials: MaterialReference[] = [
     image: "material-lab/08-single-jersey-ochre.jpg",
     sourceName: "08.jpg · referencia aportada",
     construction: "Punto Single Jersey ligero para forro. No es el tejido principal del Hoodie.",
-    note: "No confundir con French Terry loopback ni transferir su gramaje al cuerpo de la prenda."
+    note: "Es solo el forro. El cuerpo del Hoodie es otra tela y pesa más."
   },
   {
     code: "09",

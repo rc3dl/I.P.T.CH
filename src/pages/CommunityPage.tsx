@@ -155,7 +155,7 @@ export function CommunityPage() {
             <p className="soft">Todavía no hay propuestas publicadas.</p>
           </div>
           <div className="community-board__empty">
-            <p>Para publicar propuestas de forma real hacen falta permisos del instituto, una persona que modere y una revisión de privacidad. Hasta entonces, esta galería queda vacía a propósito: no mostramos ejemplos inventados.</p>
+            <p>Para publicar propuestas de forma real hacen falta permisos del instituto, una persona que modere y una revisión de privacidad. Por eso todavía está vacía.</p>
             <a className="btn" href="#steps-title">Preparar mi propuesta</a>
           </div>
         </div>

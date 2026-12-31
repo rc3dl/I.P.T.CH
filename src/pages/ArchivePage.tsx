@@ -9,19 +9,21 @@ import { archiveSections, type ArchiveItem } from "../data/archive";
 const base = import.meta.env.BASE_URL;
 const url = (path: string) => base + path;
 
+/* Las fotos de modelos generadas con IA no se muestran. */
+const sections = archiveSections.filter((s) => s.id !== "modelos");
+
 const sectionNote: Record<string, string> = {
-  modelos: "Imágenes generadas con IA. No son estudiantes del IPTCH ni muestran prendas fabricadas.",
   parches: "Conceptos de parche. Ninguno es oficial ni está aprobado."
 };
 
 export function ArchivePage() {
   const [open, setOpen] = useState<{ section: number; index: number } | null>(null);
-  const current: ArchiveItem | null = open ? archiveSections[open.section].items[open.index] : null;
-  const total = open ? archiveSections[open.section].items.length : 0;
+  const current: ArchiveItem | null = open ? sections[open.section].items[open.index] : null;
+  const total = open ? sections[open.section].items.length : 0;
   const step = useCallback((delta: number) => {
-    setOpen((o) => (o ? { ...o, index: (o.index + delta + archiveSections[o.section].items.length) % archiveSections[o.section].items.length } : o));
+    setOpen((o) => (o ? { ...o, index: (o.index + delta + sections[o.section].items.length) % sections[o.section].items.length } : o));
   }, []);
-  const count = archiveSections.reduce((n, s) => n + s.items.length, 0);
+  const count = sections.reduce((n, s) => n + s.items.length, 0);
 
   return (
     <PageFrame title="Archivo visual">
@@ -36,10 +38,10 @@ export function ArchivePage() {
         }
       >
         <nav className="archive-nav" aria-label="Secciones del archivo">
-          {archiveSections.map((s) => <a key={s.id} href={`#archivo-${s.id}`}>{s.title} <span className="numerals">{s.items.length}</span></a>)}
+          {sections.map((s) => <a key={s.id} href={`#archivo-${s.id}`}>{s.title} <span className="numerals">{s.items.length}</span></a>)}
         </nav>
       </PageHead>
-      {archiveSections.map((section, si) => (
+      {sections.map((section, si) => (
         <section key={section.id} id={`archivo-${section.id}`} className={(si % 2 ? "theme-sleeve-deep" : "theme-sleeve") + " section-tight"} aria-labelledby={`h-${section.id}`}>
           <div className="wrap">
             <div className="section-head">

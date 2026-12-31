@@ -7,19 +7,17 @@ import { products, assetUrl } from "../data/products";
 const garmentName = (id: string) => products.find((p) => p.id === id)?.name ?? id;
 
 export function MaterialsPage() {
-  const chenille = materials.find((m) => m.code === "05")!;
-  const twill = materials.find((m) => m.code === "06")!;
   return (
     <PageFrame title="Materiales">
       <PageHead
         layout="cover"
         image="textil-melton"
         eyebrow="Materiales"
-        title={<>El muestrario<em>de la colección.</em></>}
+        title={<>Las telas<em>que queremos probar.</em></>}
         intro={
           <>
-            <p>Cinco fotografías de telas y cuatro detalles de los diseños que orientan la colección.</p>
-            <p className="soft">Son referencias visuales, no muestras recibidas. Una imagen no demuestra composición, gramaje ni solidez del color: eso lo confirmarán las fichas técnicas y las muestras físicas.</p>
+            <p>Cinco fotos de telas y cuatro detalles de los diseños.</p>
+            <p className="soft">Todavía no tenemos muestras en la mano. La tela, el peso y el color se confirman cuando lleguen.</p>
           </>
         }
       >
@@ -48,24 +46,6 @@ export function MaterialsPage() {
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      <section className="theme-melton section" aria-labelledby="techniques-title">
-        <div className="wrap">
-          <div className="section-head">
-            <h2 id="techniques-title" className="h2">Chenille no es Tackle Twill</h2>
-            <p className="soft">Las dos aparecen en la Varsity y se confunden a menudo. Son técnicas distintas, con construcción y acabado distintos.</p>
-          </div>
-          <div className="versus">
-            {[chenille, twill].map((m) => (
-              <article key={m.code} className="versus__item">
-                <h3 className="h3">{m.name}</h3>
-                <p>{m.construction}</p>
-                <p className="soft">{m.application}.</p>
-              </article>
-            ))}
-          </div>
         </div>
       </section>
     </PageFrame>

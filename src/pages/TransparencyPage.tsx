@@ -47,8 +47,8 @@ export function TransparencyPage() {
         title={<>Qué es real<em>y qué falta.</em></>}
         intro={
           <>
-            <p>Esta página separa lo confirmado de lo propuesto y de lo pendiente. Se actualiza solo con evidencia nueva.</p>
-            <p className="soft">Última revisión documental del registro: 31 de diciembre de 2026.</p>
+            <p>Esta página separa lo confirmado de lo propuesto y de lo pendiente.</p>
+            <p className="soft">Actualizado el 31 de diciembre de 2026.</p>
           </>
         }
       />

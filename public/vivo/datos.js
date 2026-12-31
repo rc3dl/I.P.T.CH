@@ -1,8 +1,8 @@
 /* Contenido tomado de src/data/products.ts y garmentNotes.ts. «ok» = decidido; el resto es propuesta. */
 const PRENDAS = {
   polo: {
-    nombre: 'Polo', largo: 'Polo IPTCH', corto: 'Para el día a día, con el jaguar tono sobre tono.',
-    intro: 'Cuerpo verde con un jaguar que se descubre de cerca, mangas negras y filo dorado. Está pensado para usarse a diario.',
+    nombre: 'Polo', largo: 'Polo IPTCH', corto: 'Para el diario. El jaguar va verde sobre verde.',
+    intro: 'Verde, con mangas negras, filo dorado y un jaguar que se nota al acercarse. Es el de usar a diario.',
     hero: ['polo-de-pie', 1199, 1312, 'Dos modelos digitales de pie con el Polo verde de jaguar'], op: '50% 18%',
     foto2: ['polo-sentados', 1199, 1312, 'Dos modelos digitales sentados con el Polo verde de jaguar'],
     frente: [864, 1105], espalda: [805, 1105],
@@ -16,8 +16,8 @@ const PRENDAS = {
     datos: [['Tela', 'Poliéster 100 %, para poder imprimir el jaguar. Falta elegir entre interlock y piqué fino.'], ['Peso', 'Entre 160 y 220 g/m². Se confirma con la ficha de la tela.'], ['Espalda', 'El jaguar empieza abajo, sube por la espalda y sale al frente por el hombro derecho. Encima va «Promoción 2027» en dorado, sujeto a una muestra.'], ['Sin probar todavía', 'Color, encogimiento y resistencia al lavado.']]
   },
   varsity: {
-    nombre: 'Varsity', largo: 'Varsity Jacket', corto: 'La pieza insignia: paño verde, mangas crema y laurel bordado.',
-    intro: 'Paño verde, mangas crema y el año de la promoción en la espalda. Es la pieza insignia, para ceremonias, noches y fotos.',
+    nombre: 'Varsity', largo: 'Varsity Jacket', corto: 'Paño verde, mangas crema y laurel en la espalda.',
+    intro: 'Paño verde, mangas crema y el año de la promoción en la espalda. Es para actos, salidas de noche y fotos.',
     hero: ['varsity-frente-espalda-b', 1312, 1199, 'Dos modelos digitales con la Varsity, una de frente y otro de espaldas'], op: '50% 22%',
     foto2: ['varsity-pareja', 1312, 1199, 'Dos modelos digitales con la Varsity: «Class of 27» al frente y «Promoción 2027» en la espalda'],
     frente: [693, 776], espalda: [601, 773],
@@ -33,8 +33,8 @@ const PRENDAS = {
     datos: [['Cuerpo', 'Melton de lana y nylon 80/20. Falta su peso exacto en g/m².'], ['Mangas', 'PU mate de 0,8 mm en crema, o paño Melton crema.'], ['Espalda', '«Promoción 2027» en letras aplicadas y una rama de laurel bordada.'], ['Sin probar todavía', 'Peso, caída y calor de la prenda terminada.']]
   },
   hoodie: {
-    nombre: 'Hoodie', largo: 'Hoodie IPTCH', corto: 'El más cómodo, con capucha forrada en dorado.',
-    intro: 'Verde por fuera y dorado al abrir la capucha, con el 2027 bajando por la manga. Es el más cómodo de los tres.',
+    nombre: 'Hoodie', largo: 'Hoodie IPTCH', corto: 'El abrigado, con la capucha dorada por dentro.',
+    intro: 'Verde por fuera y dorado al abrir la capucha, con el 2027 bajando por la manga.',
     hero: ['hoodie-pareja', 1199, 1312, 'Dos modelos digitales con el Hoodie verde oscuro'], op: '50% 16%',
     foto2: ['hoodie-boina', 1199, 1312, 'Dos modelos digitales con el Hoodie; una lleva boina negra'],
     frente: [667, 766], espalda: [585, 761],
