@@ -32,3 +32,7 @@ Los renders y referencias textiles no equivalen a prendas fabricadas ni muestras
 La guía operativa para contribuir a este repositorio con Claude Web es [CLAUDE-WEB.md](CLAUDE-WEB.md). Sus instrucciones de sesión/GitHub son específicas de ese flujo; **no son requisitos para el agente externo que use el brief para crear otra web en un proyecto independiente**.
 
 Antes de proponer comandos, revisa `package.json`, el lockfile y las configuraciones vigentes. No asumas que el stack o los scripts actuales serán el stack del nuevo sitio.
+
+## Conexión con Supabase
+
+La inicialización del cliente y la sesión de Auth están en [SUPABASE-SETUP.md](SUPABASE-SETUP.md). El cliente usa exclusivamente la publishable key del proyecto I.P.T.CH; nunca uses una clave `service_role` o `sb_secret` en el frontend.
