@@ -190,7 +190,7 @@ test.describe("movimiento reducido", () => {
   });
 });
 
-test("las fotos editoriales cargan, tienen crédito y reservan su tamaño", async ({ page }) => {
+test("las imágenes cargan y reservan su tamaño", async ({ page }) => {
   for (const url of ["index.html", "materiales.html", "comunidad.html", "identidad.html", "parches.html", "transparencia.html"]) {
     await page.goto(url);
     const imgs = page.locator("main img");
@@ -208,7 +208,7 @@ test("las fotos editoriales cargan, tienen crédito y reservan su tamaño", asyn
     expect(broken, url).toEqual([]);
   }
   await page.goto("transparencia.html");
-  await expect(page.getByRole("heading", { name: "Créditos fotográficos" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Qué son las imágenes" })).toBeVisible();
 });
 
 test("Proceso ya no existe: ningún enlace ni mención en la navegación", async ({ page }) => {

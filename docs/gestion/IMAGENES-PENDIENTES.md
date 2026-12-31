@@ -2,6 +2,8 @@
 
 # Registro de imágenes pendientes
 
+> **31-12-2026:** ya no se usan fotos de banco. Se borró `assets/editorial/`; las tablas FOTO-T de este archivo son historia. Una imagen entra solo si enseña algo de la propuesta.
+
 > **27-12-2026:** con el diseño «Jornada» dejaron de mostrarse `territorio`, `inicio-comunidad`, `bachilleres-inicio`, `coleccion-clima`, `identidad` e `identidad-claustro`. Los archivos y sus créditos siguen aquí. La lista de fotos en uso es `src/data/editorialImages.ts`.
 ## IPTCH · Promoción 2027
 

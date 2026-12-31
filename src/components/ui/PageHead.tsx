@@ -11,6 +11,8 @@ interface PageHeadProps {
   theme?: "melton" | "sleeve" | "melton-deep" | "sleeve-deep";
   /** Foto de la cabecera (slot del registro editorial). */
   image?: EditorialSlot;
+  /** Piezas de la propuesta junto al título, cuando no es una sola foto. */
+  media?: ReactNode;
   /** split: texto y foto lado a lado · cover: foto a sangre detrás del título · type: solo tipografía. */
   layout?: "type" | "split" | "cover";
   /** En la composición split, la foto va en un marco de arco con filete dorado. */
@@ -22,7 +24,7 @@ interface PageHeadProps {
  * Cabecera de las páginas interiores. Tres composiciones para que las páginas no se repitan;
  * la identidad la ponen el titular serif con segunda línea dorada y el antetítulo con filete.
  */
-export function PageHead({ title, intro, eyebrow, crumb, theme = "melton", image, layout = image ? "split" : "type", arch = false, children }: PageHeadProps) {
+export function PageHead({ title, intro, eyebrow, crumb, theme = "melton", image, media, layout = image || media ? "split" : "type", arch = false, children }: PageHeadProps) {
   const head = (
     <>
       {crumb && (
@@ -54,7 +56,7 @@ export function PageHead({ title, intro, eyebrow, crumb, theme = "melton", image
     );
   }
 
-  if (layout === "split" && image) {
+  if (layout === "split" && (image || media)) {
     return (
       <section className={`page-head page-head--split theme-${theme}${arch ? " page-head--arch" : ""}`}>
         <div className="wrap page-head__media-grid">
@@ -64,7 +66,7 @@ export function PageHead({ title, intro, eyebrow, crumb, theme = "melton", image
             {intro && <div className="page-head__intro">{intro}</div>}
             {children}
           </div>
-          <EditorialPhoto slot={image} priority shape={arch ? "arch" : "rect"} sizes="(min-width: 860px) 50vw, 100vw" />
+          {media ? <div className="page-head__media">{media}</div> : image && <EditorialPhoto slot={image} priority shape={arch ? "arch" : "rect"} sizes="(min-width: 860px) 50vw, 100vw" />}
         </div>
       </section>
     );

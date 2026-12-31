@@ -1,6 +1,5 @@
 import { ArrowRight } from "lucide-react";
 import { PageFrame } from "../app/PageFrame";
-import { editorialImages } from "../data/editorialImages";
 import { PageHead } from "../components/ui/PageHead";
 import { StatusLegend, StatusTag } from "../components/ui/StatusTag";
 import { decisionItems } from "../data/decisions";
@@ -21,13 +20,28 @@ const registerStatus: Record<ProjectStatus, Status> = {
   "Declaración del proveedor": "proveedor"
 };
 
-const photoCredits = Object.entries(editorialImages).filter(([, image]) => image.credit);
+const imageKinds = [
+  { title: "Las tres prendas", body: "Imágenes digitales del diseño de Cristhian. No son fotos de prendas reales." },
+  { title: "Personas con las prendas", body: "Modelos generados digitalmente. No son estudiantes del colegio." },
+  { title: "Los doce parches", body: "Imágenes digitales con aspecto de bordado. No están fabricados." },
+  { title: "Telas del muestrario", body: "Fotos de referencia y detalles de los diseños. No son muestras recibidas." },
+  { title: "La insignia", body: "Es del Instituto Profesional y Técnico de La Chorrera. Falta su permiso para usarla." }
+];
 
 export function TransparencyPage() {
   return (
     <PageFrame title="Transparencia">
       <PageHead
-        image="transparencia"
+        media={
+          <figure className="head-garments">
+            <div>
+              <img src="vivo/img/polo-frente.webp" alt="Diseño del Polo" width={864} height={1105} decoding="async" />
+              <img src="vivo/img/varsity-frente.webp" alt="Diseño de la Varsity" width={693} height={776} fetchPriority="high" decoding="async" />
+              <img src="vivo/img/hoodie-frente.webp" alt="Diseño del Hoodie" width={667} height={766} decoding="async" />
+            </div>
+            <figcaption>Las tres son diseños digitales. Ninguna está fabricada.</figcaption>
+          </figure>
+        }
         theme="melton-deep"
         eyebrow="Transparencia"
         title={<>Qué es real<em>y qué falta.</em></>}
@@ -102,21 +116,14 @@ export function TransparencyPage() {
           </ul>
         </div>
       </section>
-      <section className="theme-sleeve section-tight" aria-labelledby="credits-title">
-        <div className="wrap transparency-sources">
-          <div>
-            <h2 id="credits-title" className="h2">Créditos fotográficos</h2>
-            <p className="soft">Las fotografías de ambiente son temporales y vienen de bancos con licencia libre. No muestran el instituto, a sus estudiantes ni prendas de la colección; se sustituirán por fotos propias con autorización.</p>
-          </div>
-          <ul className="source-list">
-            {photoCredits.map(([slot, image]) => (
-              <li key={slot}>
-                <a href={image.credit!.page} target="_blank" rel="noreferrer">{image.credit!.author}</a>
-                <span className="source-list__pub">{image.credit!.source} · {image.credit!.license}{image.temporary ? " · temporal" : ""}</span>
-                <span className="soft">{image.role}.</span>
-              </li>
+      <section className="theme-sleeve section" aria-labelledby="images-title">
+        <div className="wrap image-kinds">
+          <h2 id="images-title" className="h2">Qué son las imágenes</h2>
+          <dl>
+            {imageKinds.map((kind) => (
+              <div key={kind.title}><dt>{kind.title}</dt><dd>{kind.body}</dd></div>
             ))}
-          </ul>
+          </dl>
         </div>
       </section>
       <section className="theme-melton-deep section-tight" aria-labelledby="legend-title">

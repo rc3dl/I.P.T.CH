@@ -73,7 +73,7 @@ export const products: Product[] = [
     image: "site_image_002.webp",
     front: "site_image_010.webp",
     back: "site_image_011.webp",
-    detail: "material-lab/05-chenille-green-gold-cream.webp",
+    detail: "material-lab/05-render-chenille.webp",
     lookbook: "modelos_varsity.webp",
     material: "Melton lana/nylon 80/20 (ref. comercial 24 oz) · mangas PU mate tipo gamuza 0.8 mm",
     summary: "Cuerpo Melton verde, mangas crema mate tipo gamuza, rib tricolor, Chenille y Tackle Twill.",

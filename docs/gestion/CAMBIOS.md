@@ -6,6 +6,17 @@
 >
 > Las entradas sobre el antiguo configurador Varsity, la distribución de insignias, SVG y arquitectura multipágina documentan decisiones pasadas. No son órdenes para restaurar funciones o recursos. «Personalizar tu Varsity» está retirada; Parches permanece independiente.
 
+## Imágenes con sentido · 31-12-2026
+- **Encargo:** cambiar, modificar o quitar las imágenes que no tienen sentido (Cristhian).
+- **Regla:** una imagen entra si enseña algo de la propuesta. Sin nada propio que mostrar, la página va sin foto.
+- **Fuera:** las siete fotos de banco en uso (birretes, cuaderno, cajas, papel antiguo, máquina de coser, carretes y helecho) y toda la carpeta `assets/editorial/` (7,4 MB). Siguen en el historial de Git.
+- **Comunidad:** la cabecera muestra a los dos modelos con el Polo.
+- **Identidad:** la cabecera es la insignia; más abajo se ve bordada en la manga del Hoodie, recorte de `site_image_004.webp`. La paleta cuelga como estandartes.
+- **Transparencia:** las tres prendas en la cabecera y «Qué son las imágenes» en lugar de los créditos.
+- **Parches:** tres parches grandes en la cabecera y la Varsity completa con el de Soldadura, como ejemplo.
+- **Materiales:** 04 y 05 son ahora detalles de la Varsity (manga crema e I gótica). Antes se veían una sarga que no es el material y una letra S ajena.
+- **Fabricante, Herramientas y Archivo:** sin foto.
+
 ## Parches de las doce especialidades · 27-12-2026
 - **Encargo:** «colócalas en la web» (Cristhian, tras ver los doce parches).
 - **Imágenes:** `assets/parches/`, 320 y 640 px, con fondo transparente. Son renders propios con aspecto de bordado; el proceso está en Central Brain (`PROJECTS/IPTCH/PARCHES.md`).

@@ -1,10 +1,10 @@
-// Prepara fotos editoriales para la web.
+// Prepara fotos propias de la propuesta para la web (no se usan fotos de banco).
 // Uso: node scripts/editorial/procesar-fotos.mjs <original> <nombre> [anchos]
 //   original: ruta del archivo descargado o entregado (se conserva intacto).
 //   nombre:   nombre descriptivo en kebab-case, p. ej. arquitectura-columnas-atardecer.
-//             Con carpeta («modelos/varsity-pareja») se guarda en assets/<carpeta>/; sin ella, en assets/editorial/.
+//             Con carpeta («modelos/varsity-pareja») se guarda en assets/<carpeta>/; sin ella, en assets/modelos/.
 //   anchos:   lista separada por comas (por defecto 800,1400,2200).
-// Genera assets/editorial/<nombre>-<ancho>.webp sin ampliar nunca la imagen, y muestra lo que hay
+// Genera assets/<carpeta>/<nombre>-<ancho>.webp sin ampliar nunca la imagen, y muestra lo que hay
 // que copiar en src/data/editorialImages.ts. Nunca uses fotos de assets/galeria/ con este script.
 import sharp from "sharp";
 import { mkdir } from "node:fs/promises";
@@ -20,7 +20,7 @@ if (input.replaceAll("\\", "/").includes("assets/galeria/")) {
   process.exit(1);
 }
 
-const folder = name.includes("/") ? path.dirname(name) : "editorial";
+const folder = name.includes("/") ? path.dirname(name) : "modelos";
 const base = path.basename(name);
 const outDir = path.resolve("assets", folder);
 await mkdir(outDir, { recursive: true });

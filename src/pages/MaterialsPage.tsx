@@ -18,7 +18,7 @@ export function MaterialsPage() {
         title={<>El muestrario<em>de la colección.</em></>}
         intro={
           <>
-            <p>Siete fotografías de telas y técnicas y dos detalles de nuestros renders que orientan el diseño de la colección.</p>
+            <p>Cinco fotografías de telas y cuatro detalles de los diseños que orientan la colección.</p>
             <p className="soft">Son referencias visuales, no muestras recibidas. Una imagen no demuestra composición, gramaje ni solidez del color: eso lo confirmarán las fichas técnicas y las muestras físicas.</p>
           </>
         }

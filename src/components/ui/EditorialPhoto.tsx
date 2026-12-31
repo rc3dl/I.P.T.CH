@@ -20,8 +20,7 @@ interface EditorialPhotoProps {
 }
 
 /**
- * Foto editorial con crédito. La ruta, el texto alternativo y la licencia viven en
- * src/data/editorialImages.ts: para sustituir una foto temporal por la definitiva solo se edita ese registro.
+ * Imagen grande con su aclaración. La ruta, el texto alternativo y qué es viven en src/data/editorialImages.ts.
  */
 export function EditorialPhoto({ slot, ratio, className = "", sizes = "100vw", priority = false, credit = "below", reveal = true, shape = "rect" }: EditorialPhotoProps) {
   const image = editorialImages[slot];
@@ -48,16 +47,9 @@ export function EditorialPhoto({ slot, ratio, className = "", sizes = "100vw", p
 
 export function PhotoCredit({ slot, overlay = false }: { slot: EditorialSlot; overlay?: boolean }) {
   const image = editorialImages[slot];
-  const { credit } = image;
   return (
     <figcaption className={"photo__credit" + (overlay ? " photo__credit--overlay" : "")}>
       <span>{image.role}</span>
-      {credit && (
-        <>
-          {" · "}
-          <a href={credit.page} rel="noopener" target="_blank">{credit.author}</a>, {credit.source}
-        </>
-      )}
     </figcaption>
   );
 }

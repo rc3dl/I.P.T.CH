@@ -13,14 +13,6 @@ describe("registro de fotografías editoriales", () => {
     }
   });
 
-  it("toda foto temporal tiene autor, licencia y página de origen", () => {
-    for (const [slot, image] of entries.filter(([, i]) => i.temporary)) {
-      expect(image.credit?.author, slot).toBeTruthy();
-      expect(image.credit?.license, slot).toMatch(/CC0|CC BY|dominio público/i);
-      expect(image.credit?.page, slot).toMatch(/^https:\/\//);
-    }
-  });
-
   it("los archivos existen en cada ancho declarado", () => {
     for (const [slot, image] of entries) {
       const stem = image.src.replace(/-\d+\.webp$/, "");
@@ -36,12 +28,12 @@ describe("ubicación de las fotos", () => {
   ).join("\n");
 
   it("cada foto registrada se usa en alguna página (ninguna foto de relleno)", () => {
-    const unused = Object.keys(editorialImages).filter((slot) => !sources.includes(`"${slot}"`) && !slot.startsWith("render-"));
+    const unused = Object.keys(editorialImages).filter((slot) => !sources.includes(`"${slot}"`));
     expect(unused).toEqual([]);
   });
 
-  it("hay al menos 7 fotos externas con licencia en uso", () => {
-    const external = Object.entries(editorialImages).filter(([, img]) => img.credit);
-    expect(external.length).toBeGreaterThanOrEqual(7);
+  it("no hay fotos de banco: todo sale de la propuesta", () => {
+    for (const [slot, image] of Object.entries(editorialImages)) expect(image.src, slot).toMatch(/^(modelos|parches|material-lab)\//);
+    expect(sources).not.toMatch(/editorial\//);
   });
 });

@@ -1,7 +1,7 @@
 import { PageFrame } from "../app/PageFrame";
 import { PageHead } from "../components/ui/PageHead";
 import { StatusTag } from "../components/ui/StatusTag";
-import { EditorialPhoto } from "../components/ui/EditorialPhoto";
+import { assetUrl } from "../data/products";
 import { academicEmblems, personalPatches } from "../data/patches";
 
 const palette = [
@@ -24,7 +24,7 @@ export function IdentityPage() {
   return (
     <PageFrame title="Identidad">
       <PageHead
-        image="modelo-hoodie-pareja"
+        media={<img className="head-badge" src="vivo/img/insignia-iptch.webp" alt="Insignia del IPT de La Chorrera con el lema Cultura, Trabajo, Progreso" width={960} height={960} fetchPriority="high" decoding="async" />}
         theme="melton-deep"
         eyebrow="Identidad"
         title={<>Cultura, Trabajo,<em>Progreso.</em></>}
@@ -38,12 +38,12 @@ export function IdentityPage() {
       <section className="theme-sleeve section" aria-labelledby="badge-title">
         <div className="wrap identity-badge">
           <figure className="identity-badge__figure">
-            <img src="vivo/img/insignia-iptch.webp" alt="Insignia del IPT de La Chorrera con el lema Cultura, Trabajo, Progreso" width={960} height={960} loading="lazy" decoding="async" />
-            <figcaption>Archivo de referencia de la insignia institucional.</figcaption>
+            <img src={assetUrl("parches/insignia-bordada-640.webp")} alt="La insignia bordada en oro sobre la manga verde del Hoodie" width={640} height={640} loading="lazy" decoding="async" />
+            <figcaption>Así se vería en la manga del Hoodie. Es una imagen digital y simplifica la insignia: el bordado debe salir del archivo original.</figcaption>
           </figure>
           <div>
-            <h2 id="badge-title" className="h2">La insignia institucional</h2>
-            <p>El archivo de referencia muestra el nombre del IPT de La Chorrera y el lema «Cultura, Trabajo, Progreso». En la colección aparece una sola vez por prenda, en una manga.</p>
+            <h2 id="badge-title" className="h2">La insignia, en la manga</h2>
+            <p>La insignia es del colegio. En la colección aparece una sola vez por prenda, en una manga, y falta el permiso para usarla.</p>
             <ul className="rules">
               <li>Usar únicamente la insignia oficial, sin redibujarla ni modificarla.</li>
               <li>Su versión para bordado necesita digitalización y validación del instituto.</li>
@@ -76,10 +76,7 @@ export function IdentityPage() {
             <h2 id="palette-title" className="h2">Paleta</h2>
             <p className="soft">Valores digitales para pantalla. Los tonos físicos dependen de pruebas de color (lab dips) con el proveedor.</p>
           </div>
-          <div className="palette-intro">
-            <EditorialPhoto slot="identidad-verde" ratio="16 / 7" sizes="(min-width: 860px) 60vw, 100vw" />
-            <p className="soft">El color sale de lo que se lleva y se cuelga: el raso del estandarte, el paño de la Varsity y la camisa diaria.</p>
-          </div>
+          <p className="soft palette-lead">El color sale de lo que se lleva y se cuelga: el raso del estandarte, el paño de la Varsity y la camisa diaria.</p>
           <ul className="palette">
             {palette.map((c) => (
               <li key={c.hex} className="palette__item">

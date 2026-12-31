@@ -20,7 +20,7 @@ export type MaterialReference = {
 export const materials: MaterialReference[] = [
   {
     code: "01",
-    name: "Piqué forest",
+    name: "Piqué verde bosque",
     family: "POLO / MAIN BODY",
     products: ["polo"],
     sourceIds: ["iptch-master-brief"],
@@ -48,11 +48,11 @@ export const materials: MaterialReference[] = [
     image: "material-lab/02-french-terry-green.webp",
     sourceName: "02.webp · referencia aportada",
     construction: "Punto French Terry con superficie exterior compacta y bucles interiores sin cepillar.",
-    note: "El rango de gramaje corresponde a muestras a comparar para IPTCH, no a una medición de esta imagen."
+    note: "La foto enseña el tejido; el verde del Hoodie es más oscuro. El gramaje corresponde a muestras por comparar, no a esta imagen."
   },
   {
     code: "03",
-    name: "Melton forest",
+    name: "Melton verde bosque",
     family: "VARSITY / BODY",
     products: ["varsity"],
     sourceIds: ["iptch-master-brief"],
@@ -68,19 +68,19 @@ export const materials: MaterialReference[] = [
   },
   {
     code: "04",
-    name: "Cream twill reference",
+    name: "Manga crema",
     family: "VARSITY / ALTERNATIVE REFERENCE",
     products: ["varsity"],
     sourceIds: ["iptch-master-brief"],
     status: "visual-reference",
     isPhysicalSample: false,
-    application: "Referencia textil alternativa; la especificación actual de mangas es PU mate tipo gamuza crema",
+    application: "Mangas de la Varsity",
     target: "PU mate tipo gamuza · 0.8 mm de referencia; muestra pendiente",
-    composition: "La imagen es sarga/twill y no representa el PU. Composición del PU y alternativa Melton crema por confirmar.",
-    image: "material-lab/04-twill-cream.webp",
-    sourceName: "04.webp · referencia aportada",
-    construction: "La foto solo documenta sarga. No usarla como representación de la manga especificada; solicitar muestra de PU mate tipo gamuza crema de 0.8 mm o Melton crema alternativo.",
-    note: "No presentar esta imagen como material aprobado de manga; la decisión actual es PU mate tipo gamuza, no sarga."
+    composition: "PU mate tipo gamuza o, como alternativa, Melton crema. Por confirmar.",
+    image: "material-lab/04-render-manga.webp",
+    sourceName: "Detalle del render de la Varsity",
+    construction: "Hay que pedir una muestra de PU mate tipo gamuza crema de 0.8 mm y otra de Melton crema para comparar.",
+    note: "La imagen es un detalle del render de la Varsity: enseña el color buscado, no la textura real del material."
   },
   {
     code: "05",
@@ -90,14 +90,13 @@ export const materials: MaterialReference[] = [
     sourceIds: ["iptch-master-brief"],
     status: "visual-reference",
     isPhysicalSample: false,
-    application: "Referencia de técnica Chenille; la imagen contiene una letra S, no es el arte final de la I gótica",
+    application: "La I gótica del pecho",
     target: "Altura de pelo, densidad y borde por aprobar",
     composition: "Hilos, respaldo y entretela por especificar.",
-    image: "material-lab/05-chenille-green-gold-cream.webp",
-    imageFit: "contain",
-    sourceName: "05.png · referencia aportada",
+    image: "material-lab/05-render-chenille.webp",
+    sourceName: "Detalle del render de la Varsity",
     construction: "Aplicación de chenille de superficie elevada, con contorno bordado. Técnica decorativa distinta de Tackle Twill.",
-    note: "Es una referencia de técnica; no representa un parche personal o académico oficial."
+    note: "La imagen es un detalle del render de la Varsity, no una aplicación hecha. El pelo y el borde dependen de una prueba."
   },
   {
     code: "06",
@@ -129,11 +128,11 @@ export const materials: MaterialReference[] = [
     image: "material-lab/07-rib-green-cream-gold.jpg",
     sourceName: "07.jpg · referencia aportada",
     construction: "Tejido de punto acanalado 2×2 con franjas integradas.",
-    note: "Evaluar recuperación, torsión, unión a cuerpo y mangas y estabilidad tras lavado."
+    note: "La foto enseña el tejido, no los tonos finales. Hay que evaluar recuperación, torsión y estabilidad tras el lavado."
   },
   {
     code: "08",
-    name: "Single Jersey ochre",
+    name: "Jersey ocre",
     family: "HOODIE / HOOD LINING",
     products: ["hoodie"],
     sourceIds: ["iptch-master-brief"],
@@ -149,7 +148,7 @@ export const materials: MaterialReference[] = [
   },
   {
     code: "09",
-    name: "Gold laurel embroidery",
+    name: "Laurel bordado en oro",
     family: "DECORATION / GOLD THREAD",
     products: ["polo", "varsity"],
     sourceIds: ["iptch-master-brief"],

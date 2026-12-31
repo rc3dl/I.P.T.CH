@@ -11,8 +11,10 @@ Los nueve archivos originales se subieron al directorio raíz del repositorio en
 | 01 | `01-pique-forest-green.avif` | `/1.avif` | Piqué verde oscuro · Polo |
 | 02 | `02-french-terry-green.webp` | `/2.webp` | French Terry loopback · Hoodie |
 | 03 | `03-melton-forest-green.webp` | `/3.webp` | Melton forest · cuerpo Varsity |
-| 04 | `04-twill-cream.webp` | `/4.webp` | Sarga crema · mangas Varsity |
-| 05 | `05-chenille-green-gold-cream.png` | `/5.png` | Chenille · letra gótica I |
+| 04 (en uso) | `04-render-manga.webp` | recorte de `assets/site_image_002.webp` | Render propio de la Varsity · manga crema |
+| 05 (en uso) | `05-render-chenille.webp` | recorte de `assets/site_image_002.webp` | Render propio de la Varsity · I gótica |
+| 04 (sin uso desde el 31-12-2026: era sarga y la manga no lo es) | `04-twill-cream.webp` | `/4.webp` | Sarga crema · mangas Varsity |
+| 05 (sin uso desde el 31-12-2026: mostraba una letra S ajena) | `05-chenille-green-gold-cream.webp` | `/5.png` | Chenille · letra S |
 | 06 | `06-render-class-of-27.webp` | recorte de `assets/site_image_002.webp` | Render propio de la Varsity · CLASS OF 27 |
 | 07 | `07-rib-green-cream-gold.jpg` | `/7.jpg` | Rib 2×2 tricolor · cuello, puños y cintura |
 | 08 | `08-single-jersey-ochre.jpg` | `/8.jpg` | Single Jersey dorado · solo forro de capucha |

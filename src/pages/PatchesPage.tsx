@@ -67,7 +67,15 @@ export function PatchesPage() {
   return (
     <PageFrame title="Parches">
       <PageHead
-        image="parches"
+        theme="melton-deep"
+        media={
+          <div className="head-patches">
+            {["maritimo", "electronica", "soldadura"].map((id) => {
+              const patch = academicEmblems.find((p) => p.programId?.endsWith(id))!;
+              return <img key={id} src={assetUrl(patch.art!.src)} srcSet={imageSrcSet(patch.art!)} sizes="(min-width: 860px) 320px, 52vw" alt={`Parche de ${patch.label}`} width={640} height={640} decoding="async" />;
+            })}
+          </div>
+        }
         eyebrow="Parches"
         title={<>Un parche para cada<em>especialidad.</em></>}
         intro={
@@ -120,14 +128,12 @@ export function PatchesPage() {
       </section>
       <section className="theme-melton section" aria-labelledby="where-title">
         <div className="wrap patches-where">
-          <EditorialPhoto slot="modelo-varsity-frente-espalda" shape="arch" ratio="1 / 1" sizes="(min-width: 860px) 44vw, 92vw" className="patches-where__photo" />
+          <EditorialPhoto slot="varsity-con-parche" shape="arch" sizes="(min-width: 860px) 44vw, 92vw" className="patches-where__photo" />
           <div className="patches-where__copy">
             <h2 id="where-title" className="h2">Dónde irían <em>en la Varsity.</em></h2>
-            <p className="lede">El motivo personal, pequeño, en el pecho derecho. El parche de la especialidad, en una manga. La imagen de arriba es solo un ejemplo de cómo se vería.</p>
-            <p className="soft">La distribución es provisional: falta decidir qué lleva cada manga. La foto con modelos es anterior a estos parches y muestra otros.</p>
-            <ul className="patches-where__list" aria-label="Especialidades">
-              {academicEmblems.map((p) => <li key={p.id}>{p.label}</li>)}
-            </ul>
+            <p className="lede">El motivo personal, pequeño, en el pecho derecho. El parche de la especialidad, en una manga. La imagen es solo un ejemplo.</p>
+            <p className="soft">La distribución es provisional: falta decidir qué lleva cada manga.</p>
+            <a className="btn btn--solid" href="index.html#varsity">Ver la Varsity</a>
           </div>
         </div>
       </section>

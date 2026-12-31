@@ -27,7 +27,6 @@ export function ArchivePage() {
     <PageFrame title="Archivo visual">
       <PageHead
         crumb={{ href: "transparencia.html", label: "Registro" }}
-        image="archivo"
         title={<>Archivo<em>visual.</em></>}
         intro={
           <>

@@ -27,8 +27,7 @@ export function ManufacturerPage() {
     <PageFrame title="Fabricante">
       <PageHead
         crumb={{ href: "transparencia.html", label: "Transparencia" }}
-        image="fabricante"
-        theme="melton-deep"
+        theme="melton"
         title={<>Selmond,<em>en revisión.</em></>}
         intro={
           <>
