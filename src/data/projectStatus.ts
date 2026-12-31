@@ -16,7 +16,7 @@ export const projectStatusRecords: ProjectStatusRecord[] = [
     status: "Por confirmar",
     responsible: "Instituto",
     evidence: "Documento institucional actualizado con nombres y programas vigentes para 2026/2027.",
-    updated: "7 de diciembre de 2026 · revisión documental"
+    updated: "31 de diciembre de 2026 · revisión documental"
   },
   {
     id: "academic-emblems",
@@ -24,7 +24,7 @@ export const projectStatusRecords: ProjectStatusRecord[] = [
     status: "Pendiente de aprobación",
     responsible: "Instituto y equipo de promoción",
     evidence: "Nomenclatura oficial por programa y aprobación escrita de cada arte final.",
-    updated: "7 de diciembre de 2026 · revisión documental"
+    updated: "31 de diciembre de 2026 · revisión documental"
   },
   {
     id: "personal-patches",
@@ -32,15 +32,15 @@ export const projectStatusRecords: ProjectStatusRecord[] = [
     status: "Pendiente de aprobación",
     responsible: "Instituto y equipo de promoción",
     evidence: "Vector final, tamaño mínimo de bordado y aprobación institucional.",
-    updated: "7 de diciembre de 2026 · revisión documental"
+    updated: "31 de diciembre de 2026 · revisión documental"
   },
   {
     id: "varsity-placements",
     subject: "Ubicación de insignia y parches Varsity",
     status: "Pendiente de aprobación",
     responsible: "Instituto y equipo de promoción",
-    evidence: "Aprobación escrita de manga izquierda, manga derecha y pecho derecho.",
-    updated: "7 de diciembre de 2026 · revisión documental"
+    evidence: "Aprobación escrita de lo que lleva cada manga y del lugar del parche personal.",
+    updated: "31 de diciembre de 2026 · revisión documental"
   },
   {
     id: "badge-permission",
@@ -48,7 +48,7 @@ export const projectStatusRecords: ProjectStatusRecord[] = [
     status: "Por confirmar",
     responsible: "Instituto",
     evidence: "Autorización escrita del instituto y archivo vigente de la insignia.",
-    updated: "27 de diciembre de 2026 · revisión de la web"
+    updated: "31 de diciembre de 2026 · revisión documental"
   },
   {
     id: "textiles",
@@ -56,7 +56,7 @@ export const projectStatusRecords: ProjectStatusRecord[] = [
     status: "Pendiente de muestra",
     responsible: "Proveedor por elegir e Instituto",
     evidence: "Fichas técnicas, muestras identificadas, lab dips y pruebas físicas.",
-    updated: "7 de diciembre de 2026 · revisión documental"
+    updated: "31 de diciembre de 2026 · revisión documental"
   },
   {
     id: "garment-samples",
@@ -64,7 +64,7 @@ export const projectStatusRecords: ProjectStatusRecord[] = [
     status: "Pendiente de muestra",
     responsible: "Proveedor por elegir",
     evidence: "Una muestra física por prenda, ficha de construcción y controles posteriores al lavado.",
-    updated: "7 de diciembre de 2026 · revisión documental"
+    updated: "31 de diciembre de 2026 · revisión documental"
   },
   {
     id: "size-chart",
@@ -72,7 +72,7 @@ export const projectStatusRecords: ProjectStatusRecord[] = [
     status: "Por confirmar",
     responsible: "Proveedor por elegir",
     evidence: "Hoja oficial de medidas por talla, con unidad, tolerancias y fecha.",
-    updated: "7 de diciembre de 2026 · revisión documental"
+    updated: "31 de diciembre de 2026 · revisión documental"
   },
   {
     id: "supplier-audit",
@@ -80,6 +80,6 @@ export const projectStatusRecords: ProjectStatusRecord[] = [
     status: "Declaración del proveedor",
     responsible: "Equipo del proyecto, con documentos de Selmond (candidato)",
     evidence: "Razón social, registro, dirección de planta, certificados completos y referencias verificables.",
-    updated: "7 de diciembre de 2026 · revisión documental"
+    updated: "31 de diciembre de 2026 · revisión documental"
   }
 ];

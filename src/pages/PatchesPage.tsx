@@ -14,7 +14,7 @@ const kindLabel = (patch: PatchOption) => (patch.type === "academic" ? "Especial
 function placementFor(patch: PatchOption) {
   return patch.type === "academic"
     ? "Varsity, en una manga. El lado está por decidir."
-    : "Varsity, pecho derecho, tamaño pequeño. Distribución provisional.";
+    : "Varsity, tamaño pequeño. El lugar está por decidir.";
 }
 
 /** El arte del parche o, si todavía no existe, una tesela con su número y su nombre. */
@@ -131,7 +131,7 @@ export function PatchesPage() {
           <EditorialPhoto slot="varsity-con-parche" shape="arch" sizes="(min-width: 860px) 44vw, 92vw" className="patches-where__photo" />
           <div className="patches-where__copy">
             <h2 id="where-title" className="h2">Dónde irían <em>en la Varsity.</em></h2>
-            <p className="lede">El motivo personal, pequeño, en el pecho derecho. El parche de la especialidad, en una manga. La imagen es solo un ejemplo.</p>
+            <p className="lede">El parche de la especialidad iría en una manga. El motivo personal sería pequeño y su lugar está por decidir. La imagen es solo un ejemplo.</p>
             <p className="soft">La distribución es provisional: falta decidir qué lleva cada manga.</p>
             <a className="btn btn--solid" href="index.html#varsity">Ver la Varsity</a>
           </div>

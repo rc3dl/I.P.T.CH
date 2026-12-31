@@ -1,5 +1,5 @@
 import * as Dialog from "@radix-ui/react-dialog";
-import { Home, Menu, Shirt, Vote, X } from "lucide-react";
+import { X } from "lucide-react";
 import { primaryNav, siteGroups } from "../../data/siteMap";
 
 export function currentPage(): string {
@@ -8,10 +8,26 @@ export function currentPage(): string {
   return name || "index.html";
 }
 
+/** Los mismos trazos que la barra de la portada (index.html). */
+const icons = {
+  inicio: "M4 11l8-7 8 7v9h-5v-6H9v6H4z",
+  coleccion: "M4 4h7v16H4zM15 4h5v7h-5zM15 15h5v5h-5z",
+  participar: "M4 12h16v8H4zM8 12V4h8v8M10 8l1.5 1.5L14 7",
+  indice: "M4 7h16M4 12h16M4 17h10"
+};
+
+function TabIcon({ path }: { path: string }) {
+  return (
+    <svg width={22} height={22} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={path} />
+    </svg>
+  );
+}
+
 const tabs = [
-  { href: "index.html", label: "Inicio", Icon: Home },
-  { href: "index.html#coleccion", label: "Colección", Icon: Shirt },
-  { href: "index.html#participar", label: "Participar", Icon: Vote }
+  { href: "index.html", label: "Inicio", icon: icons.inicio },
+  { href: "index.html#coleccion", label: "Colección", icon: icons.coleccion },
+  { href: "index.html#participar", label: "Participar", icon: icons.participar }
 ];
 
 export function SiteHeader() {
@@ -59,14 +75,14 @@ export function SiteHeader() {
     </header>
     {/* Navegación con el pulgar en móvil: las secciones principales y el índice completo. */}
     <nav className="tabbar" aria-label="Accesos rápidos">
-      {tabs.map(({ href, label, Icon }) => (
+      {tabs.map(({ href, label, icon }) => (
         <a key={href} href={href} aria-current={isHere(href)}>
-          <Icon size={22} strokeWidth={1.75} aria-hidden="true" />
+          <TabIcon path={icon} />
           {label}
         </a>
       ))}
       <Dialog.Trigger>
-        <Menu size={22} strokeWidth={1.75} aria-hidden="true" />
+        <TabIcon path={icons.indice} />
         Índice
       </Dialog.Trigger>
     </nav>

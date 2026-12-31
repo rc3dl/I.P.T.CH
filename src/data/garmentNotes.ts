@@ -53,7 +53,7 @@ export const garmentNotes: Record<ProductId, GarmentNote[]> = {
     { x: 33, y: 93, title: "Rib 2×2 tricolor", detail: "Verde, crema y dorado en cuello, puños y cintura. Recuperación y color por probar.", status: "propuesta" },
     { x: 70, y: 40, title: "I gótica en chenille", detail: "Con borde satinado. El arte final no existe todavía.", status: "pendiente" },
     { x: 30, y: 33, title: "CLASS OF 27 en Tackle Twill", detail: "Aplicación por capas con laureles. Arte y escala pendientes.", status: "pendiente" },
-    { x: 34, y: 52, title: "Parche personal", detail: "Pequeño, en el pecho derecho. Distribución provisional.", status: "pendiente" },
+    { x: 34, y: 52, title: "Parche personal", detail: "Pequeño. El lugar está por decidir: el pecho derecho ya lleva «Class of 27».", status: "pendiente" },
     { x: 9, y: 38, title: "Parche académico", detail: "Manga derecha. Programas por confirmar con el instituto.", status: "pendiente" },
     { x: 92, y: 38, title: "Insignia institucional", detail: "Manga izquierda. Distribución provisional, sujeta a aprobación.", status: "pendiente" }
   ],

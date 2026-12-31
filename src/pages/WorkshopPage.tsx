@@ -24,10 +24,10 @@ const money = (value: number) => new Intl.NumberFormat("es-PA", { style: "curren
 const amount = (value: string) => { const n = Number(value); return Number.isFinite(n) ? Math.max(0, n) : 0; };
 
 function Budget() {
-  const [students, setStudents] = useState("1500");
+  const [students, setStudents] = useState("");
   const [prices, setPrices] = useState({ polo: "", varsity: "", hoodie: "", extras: "" });
   const total = useMemo(() => Math.round(Object.values(prices).reduce((s, v) => s + amount(v), 0) * 100) / 100, [prices]);
-  const count = Math.max(1, Math.floor(amount(students)) || 1);
+  const count = Math.floor(amount(students));
   const ratio = Math.min(total / REFERENCE_LIMIT, 1);
   const fields: { key: keyof typeof prices; label: string }[] = [
     { key: "polo", label: "Polo" },
@@ -45,23 +45,23 @@ function Budget() {
           </label>
         ))}
         <label className="field">
-          <span className="field__label">Estudiantes</span>
+          <span className="field__label">Número de estudiantes <small className="field__hint">lo escribes tú</small></span>
           <input type="number" min="1" step="1" inputMode="numeric" value={students} onChange={(e) => setStudents(e.target.value)} />
         </label>
       </form>
       <div className="budget__result" aria-live="polite">
         <div>
           <p className="budget__label">Por estudiante</p>
-          <p className="budget__figure numerals">{money(total)}</p>
-          <p className="soft">{total <= REFERENCE_LIMIT ? `Dentro de la referencia de ${money(REFERENCE_LIMIT)}. Margen: ${money(REFERENCE_LIMIT - total)}.` : `Supera la referencia de ${money(REFERENCE_LIMIT)} en ${money(total - REFERENCE_LIMIT)}.`}</p>
+          <p className="budget__figure numerals">{total ? money(total) : "—"}</p>
+          <p className="soft">{!total ? "Escribe tus estimaciones para ver el total." : total <= REFERENCE_LIMIT ? `Dentro de la referencia de ${money(REFERENCE_LIMIT)}. Margen: ${money(REFERENCE_LIMIT - total)}.` : `Supera la referencia de ${money(REFERENCE_LIMIT)} en ${money(total - REFERENCE_LIMIT)}.`}</p>
         </div>
         <div className="budget__meter" role="img" aria-label={`${Math.round(ratio * 100)} % de la referencia por estudiante`}>
           <span style={{ transform: `scaleX(${ratio})` }} className={total > REFERENCE_LIMIT ? "is-over" : ""} />
         </div>
         <div>
           <p className="budget__label">Toda la promoción</p>
-          <p className="budget__figure budget__figure--small numerals">{money(total * count)}</p>
-          <p className="soft">Con {count.toLocaleString("es-PA")} estudiantes.</p>
+          <p className="budget__figure budget__figure--small numerals">{total && count ? money(total * count) : "—"}</p>
+          <p className="soft">{count ? `Con ${count.toLocaleString("es-PA")} estudiantes.` : "Escribe cuántos estudiantes son."}</p>
         </div>
       </div>
     </div>

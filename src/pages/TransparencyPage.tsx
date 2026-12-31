@@ -48,7 +48,7 @@ export function TransparencyPage() {
         intro={
           <>
             <p>Esta página separa lo confirmado de lo propuesto y de lo pendiente. Se actualiza solo con evidencia nueva.</p>
-            <p className="soft">Última revisión documental del registro: 7 de diciembre de 2026.</p>
+            <p className="soft">Última revisión documental del registro: 31 de diciembre de 2026.</p>
           </>
         }
       />
@@ -81,16 +81,16 @@ export function TransparencyPage() {
             <p className="soft">No se asignan fechas límite que no hayan sido confirmadas.</p>
           </div>
           <div className="table-wrap" tabIndex={0} role="region" aria-label="Tabla de decisiones pendientes">
-            <table className="table">
+            <table className="table table--stack">
               <caption>Estado, responsable y evidencia necesaria para cada decisión pendiente.</caption>
               <thead><tr><th scope="col">Tema</th><th scope="col">Estado</th><th scope="col">Responsable</th><th scope="col">Evidencia requerida</th></tr></thead>
               <tbody>
                 {projectStatusRecords.map((r) => (
                   <tr key={r.id}>
                     <th scope="row">{r.subject}</th>
-                    <td><StatusTag status={registerStatus[r.status]} label={r.status} /></td>
-                    <td>{r.responsible}</td>
-                    <td>{r.evidence}</td>
+                    <td data-label="Estado"><StatusTag status={registerStatus[r.status]} label={r.status} /></td>
+                    <td data-label="Responsable">{r.responsible}</td>
+                    <td data-label="Evidencia requerida">{r.evidence}</td>
                   </tr>
                 ))}
               </tbody>

@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { shareTags } from "../../scripts/compartir/etiquetas";
 
 describe("vista previa de los enlaces compartidos", () => {
-  const pages = readdirSync(".").filter((file) => file.endsWith(".html") && file !== "configurador.html");
+  const pages = readdirSync(".").filter((file) => file.endsWith(".html") && file !== "configurador.html" && file !== "404.html");
 
   it.each(pages)("%s tiene título, descripción, dirección propia e imagen existente", (file) => {
     const tags = shareTags(file, readFileSync(file, "utf8"));

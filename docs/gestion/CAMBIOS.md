@@ -6,6 +6,12 @@
 >
 > Las entradas sobre el antiguo configurador Varsity, la distribución de insignias, SVG y arquitectura multipágina documentan decisiones pasadas. No son órdenes para restaurar funciones o recursos. «Personalizar tu Varsity» está retirada; Parches permanece independiente.
 
+## Correcciones de la revisión · 31-12-2026
+- Pie de Inicio y fichas con enlaces a Materiales, Parches, Comunidad, Identidad y Transparencia; la barra inferior usa los mismos iconos en toda la web.
+- Identidad ya no dice que las tres prendas llevan la insignia; Parches no fija el motivo personal en el pecho derecho.
+- Transparencia: fecha al día y tabla apilada en el teléfono. Materiales: sin fotos repetidas. Taller: sin total ni número de estudiantes inventados.
+- `configurador.html` con el estilo de la web y `404.html` nuevo.
+
 ## Espalda del Polo · 31-12-2026
 - **Decisión:** Cristhian eligió la espalda hecha con Google Flow frente a otra de Hugging Face (FLUX.2).
 - **Diseño:** un solo jaguar que empieza en la parte baja de la espalda y sale al frente por el hombro derecho. La manga lleva la misma insignia del frente. Es una imagen generada, no una prenda fabricada.

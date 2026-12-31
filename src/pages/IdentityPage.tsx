@@ -15,7 +15,7 @@ const palette = [
 
 const layers = [
   { title: "Promoción", mark: "2027", body: "La generación: «Class of 27» y «Promoción 2027» en espalda y pecho. El arte final está pendiente." },
-  { title: "Institucional", mark: "IPTCH", body: "La insignia del instituto, siempre la original. Su digitalización para bordado está por validar." },
+  { title: "Institucional", mark: "IPTCH", body: "La insignia del instituto, siempre la original. El diseño del Polo y el del Hoodie la llevan; en la Varsity está por decidir." },
   { title: "Especialidades", mark: `${academicEmblems.length}`, body: "Un parche por especialidad en la manga de la Varsity. Hay una propuesta digital de cada uno; falta aprobarla." },
   { title: "Personal", mark: `${personalPatches.length}`, body: `${personalPatches.length} motivos personales en propuesta. Su arte necesita aprobación.` }
 ];
@@ -30,7 +30,7 @@ export function IdentityPage() {
         title={<>Cultura, Trabajo,<em>Progreso.</em></>}
         intro={
           <>
-            <p>Los símbolos que comparten las tres prendas: la insignia del instituto, la promoción, las especialidades y los motivos personales.</p>
+            <p>Los símbolos de la colección: la insignia del instituto, la promoción, las especialidades y los motivos personales.</p>
             <p className="soft">Ninguno se presenta como oficial sin confirmación. No se dibujan escudos ni insignias nuevas.</p>
           </>
         }
@@ -43,7 +43,7 @@ export function IdentityPage() {
           </figure>
           <div>
             <h2 id="badge-title" className="h2">La insignia, en la manga</h2>
-            <p>La insignia es del colegio. En la colección aparece una sola vez por prenda, en una manga, y falta el permiso para usarla.</p>
+            <p>La insignia es del colegio. El Polo y el Hoodie la llevan una sola vez, en una manga. En la Varsity está por decidir. Falta el permiso del colegio para usarla.</p>
             <ul className="rules">
               <li>Usar únicamente la insignia oficial, sin redibujarla ni modificarla.</li>
               <li>Su versión para bordado necesita digitalización y validación del instituto.</li>
@@ -57,7 +57,7 @@ export function IdentityPage() {
         <div className="wrap">
           <div className="section-head">
             <h2 id="layers-title" className="h2">Cuatro capas <em>de identidad.</em></h2>
-            <p className="soft">La Varsity las reúne todas. El Polo y el Hoodie no llevan parches académicos ni personales.</p>
+            <p className="soft">Los parches de especialidad y los personales se proponen solo para la Varsity. El Polo y el Hoodie no los llevan.</p>
           </div>
           <ol className="layers">
             {layers.map((layer) => (

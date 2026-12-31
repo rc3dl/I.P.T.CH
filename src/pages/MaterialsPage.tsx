@@ -60,7 +60,6 @@ export function MaterialsPage() {
           <div className="versus">
             {[chenille, twill].map((m) => (
               <article key={m.code} className="versus__item">
-                <span className={"swatch" + (m.imageFit === "contain" ? " swatch--contain" : "")}><img src={assetUrl(m.image)} alt={`Referencia visual de ${m.name}`} loading="lazy" decoding="async" width={400} height={400} /></span>
                 <h3 className="h3">{m.name}</h3>
                 <p>{m.construction}</p>
                 <p className="soft">{m.application}.</p>

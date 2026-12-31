@@ -143,4 +143,3 @@ body { background: var(--color-sleeve-50); color: var(--color-ink); font-variant
 .image-kinds dd { margin: 0; }
 @media (max-width: 860px) { .image-kinds, .image-kinds dl div { grid-template-columns: minmax(0, 1fr); } }
 .patches-where__copy .btn { justify-self: start; }
-.versus .swatch { width: min(100%, 320px); }

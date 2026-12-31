@@ -86,7 +86,7 @@ export const products: Product[] = [
       "Cuerpo Melton 80% lana / 20% nylon; solicitar gramaje exacto en g/m² y base de medición de la referencia 24 oz.",
       "Mangas PU mate tipo gamuza crema, espesor de referencia 0.8 mm; alternativa a muestrear: Melton crema. No es cuero genuino ni sarga.",
       "I gótica en chenille con borde satinado; CLASS OF 27 y espalda en Tackle Twill / appliqué.",
-      "Insignia institucional en manga izquierda, parche académico en manga derecha y parche personal pequeño en pecho derecho; distribución provisional."
+      "Insignia institucional en manga izquierda, parche académico en manga derecha y parche personal pequeño en un lugar por decidir; distribución provisional."
     ],
     construction: [
       { label: "Cuerpo principal", value: "Melton 80% lana / 20% nylon. Solicitar gramaje en g/m² y base de medición de la referencia comercial 24 oz." },
